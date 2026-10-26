@@ -1,7 +1,8 @@
 """E10: no DG record, feedback inhibition in DG (saturating) and CA3, mossy
 input at its in-vivo strength with feedforward inhibition, the CA1
-comparator, direct entorhinal input to CA1, two CA3 pyramidal cell types,
-CA3's self-sustained activity and a partial CA1 lesion."""
+comparator, direct entorhinal input to CA1, unpotentiated synapses at their
+measured strength, two CA3 pyramidal cell types, CA3's self-sustained
+activity and a partial CA1 lesion."""
 
 import argparse
 
@@ -32,32 +33,62 @@ def test_strengths_are_zuccas_values_over_a_recurrent_synapse():
     assert round(s["invivo"]["ffi"], 1) == 5.9
 
 
-def test_fix_5_and_fix_6_values_are_the_measured_ones():
+def test_fix_5_and_fix_7_values_are_the_measured_ones():
     # Bittner and colleagues 2015: plateaus raise in-field peak firing ~30%
     assert fd.PLATEAU_GAIN == 1.30
     # Zheng and colleagues 2026: 24% sparsely thorny; range 12% to 34%
     assert fd.ATHORNY_SHARE == 0.24 and fd.ATHORNY_RANGE == (0.12, 0.34)
+    # Sammons and colleagues 2024: athorny to thorny 4% against thorny to
+    # thorny 8%
+    assert fd.A_TO_T == pytest.approx(0.04 / 0.08)
+    # Linaro, Levy and Hunt 2022: rheobase 69 pA against 200 pA
+    assert fd.ATHORNY_THETA == pytest.approx(69 / 200)
+
+
+def test_fix_6_values_are_the_measured_ones():
+    # Unpotentiated synapses at their recorded strength: a recurrent
+    # synapse 0.56 mV (Guzman and colleagues 2016), the unit; a perforant
+    # synapse 0.34 mV (Baker and colleagues 2011)
+    assert fd.REC_BASE == 1.0
+    assert fd.PP_BASE == pytest.approx(0.34 / 0.56)
+    # potentiated over unpotentiated: CA3-CA3 pairing 178% (Mishra and
+    # colleagues 2016), range 155% and 319% (unitary pairs, Debanne and
+    # colleagues 1998); perforant path to CA3, associative 156.7% (McMahon
+    # and Barrionuevo 2002), range 132.1% (same paper) to 156.7%
+    assert fd.REC_LTP == 1.78 and fd.REC_LTP_RANGE == (1.55, 3.19)
+    assert fd.PP_LTP == pytest.approx(1.567) and fd.PP_LTP_RANGE == (1.321, 1.567)
 
 
 def test_each_condition_adds_one_thing():
     s = fd.SETTINGS
     assert fd.CONDITIONS[:2] == ("e9_ec", "e9_dg1.9")
-    assert fd.FIXES == ("norecord", "inhibition", "invivo", "ec_ca1", "celltypes")
+    assert fd.FIXES == ("norecord", "inhibition", "invivo", "ec_ca1", "naive_synapses",
+                        "celltypes")
     assert s["norecord"] == fd.setting(False, dr.MOSSY_UNITS_LOW)
     # fix 2 adds feedback inhibition and its threshold, nothing else
     assert s["inhibition"] == dict(s["norecord"], inhibition=True, theta=3.3)
     # fix 3 changes the mossy input and adds its feedforward inhibition
     diff = {k for k in s["invivo"] if s["invivo"][k] != s["inhibition"][k]}
     assert diff == {"mossy", "ffi", "spread"}
-    # fix 5 adds the CA1 plateau gain, fix 6 the athorny cells
+    # fix 5 adds the CA1 plateau gain, fix 6 unpotentiated synapses at
+    # their measured strength, fix 7 the athorny cells with their measured
+    # connections and excitability
     assert s["ec_ca1"] == dict(s["invivo"], plateau_gain=fd.PLATEAU_GAIN)
-    assert s["celltypes"] == dict(s["ec_ca1"], athorny=fd.ATHORNY_SHARE)
-    for c, changed in (("target5", "target"), ("target14", "target"), ("theta7.3", "theta"),
-                       ("localffi", "spread"), ("mossy0.32", "mossy"),
-                       ("mossy3.02", "mossy"), ("athorny12", "athorny"),
-                       ("athorny34", "athorny")):
+    assert s["naive_synapses"] == dict(s["ec_ca1"], naive=True, rec_ltp=fd.REC_LTP,
+                                       pp_ltp=fd.PP_LTP)
+    assert s["celltypes"] == dict(s["naive_synapses"], athorny=fd.ATHORNY_SHARE,
+                                  a_to_t=fd.A_TO_T, athorny_theta=fd.ATHORNY_THETA)
+    for c, changed in (("target5", {"target"}), ("target14", {"target"}),
+                       ("theta7.3", {"theta"}), ("localffi", {"spread"}),
+                       ("mossy0.32", {"mossy", "ffi"}), ("mossy3.02", {"mossy", "ffi"}),
+                       ("athorny12", {"athorny"}), ("athorny34", {"athorny"}),
+                       ("ltp_low", {"rec_ltp", "pp_ltp"}),
+                       ("ltp_high", {"rec_ltp"})):
         d = {k for k in s[c] if s[c][k] != s["celltypes"][k]}
-        assert changed in d and d <= {changed, "ffi"}
+        assert d == changed
+    assert (s["ltp_low"]["rec_ltp"], s["ltp_low"]["pp_ltp"]) == (1.55, 1.321)
+    # the highest perforant value measured is the main one
+    assert (s["ltp_high"]["rec_ltp"], s["ltp_high"]["pp_ltp"]) == (3.19, 1.567)
     assert fd.MAIN == "celltypes"
 
 
@@ -67,8 +98,13 @@ def test_conditions_that_differ_only_at_recall_share_a_study():
     # the CA1 plateau gain acts at recall: fix 5 shares fix 3's study
     assert fd.study_key("ec_ca1") == fd.study_key("invivo")
     assert fd.gain_name("ec_ca1") == "invivo"
+    # potentiation acts only at recall: the LTP bounds share the main study
+    for c in ("ltp_low", "ltp_high"):
+        assert fd.study_key(c) == fd.study_key("celltypes")
+        assert fd.gain_name(c) == "celltypes"
+    assert fd.study_key("naive_synapses") != fd.study_key("ec_ca1")
     keys = {fd.study_key(c) for c in fd.SETTINGS}
-    assert len(keys) == len(fd.SETTINGS) - 2
+    assert len(keys) == len(fd.SETTINGS) - 4
 
 
 # ------------------------------------------------------------ fix 1: no DG record
@@ -375,17 +411,12 @@ def small_gains(cfg, study, seed):
     g_dg, _, _ = fd.calibrate_gain(drive.sort(dim=1, descending=True).values, k, 0.0,
                                    cap=fd.dg_cap(cfg["dg_units"]))
     mossy = rc.MossyFibres(cfg["dg_units"], cfg["ca3_units"], cfg["mossy_in_degree"], seed)
-    norm = mossy.drive(fd.dg_inhibition(drive, g_dg)) / mossy.w.mean().item()
-    norm = norm.sort(dim=1, descending=True).values
-    out = {"dg": {"gain": g_dg}, "ca3": {}}
     raw = mossy.drive(fd.dg_inhibition(drive, g_dg)) / mossy.w.mean().item()
-    for c in fd.INHIBITION_CONDITIONS:
-        s = fd.SETTINGS[c]
-        mask = fd.thorny_cells(cfg["ca3_units"], s["athorny"], seed).float()[None, :]
-        d = (raw * mask).sort(dim=1, descending=True).values
-        g, _, _ = fd.calibrate_gain(d * s["mossy"],
-                                    fd.target_count(s["target"], cfg["ca3_units"]), s["theta"])
-        out["ca3"][fd.gain_name(c)] = {"gain": g}
+    C = rc.wire_perforant(cfg["ca3_units"], study.shape[1], seed)
+    lists = [(raw, fd.perforant_counts(C, study), seed)]
+    out = {"dg": {"gain": g_dg}, "ca3": {}}
+    for name in dict.fromkeys(fd.gain_name(c) for c in fd.INHIBITION_CONDITIONS):
+        out["ca3"][name] = {"gain": fd.ca3_gain(name, cfg, lists)["gain"]}
     return out
 
 
@@ -544,18 +575,17 @@ def test_feedforward_inhibition_reaches_thorny_cells_only():
     assert local[0, 3] == 0 and torch.allclose(local, 5.9 * counts)
 
 
-def test_athorny_cells_never_store_or_fire_with_dg_and_fix_5_changes_only_ca1(small_run):
+def test_athorny_cells_store_and_fire_and_fix_5_changes_only_ca1(small_run):
     codes, lst, close, cfg, gains, out = small_run
     for c in fd.SETTINGS:
         st = out["conditions"][c]["study"]
         log = out["conditions"][c]["ca3"]
         if fd.SETTINGS[c]["athorny"]:
             assert st["athorny_cells"] == rc.half_up(fd.SETTINGS[c]["athorny"] * cfg["ca3_units"])
-            # no mossy input, no stored pattern; perforant and recurrent
-            # synapses potentiate only between cells active at study
-            assert st["stored_athorny_cells"] == 0
-            for arm in ("intact", "no_recurrent", "pp_keep0.5"):
-                assert all(x == 0 for x in log[arm]["athorny_final"])
+            # logged for prediction 14 (the small model's perforant input is
+            # too weak for athorny cells to win; see the next test)
+            assert 0 <= st["stored_athorny_cells"] <= st["stored_cells_total"]
+            assert len(log["intact"]["athorny_final"]) == len(out["types"])
         else:
             assert st["athorny_cells"] == 0 and "athorny_final" not in log["intact"]
     a, b = out["conditions"]["invivo"], out["conditions"]["ec_ca1"]
@@ -563,6 +593,41 @@ def test_athorny_cells_never_store_or_fire_with_dg_and_fix_5_changes_only_ca1(sm
     for r in ("r2", "r3", "r3s"):
         assert a["signal"][r] == b["signal"][r]
     assert a["signal"]["r1"]["no_ca3"] == b["signal"]["r1"]["no_ca3"]
+
+
+def test_athorny_cells_store_through_their_perforant_and_recurrent_input():
+    # 400 cells, 25% athorny; mossy input to thorny cells only. With fix 6
+    # every cell also receives unpotentiated perforant input, which varies
+    # between cells and drawings, and athorny cells join stored patterns.
+    g = torch.Generator().manual_seed(9)
+    n, d = 400, 60
+    mossy = torch.poisson(torch.full((d, n), 5.6), generator=g)
+    pp = torch.poisson(torch.full((d, n), 45.0), generator=g)
+    s = dict(fd.SETTINGS["celltypes"], athorny=0.25)
+    ext, rec, theta = fd.study_inputs(s, n, mossy, pp, seed=2)
+    thorny = fd.thorny_cells(n, 0.25, seed=2)
+    assert torch.equal(ext[:, ~thorny], fd.PP_BASE * pp[:, ~thorny])
+    gain, act, ok, cells = fd.calibrate_study_gain([(ext, rec, theta)], 8)
+    states, _, fixed, _ = fd.study_patterns(ext, rec, gain, theta)
+    assert ok and fixed.all()
+    share = states[:, ~thorny].sum() / states.sum()
+    assert 0 < share < 1
+    # fixes 1 to 5: athorny cells receive nothing at study and never store
+    s5 = dict(fd.SETTINGS["ec_ca1"], athorny=0.25)
+    ext5, rec5, theta5 = fd.study_inputs(s5, n, mossy, pp, seed=2)
+    assert rec5 is None and (ext5[:, ~thorny] == 0).all()
+
+
+def test_the_ltp_bounds_change_only_recall(small_run):
+    codes, lst, close, cfg, gains, out = small_run
+    main = out["conditions"]["celltypes"]
+    for c in ("ltp_low", "ltp_high"):
+        o = out["conditions"][c]
+        assert o["study"] == main["study"]
+        assert o["dg_paired_overlap"] == main["dg_paired_overlap"]
+        # R2, R3 and R3s read only potentiated synapses, the same in all three
+        # where the states agree; the states themselves move with the ratio
+        assert o["signal"]["r1"]["no_ca3"] == main["signal"]["r1"]["no_ca3"]
 
 
 def test_fix_5_changes_what_ca1_returns_for_a_state_with_ca3_input():
@@ -585,3 +650,122 @@ def test_fix_5_changes_what_ca1_returns_for_a_state_with_ca3_input():
     cp = bh.cosine_rows(study_codes, plain)
     cb = bh.cosine_rows(study_codes, boosted)
     assert (cb > cp).sum() >= (cb < cp).sum()
+
+
+# ------------------------------------------------------------ fix 6: unpotentiated synapses
+
+def test_recurrent_connections_dense_or_by_cell_type():
+    n = 400
+    M = fd.recurrent_mask(n, None, None, seed=1)
+    assert M.dtype == torch.bool and not M.diagonal().any()
+    assert M.sum().item() == n * (n - 1)
+    thorny = fd.thorny_cells(n, 0.25, seed=1)
+    M = fd.recurrent_mask(n, thorny, 0.5, seed=1)
+    assert not M.diagonal().any()
+    A, T = ~thorny, thorny
+    # every pair connects except athorny to thorny, at half the rate
+    # (Sammons and colleagues 2024: 4% against 8%)
+    off = ~torch.eye(n, dtype=torch.bool)
+    assert M[T][:, T][off[T][:, T]].all()
+    assert M[T][:, A].all() and M[A][:, A][off[A][:, A]].all()
+    share = M[A][:, T].float().mean().item()
+    assert abs(share - 0.5) < 0.03
+    assert torch.equal(M, fd.recurrent_mask(n, thorny, 0.5, seed=1))
+    assert not torch.equal(M, fd.recurrent_mask(n, thorny, 0.5, seed=2))
+    # the fast recurrent input equals the state times the connections, each
+    # cell's own activity counted like any other active cell's
+    U = fd.unpotentiated_mask(M)
+    assert U.diagonal().all() and torch.equal(U & ~torch.eye(n, dtype=torch.bool), M)
+    rec = fd.Recurrent(M)
+    g = torch.Generator().manual_seed(3)
+    s = (torch.rand(20, n, generator=g) < 0.05).float()
+    assert torch.allclose(rec.input(s), s @ U.float())
+    dense = fd.Recurrent(fd.recurrent_mask(n, None, None, seed=1))
+    assert torch.allclose(dense.input(s), s.sum(dim=1, keepdim=True).expand(-1, n))
+
+
+def test_unpotentiated_synapses_carry_their_measured_strength():
+    # recurrent: unconnected 0, unpotentiated 1 unit, potentiated 1.78; a
+    # cell's own activity counts once at 1 unit
+    P = torch.tensor([[0.0, 1, 0], [1, 0, 0], [0, 0, 0]])
+    M = torch.tensor([[False, True, True], [True, False, False], [True, True, False]])
+    W = fd.recurrent_weights(P, M, True, 1.78)
+    assert torch.allclose(W, torch.tensor([[1.0, 1.78, 1.0], [1.78, 1, 0], [1.0, 1.0, 1]]))
+    # silent unpotentiated synapses (fixes 1 to 5): the potentiated ones only
+    assert torch.equal(fd.recurrent_weights(P, None, False, None), P)
+    # perforant: each active EC unit on a connected synapse gives 0.61
+    # units, on a potentiated one 0.61 x 1.567
+    pp = rc.Perforant(4, 2, 1, "willshaw", seed=0, connections=torch.tensor(
+        [[True, True, False, False], [False, True, True, True]]))
+    pp.store(torch.tensor([[1.0, 1, 0, 0]]), torch.tensor([[1.0, 0]]))
+    codes = torch.tensor([[1.0, 1, 1, 0]])
+    naive = fd.perforant_input(pp, codes, True, 1.567)
+    b = fd.PP_BASE
+    assert torch.allclose(naive, torch.tensor([[2 * b * 1.567, 2 * b]]))
+    assert torch.allclose(fd.perforant_input(pp, codes, False, None),
+                          dr.perforant_units(pp, codes))
+
+
+def test_athorny_cells_fire_at_a_lower_threshold():
+    thorny = torch.tensor([True, False, True])
+    th = fd.cell_thresholds(3.3, thorny, 0.345)
+    assert torch.allclose(th, torch.tensor([3.3, 3.3 * 0.345, 3.3]))
+    assert fd.cell_thresholds(3.3, None, None) == 3.3
+    # a per-cell threshold is the same rule on E - theta_i
+    g = torch.Generator().manual_seed(4)
+    E = torch.randn(10, 3, generator=g) * 3 + 3
+    assert torch.equal(fd.feedback_inhibition(E, 0.3, th),
+                       fd.feedback_inhibition(E - th, 0.3, 0.0))
+
+
+def test_study_patterns_hold_under_their_own_recurrent_input():
+    g = torch.Generator().manual_seed(6)
+    n = 300
+    ext = torch.randn(40, n, generator=g) * 4 + 20
+    rec = fd.Recurrent(fd.recurrent_mask(n, None, None, seed=0))
+    # without recurrent input the study pattern is the first round's
+    first = fd.feedback_inhibition(ext, 1.0, 3.3)
+    none, _, _, _ = fd.study_patterns(ext, None, 1.0, 3.3)
+    assert torch.equal(none, first)
+    # with every pair connected at 1 unit, recurrent input grows with
+    # activity: a gain above 1 per active cell reaches a fixed point that
+    # passes the rule against its own recurrent input
+    out, rounds, fixed, cycle = fd.study_patterns(ext, rec, 1.4, 3.3)
+    assert fixed.all()
+    again = fd.feedback_inhibition(ext + rec.input(out), 1.4, 3.3)
+    assert torch.equal(again, out)
+    # a gain below the recurrent strength cannot: activity runs away
+    away, _, _, _ = fd.study_patterns(ext, rec, 0.5, 3.3)
+    assert (away.sum(dim=1) == n).all()
+
+
+def test_study_gain_reaches_the_target_with_recurrent_input():
+    g = torch.Generator().manual_seed(7)
+    n = 300
+    ext = torch.randn(60, n, generator=g) * 4 + 20
+    rec = fd.Recurrent(fd.recurrent_mask(n, None, None, seed=0))
+    gain, act, ok, cells = fd.calibrate_study_gain([(ext, rec, 3.3)], 15)
+    assert ok and abs(act - 15) < 1.0 and gain > 1.0
+    states, _, _, _ = fd.study_patterns(ext, rec, gain, 3.3)
+    assert states.sum(dim=1).mean().item() == pytest.approx(act)
+    assert cells.mean().item() == pytest.approx(act)
+
+
+def test_ca1_in_blocks_of_rows_gives_the_same_cells():
+    ca1 = fd.CA1Quiet(50, 30, 400, 0.02, 0.6, 1.0, seed=1)
+    g = torch.Generator().manual_seed(8)
+    X = (torch.rand(10, 50, generator=g) < 0.2).float()
+    E = sparse_codes(10, 30, 8, seed=2)
+    ca1.store(X, E)
+    state = ca1.generator.get_state()
+    coincident = (torch.rand(10, 400, generator=g) < 0.05).float()
+    for c, gain in ((None, None), (coincident, 1.3)):
+        ca1.coincident, ca1.plateau_gain = c, gain
+        ca1.generator.set_state(state)
+        ca1.block_rows = 128
+        whole = ca1.respond(X)
+        ca1.generator.set_state(state)
+        ca1.block_rows = 3
+        parts = ca1.respond(X)
+        assert torch.equal(whole, parts)
+    ca1.block_rows = 128

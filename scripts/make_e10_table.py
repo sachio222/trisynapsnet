@@ -7,16 +7,17 @@
                                                    in the calibration passed
     python scripts/make_e10_table.py               scores and tables
 
-E10 (docs/e10_protocol.md) recalls each list under fifteen conditions, one
-result file each, results/e10_<split>_n128_d1_<condition>.json: two
+E10 (docs/e10_protocol.md) recalls each list under eighteen conditions,
+one result file each, results/e10_<split>_n128_d1_<condition>.json: two
 reproduction conditions on E9's model (e9_ec, e9_dg1.9), then the fixes
-added one at a time (norecord, inhibition, invivo, ec_ca1, celltypes = the
-main condition; fix 4 is the readout), and, each on the main condition,
-the bounds on the in-vivo mossy values (mossy0.32, mossy3.02), CA3 activity
-targets of 5% and 14% (target5, target14), the slice threshold
-(theta7.3), the bounds on the share of athorny CA3 cells (athorny12,
-athorny34) and feedforward inhibition delivered only to contacted cells
-(localffi).
+added one at a time (norecord, inhibition, invivo, ec_ca1, naive_synapses,
+celltypes = the main condition; fix 4 is the readout), and, each on the
+main condition, the bounds on the in-vivo mossy values (mossy0.32,
+mossy3.02), CA3 activity targets of 5% and 14% (target5, target14), the
+slice threshold (theta7.3), the bounds on the share of athorny CA3 cells
+(athorny12, athorny34), the lowest and highest measured potentiation
+(ltp_low, ltp_high) and feedforward inhibition delivered only to contacted
+cells (localffi).
 
 --calibrate reads the background files and writes results/e10_calibration.json:
 for each condition, readout (R1, CA1 comparator; R2, final-state support;
@@ -75,12 +76,14 @@ TABLES = RESULTS / "e10.md"
 GAINS = RESULTS / "e10_gains.json"
 E9_CALIBRATION = RESULTS / "e9_calibration.json"
 REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
-FIXES = ("norecord", "inhibition", "invivo", "ec_ca1", "celltypes")
+FIXES = ("norecord", "inhibition", "invivo", "ec_ca1", "naive_synapses", "celltypes")
 CONDITIONS = tuple(REPRO) + FIXES + ("mossy0.32", "mossy3.02", "target5", "target14",
-                                     "theta7.3", "athorny12", "athorny34", "localffi")
+                                     "theta7.3", "athorny12", "athorny34", "ltp_low",
+                                     "ltp_high", "localffi")
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
 INHIBITION = tuple(c for c in NEW if c != "norecord")
-CELL_TYPES = tuple(c for c in NEW if c not in ("norecord", "inhibition", "invivo", "ec_ca1"))
+CELL_TYPES = tuple(c for c in NEW if c not in ("norecord", "inhibition", "invivo", "ec_ca1",
+                                                "naive_synapses"))
 MAIN = "celltypes"
 CONDITION_NAMES = {
     "e9_ec": "E9's EC-on control (reproduction)",
@@ -89,7 +92,8 @@ CONDITION_NAMES = {
     "inhibition": "+ feedback inhibition in DG (saturating) and CA3 (fix 2)",
     "invivo": "+ in-vivo mossy input with feedforward inhibition (fix 3)",
     "ec_ca1": "+ direct entorhinal input to CA1 (fix 5)",
-    "celltypes": "+ two CA3 pyramidal cell types (fix 6; main)",
+    "naive_synapses": "+ unpotentiated synapses at their measured strength (fix 6)",
+    "celltypes": "+ two CA3 pyramidal cell types (fix 7; main)",
     "mossy0.32": "main at the 0.05 Hz mossy values (0.32 units, -5.32)",
     "mossy3.02": "main at the 10 Hz mossy values (3.02 units, -3.91)",
     "target5": "main, CA3 target 5%",
@@ -97,6 +101,8 @@ CONDITION_NAMES = {
     "theta7.3": "main, CA3 threshold 7.3 units",
     "athorny12": "main, 12% athorny CA3 cells",
     "athorny34": "main, 34% athorny CA3 cells",
+    "ltp_low": "main, lowest measured potentiation (x 1.55 recurrent, x 1.321 perforant)",
+    "ltp_high": "main, highest measured potentiation (x 3.19 recurrent, x 1.567 perforant)",
     "localffi": "main, feedforward inhibition to contacted thorny cells only (check)"}
 READOUTS = E8C.READOUTS
 READOUT_NAMES = E9T.READOUT_NAMES
@@ -419,6 +425,13 @@ def dg_summary(record):
     out["study athorny cells"] = nanmean([x["athorny_cells"] for x in study
                                           if "athorny_cells" in x])
     out["study stored athorny cells"] = sum(x.get("stored_athorny_cells", 0) for x in study)
+    out["study stored cells"] = sum(x.get("stored_cells_total", 0) for x in study)
+    out["study athorny share of stored cells"] = (
+        out["study stored athorny cells"] / out["study stored cells"]
+        if out["study stored cells"] else float("nan"))
+    cells = sum(x.get("ca3_cells", 0) for x in study)
+    out["study athorny share of cells"] = (
+        sum(x.get("athorny_cells", 0) for x in study) / cells if cells else float("nan"))
     return out
 
 
@@ -572,20 +585,27 @@ def predictions(records, cal, scores):
         held = held and y > x
         parts.append("AUC({}) {:.3f} without fix 5, {:.3f} with it".format(pair, x, y))
     out.append(("13", "held" if held else "failed", "R1, intact: " + "; ".join(parts)))
-    # 14: fix 6, athorny cells never store and never fire with DG's input
+    # 14: fix 7, athorny cells store and fire
     held, parts = True, []
     for c in CELL_TYPES:
-        stored = dg_summary(records[c])["study stored athorny cells"]
-        held = held and stored == 0
+        d = dg_summary(records[c])
+        fired, repeats = 0, 0
         for items in records[c]["per_seed"].values():
-            for arm, log in items["ca3"].items():
-                if arm == "no_dg":
-                    continue
-                held = held and all(v == 0 for v in log.get("athorny_final", [0]))
-        parts.append("{}: {} stored".format(c, stored))
+            types = items["types"]
+            log = items["ca3"].get("intact", {})
+            for ty, v in zip(types, log.get("athorny_final", [])):
+                if ty == 0:
+                    repeats += 1
+                    fired += v > 0
+        held = held and d["study stored athorny cells"] > 0 and fired > 0
+        parts.append("{}: {:.1f}% of stored cells athorny ({:.1f}% of cells), athorny cells "
+                     "active in {:.1f}% of repeats' final states".format(
+                         c, 100 * d["study athorny share of stored cells"],
+                         100 * d["study athorny share of cells"],
+                         100 * fired / repeats if repeats else float("nan")))
     out.append(("14", "held" if held else "failed",
-                "athorny cells in stored patterns and in final states with DG's input: " +
-                ", ".join(parts)))
+                "athorny cells in stored patterns and in the intact model's final states: " +
+                "; ".join(parts)))
     # 12: signal detection
     sd = scores[MAIN][3][("r1", "close")]["intact"]
     d_rf = mean(sd, "old repeat-foil dprime")

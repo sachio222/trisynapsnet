@@ -2,14 +2,16 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under fifteen conditions, one result file per
-# condition: E9's EC-on control and E9's model at 1.9 units (reproduction);
-# the fixes added one at a time: no DG record, feedback inhibition (DG's
-# saturating at 4% active), in-vivo mossy input with feedforward
-# inhibition, direct entorhinal input to CA1, two CA3 pyramidal cell types
-# (the main condition); and, each on the main condition, the 0.05 Hz and
-# 10 Hz mossy bounds, CA3 targets of 5% and 14%, the slice threshold, 12%
-# and 34% athorny cells, and feedforward inhibition to contacted cells only.
+# Every run recalls each list under eighteen conditions, one result file
+# per condition: E9's EC-on control and E9's model at 1.9 units
+# (reproduction); the fixes added one at a time: no DG record, feedback
+# inhibition (DG's saturating at 4% active), in-vivo mossy input with
+# feedforward inhibition, direct entorhinal input to CA1, unpotentiated
+# perforant and recurrent synapses at their measured strength, two CA3
+# pyramidal cell types (the main condition); and, each on the main
+# condition, the 0.05 Hz and 10 Hz mossy bounds, CA3 targets of 5% and 14%,
+# the slice threshold, 12% and 34% athorny cells, the lowest and highest
+# measured potentiation, and feedforward inhibition to contacted cells only.
 #
 # Phase G: sets each region's inhibition gain once, on the study drawings
 #          of the background lists (seeds 0 to 9), so that mean activity
@@ -59,8 +61,8 @@ run_one() {
 }
 
 REPRO="e9_ec e9_dg1.9"
-FIXES="norecord inhibition invivo ec_ca1 celltypes localffi"
-RANGES="mossy0.32 mossy3.02 target5 target14 theta7.3 athorny12 athorny34"
+FIXES="norecord inhibition invivo ec_ca1 naive_synapses celltypes localffi"
+RANGES="mossy0.32 mossy3.02 target5 target14 theta7.3 athorny12 athorny34 ltp_low ltp_high"
 
 # Three runs at once: the reproduction conditions, the fixes and the ranges.
 run_both() {

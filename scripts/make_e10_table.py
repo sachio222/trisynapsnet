@@ -7,7 +7,7 @@
                                                    in the calibration passed
     python scripts/make_e10_table.py               scores and tables
 
-E10 (docs/e10_protocol.md) recalls each list under twenty-five conditions,
+E10 (docs/e10_protocol.md) recalls each list under twenty-eight conditions,
 one result file each, results/e10_<split>_n128_d1_<condition>.json: two
 reproduction conditions on E9's model (e9_ec, e9_dg1.9); the full model
 with every fix on (full, the main condition; fix 4 is the readout); six
@@ -21,7 +21,9 @@ athorny34), the lowest and highest measured potentiation (ltp_low,
 ltp_high), the deep and superficial connection rates (rates_watson), equal
 thresholds for both cell types and two other measured ratios
 (athorny_theta1, athorny_theta0.60, athorny_theta0.345), the in-vivo upper
-bound on mossy facilitation (facil_high), and feedforward
+bound on mossy facilitation (facil_high), the other measured spread of
+thresholds within a type and none (spread_watson, spread0), athorny cells
+without their onset burst (noburst), and feedforward
 inhibition delivered only to contacted cells (localffi).
 
 --calibrate reads the background files and writes results/e10_calibration.json:
@@ -84,7 +86,8 @@ REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
 KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes")
 RANGES = ("mossy0.86", "mossy1.59", "mossy3.02", "target5", "target14", "theta7.3", "athorny12",
           "athorny34", "ltp_low", "ltp_high", "rates_watson", "athorny_theta1",
-          "athorny_theta0.60", "athorny_theta0.345", "facil_high")
+          "athorny_theta0.60", "athorny_theta0.345", "facil_high", "spread_watson", "spread0",
+          "noburst")
 CONDITIONS = tuple(REPRO) + ("full",) + KNOCKOUTS + RANGES + ("localffi",)
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
 INHIBITION = tuple(c for c in NEW if c != "ko_inhibition")
@@ -116,6 +119,9 @@ CONDITION_NAMES = {
     "athorny_theta0.60": "full, athorny threshold x 0.60 (deep against superficial rheobase)",
     "athorny_theta0.345": "full, athorny threshold x 0.345 (rheobase in models)",
     "facil_high": "full, mossy facilitation up to 501% (in vivo, 20 Hz train)",
+    "spread_watson": "full, threshold spread within type from Watson and colleagues 2025",
+    "spread0": "full, one threshold per cell type",
+    "noburst": "full, athorny cells without their onset burst",
     "localffi": "full, feedforward inhibition to contacted thorny cells only (check)"}
 # What each knockout's effect is read on: the difference from the full
 # model, per seed, for each readout (closer lures, fixed thresholds, intact

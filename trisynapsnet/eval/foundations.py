@@ -34,10 +34,17 @@ measured in the most complete model.
    colleagues 2024), and an athorny threshold x 0.40 from recorded
    rheobase (Linaro, Levy and Hunt 2022, S1 Table).
 
-At study each drawing's CA3 pattern forms in study order, as at recall:
-the fixed point of mossy, perforant and recurrent input under feedback
-inhibition, with the mossy feedforward inhibition from round 2 on, on the
-synapses earlier drawings potentiated.
+At study each drawing's CA3 pattern forms in study order, as at recall,
+on the synapses earlier drawings potentiated, with the mossy feedforward
+inhibition after its delay.
+
+Dynamics (fourth amendment): time steps of 2 ms (the delay of feedback
+inhibition); excitatory and inhibitory synaptic currents with their
+measured decays; leaky membranes with the measured time constant of CA3
+pyramidal cells in vivo; graded firing on the measured f-I curve, with an
+onset burst in athorny cells; thresholds that vary from cell to cell with
+the measured spread. Study and recall each last a theta half-cycle; a
+pattern is the set of cells that fire within it.
 
 Conditions:
     e9_ec, e9_dg1.9   E9's runner, unchanged (reproduction)
@@ -62,12 +69,15 @@ Conditions:
                       other athorny thresholds (equal; deep against
                       superficial rheobase; rheobase in models)
     facil_high        mossy facilitation up to 501% (in vivo, 20 Hz train)
+    spread_watson, spread0
+                      the other measured threshold spread, and none
+    noburst           athorny cells without their onset burst
     localffi          feedforward inhibition to contacted cells only (check)
 
-Self-sustained activity (H2): when CA3's state stops changing under input,
-the item's inputs are withdrawn and attractor dynamics continue until the
-state is stable, silent or alternating; the cells still active, as a share
-of the activity target, are logged.
+Self-sustained activity (H2): after the recall window the item's inputs
+are withdrawn; the cells that fire in the theta half-cycle after the
+feedforward inhibition has ended, as a share of the activity target, are
+logged.
 
 Nothing reads a list of stored patterns to answer. Overlaps with stored
 patterns (H1) are logged as checks.
@@ -166,8 +176,9 @@ ATHORNY_THETA_RANGE = {"athorny_theta1": 1.0, "athorny_theta0.60": 77.2 / 127.7,
                        "athorny_theta0.345": 69 / 200}
 # Third amendment, change 3: mossy facilitation over the rounds of an
 # event, as the factor on the first spike's excitation in round 1, 2, 3
-# and after. Granule cells in awake rats fire 65% of their spikes in bursts
-# of 3.3 action potentials on average (Pernia-Andrade and Jonas 2014);
+# and after. In awake rats 65% of granule cells' firing events are bursts,
+# of 3.3 action potentials on average, and 35% single spikes (Pernia-Andrade
+# and Jonas 2014; every event is treated as a burst);
 # single mossy boutons stimulated at 50 Hz give EPSC2 / EPSC1 2.57 and
 # EPSC3 / EPSC1 3.12 (Vyleta, Borges-Merjane and Jonas 2016, rat slices at
 # 31 to 34 C); later rounds keep the third spike's value. The feedforward
@@ -178,6 +189,50 @@ ATHORNY_THETA_RANGE = {"athorny_theta1": 1.0, "athorny_theta0.60": 77.2 / 127.7,
 # (Zucca and colleagues 2017), from the third round on.
 FACILITATION = (1.0, 2.57, 3.12)
 FACILITATION_HIGH = (1.0, 2.57, 5.01)
+
+# Fourth amendment: time-stepped dynamics with graded firing. Values and
+# sources in docs/e10_protocol.md, "Fourth amendment before any scored run".
+DT_MS = 2.0                  # one step: the delay of feedback inhibition, 2.0 +- 0.6 ms
+                             # (Bazelot and colleagues 2010)
+FFI_DELAY_MS = 2.2           # EPSC to feedforward IPSC (Torborg and colleagues 2010)
+EPSC_DECAY_MS = 8.7          # unitary CA3-CA3 EPSC decay at 34 C (Guzman and colleagues
+                             # 2016, Table S1); every excitatory current decays so
+IPSC_DECAY_MS = 6.9          # inhibitory current: field IPSP decay, which follows the
+                             # transmembrane current (Bazelot and colleagues 2010)
+TAU_MS = (50.0, 50.0)        # CA3 membrane time constant in vivo (Kowalski and colleagues
+                             # 2016), thorny and athorny (no value by type found)
+# A theta half-cycle: theta at 8.56 + 2.14 Hz per m/s of running (Wells and
+# colleagues 2013), 8.93 Hz at 17.5 cm/s, the middle of their speeds.
+THETA_HALF_CYCLE_MS = 56.0
+STUDY_WINDOW_MS = THETA_HALF_CYCLE_MS
+RECALL_WINDOW_MS = THETA_HALF_CYCLE_MS
+# Feedforward inhibition after the granule cells stop: 98.2 ms at 1 Hz and
+# 65.4 ms at 10 Hz (Zucca and colleagues 2017), at 6.44 Hz by interpolation.
+FFI_DURATION_MS = 98.2 + (65.4 - 98.2) * (6.44 - 1) / (10 - 1)
+WITHDRAWAL_WINDOW_MS = FFI_DURATION_MS + THETA_HALF_CYCLE_MS
+GRANULE_BURST_ISI_MS = 4.06  # granule cells in vivo (Kowalski and colleagues 2016)
+# f-I curve of CA3 pyramidal cells in vivo (Kowalski and colleagues 2016):
+# a semi-logarithmic fit with gain factor 10 Hz, threshold 18 pA and 26.2 Hz
+# at +200 pA (10 x ln(200 / 18) = 24.1 Hz).
+FI_GAIN_HZ = 10.0
+FI_MAX_HZ = (59.2, 200.0)    # highest initial frequency recorded by type (Linaro,
+                             # Levy and Hunt 2022, S1 Table)
+BURST_HZ = (0.0, 143.0)      # initial frequency, athorny median (same table)
+BURST_MS = 3.18 * 7.8        # a CA3 burst in vivo: 4.18 spikes at 7.8 ms (Kowalski 2016)
+OUTPUT_WINDOW_MS = 54.4      # unitary CA3-CA3 EPSP decay at 34 C (Guzman and colleagues
+                             # 2016, Table S1)
+RATE_TOL_HZ = 1.0
+# Output changes smaller than a 1 Hz change in rate (the tolerance of the
+# fixed-point check) wait to be passed on to other cells.
+OUT_TOL = RATE_TOL_HZ * OUTPUT_WINDOW_MS / 1000.0
+# Fourth amendment, change 11: each cell's rheobase factor, log-normal with
+# median 1. Main: the interquartile ranges of Linaro, Levy and Hunt 2022
+# (S1 Table), thorny 150 to 400 pA, athorny 50 to 150 pA, log-sd = ln(Q3 /
+# Q1) / 1.349. Range: Watson, Vargas-Barroso and Jonas 2025 (Figure 4H),
+# sd = SEM x sqrt(n), log-sd = sqrt(ln(1 + CV^2)).
+THETA_SPREAD = (math.log(400 / 150) / 1.349, math.log(150 / 50) / 1.349)
+THETA_SPREAD_WATSON = (math.sqrt(math.log(1 + (4.1 * math.sqrt(354) / 127.7) ** 2)),
+                       math.sqrt(math.log(1 + (2.6 * math.sqrt(171) / 77.2) ** 2)))
 # Fix 6, unpotentiated synapses at their measured strength, in units of
 # one unpotentiated recurrent synapse (0.56 mV; Guzman and colleagues 2016,
 # recorded in naive slices). A perforant synapse: 0.34 mV (Baker and
@@ -216,12 +271,13 @@ def zucca_at(hz):
 
 def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TARGET,
             plateau_gain=None, athorny=None, naive=False, rec_ltp=None, pp_ltp=None,
-            rates=None, athorny_theta=None, record=False, facilitation=None):
+            rates=None, athorny_theta=None, record=False, facilitation=None,
+            theta_spread=None, burst=True):
     return {"inhibition": inhibition, "mossy": mossy, "ffi": ffi, "spread": spread,
             "theta": theta, "target": target, "plateau_gain": plateau_gain,
             "athorny": athorny, "naive": naive, "rec_ltp": rec_ltp, "pp_ltp": pp_ltp,
             "rates": rates, "athorny_theta": athorny_theta, "record": record,
-            "facilitation": facilitation}
+            "facilitation": facilitation, "theta_spread": theta_spread, "burst": burst}
 
 
 def _main(**changes):
@@ -231,7 +287,8 @@ def _main(**changes):
     base = setting(True, m["mossy"], m["ffi"], "even",
                    THETA_IN_VIVO, plateau_gain=PLATEAU_GAIN, athorny=ATHORNY_SHARE,
                    naive=True, rec_ltp=REC_LTP, pp_ltp=PP_LTP, rates=SAMMONS_RATES,
-                   athorny_theta=ATHORNY_THETA, facilitation=FACILITATION)
+                   athorny_theta=ATHORNY_THETA, facilitation=FACILITATION,
+                   theta_spread=THETA_SPREAD)
     base.update(changes)
     return base
 
@@ -265,6 +322,9 @@ SETTINGS = {
     "rates_watson": _main(rates=WATSON_RATES),
     **{name: _main(athorny_theta=ratio) for name, ratio in ATHORNY_THETA_RANGE.items()},
     "facil_high": _main(facilitation=FACILITATION_HIGH),
+    "spread_watson": _main(theta_spread=THETA_SPREAD_WATSON),
+    "spread0": _main(theta_spread=None),
+    "noburst": _main(burst=False),
     # the spread check
     "localffi": _main(spread="local"),
 }
@@ -472,8 +532,11 @@ def recurrent_weights(P, S, naive, ltp):
         return P
     W = P * ((ltp - 1.0) * REC_BASE)
     if S is None:
-        return W.add_(REC_BASE)
-    return W.add_(S, alpha=REC_BASE)
+        W.add_(REC_BASE)
+    else:
+        W.add_(S, alpha=REC_BASE)
+    # a cell's own output does not feed back onto it (fourth amendment)
+    return W.fill_diagonal_(0.0)
 
 
 def perforant_counts(C, codes, block=256):
@@ -513,126 +576,304 @@ def perforant_input(pp, codes, naive, ltp):
     return PP_BASE * (pp._counts[1] + (ltp - 1.0) * (act @ pp.W.T))
 
 
-def cell_thresholds(theta, thorny, ratio):
-    """Each CA3 cell's firing threshold in units: theta, or theta x ratio
-    for athorny cells (fix 7; lower rheobase)."""
-    if thorny is None or ratio is None:
+def cell_thresholds(theta, thorny, ratio, spread=None, seed=None):
+    """Each CA3 cell's rheobase in units: theta for thorny cells and theta x
+    ratio for athorny cells (fix 7), each times its own factor where spread
+    is set (fourth amendment, change 11): a log-normal factor with median 1
+    and log-sd spread[0] for thorny and spread[1] for athorny cells, drawn
+    from the list's seed. With one cell type (thorny None) every cell has
+    theta and the thorny spread."""
+    if thorny is None and spread is None:
         return theta
-    return torch.where(thorny, torch.tensor(float(theta)), torch.tensor(float(theta * ratio)))
+    n = thorny.numel()
+    if ratio is None:
+        base = torch.full((n,), float(theta))
+    else:
+        base = torch.where(thorny, torch.tensor(float(theta)), torch.tensor(float(theta * ratio)))
+    if spread is None:
+        return base
+    g = ca3space.generator("e10 thresholds", seed)
+    z = torch.randn(n, generator=g)
+    sd = torch.where(thorny, torch.tensor(float(spread[0])), torch.tensor(float(spread[1])))
+    return base * torch.exp(sd * z)
+
+
+class Cells():
+    """What the time-stepped dynamics need to know about each CA3 cell
+    (fourth amendment, changes 10 to 13), for (rows, n) states.
+
+    theta: rheobase in units (one value, (n,) or (B, n)); thorny: (n,) or
+    (B, n) bool; types: whether the condition has two cell types (otherwise
+    every cell has the thorny properties). A cell's membrane integrates its
+    net input with the measured time constant tau_m. Its sustained firing
+    rate follows the measured
+    f-I curve of CA3 pyramidal cells in vivo, FI_GAIN_HZ x ln(I / rheobase)
+    above rheobase (zero below), up to its type's maximal rate; the input
+    current enters only as its ratio to the cell's own rheobase, so the
+    mapping of units onto picoamperes cancels. An athorny cell that starts
+    to fire bursts at its measured initial frequency for BURST_MS. Its
+    output onto other cells is its rate times OUTPUT_WINDOW_MS, the decay of
+    a unitary CA3-CA3 potential: the summed potential its spikes keep up,
+    in unitary peaks."""
+
+    def __init__(self, theta, thorny, types=True):
+        self.thorny = thorny if types else torch.ones_like(thorny)
+        self.theta = theta
+        t = self.thorny
+
+        def by_type(pair):
+            return torch.where(t, torch.tensor(float(pair[0])), torch.tensor(float(pair[1])))
+
+        self.decay = torch.exp(-DT_MS / by_type(TAU_MS))
+        self.rmax = by_type(FI_MAX_HZ)
+        self.burst_hz = by_type(BURST_HZ)
+        self.out = OUTPUT_WINDOW_MS / 1000.0
+        self.burst_steps = steps_of(BURST_MS)
+
+    def rate(self, net):
+        """Sustained firing rate (Hz) for the net input in units."""
+        theta = self.theta.float() if torch.is_tensor(self.theta) else float(self.theta)
+        ratio = (net / theta).clamp(min=1.0)
+        return (FI_GAIN_HZ * torch.log(ratio)).clamp(max=self.rmax)
+
+    def output(self, rates, age):
+        """Output onto other cells, in units: the sustained rate, or the
+        burst frequency for a bursting cell in the first BURST_MS of firing
+        (age counts the steps since it started), times the output window."""
+        bursting = (rates > 0) & (age < self.burst_steps)
+        return torch.where(bursting, torch.maximum(rates, self.burst_hz), rates) * self.out
 
 
 class Fire():
-    """The rule that turns each round's excitation into active cells:
-    feedback inhibition counted within the round, with a gain and
-    thresholds (fix 2), or E9's k-winners rule, the k most excited cells
-    (the knockout ko_inhibition)."""
+    """The rule that turns each cell's membrane input into firing (fourth
+    amendment): feedback inhibition, a pooled current that follows the
+    output of every CA3 cell after its measured delay (one step) and decays
+    with the measured decay of the inhibitory current, with a gain set on
+    background study drawings (fix 2); or E9's k-winners rule, the k cells
+    with the most membrane input firing at their f-I rate, without feedback
+    inhibition (the knockout ko_inhibition)."""
 
-    def __init__(self, gain=None, theta=None, k=None):
-        self.gain, self.theta, self.k = gain, theta, k
+    def __init__(self, gain=None, cells=None, k=None):
+        self.gain, self.cells, self.k = gain, cells, k
 
-    def __call__(self, E):
+    def rates(self, V):
+        """Sustained rates for membrane input V (units)."""
+        c = self.cells
         if self.k is not None:
-            return modules.kwta(E, self.k)
-        return feedback_inhibition(E, self.gain, self.theta)
+            on = (modules.kwta(V, self.k) > 0).float()
+            return c.rate(V) * on
+        return c.rate(V)
+
+    def start(self, E, iters=60):
+        """The starting state: the rates the perforant input alone gives at
+        steady state under feedback inhibition, at the fixed point of the
+        pooled inhibition (found by bisection on the total output, which the
+        inhibition can only lower); under the k-winners rule, the k cells
+        with the most input. Returns a State."""
+        c = self.cells
+        if self.k is not None:
+            return State(E.clone(), inh=torch.zeros(E.shape[0], 1), exc=E.clone())
+        lo = torch.zeros(E.shape[0], 1)
+        hi = (c.rate(E) * c.out).sum(dim=1, keepdim=True)
+        for _ in range(iters):
+            mid = 0.5 * (lo + hi)
+            tot = (c.rate(E - self.gain * mid) * c.out).sum(dim=1, keepdim=True)
+            go_up = tot > mid
+            lo = torch.where(go_up, mid, lo)
+            hi = torch.where(go_up, hi, mid)
+        inh = self.gain * hi
+        return State(E - inh, inh=inh, exc=E.clone())
 
 
-def run_rounds(excite, fire, start, delayed, n_iter=N_ROUNDS):
-    """Synchronous rounds from a starting state: state(t) = fire(excite(
-    state(t - 1), t)). A row stops at a fixed point (not before round 2
-    when `delayed`: feedforward inhibition arrives then and changes the
-    input), at an alternation between two states (logged as no fixed point;
-    its last state is kept; not before round 3 when delayed), or after
-    n_iter rounds. Returns (state, rounds that changed it, fixed,
-    alternating)."""
-    state = start.clone()
-    prev = None
-    n = start.shape[0]
-    rounds = torch.zeros(n, dtype=torch.long)
-    fixed = torch.zeros(n, dtype=torch.bool)
-    cycle = torch.zeros(n, dtype=torch.bool)
-    done = torch.zeros(n, dtype=torch.bool)
-    for t in range(1, n_iter + 1):
-        new = fire(excite(state, t))
-        same = (new == state).all(dim=1)
-        back = (new == prev).all(dim=1) & ~same if prev is not None else torch.zeros_like(same)
-        if delayed and t == 1:
-            same = torch.zeros_like(same)
-        if delayed and t <= 2:
-            back = torch.zeros_like(back)
-        active = ~done
-        rounds += (active & ~same).long()
-        fixed |= active & same
-        cycle |= active & back
-        prev = state.clone()
-        state = torch.where(active[:, None], new, state)
-        done |= same | back
-        if done.all():
-            break
-    return state, rounds, fixed, cycle
+class State():
+    """The dynamic state of CA3 for (rows, n): each cell's membrane input V
+    (units, the net input filtered by the membrane), the steps since it
+    started firing, the feedback inhibition (rows, 1) and the excitatory
+    synaptic current (rows, n)."""
+
+    def __init__(self, V, age=None, inh=None, exc=None):
+        self.V = V
+        self.age = torch.zeros_like(V, dtype=torch.long) if age is None else age
+        self.inh = torch.zeros(V.shape[0], 1) if inh is None else inh
+        # the excitatory synaptic current (units); at rest none
+        self.exc = torch.zeros_like(V) if exc is None else exc
 
 
-def facilitated(mossy, facilitation, t):
-    """Mossy excitation in round t, with the measured facilitation over the
-    rounds of an event where one is set (third amendment, change 3)."""
-    if facilitation is None:
+def facilitated(mossy, facilitation, step):
+    """Mossy excitation in a step of an event, with the measured
+    facilitation of the granule cells' burst (third amendment, change 8b):
+    the k-th spike arrives (k - 1) burst intervals after the first."""
+    if facilitation is None or mossy is None:
         return mossy
-    return mossy * facilitation[min(t, len(facilitation)) - 1]
+    k = int((step * DT_MS) // GRANULE_BURST_ISI_MS)
+    return mossy * facilitation[min(k, len(facilitation) - 1)]
 
 
-def study_sequence(mossy, ffi, act, idx, thorny, fire, s, n_iter=N_ROUNDS):
+class DenseRecurrent():
+    """Recurrent input through a full weight matrix W[i, j] (from i onto j),
+    updated from the cells whose output changed rather than recomputed."""
+
+    def __init__(self, W, chunk=8192):
+        self.W, self.chunk = W, chunk
+
+    def full(self, out):
+        return out @ self.W
+
+    def delta(self, change):
+        result = torch.zeros(change.shape[0], self.W.shape[1])
+        nz = change.nonzero()
+        for a in range(0, len(nz), self.chunk):
+            z = nz[a:a + self.chunk]
+            result.index_add_(0, z[:, 0], change[z[:, 0], z[:, 1]][:, None] * self.W[z[:, 1]])
+        return result
+
+
+def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
+                  ffi=None, ffi_from=1, ffi_until=None, step0=0, count_from=0):
+    """Time-stepped attractor dynamics with leaky membranes and graded
+    firing (fourth amendment, changes 10 to 13).
+
+    In step k (time (step0 + k) dt) each cell's excitatory input is ext +
+    the recurrent input from every cell's output + the mossy excitation
+    (facilitated over the granule cells' burst) - ffi while ffi_from <=
+    step < ffi_until. The feedback inhibition moves toward gain x the total
+    output of the step before (its delay) with the decay of the inhibitory current; each
+    cell's membrane input relaxes toward excitation - inhibition with its
+    membrane time constant, and its rate follows its f-I curve. A cell's age
+    (steps since it started firing) sets its burst. The recurrent input is
+    updated from outputs that moved by more than OUT_TOL units (or started
+    or stopped). Runs a fixed number of steps.
+
+    Returns (state, step at which the set of firing cells last changed, at a
+    fixed point at the end: with the input of the last step held, no cell's
+    sustained rate would move by more than RATE_TOL_HZ, and the cells that
+    fired in any step from count_from on, (rows, n) bool). A theta half-cycle
+    holds several cycles of the loop between excitation and inhibition, so
+    the cells that fire within it, not those firing at its last step, form
+    a pattern.
+    """
+    c = fire.cells
+    V, age, inh, syn = state.V.clone(), state.age.clone(), state.inh.clone(), state.exc.clone()
+    r = fire.rates(V)
+    out = c.output(r, age)
+    used = out.clone()
+    R = rec.full(used)
+    last = torch.zeros(V.shape[0], dtype=torch.long)
+    fired = torch.zeros(V.shape, dtype=torch.bool)
+    keep = math.exp(-DT_MS / IPSC_DECAY_MS)
+    keep_e = math.exp(-DT_MS / EPSC_DECAY_MS)
+
+    def excitation(step):
+        E = R + ext
+        if mossy is not None:
+            E = E + facilitated(mossy, facilitation, step)
+        if ffi is not None and ffi_from <= step and (ffi_until is None or step < ffi_until):
+            E = E - ffi
+        return E
+
+    for k in range(n_steps):
+        syn = keep_e * syn + (1.0 - keep_e) * excitation(step0 + k)
+        if fire.k is None:
+            inh = keep * inh + (1.0 - keep) * fire.gain * out.sum(dim=1, keepdim=True)
+        V = c.decay * V + (1.0 - c.decay) * (syn - inh)
+        new = fire.rates(V)
+        age = torch.where(new > 0, torch.where(r > 0, age + 1, torch.zeros_like(age)),
+                          torch.zeros_like(age))
+        out = c.output(new, age)
+        diff = out - used
+        move = (diff.abs() > OUT_TOL) | ((out > 0) != (used > 0))
+        if move.any():
+            change = torch.where(move, diff, torch.zeros_like(diff))
+            R = R + rec.delta(change)
+            used = used + change
+        flipped = ((new > 0) != (r > 0)).any(dim=1)
+        last[flipped] = k + 1
+        if k >= count_from:
+            fired |= new > 0
+        r = new
+    E = excitation(step0 + n_steps)
+    if fire.k is None:
+        target = c.rate(E - fire.gain * out.sum(dim=1, keepdim=True))
+    else:
+        target = fire.rates(E)
+    fixed = ((target - r).abs() <= RATE_TOL_HZ).all(dim=1)
+    return State(V, age, inh, syn), last, fixed, fired
+
+
+def steps_of(ms):
+    return int(round(ms / DT_MS))
+
+
+class StudyRecurrent():
+    """Recurrent weights during study for B lists, (B, n, n), W[b, i, j] from
+    i onto j: the type-pair scale times the unpotentiated strength (fix 6;
+    none in ko_naive), raised to the potentiated strength for pairs earlier
+    drawings potentiated; no input from a cell onto itself. Input is
+    updated from the cells whose output changed."""
+
+    def __init__(self, thorny, s):
+        S2 = (type_scales(s["rates"]) if s["athorny"] and s["rates"] is not None
+              else torch.ones(2, 2))
+        self.S2, self.t = S2, thorny.long()
+        self.base = REC_BASE if s["naive"] else 0.0
+        self.potentiated = (s["rec_ltp"] * REC_BASE if s["naive"] else 1.0)
+        B, n = thorny.shape
+        self.W = torch.empty(B, n, n)
+        for b in range(B):
+            self.W[b] = S2[self.t[b][:, None], self.t[b][None, :]] * self.base
+            self.W[b].fill_diagonal_(0.0)
+
+    def potentiate(self, b, on):
+        """The clipped binary rule among the cells `on` of list b."""
+        t = self.t[b, on]
+        self.W[b, on[:, None], on[None, :]] = self.S2[t[:, None], t[None, :]] * self.potentiated
+        self.W[b, on, on] = 0.0
+
+    def full(self, out):
+        if not out.any():
+            return torch.zeros_like(out)
+        return torch.bmm(out[:, None, :], self.W)[:, 0]
+
+    def delta(self, change):
+        result = torch.zeros_like(change)
+        nz = change.nonzero()
+        if len(nz):
+            rows = self.W[nz[:, 0], nz[:, 1]]
+            result.index_add_(0, nz[:, 0], change[nz[:, 0], nz[:, 1]][:, None] * rows)
+        return result
+
+
+def study_sequence(mossy, ffi, act, idx, thorny, fire, s):
     """CA3's stored patterns for B lists at once, drawing after drawing in
-    study order (third amendment, change 3).
+    study order (third amendment, change 8; time steps since the fourth).
 
-    Each drawing's pattern is the fixed point of rounds from silence, as at
-    recall: the mossy excitation (thorny cells only), the perforant input
-    and the recurrent input from the cells the round before made active,
-    minus the mossy feedforward inhibition from round 2 on (the same rule
-    and spread as at recall), on synapses as every earlier drawing of the
-    list left them: unpotentiated synapses at their measured strength
-    (fix 6; silent in ko_naive) and synapses potentiated by earlier
-    drawings at the potentiated strength. When the drawing's state stops
-    changing, the clipped binary rule potentiates the recurrent synapses
-    among its active cells and the perforant synapses from its active EC
-    units onto them.
+    Each drawing's pattern is the set of cells that fire within the study
+    window: from silence, time-stepped dynamics (step_dynamics) with
+    the mossy excitation (thorny cells only, facilitated over the burst),
+    the perforant input and the recurrent input, minus the mossy
+    feedforward inhibition from its measured delay on, on synapses as every
+    earlier drawing of the list left them: unpotentiated synapses at their
+    measured strength (fix 6; silent in ko_naive) and synapses potentiated
+    by earlier drawings at the potentiated strength. Then the clipped binary
+    rule potentiates the recurrent synapses among its firing cells and the
+    perforant synapses from its active EC units onto them. Adaptation
+    starts at rest for each drawing.
 
     mossy (B, d, n) units; ffi (B, d, n) units or None; act (B, d, ec)
     bool, the active EC units; idx (B, n, deg) long, each CA3 cell's
     perforant inputs; thorny (B, n) bool; fire a Fire for (B, n) rows; s
-    the condition's settings. Returns (stored (B, d, n), rounds, fixed,
-    alternating, each (B, d)).
+    the condition's settings. Returns (stored rates (B, d, n), step of the last change, at a
+    fixed point at the end of the window, zeros for alternation, each
+    (B, d)).
     """
     B, d, n = mossy.shape
-    naive, rec_ltp, pp_ltp = s["naive"], s["rec_ltp"], s["pp_ltp"]
-    S2 = (type_scales(s["rates"]) if s["athorny"] and s["rates"] is not None
-          else torch.ones(2, 2))
-    t_of = thorny.long()
-    col = S2[:, t_of]              # (2, B, n): scale from an A or a T cell onto each cell
-    thor = thorny.float()
-    # 0/1 records kept as float: sums over them are faster than over bool
-    P = torch.zeros(B, n, n)
+    naive, pp_ltp = s["naive"], s["pp_ltp"]
     Wpp = torch.zeros(B, n, idx.shape[2])
+    rec = StudyRecurrent(thorny, s)
+    n_steps = steps_of(STUDY_WINDOW_MS)
     out = torch.zeros(B, d, n)
-    rounds = torch.zeros(B, d, dtype=torch.long)
+    last = torch.zeros(B, d, dtype=torch.long)
     fixed = torch.zeros(B, d, dtype=torch.bool)
-    cycle = torch.zeros(B, d, dtype=torch.bool)
-
-    def potentiated(state):
-        pot = torch.zeros(B, n)
-        for b in range(B):
-            on = state[b].nonzero().flatten()
-            if len(on) == 0:
-                continue
-            tt = thorny[b, on]
-            pot[b] = (P[b, on[tt]].sum(dim=0) * col[1, b] + P[b, on[~tt]].sum(dim=0) * col[0, b])
-        return pot
-
-    def recurrent(state):
-        pot = potentiated(state)
-        if not naive:
-            return pot
-        n_t = (state * thor).sum(dim=1, keepdim=True)
-        n_a = (state * (1.0 - thor)).sum(dim=1, keepdim=True)
-        return REC_BASE * (n_t * col[1] + n_a * col[0]) + (rec_ltp - 1.0) * REC_BASE * pot
 
     for i in range(d):
         a = act[:, i].float()
@@ -642,31 +883,26 @@ def study_sequence(mossy, ffi, act, idx, thorny, fire, s, n_iter=N_ROUNDS):
             pp = PP_BASE * (conn.sum(dim=2) + (pp_ltp - 1.0) * n_pot)
         else:
             pp = PP_BASE * n_pot
-        m = mossy[:, i]
-        f = None if ffi is None else ffi[:, i]
-
-        def excite(state, t):
-            E = pp + facilitated(m, s["facilitation"], t) + recurrent(state)
-            if f is not None and t >= 2:
-                E = E - f
-            return E
-
-        state, rd, fx, cy = run_rounds(excite, fire, torch.zeros(B, n), f is not None, n_iter)
-        out[:, i], rounds[:, i], fixed[:, i], cycle[:, i] = state, rd, fx, cy
+        st, lk, fx, fired = step_dynamics(
+            State(torch.zeros(B, n)), pp, rec, fire, n_steps, mossy=mossy[:, i],
+            facilitation=s["facilitation"], ffi=None if ffi is None else ffi[:, i],
+            ffi_from=steps_of(FFI_DELAY_MS))
+        r = fired.float()
+        out[:, i], last[:, i], fixed[:, i] = r, lk, fx
         for b in range(B):
-            on = state[b].nonzero().flatten()
+            on = (r[b] > 0).nonzero().flatten()
             if len(on) == 0:
                 continue
-            P[b, on[:, None], on[None, :]] = 1.0
-            P[b, on, on] = 0.0
+            rec.potentiate(b, on)
             Wpp[b, on] = torch.maximum(Wpp[b, on], conn[b, on])
-    return out, rounds, fixed, cycle
+    return out, last, fixed, torch.zeros_like(fixed)
 
 
 def study_parts(s, n_ca3, mossy, D, seed):
     """One list's study input under setting s from DG's study patterns D:
-    (mossy excitation, feedforward inhibition or None, thorny, thresholds).
-    Mossy excitation and feedforward inhibition reach thorny cells only."""
+    (mossy excitation, feedforward inhibition or None, thorny, rheobase in
+    units). Mossy excitation and feedforward inhibition reach thorny cells
+    only."""
     has_types = bool(s["athorny"])
     thorny = thorny_cells(n_ca3, s["athorny"], seed)
     mask = thorny.float()[None, :]
@@ -675,25 +911,27 @@ def study_parts(s, n_ca3, mossy, D, seed):
     if s["ffi"] is not None:
         ffi = feedforward_inhibition(mossy_counts(mossy, D) * mask, s["ffi"], s["spread"],
                                      thorny if has_types else None)
-    theta = cell_thresholds(s["theta"], thorny if has_types else None, s["athorny_theta"])
+    theta = cell_thresholds(s["theta"], thorny, s["athorny_theta"] if has_types else None,
+                            s["theta_spread"], seed)
     return exc, ffi, thorny, theta
 
 
-def batch_fire(s, gain, k, thetas):
-    """A Fire for a batch of lists, each with its own thresholds (one value
-    or one per cell)."""
-    if not s["inhibition"]:
-        return Fire(k=k)
-    if not any(torch.is_tensor(t) for t in thetas):
-        return Fire(gain, thetas[0])
-    n = next(t for t in thetas if torch.is_tensor(t)).shape[0]
-    return Fire(gain, torch.stack([t.float() if torch.is_tensor(t)
-                                   else torch.full((n,), float(t)) for t in thetas]))
+def make_cells(s, theta, thorny):
+    """The Cells of one list or a batch of lists under setting s."""
+    cells = Cells(theta, thorny, types=bool(s["athorny"]))
+    if not s["burst"]:
+        cells.burst_hz = torch.zeros_like(cells.burst_hz)
+    return cells
+
+
+def make_fire(s, gain, k, cells):
+    return Fire(gain, cells) if s["inhibition"] else Fire(cells=cells, k=k)
 
 
 def batches_of(parts, size):
     """Groups per-list study inputs into batches of `size` lists, as the
-    tensors study_sequence takes: (mossy, ffi, act, idx, thorny, thetas)."""
+    tensors study_sequence takes: (mossy, ffi, act, idx, thorny, thetas,
+    seeds)."""
     out = []
     for a in range(0, len(parts), size):
         grp = parts[a:a + size]
@@ -701,24 +939,24 @@ def batches_of(parts, size):
         out.append((torch.stack([p["exc"] for p in grp]), ffi,
                     torch.stack([p["act"] for p in grp]),
                     [p["idx"] for p in grp], torch.stack([p["thorny"] for p in grp]),
-                    [p["theta"] for p in grp]))
+                    torch.stack([p["theta"] for p in grp]), [p["seed"] for p in grp]))
     return out
 
 
-def run_batches(batches, s, gain, k, n_iter=N_ROUNDS):
+def run_batches(batches, s, gain, k, name):
     """study_sequence over every batch; returns per-batch outputs, the
     stored patterns as bool."""
     res = []
-    for exc, ffi, act, idx, thorny, thetas in batches:
+    for exc, ffi, act, idx, thorny, theta, seeds in batches:
         idx_l = torch.stack([i.long() for i in idx])
-        out, rounds, fixed, cycle = study_sequence(exc, ffi, act, idx_l, thorny,
-                                                   batch_fire(s, gain, k, thetas), s, n_iter)
-        res.append((out > 0, rounds, fixed, cycle))
+        fire = make_fire(s, gain, k, make_cells(s, theta, thorny))
+        out, last, fixed, cycle = study_sequence(exc, ffi, act, idx_l, thorny, fire, s)
+        res.append((out > 0, last, fixed, cycle))
         del idx_l
     return res
 
 
-def calibrate_study_gain(batches, s, target, rel_tol=1e-3, n_iter=N_ROUNDS):
+def calibrate_study_gain(batches, s, target, name, rel_tol=5e-3, start=2.0):
     """The CA3 gain at which the mean size of the stored patterns over every
     drawing comes closest to target, by bisection (activity falls as the
     gain rises). Returns (gain, mean activity, reached, outputs at that
@@ -730,7 +968,7 @@ def calibrate_study_gain(batches, s, target, rel_tol=1e-3, n_iter=N_ROUNDS):
         if g not in memo:
             while len(memo) >= 2:
                 memo.pop(next(iter(memo)))
-            memo[g] = run_batches(batches, s, g, None, n_iter)
+            memo[g] = run_batches(batches, s, g, None, name)
         return memo[g]
 
     def mean_at(g):
@@ -746,14 +984,18 @@ def calibrate_study_gain(batches, s, target, rel_tol=1e-3, n_iter=N_ROUNDS):
                   flush=True)
         return vals[g]
 
-    # Activity at gain 0 is the largest there is (every cell can run away),
-    # and evaluating it is slow, so the bracket starts at 1 and widens
-    # upwards; a target no gain reaches shows as an activity far from it.
-    lo, hi = 0.0, 1.0
+    # Activity at low gains is the largest there is (every cell can run
+    # away), and evaluating it is slow, so the bracket starts at `start`
+    # and widens upwards; a target no gain reaches shows as an activity far
+    # from it.
+    lo, hi = 0.0, start
     while mean(hi) > target:
         lo, hi = hi, hi * 2.0
-        if hi > 1e12:
-            raise ValueError("no gain brings activity down to the target")
+        if hi > 1e4:
+            # Cells that fire before the inhibition arrives and do not
+            # update again in the window keep firing whatever the gain: the
+            # target cannot be reached, which is reported.
+            return hi, mean(hi), False, at(hi)
     while hi - lo > rel_tol * hi:
         mid = 0.5 * (lo + hi)
         if mean(mid) > target:
@@ -776,7 +1018,7 @@ def study_log(res, batches):
             "cells_min": cells.min().item(), "cells_max": cells.max().item(),
             "empty": int((cells == 0).sum().item()),
             "stored_athorny_share": athorny / max(total, 1),
-            "study_rounds_mean": rounds.mean().item(),
+            "study_last_change_mean": rounds.mean().item(),
             "study_without_fixed_point": int(sum((~r[2]).sum().item() for r in res)),
             "study_alternating": int(sum(r[3].sum().item() for r in res))}
 
@@ -877,46 +1119,6 @@ def feedforward_inhibition(counts, ffi_units, spread, thorny=None):
 
 
 # ---------------------------------------------------------------- attractor dynamics
-
-def fi_dynamics(W, start, ext, ffi, fire, n_iter=N_ROUNDS, mossy=None, facilitation=None):
-    """Synchronous rounds with input on, under feedback inhibition or the
-    k-winners rule (fire).
-
-    Round t (t >= 1): excitation = state(t-1) @ W + ext + the mossy
-    excitation (facilitated over the rounds where facilitation is set),
-    minus ffi from round 2 on (the feedforward inhibition arrives one round
-    after the mossy excitation); the next state is fire of it. Stops as
-    run_rounds says. Returns (final, rounds that changed the state, fixed,
-    alternating).
-    """
-    has_ffi = ffi is not None
-
-    def excite(state, t):
-        E = state @ W + ext
-        if mossy is not None:
-            E = E + facilitated(mossy, facilitation, t)
-        if has_ffi and t >= 2:
-            E = E - ffi
-        return E
-
-    return run_rounds(excite, fire, start, has_ffi, n_iter)
-
-
-def withdraw(W, state, ffi_last, fire, n_iter=N_ROUNDS):
-    """Attractor dynamics after the item's inputs are withdrawn: recurrent
-    input only, minus, in the first round, the feedforward inhibition the
-    granule cells' last round recruited (it lags them by one round). Stops
-    at a fixed point (silence is one) or an alternation. Returns (state,
-    rounds that changed it, fixed)."""
-    s = state.clone()
-    E = s @ W
-    if ffi_last is not None:
-        E = E - ffi_last
-    s1 = fire(E)
-    rounds = (s1 != s).any(dim=1).long()
-    final, more, fixed, _ = fi_dynamics(W, s1, torch.zeros_like(s1), None, fire, n_iter)
-    return final, rounds + more, fixed
-
 
 def symmetric_overlap(A, B):
     """|A and B| / max(|A|, |B|) for paired rows of 0/1 states; 0 when both
@@ -1153,13 +1355,15 @@ class Study():
         # fix 7: every recurrent pair at its type pair's scale
         self.S = recurrent_scale(n_ca3, self.thorny if self.has_types else None, s["rates"])
         self.g_ca3 = gains["ca3"][gain_name(condition)]["gain"] if self.inhibition else None
-        self.fire = Fire(k=self.k) if not self.inhibition else Fire(self.g_ca3, self.theta)
+        self.cells = make_cells(s, self.theta, self.thorny)
+        self.fire = make_fire(s, self.g_ca3, self.k, self.cells)
         act = (shared.study_codes.detach().float().cpu() > 0)
+        batch_cells = make_cells(s, self.theta[None], self.thorny[None])
         res = study_sequence(exc[None], None if ffi is None else ffi[None], act[None],
                              shared.pp_idx.long()[None], self.thorny[None],
-                             batch_fire(s, self.g_ca3, self.k, [self.theta]), s)
-        self.stored = res[0][0]
-        self.study_log = {"study_rounds_mean": res[1].float().mean().item(),
+                             make_fire(s, self.g_ca3, self.k, batch_cells), s)
+        self.stored = (res[0][0] > 0).float()
+        self.study_log = {"study_last_change_mean": res[1].float().mean().item(),
                           "study_without_fixed_point": int((~res[2]).sum().item()),
                           "study_alternating": int(res[3].sum().item())}
         mask = self.thorny.float()[None, :]
@@ -1184,7 +1388,7 @@ class Study():
                                   mossy_raw=None, mossy_count=None, dg_pattern=None,
                                   thorny=self.thorny, has_types=self.has_types,
                                   naive=self.naive, S=self.S, fire=self.fire,
-                                  facilitation=None)
+                                  facilitation=None, cells=self.cells)
 
     def log(self):
         size = (self.stored > 0).sum(dim=1).float()
@@ -1258,32 +1462,59 @@ class Memory():
 
 # ---------------------------------------------------------------- recall
 
-def recall(mem, codes, condition, study, arm, W):
+def recall(mem, codes, condition, study, arm, W, block=128):
     """CA3's starting state, final state under input, and (under feedback
     inhibition) the state left after the inputs are withdrawn, for one arm
-    under one condition. Returns (start, final, after or None, dynamics)."""
+    under one condition, each as 0/1 (firing or not). Time-stepped dynamics
+    over the recall window, then over the withdrawal window (fourth
+    amendment). Items are run in blocks of rows, which gives the same
+    numbers with less memory. Returns (start, final, after or None,
+    dynamics)."""
     s = SETTINGS[condition]
-    pp_in = perforant_input(mem.pp, codes, s["naive"], s["pp_ltp"])
+    pp_all = perforant_input(mem.pp, codes, s["naive"], s["pp_ltp"])
     with_dg = arm != "no_dg"
-    exc = dr.mossy_units(study.mossy_fibres, study.mossy_raw, s["mossy"]) if with_dg else None
-    ffi = None
+    exc_all = (dr.mossy_units(study.mossy_fibres, study.mossy_raw, s["mossy"])
+               if with_dg else None)
+    ffi_all = None
     if with_dg and s["ffi"] is not None:
-        ffi = feedforward_inhibition(study.mossy_count, s["ffi"], s["spread"],
-                                     study.thorny if study.has_types else None)
+        ffi_all = feedforward_inhibition(study.mossy_count, s["ffi"], s["spread"],
+                                         study.thorny if study.has_types else None)
     fire = study.fire
-    # The starting state: the cells the perforant input alone makes fire
-    # under the condition's rule.
-    start = fire(pp_in)
-    final, rounds, fixed, cycle = fi_dynamics(W, start, pp_in, ffi, fire, mem.cfg["ca3_iters"],
-                                              mossy=exc, facilitation=study.facilitation)
-    dyn = {"rounds": rounds, "fixed": fixed, "cycle": cycle}
+    rec = DenseRecurrent(W, chunk=2048)
+    parts = []
+    for a in range(0, pp_all.shape[0], block):
+        rows = slice(a, a + block)
+        pp_in = pp_all[rows]
+        exc = None if exc_all is None else exc_all[rows]
+        ffi = None if ffi_all is None else ffi_all[rows]
+        st0 = fire.start(pp_in)
+        start = (fire.rates(st0.V) > 0).float()
+        st, last, fixed, fired = step_dynamics(
+            st0, pp_in, rec, fire, steps_of(RECALL_WINDOW_MS), mossy=exc,
+            facilitation=study.facilitation, ffi=ffi, ffi_from=steps_of(FFI_DELAY_MS))
+        # the final state: the cells that fire within the recall window
+        part = {"start": start, "final": fired.float(), "rounds": last, "fixed": fixed}
+        if s["inhibition"]:
+            # Withdrawal: the item's inputs stop; the feedforward inhibition
+            # the granule cells recruited lasts its measured duration.
+            # Sustained: the cells that fire in the theta half-cycle after
+            # it has ended.
+            until = steps_of(FFI_DURATION_MS)
+            _, a_last, a_fixed, held = step_dynamics(
+                st, torch.zeros_like(pp_in), rec, fire, steps_of(WITHDRAWAL_WINDOW_MS), ffi=ffi,
+                ffi_from=0, ffi_until=until, count_from=until)
+            part.update({"after": held.float(), "after_rounds": a_last, "after_fixed": a_fixed})
+        parts.append(part)
+        del st0, st
+    cat = {k: torch.cat([p[k] for p in parts]) for k in parts[0]}
+    dyn = {"rounds": cat["rounds"], "fixed": cat["fixed"],
+           "cycle": torch.zeros_like(cat["fixed"])}
     if not s["inhibition"]:
-        # under the k-winners rule exactly k cells always fire, so
+        # under the k-winners rule at most k cells fire in a step, so
         # self-sustained activity is not defined
-        return start, final, None, dyn
-    after, a_rounds, a_fixed = withdraw(W, final, ffi, fire, mem.cfg["ca3_iters"])
-    dyn.update({"after_rounds": a_rounds, "after_fixed": a_fixed})
-    return start, final, after, dyn
+        return cat["start"], cat["final"], None, dyn
+    dyn.update({"after_rounds": cat["after_rounds"], "after_fixed": cat["after_fixed"]})
+    return cat["start"], cat["final"], cat["after"], dyn
 
 
 def describe(start, final, after, dyn, mem, study, paired, arm):
@@ -1547,7 +1778,7 @@ def ca3_gain(name, cfg, lists, gains, batch=10):
         D, _ = dg_responses(s, drive, drive[:1], gains, cfg)
         exc, ffi, th, theta = study_parts(s, n_ca3, mossy, D, l["seed"])
         parts.append({"exc": exc, "ffi": ffi, "act": l["act"], "idx": l["idx"],
-                      "thorny": th, "theta": theta})
+                      "thorny": th, "theta": theta, "seed": l["seed"]})
         del D, mossy, drive
     batches = batches_of(parts, batch)
     del parts
@@ -1557,10 +1788,10 @@ def ca3_gain(name, cfg, lists, gains, batch=10):
              "athorny_theta": s["athorny_theta"], "record": s["record"],
              "inhibition": s["inhibition"]}
     if s["inhibition"]:
-        g, act, ok, res = calibrate_study_gain(batches, s, k)
+        g, act, ok, res = calibrate_study_gain(batches, s, k, name)
         entry.update({"gain": g, "reached": ok})
     else:
-        res = run_batches(batches, s, None, k)
+        res = run_batches(batches, s, None, k, name)
         entry.update({"gain": None, "reached": True})
     entry.update(study_log(res, batches))
     entry["used_by"] = [c for c in SETTINGS if gain_name(c) == name]

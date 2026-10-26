@@ -2,7 +2,7 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under twenty-five conditions, one result
+# Every run recalls each list under twenty-eight conditions, one result
 # file per condition: E9's EC-on control and E9's model at 1.9 units
 # (reproduction); the full model with every fix on (the main condition);
 # six knockouts, the full model with one fix removed (DG record restored,
@@ -12,7 +12,9 @@
 # 10 Hz mossy values, CA3 targets of 5% and 14%, the slice threshold, 12% and 34%
 # athorny cells, the lowest and highest measured potentiation, connection
 # rates by depth, three other athorny thresholds, the upper bound on mossy
-# facilitation, and feedforward inhibition to contacted cells only.
+# facilitation, the other measured threshold spread and none, athorny cells
+# without their onset burst, and
+# feedforward inhibition to contacted cells only.
 #
 # Phase G: sets each region's inhibition gain once, on the study drawings
 #          of the background lists (seeds 0 to 9), so that mean activity
@@ -36,8 +38,8 @@
 #   PYTHON=/path/to/python picks the interpreter.
 # Phases K, A and C run three processes at once, each under 4 GB resident
 # memory, writing to the same file prefix (one file per condition): the
-# reproduction conditions with six of the ranges, the full model with its
-# knockouts and the contacted-cells check, and the other nine ranges.
+# reproduction conditions with eight of the ranges, the full model with its
+# knockouts and the contacted-cells check, and the other ten ranges.
 # Every run writes its files after each seed and picks up after the last
 # finished seed when started again; it stops if its peak resident memory
 # passes 4 GB.
@@ -64,19 +66,19 @@ run_one() {
 
 REPRO="e9_ec e9_dg1.9"
 FIXES="full ko_record ko_inhibition ko_mossy ko_ec_ca1 ko_naive ko_celltypes localffi"
-RANGES_A="mossy0.86 mossy1.59 mossy3.02 target5 theta7.3 athorny12"
+RANGES_A="mossy0.86 mossy1.59 mossy3.02 target5 theta7.3 athorny12 spread0 noburst"
 RANGES_B="target14 athorny34 ltp_low ltp_high rates_watson athorny_theta1 athorny_theta0.60 \
-athorny_theta0.345 facil_high"
+athorny_theta0.345 facil_high spread_watson"
 # The studies phase G sets (one name per study key), in five parts run at
 # once (each part holds every background list, about 2.5 GB).
 GAINS1="full ko_record ko_inhibition ko_mossy ko_naive"
-GAINS2="ko_celltypes localffi mossy0.86 mossy1.59"
+GAINS2="ko_celltypes localffi mossy0.86 mossy1.59 spread0"
 GAINS3="mossy3.02 target5 target14 theta7.3 athorny12"
-GAINS4="athorny34 ltp_low ltp_high rates_watson"
-GAINS5="athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high"
+GAINS4="athorny34 ltp_low ltp_high rates_watson noburst"
+GAINS5="athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high spread_watson"
 
-# Three runs at once: the reproduction conditions with six ranges, the full
-# model with the knockouts and the check, and the other nine ranges.
+# Three runs at once: the reproduction conditions with eight ranges, the full
+# model with the knockouts and the check, and the other ten ranges.
 run_both() {
     local name=$1
     shift

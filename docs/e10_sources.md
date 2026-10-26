@@ -1,6 +1,6 @@
 # E10 sources
 
-E10 rebuilds the hippocampal model's foundations from measured physiology: it removes DG's record of recently active cells, replaces a fixed number of active cells in DG and CA3 with feedback inhibition, sets mossy input to CA3 at the strength measured in living animals with the feedforward inhibition that follows it, and reads "similar" answers from the CA1 comparator. This file records what the sources say about each setting, with exact quotes and their locations, and the sources for the signal detection measures and the partial CA1 lesion. Quotes were checked against the saved texts. Titles, authors, journals, volumes and pages were checked on Crossref or Europe PMC. Where a text carries no page numbers, quotes are located by section.
+E10 rebuilds the hippocampal model's foundations from measured physiology: it removes DG's record of recently active cells, replaces a fixed number of active cells in DG and CA3 with feedback inhibition, sets mossy input to CA3 at the strength measured in living animals with the feedforward inhibition that follows it, reads "similar" answers from the CA1 comparator, and, by two amendments, adds direct entorhinal input to CA1, unpotentiated perforant and recurrent synapses at their measured strength, and two CA3 pyramidal cell types. This file records what the sources say about each setting, with exact quotes and their locations, and the sources for the signal detection measures and the partial CA1 lesion. Quotes were checked against the saved texts. Titles, authors, journals, volumes and pages were checked on Crossref or Europe PMC. Where a text carries no page numbers, quotes are located by section.
 
 **How the sources were found and read.** Every search started with the treg gateway (`mcp__treg__catalog_search`, `catalog_get`, `call`). The catalog answered (`tinyfish.web.search.publications`, free; `exa.web.contents.get`, $0.001 per call), but every `call` was refused with "not signed in, or this token is invalid or expired", and so was `balance`; treg spend for the first version of E10 was $0. Every one of these texts was later fetched again through treg and its quotes checked (see "Sources for the amendment"). The texts were then read through Europe PMC's open full-text service, PubMed Central's article pages, and open copies located with a web search, as each entry states. Two entries are read from documents other than the journal article: Guzman and colleagues 2016 from a course-hosted copy of the published article, and Case BR from the dissertation that reports the case.
 
@@ -187,6 +187,109 @@ Not found: any measurement of perforant-path input by cell type; Hunt and collea
 
 **E10 uses**: fix 6's share (24%, range 12% and 34%), mossy excitation and feedforward inhibition to thorny cells only, and the statement that type-specific recurrent connections would act only on synapses that never potentiate in this model.
 
+## Sources for the second amendment (2026-10-25)
+
+The protocol's "Second amendment before any scored run" rests on the sources below. Every search and fetch went through treg: searches with `tinyfish.web.search.publications` (free), `exa.web.search.publications` ($0.007 per call) or `treg.web.search`; identifier lookups (NCBI ID converter, Crossref) and page text with `tinyfish.web.fetch` (free) or `exa.web.contents.get` ($0.001 per page). Each entry names the endpoint that found the source and the one that read it. Every new reference was checked against its Crossref record, fetched through `tinyfish.web.fetch`. Treg spend for the second amendment was $0.046 (balance $16.83 before, $16.79 after).
+
+### Change 4: unpotentiated synapses carry their measured strength (fix 6)
+
+**Guzman, Schlögl, Frotscher and Jonas 2016** (entry above). Read again: `exa.web.contents.get`, the course-hosted copy (its.caltech.edu), located with `treg.web.search`.
+
+- p. 1117: "a peak amplitude of 0.56 ± 0.01 mV" (40 connections; quoted in full above).
+- Results: "Our results suggested that connectivity in the CA3 cell network was sparse, with a mean connection probability of 0.92%."
+- Results: "Multiple probability binomial analysis revealed that the mean number of functional release sites was 3.2 ± 0.8 and that the corresponding release probability with a physiological extracellular Ca2+ concentration was 0.37 ± 0.04 (15 connections total" (line breaks in the copy removed).
+- Results (network model): "The total number of neurons was 330,000, representing the CA3 network of one hemisphere (32)."
+
+**E10 uses**: the unit is an unpotentiated recurrent synapse (connections recorded in naive slices); 330,000 cells at 0.92% and 2% activity give about 61 connected active partners per cell, near the dense model's 67; release failures are not modelled.
+
+**Baker, Perez-Rosello, Migliore, Barrionuevo and Ascoli 2011** (`docs/e9_sources.md`). Read again: `exa.web.contents.get`, PubMed Central author manuscript (PMC4164295, located with the NCBI ID converter through `tinyfish.web.fetch`).
+
+- Abstract: "Recent slice experiments from adult rats characterized AMPA and NMDA receptor unitary synaptic responses in CA3b pyramidal cells."
+- Introduction: "Antidromic stimulations were used to evoke minimal excitatory postsynaptic potentials (EPSP) in CA3b pyramidal cells, which were taken to be the result of unitary synaptic activations."
+- Table 4, AMPA receptor responses: associational/commissural 0.56 ± 0.05 mV; perforant path 0.34 ± 0.03 mV.
+
+**E10 uses**: a connected perforant synapse is worth 0.61 units before potentiation (a model fitted to unitary responses in naive slices).
+
+**Mishra, Kim, Guzman and Jonas 2016**, *Symmetric spike timing-dependent plasticity at CA3–CA3 synapses optimizes storage and recall in autoassociative networks*, Nature Communications 7:11552, doi 10.1038/ncomms11552. Found: `tinyfish.web.search.publications` (Mishra's thesis) and `exa.web.search.publications`. Read: `exa.web.contents.get`, nature.com full text without pages.
+
+- Results: "On average, the compound EPSP amplitude increased to 178.0±22.1% of control 20−30 min after LTP induction (9 cells, P=0.004".
+- Results: "Multiple rounds of HFS stimulation (four 100-Hz trains of 1-s duration, repeated every 10 s) induced a synaptic potentiation of 196.8±18.4% of control under identical conditions (14 cells".
+- Results: "such a pairing protocol led to an increase of EPSP amplitude, to 159.3±11.5% of the control value (17 cells".
+- Results: high-frequency stimulation is "a paradigm expected to maximally potentiate synapses".
+- Results: "acute hippocampal slices from mature (21- to 29-day-old) rats".
+- Methods: "Stimulus intensity was chosen to give evoked EPSP amplitude of 1–5 mV (2.50±0.11 mV; 163 cells), corresponding to ∼2–10 unitary synaptic inputs".
+- Drug data, Figure 1 legend: D-AP5, intracellular EGTA and nimodipine; "LTP with both pairing paradigms was largely abolished by all manipulations."
+
+**E10 uses**: a potentiated CA3-CA3 synapse is 1.78 times an unpotentiated one (main).
+
+**Debanne, Gähwiler and Thompson 1998**, *Long-term synaptic plasticity between pairs of individual CA3 pyramidal cells in rat hippocampal slice cultures*, Journal of Physiology 507:237-247, doi 10.1111/j.1469-7793.1998.237bu.x, PMC2230782. Found: NCBI ID converter through `tinyfish.web.fetch` (a `tinyfish.web.search.publications` query did not return it). Read: `exa.web.contents.get`, PubMed Central full text without pages.
+
+- Results: "On average, unitary CA3-CA3 EPSPs were potentiated to 319 ± 75 % of the control EPSP amplitude (n= 16 pairs)" (single presynaptic spikes paired with postsynaptic bursts).
+- Results: "On average, unitary EPSPs were potentiated by this procedure to 155 ± 26 % of the control amplitude (n= 6 pairs). The potentiation was long lasting (> 10 min, Fig. 2 C), but not saturating."
+- Drug data, Results: in AP5, "mean amplitude after pairing: 101 ± 6 % of the control amplitude, n= 3".
+
+**E10 uses**: the range of the recurrent ratio, 1.55 and 3.19 (`ltp_low`, `ltp_high`).
+
+**McMahon and Barrionuevo 2002**, *Short- and long-term plasticity of the perforant path synapse in hippocampal area CA3*, Journal of Neurophysiology 88:528-533, doi 10.1152/jn.2002.88.1.528. Found: `tinyfish.web.search.publications`. Read: `exa.web.contents.get`, journals.physiology.org full text without pages.
+
+- Results: "This same stimulation, however, when combined simultaneously with an identical standard HFS delivered to MF, resulted in PP LTP (+56.7 ± 9.7%,P < 0.05; n = 6)."
+- Results: "In APV-free ACSF, the PP fEPSP increased significantly above baseline (+54.4 ± 13.6%, P < 0.05;n = 6)."
+- Results: RC and PP trains together: "+32.1 ± 7.9%,P < 0.05; n = 8; data not shown".
+- Methods: "potentiation was defined as the mean amplitude of the first 10 responses evoked 5 min after the HFS"; slices "from 24- to 35-day-old male Sprague-Dawley rats".
+- Discussion: "GABAA receptors were blocked in all experiments".
+- Drug data, Results: in APV, "+10.9 ± 8.1%, P > 0.05; n = 6".
+
+**E10 uses**: a potentiated perforant synapse onto CA3 is 1.567 times an unpotentiated one (main), 1.321 the lower end of the range.
+
+**Dieguez and Barea-Rodríguez 2004**, *Aging impairs the late phase of long-term potentiation at the medial perforant path-CA3 synapse in awake rats*, Synapse 52:53-61, doi 10.1002/syn.20004, PMC1913478. Found: `tinyfish.web.search.publications`. Read: `tinyfish.web.fetch`, PubMed Central author manuscript without pages (`exa.web.contents.get` returned the abstract only).
+
+- Results: "with a mean increase in responses of 138 ± 3% in young rats and 130 ± 4% in aged rats".
+- Results: "LTP lasted for 7 days in young rats but for only 3 days in aged rats".
+- Drug data, Results: CPP "was effective in blocking MPP-CA3 LTP induction in awake rats, with a mean increase in responses of 105 ± 3%".
+- Lesion data, Results: "In spite of an extensive electrolytic lesion to the ipsilateral DG, MPP-CA3 EPSPs persisted for 2 h after the DG lesion." ("replicated in two rats").
+
+**E10 uses**: reported only. The awake value (1.38) lies inside the perforant range; the ageing and lesion data bear on later work.
+
+**Watson and colleagues 2025**, *Human hippocampal CA3 uses specific functional connectivity rules for efficient associative memory*, Cell 188:501-514, doi 10.1016/j.cell.2024.11.022. Found: `exa.web.search.publications`; the preprint located with `treg.web.search`. Journal version read as abstract only (`exa.web.contents.get`); numbers from the bioRxiv preprint, doi 10.1101/2024.05.02.592169, version 1 (`exa.web.contents.get`, full text). The journal version may report other values; the proposal's 0.78% is not in the preprint read.
+
+- Results: "similar strength in both species (mouse: 0.87 ± 0.14 mV, n = 21; human: 0.80 ± 0.16 mV, n = 9".
+- Results: "probability of success - mouse: 0.62 ± 0.04, n = 21; human: 0.90 ± 0.03, n = 9".
+- Results: "a measured connection probability of 0.94%"; "the corrected connection probability was 1.47%"; "we predict an average connection probability of 5.99% for mouse, 2.65% for rat, and 0.52% for human".
+- No measurement of potentiation at human CA3 synapses appears in the text read.
+
+**E10 uses**: unpotentiated strengths in mouse and human; the rat connectivity estimate that puts the dense model at the low end of the partner count.
+
+### Change 5: two CA3 cell types that store and fire (fix 7)
+
+**Sammons and colleagues 2024** (entry above). Read again: `exa.web.contents.get`, PubMed Central full text.
+
+- Results: "We found a high rate of connectivity (15%) between athorny cells (Figure 2Ai), and from thorny onto athorny cells (11%;Figure 2Aii). Thorny cells connected to each other at a rate of 8% (Figure 2Aiii). Meanwhile, connections from athorny onto thorny cells were the least common, occurring at a rate of 4% (Figure 2Aiv). The overall rate of connectivity (65/734 = 8.9%)".
+- Results: "Athorny-athorny synapses had the lowest failure rate, although no statistical difference was observed between groups".
+- Results: "We further found differences in maximum firing rate, rheobase and input resistance between thorny and athorny cells, but not in resting membrane potential".
+
+**Watson, Vargas-Barroso and Jonas 2025** (entry above). Read again: `tinyfish.web.fetch`, bioRxiv preprint 10.1101/2024.06.24.600436, full text (`exa.web.contents.get` returned nothing).
+
+- Results: "while superficial CA3 cells provided input to both PN subclasses (to sup: 58/1592 and to deep: 17/561 identified connections), deep cells showed prominent connectivity only to other deep PNs (9/400 connections). Only one CA3-CA3 connection was observed from deep to superficial CA3 PNs (1/561 connections)."
+- Results: "We observed no difference in EPSP potency between connection subtypes".
+- Results: "input resistance was significantly higher in deep than in superficial neurons ... (Fig. 3F, 240 ± 3 MΩ vs. 261 ± 4 MΩ, p < 0.0001). This membrane property also likely underlies the lower rheobase current observed for deep PNs (Fig. 3F)".
+
+**Linaro, Levy and Hunt 2022**, *Cell type-specific mechanisms of information transfer in data-driven biophysical models of hippocampal CA3 principal neurons*, PLOS Computational Biology 18:e1010071, doi 10.1371/journal.pcbi.1010071. Found: `tinyfish.web.search.publications`. Read: `exa.web.contents.get`, journals.plos.org full text. S1 Table (the recorded values) could not be fetched (`exa.web.contents.get` returned nothing, `tinyfish.web.fetch` "target_unreachable").
+
+- Results: "the models correctly capture the difference in terms of rheobase that can be observed experimentally (grand-average rheobase values for all the individuals obtained with the optimization: 200 ± 4.2 pA vs. 69 ± 1.1 pA for thorny and a-thorny cells, respectively".
+- Results: "intrinsically bursting cells lack these postsynaptic structures and receive little to no input from dentate granule cells".
+- Results: "a-thorny pyramidal cells can reach the supralinear regime with proportionally fewer synaptic inputs".
+
+**Hunt, Linaro, Si, Romani and Spruston 2018** (entry above). Read again: `exa.web.contents.get`, nature.com: abstract and supplementary figure legends; the main text was not returned.
+
+- Supplementary Figure 7: "For a total of 11 bursting neurons recorded, none exhibited synaptic responses, while 4 of 9 regular spiking cells displayed typical mossy-fiber synaptic responses" (optical activation of mossy fibres from immature granule cells, Pomc-cre mice).
+- Supplementary Figure 11 (juxtacellular recordings in vivo): "Note only athorny CA3 neurons exhibit a prominent burst-firing pattern prior to the onset of the sharp-wave."
+- Supplementary Figure 12: "cluster-1 (RS, black, n = 117 cells) and cluster-2 (B, red, n = 23 cells)".
+- Drug data, Supplementary Figure 1: a regular-spiking cell shifts "to burst-firing in the presence of the cholinergic agonist carbachol", and a bursting cell shifts to regular spiking.
+
+**E10 uses**: athorny cells receive no mossy input; both types receive the same unpotentiated perforant input (no measurement by type); connections from athorny onto thorny cells exist at 0.5 of the other pairs; equal strength for every type pair; athorny threshold θ × 69/200. Bursting, sharp waves and acetylcholine are reported and not modelled.
+
+Not found: perforant input by cell type; potentiation by cell type; any lesion or inactivation data by cell type; the recorded rheobase values behind Linaro, Levy and Hunt's models; the main text of Hunt and colleagues 2018; potentiation at human CA3 synapses.
+
 ## Limits the sources set
 
 - **Mossy values are from anaesthetised mice, "one or a few" granule cells, and somatic potentials.** No human value, no awake value and no value for exactly one granule cell were found. The model has no spike timing, so the excitation that precedes the inhibition by a few milliseconds becomes one round of excitation before the inhibition starts (Zucca and colleagues 2017).
@@ -194,7 +297,9 @@ Not found: any measurement of perforant-path input by cell type; Hunt and collea
 - **Feedforward inhibition reaches thorny cells** (Zheng and colleagues 2026); how it spreads among them is unmeasured, so the contacted-cells check remains.
 - **DG's feedback inhibition saturates at 4% active, as measured (Braganza and colleagues 2020); CA3's grows in proportion to activity**, since no CA3 measurement of inhibition against activity was found.
 - **No unitary temporoammonic EPSP was found**; fix 5 uses the measured conjunction (plateaus, about 30% more firing) rather than a passive synaptic weight.
-- **Athorny cells cannot store in this model** (protocol, amendment, change 3), and the share of the type ranges from 12% to 34% across methods.
+- **Athorny cells store and fire through perforant and recurrent input whose difference from thorny cells' is unmeasured** (no perforant measurement by type; recurrent rates by type disagree between the two multipatch studies except for athorny to thorny, the rarest in both); their threshold comes from rheobase in models that match the recordings, and the share of the type ranges from 12% to 34% across methods.
+- **Potentiation is measured as a fold change in slices**, at compound CA3-CA3 potentials (Mishra and colleagues 2016), at unitary potentials in slice cultures (Debanne, Gähwiler and Thompson 1998), and at perforant field potentials with GABA-A receptors blocked (McMahon and Barrionuevo 2002); no human value was found, and a field value bounds the change at one potentiated synapse from below.
+- **The dense recurrent network** gives each cell 67 connected active partners at 2% activity, against about 61 at the measured rat connectivity (0.92%) and about 175 at a prediction from anatomy (2.65%).
 - **CA3's per-event activity is unmeasured**; the 14% and 18% measurements span minutes of exploration.
 - **BR's 57% is MRI volume loss**, not a count of cells.
 - **The perforant strength stays a model prediction** (Baker and colleagues 2011, as in E9), and every synaptic strength is from rodents; the human recurrent potency, 0.80 mV (Watson and colleagues 2025, in the proposal's table), would change every ratio and is not run.

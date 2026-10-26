@@ -1,6 +1,6 @@
 # E10 sources
 
-E10 rebuilds the hippocampal model's foundations from measured physiology: it removes DG's record of recently active cells, replaces a fixed number of active cells in DG and CA3 with feedback inhibition, sets mossy input to CA3 at the strength measured in living animals with the feedforward inhibition that follows it, reads "similar" answers from the CA1 comparator, and, by two amendments, adds direct entorhinal input to CA1, unpotentiated perforant and recurrent synapses at their measured strength, and two CA3 pyramidal cell types. This file records what the sources say about each setting, with exact quotes and their locations, and the sources for the signal detection measures and the partial CA1 lesion. Quotes were checked against the saved texts. Titles, authors, journals, volumes and pages were checked on Crossref or Europe PMC. Where a text carries no page numbers, quotes are located by section.
+E10 rebuilds the hippocampal model's foundations from measured physiology: it removes DG's record of recently active cells, replaces a fixed number of active cells in DG and CA3 with feedback inhibition, sets mossy input to CA3 at the strength measured in living animals with the feedforward inhibition that follows it, reads "similar" answers from the CA1 comparator, and, by three amendments, adds direct entorhinal input to CA1, unpotentiated perforant and recurrent synapses at their measured strength, and two CA3 pyramidal cell types with their measured connection rates and recorded excitability, forms study patterns under the feedforward inhibition and potentiation present at learning, and adds mossy facilitation over a burst at the field rate of granule cells. This file records what the sources say about each setting, with exact quotes and their locations, and the sources for the signal detection measures and the partial CA1 lesion. Quotes were checked against the saved texts. Titles, authors, journals, volumes and pages were checked on Crossref or Europe PMC. Where a text carries no page numbers, quotes are located by section.
 
 **How the sources were found and read.** Every search started with the treg gateway (`mcp__treg__catalog_search`, `catalog_get`, `call`). The catalog answered (`tinyfish.web.search.publications`, free; `exa.web.contents.get`, $0.001 per call), but every `call` was refused with "not signed in, or this token is invalid or expired", and so was `balance`; treg spend for the first version of E10 was $0. Every one of these texts was later fetched again through treg and its quotes checked (see "Sources for the amendment"). The texts were then read through Europe PMC's open full-text service, PubMed Central's article pages, and open copies located with a web search, as each entry states. Two entries are read from documents other than the journal article: Guzman and colleagues 2016 from a course-hosted copy of the published article, and Case BR from the dissertation that reports the case.
 
@@ -290,16 +290,119 @@ The protocol's "Second amendment before any scored run" rests on the sources bel
 
 Not found: perforant input by cell type; potentiation by cell type; any lesion or inactivation data by cell type; the recorded rheobase values behind Linaro, Levy and Hunt's models; the main text of Hunt and colleagues 2018; potentiation at human CA3 synapses.
 
+## Sources for the third amendment (2026-10-26)
+
+The protocol's "Third amendment before any scored run" rests on the sources below. Every search and fetch went through treg: searches with `tinyfish.web.search.publications` (free) or `exa.web.search.publications` ($0.007 per call); page text with `tinyfish.web.fetch` (free; PubMed Central pages and Europe PMC full-text XML), `exa.web.contents.get` ($0.001 per page) or `firecrawl.web.scrape` ($0.005 per page). Each entry names the endpoint that found the source and the one that read it. Treg spend for the third amendment was about $0.05 (balance $16.79 before, $16.74 after).
+
+### Change 6: every recurrent connection rate by cell type
+
+**Sammons and colleagues 2024** and **Watson, Vargas-Barroso and Jonas 2025** (entries above, read again from the files of the second amendment). Rates used: A→A 15%, T→A 11%, T→T 8%, A→T 4% (Sammons and colleagues 2024, Results); deep→deep 9 of 400, superficial→deep 17 of 561, superficial→superficial 58 of 1,592, deep→superficial 1 of 561 (Watson, Vargas-Barroso and Jonas 2025, preprint, Results). Both report equal connection strength across types (quotes above).
+
+**E10 uses**: weight scales 1.875, 1.375, 1 and 0.5 for A→A, T→A, T→T and A→T (main); 0.618, 0.832, 1 and 0.049 (range, `rates_watson`).
+
+### Change 7: the athorny threshold from recordings
+
+**Linaro, Levy and Hunt 2022**, S1 Table (entry above). Found: the Europe PMC full-text XML, read through `tinyfish.web.fetch`, names S1 Table as supplementary file s004 (the file the second amendment tried, s001, is S1 Fig). Read: `firecrawl.web.scrape` on the PLOS supplementary file (`exa.web.contents.get` and `tinyfish.web.fetch` returned nothing usable).
+
+- S1 Table caption: "Supplementary Table 1. Electrophysiological properties of thorny and a-thorny cells measured in vitro."
+- Rheobase (pA), median [25th, 75th] (range): thorny 250 [150, 400] (50 to 700); a-thorny 100 [50, 150] (20 to 500).
+- First spike threshold (mV): thorny −44 [−48, −39]; a-thorny −50 [−53, −47].
+- Input resistance (MΩ): thorny 78 [50, 109]; a-thorny 129 [109, 150].
+- The table gives no number of cells. Methods (main text): mice from postnatal day 23 to 40, "Recording temperature was set to 32.0 ± 0.1°C", 500 ms current steps from −60 mV.
+
+**E10 uses**: athorny threshold θ × 100/250 = θ × 0.40 (main).
+
+**Watson, Vargas-Barroso and Jonas 2025**, published version, *Cell-specific wiring routes information flow through hippocampal CA3*, Cell Reports, doi 10.1016/j.celrep.2025.116080. Found: `exa.web.search.publications`. Read: `exa.web.contents.get`, cell.com full text without pages.
+
+- Figure 4H legend: "R input: sup PNs (red), 239.9 ± 3.2 MΩ, n = 354; deep (blue), 260.7 ± 4.5 MΩ, n = 171"; "spike threshold is subtly higher (line at mean, sup: −42.6 ± 0.2 mV, n = 354; deep: −41.0 ± 0.3 mV, n = 164"; "The lower rheobase (current required for firing) in deep PNs is also a likely consequence of membrane properties (line at mean, sup: 127.7 ± 4.1 pA, n = 354; deep: 77.2 ± 2.6 pA, n = 171; Mann-Whitney test, p < 0.0001)".
+- Methods: "In our work, analysis was performed at room temperature."
+
+**E10 uses**: θ × 77.2/127.7 = θ × 0.60, a range condition (`athorny_theta0.60`). Cells here are sorted by depth in the layer, not by thorny excrescences.
+
+**Raus Balind and colleagues 2019**, *Diverse synaptic and dendritic mechanisms of complex spike burst generation in hippocampal CA3 pyramidal cells*, Nature Communications, doi 10.1038/s41467-019-09767-w. Found: `tinyfish.web.search.publications`. Read: `tinyfish.web.fetch`, Europe PMC full-text XML.
+
+- Results: "Rin showed an increase in the a-to-c and deep-to-superficial direction (Fig. 5d, e". No rheobase is reported.
+
+**Morse-Mora and colleagues 2026** (the St18 preprint cited above as Watson and colleagues 2026), bioRxiv, doi 10.64898/2026.07.04.736487. Found: `exa.web.search.publications`. Read: `tinyfish.web.fetch`, biorxiv.org full text.
+
+- Results: "St18+ neurons showed significantly stronger burst firing than St18− cells, as well as a lower current threshold for AP generation, and lower cell capacitance". No values in the text.
+
+**Hunt, Linaro, Si, Romani and Spruston 2018** (entry above). Read again: `exa.web.contents.get`, abstract and supplementary legends only.
+
+- Drug data, Supplementary Figure 1: with carbachol, "rheobase current p = 0.2" in 8 regular-spiking cells; values only in the figure.
+- In vivo, reported only: Supplementary Figure 12, "cluster-1 (RS, black, n = 117 cells) and cluster-2 (B, red, n = 23 cells)" among juxtacellular units; no firing rates by type.
+
+**E10 uses**: equal thresholds (`athorny_theta1`) and the models' 69/200 (`athorny_theta0.345`) as further range conditions. No in-vivo measurement of firing rate or active share by type was found.
+
+### Change 8: what the brain has at learning; mossy facilitation
+
+**Vyleta, Borges-Merjane and Jonas 2016**, *Plasticity-dependent, full detonation at hippocampal mossy fiber–CA3 pyramidal neuron synapses*, eLife 5:e17977, doi 10.7554/eLife.17977, PMC5079747. Found and read: `tinyfish.web.fetch`, Europe PMC full-text XML.
+
+- Results: "For a 50-Hz train of stimuli, the ratio EPSC2 / EPSC1 was 2.57 ± 0.42, and the ratio EPSC3 / EPSC1 was 3.12 ± 0.62."
+- Methods: slices "from 21- to 23-day-old Wistar rats"; single mossy fibre terminals stimulated in the bouton-attached configuration, "at near-physiological temperature (31–34°C)".
+
+**E10 uses**: mossy excitation × 1, × 2.57 and × 3.12 in the first, second and third round of an event, × 3.12 after (main).
+
+**Pernía-Andrade and Jonas 2014**, *Theta-gamma-modulated synaptic currents in hippocampal granule cells in vivo define a mechanism for network oscillations*, Neuron, doi 10.1016/j.neuron.2013.09.046. Found and read: `tinyfish.web.fetch`, Europe PMC full-text XML.
+
+- Results: "in awake rats, GCs generated spikes in three out of eight recordings"; "in the subpopulation of firing GCs the proportion of single spikes was 35%, whereas the proportion of bursts was 65% ± 22%, with on average 3.3 ± 0.9 action potentials per burst".
+
+**E10 uses**: an active granule cell's input arrives as a burst of about three spikes, so the facilitation covers three rounds.
+
+**Zucca, Griguoli, Malézieux, Grosjean, Carta and Mulle 2017** (entry above, the Journal of Neuroscience paper, doi 10.1523/JNEUROSCI.2057-16.2016, PMC6596754). Found: `exa.web.search.publications`. Read: `tinyfish.web.fetch`, PubMed Central full text.
+
+- Results: field EPSPs facilitated in trains: "10th vs 1st stimulation: 20 Hz, 501 ± 80 (n = 14 ...); 10th vs 1st stimulation: 40 Hz (470 ± 90, n = 12".
+- Results: "the IPSP that followed mf–CA3 EPSPs were not significantly affected by changes in frequencies (0.05 Hz, −2.98 ± 0.79 mV; 1 Hz, −3.32 ± 0.64 mV; 3 Hz, −3.87 ± 1.3 mV; 10 Hz, −2.19 ± 0.39 mV".
+- Results: CA3 pyramidal cell spike probability after granule-cell stimulation, "0.05 Hz, 1.7 ± 1.7% (n = 4); 1 Hz, 3.6 ± 0.8% (n = 7); 3 Hz, 5.7 ± 2% (n = 7); 10 Hz, 18.1 ± 2.8% (n = 7); 20 Hz, 5.6 ± 3.3% (n = 5); 40 Hz, 4.5 ± 2.4%".
+- Drug data, Results: gabazine "significantly increased the firing probability in response to GCs stimulation at 1 Hz (control, 2.7 ± 0.7%; gabazine, 34.8 ± 4%; n = 8".
+
+**E10 uses**: the feedforward inhibition is not facilitated; the 20 Hz train value, 501%, is the upper bound of the facilitation (`facil_high`, from the third round on); the spike probabilities are the recording the model contradicted before correction 1.
+
+**Torborg, Nakashiba, Tonegawa and McBain 2010**, *Control of CA3 output by feedforward inhibition despite developmental changes in the excitation-inhibition balance*, Journal of Neuroscience, doi 10.1523/JNEUROSCI.3099-10.2010. Found: `exa.web.search.publications`. Read: `exa.web.contents.get`, jneurosci.org full text.
+
+- Results (young adult mice, postnatal days 30 to 40): "the average MF-driven polysynaptic IPSC dataset did not change during a train of stimuli (S5/S1 = 0.7 ± 0.4; n = 6)"; EPSCs onto CA3 pyramidal cells "facilitated to the same degree in control (S5/S1 = 3.6 ± 0.7, n = 6) and CA3-TeTX (S5/S1 = 5.3 ± 0.9, n = 7; p > 0.1) mice".
+
+**E10 uses**: the feedforward inhibition is not facilitated. Mutant data, reported only: blocking CA3 output (CA3-TeTX) left mossy facilitation unchanged.
+
+**Toth, Suares, Lawrence and McBain 2000**, Journal of Neuroscience, doi 10.1523/JNEUROSCI.20-22-08279.2000, PMC6773175. Found and read: `tinyfish.web.fetch`, PubMed Central full text.
+
+- Results: "A comparison of the first EPSC amplitude with the fifth EPSC amplitude (EPSC5/EPSC1) in the train revealed a mean facilitation of 343.9 ± 52.6% (n = 22 cells)" (20 Hz, rat slices); at 4 Hz, frequency facilitation of "1049 ± 261% of control (n = 8)".
+- Drug data: the mGluR antagonist MCPG raised 4 Hz facilitation to "1403 ± 379%".
+
+**E10 uses**: reported; the fifth-pulse value lies between the main and the upper bound.
+
+**Salin, Scanziani, Malenka and Nicoll 1996**, PNAS, doi 10.1073/pnas.93.23.13304, PMC24088. Found and read: `tinyfish.web.fetch`, PubMed Central page.
+
+- Results: changing the stimulation frequency from 0.05 to 0.2 Hz "resulted in a greater than 2-fold reversible increase in the size of the mossy fiber response, but only a 20% increase in the assoc/com responses"; slices "from 5- to 15-day-old guinea pigs".
+- Drug data: EGTA-AM "virtually blocked PPF"; the CaMKII inhibitor KN62 "considerably reduced the responses at higher frequencies".
+
+**E10 uses**: reported; frequency facilitation is what Zucca's pairs measure in vivo.
+
+### Correction 1: the mossy pair at the rate granule cells fire in their field
+
+**GoodSmith and colleagues 2017**, Neuron, doi 10.1016/j.neuron.2016.12.026. Found and read: `tinyfish.web.fetch`, PubMed Central full text.
+
+- Results: "All identified granule cells (4 in the upper blade and 4 in the lower blade of the GCL) had a single firing field in the environment tested"; "The average peak rate of the granule cells was 6.44 ± 1.25 Hz (Figure S6)" (juxtacellularly labelled cells in rats).
+
+**Vandael, Borges-Merjane, Zhang and Jonas 2020**, *Short-term plasticity at hippocampal mossy fiber synapses is induced by natural activity patterns and associated with vesicle pool engram formation*, Neuron, doi 10.1016/j.neuron.2020.05.013. Found and read: `tinyfish.web.fetch`, Europe PMC full-text XML.
+
+- Results: "on average, GCs fired at low frequency (average firing frequency, 0.029 ± 0.011 Hz)" (43 morphologically identified active granule cells, head-fixed rodents).
+
+**E10 uses**: an active granule cell fires in its field at about 6.44 Hz; the mossy pair at that rate is interpolated between Zucca's 3 Hz and 10 Hz pairs (1.283 mV and −3.044 mV). The average over all time, 0.029 Hz, mixes field firing with long silence and is reported only.
+
+Not found: rheobase by type in the text of Sammons and colleagues 2024 or of the St18 preprint (figures only); the main text of Hunt and colleagues 2018; in-vivo firing rates or active shares of athorny against thorny cells during exploration; mossy facilitation in trains recorded in awake animals.
+
 ## Limits the sources set
 
 - **Mossy values are from anaesthetised mice, "one or a few" granule cells, and somatic potentials.** No human value, no awake value and no value for exactly one granule cell were found. The model has no spike timing, so the excitation that precedes the inhibition by a few milliseconds becomes one round of excitation before the inhibition starts (Zucca and colleagues 2017).
-- **The 3 Hz pair is not run.** Its excitation (1.59 units) lies inside the run range, and its inhibition (−6.91 units) is the largest measured; the range of inhibition the conditions cover is −3.91 to −5.93 units.
+- **The mossy pair is read at the field rate of granule cells** (6.44 Hz; GoodSmith and colleagues 2017, 8 identified cells), interpolated between pairs recorded with regular trains at 3 and 10 Hz; the 1, 3 and 10 Hz pairs are run, so the inhibition the conditions cover runs from −3.91 to −6.91 units.
+- **Mossy facilitation within a burst comes from slices** (single boutons at 50 Hz, rats 21 to 23 days old; Vyleta, Borges-Merjane and Jonas 2016); the in-vivo train value (Zucca and colleagues 2017) is a field potential after ten pulses and is run as an upper bound.
 - **Feedforward inhibition reaches thorny cells** (Zheng and colleagues 2026); how it spreads among them is unmeasured, so the contacted-cells check remains.
 - **DG's feedback inhibition saturates at 4% active, as measured (Braganza and colleagues 2020); CA3's grows in proportion to activity**, since no CA3 measurement of inhibition against activity was found.
 - **No unitary temporoammonic EPSP was found**; fix 5 uses the measured conjunction (plateaus, about 30% more firing) rather than a passive synaptic weight.
-- **Athorny cells store and fire through perforant and recurrent input whose difference from thorny cells' is unmeasured** (no perforant measurement by type; recurrent rates by type disagree between the two multipatch studies except for athorny to thorny, the rarest in both); their threshold comes from rheobase in models that match the recordings, and the share of the type ranges from 12% to 34% across methods.
+- **Athorny cells' perforant input is unmeasured by type**; their recurrent rates by type disagree between the two multipatch studies except for athorny to thorny, the rarest in both, and both are run; their threshold comes from recorded rheobase (medians, no cell counts; Linaro, Levy and Hunt 2022), with a second recording sorted by depth rather than by type (Watson, Vargas-Barroso and Jonas 2025); the share of the type ranges from 12% to 34% across methods; no in-vivo active share by type was found.
 - **Potentiation is measured as a fold change in slices**, at compound CA3-CA3 potentials (Mishra and colleagues 2016), at unitary potentials in slice cultures (Debanne, Gähwiler and Thompson 1998), and at perforant field potentials with GABA-A receptors blocked (McMahon and Barrionuevo 2002); no human value was found, and a field value bounds the change at one potentiated synapse from below.
-- **The dense recurrent network** gives each cell 67 connected active partners at 2% activity, against about 61 at the measured rat connectivity (0.92%) and about 175 at a prediction from anatomy (2.65%).
+- **The dense recurrent network** gives a thorny cell the expected input of about 60 active partners and an athorny cell about 102 at 2% activity, against about 61 at the measured rat connectivity (0.92%) and about 175 at a prediction from anatomy (2.65%).
 - **CA3's per-event activity is unmeasured**; the 14% and 18% measurements span minutes of exploration.
 - **BR's 57% is MRI volume loss**, not a count of cells.
 - **The perforant strength stays a model prediction** (Baker and colleagues 2011, as in E9), and every synaptic strength is from rodents; the human recurrent potency, 0.80 mV (Watson and colleagues 2025, in the proposal's table), would change every ratio and is not run.

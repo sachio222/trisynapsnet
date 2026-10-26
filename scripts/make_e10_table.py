@@ -7,14 +7,16 @@
                                                    in the calibration passed
     python scripts/make_e10_table.py               scores and tables
 
-E10 (docs/e10_protocol.md) recalls each list under eleven conditions, one
+E10 (docs/e10_protocol.md) recalls each list under fifteen conditions, one
 result file each, results/e10_<split>_n128_d1_<condition>.json: two
-reproduction conditions on E9's model (e9_ec, e9_dg1.9), then the four
-fixes added one at a time (norecord, inhibition, invivo = the main
-condition), the bounds on the in-vivo mossy values (invivo0.32,
-invivo3.02), CA3 activity targets of 5% and 14% (target5, target14), the
-slice threshold (theta7.3) and feedforward inhibition delivered only to
-contacted cells (localffi).
+reproduction conditions on E9's model (e9_ec, e9_dg1.9), then the fixes
+added one at a time (norecord, inhibition, invivo, ec_ca1, celltypes = the
+main condition; fix 4 is the readout), and, each on the main condition,
+the bounds on the in-vivo mossy values (mossy0.32, mossy3.02), CA3 activity
+targets of 5% and 14% (target5, target14), the slice threshold
+(theta7.3), the bounds on the share of athorny CA3 cells (athorny12,
+athorny34) and feedforward inhibition delivered only to contacted cells
+(localffi).
 
 --calibrate reads the background files and writes results/e10_calibration.json:
 for each condition, readout (R1, CA1 comparator; R2, final-state support;
@@ -73,24 +75,29 @@ TABLES = RESULTS / "e10.md"
 GAINS = RESULTS / "e10_gains.json"
 E9_CALIBRATION = RESULTS / "e9_calibration.json"
 REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
-FIXES = ("norecord", "inhibition", "invivo")
-CONDITIONS = tuple(REPRO) + FIXES + ("invivo0.32", "invivo3.02", "target5", "target14",
-                                     "theta7.3", "localffi")
+FIXES = ("norecord", "inhibition", "invivo", "ec_ca1", "celltypes")
+CONDITIONS = tuple(REPRO) + FIXES + ("mossy0.32", "mossy3.02", "target5", "target14",
+                                     "theta7.3", "athorny12", "athorny34", "localffi")
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
 INHIBITION = tuple(c for c in NEW if c != "norecord")
-MAIN = "invivo"
+CELL_TYPES = tuple(c for c in NEW if c not in ("norecord", "inhibition", "invivo", "ec_ca1"))
+MAIN = "celltypes"
 CONDITION_NAMES = {
     "e9_ec": "E9's EC-on control (reproduction)",
     "e9_dg1.9": "E9's model at 1.9 units (reproduction control)",
     "norecord": "+ no DG record (fix 1)",
-    "inhibition": "+ feedback inhibition in DG and CA3 (fix 2)",
-    "invivo": "+ in-vivo mossy input with feedforward inhibition (fix 3; main)",
-    "invivo0.32": "fix 3 at the 0.05 Hz values (0.32 units, -5.32)",
-    "invivo3.02": "fix 3 at the 10 Hz values (3.02 units, -3.91)",
+    "inhibition": "+ feedback inhibition in DG (saturating) and CA3 (fix 2)",
+    "invivo": "+ in-vivo mossy input with feedforward inhibition (fix 3)",
+    "ec_ca1": "+ direct entorhinal input to CA1 (fix 5)",
+    "celltypes": "+ two CA3 pyramidal cell types (fix 6; main)",
+    "mossy0.32": "main at the 0.05 Hz mossy values (0.32 units, -5.32)",
+    "mossy3.02": "main at the 10 Hz mossy values (3.02 units, -3.91)",
     "target5": "main, CA3 target 5%",
     "target14": "main, CA3 target 14%",
     "theta7.3": "main, CA3 threshold 7.3 units",
-    "localffi": "main, feedforward inhibition to contacted cells only (check)"}
+    "athorny12": "main, 12% athorny CA3 cells",
+    "athorny34": "main, 34% athorny CA3 cells",
+    "localffi": "main, feedforward inhibition to contacted thorny cells only (check)"}
 READOUTS = E8C.READOUTS
 READOUT_NAMES = E9T.READOUT_NAMES
 YOUNG_TARGETS, OLDER_TARGETS = E8C.YOUNG_TARGETS, E8C.OLDER_TARGETS
@@ -381,6 +388,8 @@ def ca3_summary(record, arm="intact"):
     for t in (0, 3, 2):
         rows["final state's share in DG's own pattern, {}".format(TYPE_NAMES[t])] = \
             per_seed_share(record, arm, "dg_follow", is_type(t))
+    rows["athorny cells active under input, any item"] = per_seed_field(
+        record, arm, "athorny_final", any_item)
     return {k: {"mean": nanmean(v), "values": v} for k, v in rows.items()}
 
 
@@ -405,6 +414,11 @@ def dg_summary(record):
         vals = [x[key] for x in study if key in x]
         out["study " + key] = nanmean(vals)
     out["study stored_empty"] = sum(x.get("stored_empty", 0) for x in study)
+    out["study drawings above DG saturation"] = sum(x.get("dg_above_saturation", 0)
+                                                    for x in study)
+    out["study athorny cells"] = nanmean([x["athorny_cells"] for x in study
+                                          if "athorny_cells" in x])
+    out["study stored athorny cells"] = sum(x.get("stored_athorny_cells", 0) for x in study)
     return out
 
 
@@ -549,6 +563,29 @@ def predictions(records, cal, scores):
     s1 = fixed[("r1", "close")]["no_ca1"]
     held = all(mean(s1, "rates {} new".format(t)) == 1 for t in ("repeat", "lure", "foil"))
     out.append(("11", "held" if held else "failed", "without CA1, R1 calls every item new"))
+    # 13: fix 5, the plateau gain on coincident CA3 and EC3 input
+    a5 = scores["invivo"][3][("r1", "close")]["intact"]
+    b5 = scores["ec_ca1"][3][("r1", "close")]["intact"]
+    parts, held = [], True
+    for pair in ("repeat-foil", "repeat-lure"):
+        x, y = mean(a5, "auc " + pair), mean(b5, "auc " + pair)
+        held = held and y > x
+        parts.append("AUC({}) {:.3f} without fix 5, {:.3f} with it".format(pair, x, y))
+    out.append(("13", "held" if held else "failed", "R1, intact: " + "; ".join(parts)))
+    # 14: fix 6, athorny cells never store and never fire with DG's input
+    held, parts = True, []
+    for c in CELL_TYPES:
+        stored = dg_summary(records[c])["study stored athorny cells"]
+        held = held and stored == 0
+        for items in records[c]["per_seed"].values():
+            for arm, log in items["ca3"].items():
+                if arm == "no_dg":
+                    continue
+                held = held and all(v == 0 for v in log.get("athorny_final", [0]))
+        parts.append("{}: {} stored".format(c, stored))
+    out.append(("14", "held" if held else "failed",
+                "athorny cells in stored patterns and in final states with DG's input: " +
+                ", ".join(parts)))
     # 12: signal detection
     sd = scores[MAIN][3][("r1", "close")]["intact"]
     d_rf = mean(sd, "old repeat-foil dprime")

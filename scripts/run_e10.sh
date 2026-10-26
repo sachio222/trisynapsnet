@@ -2,12 +2,14 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under eleven conditions, one result file per
-# condition: E9's EC-on control and E9's model at 1.9 units (reproduction),
-# then no DG record, feedback inhibition, in-vivo mossy input with
-# feedforward inhibition (the main condition), its 0.05 Hz and 10 Hz
-# bounds, CA3 targets of 5% and 14%, the slice threshold and feedforward
-# inhibition to contacted cells only.
+# Every run recalls each list under fifteen conditions, one result file per
+# condition: E9's EC-on control and E9's model at 1.9 units (reproduction);
+# the fixes added one at a time: no DG record, feedback inhibition (DG's
+# saturating at 4% active), in-vivo mossy input with feedforward
+# inhibition, direct entorhinal input to CA1, two CA3 pyramidal cell types
+# (the main condition); and, each on the main condition, the 0.05 Hz and
+# 10 Hz mossy bounds, CA3 targets of 5% and 14%, the slice threshold, 12%
+# and 34% athorny cells, and feedforward inhibition to contacted cells only.
 #
 # Phase G: sets each region's inhibition gain once, on the study drawings
 #          of the background lists (seeds 0 to 9), so that mean activity
@@ -28,9 +30,10 @@
 #
 # Usage: scripts/run_e10.sh [G|K|A|C]
 #   PYTHON=/path/to/python picks the interpreter.
-# Phases K, A and C run the reproduction conditions and the E10 conditions
-# as two processes at once, each under 4 GB resident memory, writing to
-# the same file prefix (one file per condition).
+# Phases K, A and C run three processes at once, each under 4 GB resident
+# memory, writing to the same file prefix (one file per condition): the
+# reproduction conditions, the fixes (with the contacted-cells check, which
+# shares the main condition's study), and the ranges on the main condition.
 # Every run writes its files after each seed and picks up after the last
 # finished seed when started again; it stops if its peak resident memory
 # passes 4 GB.
@@ -56,19 +59,23 @@ run_one() {
 }
 
 REPRO="e9_ec e9_dg1.9"
-NEW="norecord inhibition invivo invivo0.32 invivo3.02 target5 target14 theta7.3 localffi"
+FIXES="norecord inhibition invivo ec_ca1 celltypes localffi"
+RANGES="mossy0.32 mossy3.02 target5 target14 theta7.3 athorny12 athorny34"
 
-# Two runs at once: the reproduction conditions and the E10 conditions.
+# Three runs at once: the reproduction conditions, the fixes and the ranges.
 run_both() {
     local name=$1
     shift
     run_one "${name}_e9" "$@" --conditions $REPRO &
     local a=$!
-    run_one "${name}_e10" "$@" --conditions $NEW &
+    run_one "${name}_e10" "$@" --conditions $FIXES &
     local b=$!
+    run_one "${name}_ranges" "$@" --conditions $RANGES &
+    local c=$!
     local ok=0
     wait $a || ok=1
     wait $b || ok=1
+    wait $c || ok=1
     return $ok
 }
 
@@ -88,6 +95,7 @@ K)
     run_both e10_probe probe
     tail -1 results/logs/e10_probe_e9.log
     tail -1 results/logs/e10_probe_e10.log
+    tail -1 results/logs/e10_probe_ranges.log
     ;;
 A)
     needs_gains

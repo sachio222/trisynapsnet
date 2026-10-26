@@ -1,6 +1,6 @@
 """E10: the hippocampal model's foundations rebuilt from measured physiology.
 
-E9's model, with four changes added one at a time, each for a reason in
+E9's model, with six changes added one at a time, each for a reason in
 the biology (docs/e10_protocol.md):
 
 1. No record of recently active granule cells. DG's response to a drawing,
@@ -10,12 +10,16 @@ the biology (docs/e10_protocol.md):
    counterpart.
 2. Feedback inhibition in DG and CA3 in place of a fixed number of active
    cells. A cell fires when its excitatory input minus the inhibition the
-   active cells recruit reaches its threshold: E_i - g A >= theta, where A
+   active cells recruit reaches its threshold: E_i - I(A) >= theta, where A
    is the number of cells active in its region. Feedback inhibition
    arrives 2 to 3 ms after a principal cell fires (de Almeida, Idiart and
    Lisman 2009, citing Miles 1990), inside one cycle of firing, so A is the
    activity of the same round: the active set is the largest set of the
-   most excited cells in which every cell still passes. Each region's gain
+   most excited cells in which every cell still passes. In DG, I(A) = g
+   min(A, 4% of granule cells): measured DG feedback inhibition rises with
+   the share of active granule cells and levels off at about 4% (Braganza
+   and colleagues 2020, Figure 2H). In CA3, I(A) = g A: no measurement of
+   CA3 feedback inhibition against activity was found. Each region's gain
    g is set once, on background drawings at study, so that mean activity
    matches a measured level (2% in DG and CA3). Thresholds: DG 0 (none is
    measured in input units); CA3 3.3 units, the coincident inputs estimated
@@ -28,12 +32,24 @@ the biology (docs/e10_protocol.md):
    mice, 0.48 mV at 1 Hz, and one round later the inhibition that followed
    it, -3.32 mV (Zucca and colleagues 2017), both over a recurrent
    synapse's 0.56 mV (Guzman and colleagues 2016): 0.86 and -5.93 units.
-   The 0.05 Hz and 10 Hz values bound it. The inhibition is spread evenly
-   over CA3, -5.93 units for each active mossy input a CA3 cell receives on
-   average; a check delivers it only to the cells each input contacts.
+   The 0.05 Hz and 10 Hz values bound it. The inhibition is spread evenly,
+   -5.93 units for each active mossy input a cell receives on average; a
+   check delivers it only to the cells each input contacts.
 4. "Similar" answers judged through the CA1 comparator (R1). Final-state
    support (R2) and the starting-state readouts (R3, R3s) are computed and
    reported as diagnostics.
+5. Direct entorhinal input to CA1 at recall. EC layer III reaches CA1's
+   distal dendrites; plateau potentials need coincident CA3 and EC3 input
+   (Takahashi and Magee 2009; Bittner and colleagues 2015) and raise a
+   cell's firing by about 30% (Bittner and colleagues 2015), while EC3
+   input alone does not fire a CA1 pyramidal cell. A CA1 cell whose EC3
+   input from the test drawing reaches the plateau rule CA1 uses at study,
+   and which has CA3 input, has its CA3 drive multiplied by 1.30.
+6. Two CA3 pyramidal cell types. 24% of CA3 pyramidal cells receive no or
+   minimal mossy input (sparsely thorny or athorny cells; Zheng and
+   colleagues 2026), and mossy feedforward inhibition reaches thorny cells
+   only (same paper). Mossy excitation and its feedforward inhibition go to
+   the thorny cells of each list; 12% and 34% bound the share.
 
 Two reproduction conditions recall each list exactly as E9 did (E9's
 runner, trisynapsnet.eval.dgrecall), the EC-on control and DG at 1.9 units,
@@ -44,13 +60,17 @@ Conditions (each named for what it adds):
     e9_dg1.9     E9's model at 1.9 units (reproduction control)
     norecord     + no DG record (fix 1)
     inhibition   + feedback inhibition in DG and CA3 (fix 2)
-    invivo       + in-vivo mossy input with feedforward inhibition (fix 3;
-                 the main condition, scored with fix 4's readout)
-    invivo0.32   fix 3 at the 0.05 Hz values (0.32 units, -5.32)
-    invivo3.02   fix 3 at the 10 Hz values (3.02 units, -3.91)
+    invivo       + in-vivo mossy input with feedforward inhibition (fix 3)
+    ec_ca1       + direct entorhinal input to CA1 (fix 5)
+    celltypes    + two CA3 pyramidal cell types (fix 6; the main condition,
+                 scored with fix 4's readout)
+    mossy0.32    the main condition at the 0.05 Hz values (0.32 units, -5.32)
+    mossy3.02    the main condition at the 10 Hz values (3.02 units, -3.91)
     target5      the main condition with a CA3 activity target of 5%
     target14     the main condition with a CA3 activity target of 14%
     theta7.3     the main condition with the slice threshold, 7.3 units
+    athorny12    the main condition with 12% athorny cells
+    athorny34    the main condition with 34% athorny cells
     localffi     the main condition, feedforward inhibition only to the
                  cells each active mossy input contacts (check)
 
@@ -106,9 +126,24 @@ THETA_IN_VIVO = 3.3          # Guzman and colleagues 2016: inputs to fire a CA3 
 THETA_SLICE = 7.3            # same paper, slices at 50 Hz
 DG_THETA = 0.0               # no DG threshold is measured in input units
 DG_TARGET = 0.02             # Ramirez-Amaya and colleagues 2013: ~2% of granule cells
+# Braganza and colleagues 2020, Figure 2H and Results: net feedback
+# inhibition in DG rises with the share of active granule cells and levels
+# off at about 4% active (half-maximal at 1.99% for local inhibition).
+DG_SATURATION = 0.04
 CA3_TARGET = 0.02            # the stored-pattern size E8b to E9 use
 CA1_LOSS = 0.57              # Case BR, ~57% CA1 volume loss (Mitchnick 2023)
 N_ROUNDS = 70                # E8c's limit on rounds of attractor dynamics
+# Fix 5. Bittner and colleagues 2015 (awake mice): plateau potentials, which
+# need coincident CA3 and EC3 input, raise a CA1 cell's in-field peak firing
+# rate by about 30%. EC3 input alone does not fire CA1 pyramidal cells
+# (Takahashi and Magee 2009: 0.1 action potentials against 2.2 for CA3 input).
+PLATEAU_GAIN = 1.30
+# Fix 6. Zheng and colleagues 2026 (mouse CA3, electron microscopy): 24% of
+# 636 pyramidal cells receive no or minimal mossy input (sparsely thorny);
+# range 12% (St18+ cells, dorsal CA3; Watson and colleagues 2026, preprint)
+# to 34% (119 of 348 recorded cells; Sammons and colleagues 2024).
+ATHORNY_SHARE = 0.24
+ATHORNY_RANGE = (0.12, 0.34)
 
 
 def units(mv):
@@ -116,32 +151,48 @@ def units(mv):
     return mv / RECURRENT_EPSP_MV
 
 
-def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TARGET):
+def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TARGET,
+            plateau_gain=None, athorny=None):
     return {"inhibition": inhibition, "mossy": mossy, "ffi": ffi, "spread": spread,
-            "theta": theta, "target": target}
+            "theta": theta, "target": target, "plateau_gain": plateau_gain,
+            "athorny": athorny}
+
+
+def _main(**changes):
+    """The main condition (fixes 1 to 6) with some settings changed."""
+    base = setting(True, units(ZUCCA_EPSP_MV[1]), units(-ZUCCA_IPSP_MV[1]), "even",
+                   THETA_IN_VIVO, plateau_gain=PLATEAU_GAIN, athorny=ATHORNY_SHARE)
+    base.update(changes)
+    return base
+
+
+def _mossy(hz):
+    return {"mossy": units(ZUCCA_EPSP_MV[hz]), "ffi": units(-ZUCCA_IPSP_MV[hz])}
 
 
 SETTINGS = {
+    # the fixes, added one at a time
     "norecord": setting(False, dr.MOSSY_UNITS_LOW),
     "inhibition": setting(True, dr.MOSSY_UNITS_LOW, theta=THETA_IN_VIVO),
     "invivo": setting(True, units(ZUCCA_EPSP_MV[1]), units(-ZUCCA_IPSP_MV[1]), "even",
                       THETA_IN_VIVO),
-    "invivo0.32": setting(True, units(ZUCCA_EPSP_MV[0.05]), units(-ZUCCA_IPSP_MV[0.05]),
-                          "even", THETA_IN_VIVO),
-    "invivo3.02": setting(True, units(ZUCCA_EPSP_MV[10]), units(-ZUCCA_IPSP_MV[10]), "even",
-                          THETA_IN_VIVO),
-    "target5": setting(True, units(ZUCCA_EPSP_MV[1]), units(-ZUCCA_IPSP_MV[1]), "even",
-                       THETA_IN_VIVO, 0.05),
-    "target14": setting(True, units(ZUCCA_EPSP_MV[1]), units(-ZUCCA_IPSP_MV[1]), "even",
-                        THETA_IN_VIVO, 0.14),
-    "theta7.3": setting(True, units(ZUCCA_EPSP_MV[1]), units(-ZUCCA_IPSP_MV[1]), "even",
-                        THETA_SLICE),
-    "localffi": setting(True, units(ZUCCA_EPSP_MV[1]), units(-ZUCCA_IPSP_MV[1]), "local",
-                        THETA_IN_VIVO),
+    "ec_ca1": setting(True, units(ZUCCA_EPSP_MV[1]), units(-ZUCCA_IPSP_MV[1]), "even",
+                      THETA_IN_VIVO, plateau_gain=PLATEAU_GAIN),
+    "celltypes": _main(),
+    # ranges and the check, each on the main condition
+    "mossy0.32": _main(**_mossy(0.05)),
+    "mossy3.02": _main(**_mossy(10)),
+    "target5": _main(target=0.05),
+    "target14": _main(target=0.14),
+    "theta7.3": _main(theta=THETA_SLICE),
+    "athorny12": _main(athorny=ATHORNY_RANGE[0]),
+    "athorny34": _main(athorny=ATHORNY_RANGE[1]),
+    "localffi": _main(spread="local"),
 }
 REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
 CONDITIONS = tuple(REPRO) + tuple(SETTINGS)
-MAIN = "invivo"
+FIXES = ("norecord", "inhibition", "invivo", "ec_ca1", "celltypes")
+MAIN = "celltypes"
 INHIBITION_CONDITIONS = tuple(c for c, s in SETTINGS.items() if s["inhibition"])
 
 CA1_ARMS = ("ca1_partial",)
@@ -155,9 +206,10 @@ RESUME_KEYS = rc.RESUME_KEYS + ("conditions",)
 
 def study_key(condition):
     """Conditions with the same key share one study: the same DG patterns
-    and stored CA3 patterns (feedforward inhibition acts only at recall)."""
+    and stored CA3 patterns (feedforward inhibition and the CA1 plateau
+    gain act only at recall)."""
     s = SETTINGS[condition]
-    return (s["inhibition"], s["mossy"], s["theta"], s["target"])
+    return (s["inhibition"], s["mossy"], s["theta"], s["target"], s["athorny"])
 
 
 def gain_name(condition):
@@ -172,14 +224,27 @@ def target_count(target, n):
 
 # ---------------------------------------------------------------- feedback inhibition
 
-def feedback_inhibition(E, gain, theta):
+def dg_cap(n_dg):
+    """The number of active granule cells at which DG's feedback inhibition
+    stops growing (4%; Braganza and colleagues 2020)."""
+    return rc.half_up(DG_SATURATION * n_dg)
+
+
+def inhibition_of(n, gain, cap=None):
+    """Pooled feedback inhibition from n active cells: gain * n, levelling
+    off at gain * cap when the region's inhibition saturates."""
+    return gain * (n if cap is None else n.clamp(max=cap))
+
+
+def feedback_inhibition(E, gain, theta, cap=None):
     """Cells that fire under pooled feedback inhibition, (items, cells) 0/1.
 
-    Cell i fires if E_i - gain * A >= theta, with A the number of cells
-    firing in the same round. With the cells ordered by excitation, the
-    active set is the n most excited cells for the largest n whose n-th
-    cell still passes, E_(n) - gain * n >= theta (E_(n) - gain * n falls
-    with n). Cells with equal excitation are treated alike: n never splits
+    Cell i fires if E_i - I(A) >= theta, with A the number of cells firing
+    in the same round and I(A) = gain * A, or gain * min(A, cap) where the
+    inhibition saturates. With the cells ordered by excitation, the active
+    set is the n most excited cells for the largest n whose n-th cell still
+    passes, E_(n) - I(n) >= theta (E_(n) - I(n) falls with n, since I never
+    falls). Cells with equal excitation are treated alike: n never splits
     a group of tied cells, so if not every tied cell can fire, none of them
     does. If even the most excited cell fails, nothing fires.
     """
@@ -198,7 +263,7 @@ def feedback_inhibition(E, gain, theta):
             vals, idx = E[rows].topk(take, dim=1)
         else:
             vals, idx = E[rows].sort(dim=1, descending=True)
-        count = active_counts(vals, gain, theta, total=N)
+        count = active_counts(vals, gain, theta, total=N, cap=cap)
         full = (count >= k) & (k < N)
         ok = ~full
         on = (torch.arange(take)[None, :] < count[ok, None]).float()
@@ -208,13 +273,13 @@ def feedback_inhibition(E, gain, theta):
     return out
 
 
-def active_counts(sorted_vals, gain, theta, total=None):
+def active_counts(sorted_vals, gain, theta, total=None, cap=None):
     """For rows of excitation sorted in descending order (all cells, or the
     top ones of `total`): how many cells fire under feedback_inhibition."""
     m = sorted_vals.shape[1]
     total = m if total is None else total
     n = torch.arange(1, m + 1, dtype=sorted_vals.dtype)
-    passes = sorted_vals - gain * n >= theta
+    passes = sorted_vals - inhibition_of(n, gain, cap) >= theta
     # n is allowed only where the n-th and (n + 1)-th cells differ (or n is
     # every cell).
     boundary = torch.ones_like(passes)
@@ -226,7 +291,7 @@ def active_counts(sorted_vals, gain, theta, total=None):
     return torch.where(ok.any(dim=1), last, torch.zeros_like(last))
 
 
-def calibrate_gain(sorted_vals, target, theta, iters=100):
+def calibrate_gain(sorted_vals, target, theta, iters=100, cap=None):
     """The gain at which the mean number of active cells over the rows
     (drawings) comes closest to target.
 
@@ -238,7 +303,7 @@ def calibrate_gain(sorted_vals, target, theta, iters=100):
     sorted_vals = sorted_vals.float()   # the dtype feedback_inhibition uses
 
     def mean_at(g):
-        return active_counts(sorted_vals, g, theta).double().mean().item()
+        return active_counts(sorted_vals, g, theta, cap=cap).double().mean().item()
 
     if mean_at(0.0) <= target:
         return 0.0, mean_at(0.0), mean_at(0.0) >= target
@@ -281,8 +346,9 @@ def dg_kwta(drive, k):
 
 
 def dg_inhibition(drive, gain):
-    """DG under feedback inhibition, threshold 0."""
-    return feedback_inhibition(drive, gain, DG_THETA)
+    """DG under feedback inhibition, threshold 0, the inhibition levelling
+    off at 4% of granule cells active (Braganza and colleagues 2020)."""
+    return feedback_inhibition(drive, gain, DG_THETA, cap=dg_cap(drive.shape[1]))
 
 
 def mossy_counts(mossy, D, block=256):
@@ -295,19 +361,39 @@ def mossy_counts(mossy, D, block=256):
     return out
 
 
-def feedforward_inhibition(counts, ffi_units, spread):
+def thorny_cells(n_ca3, athorny_share, seed):
+    """Which CA3 pyramidal cells are thorny (True) and which athorny, fixed
+    by the list's seed: half_up(athorny_share x n_ca3) cells, chosen at
+    random, are athorny. Thorny cells receive mossy input on their thorny
+    excrescences; athorny cells receive none (Hunt and colleagues 2018;
+    Zheng and colleagues 2026 count 24% with no or minimal mossy input)."""
+    thorny = torch.ones(n_ca3, dtype=torch.bool)
+    if athorny_share:
+        g = ca3space.generator("e10 athorny", seed)
+        n_a = rc.half_up(athorny_share * n_ca3)
+        thorny[torch.randperm(n_ca3, generator=g)[:n_a]] = False
+    return thorny
+
+
+def feedforward_inhibition(counts, ffi_units, spread, thorny=None):
     """Mossy feedforward inhibition onto each CA3 cell, in units (positive
     numbers, subtracted from the excitation).
 
-    even: every CA3 cell receives ffi_units for each active mossy input a
-    CA3 cell receives on average for this item (total active mossy
-    synapses over CA3 cells). local: each cell receives ffi_units for each
-    of its own active mossy inputs.
+    even: every cell the inhibition reaches receives ffi_units for each
+    active mossy input such a cell receives on average for this item
+    (total active mossy synapses over those cells). local: each cell
+    receives ffi_units for each of its own active mossy inputs. With
+    thorny given (fix 6), the inhibition reaches thorny cells only
+    (Zheng and colleagues 2026) and athorny cells receive none.
     """
+    if thorny is None:
+        thorny = torch.ones(counts.shape[1], dtype=torch.bool)
+    mask = thorny.float()[None, :]
     if spread == "even":
-        return ffi_units * counts.mean(dim=1, keepdim=True).expand_as(counts).clone()
+        per_cell = (counts * mask).sum(dim=1, keepdim=True) / mask.sum().clamp_min(1)
+        return ffi_units * per_cell * mask
     if spread == "local":
-        return ffi_units * counts
+        return ffi_units * counts * mask
     raise ValueError("spread must be even or local")
 
 
@@ -399,6 +485,18 @@ class CA1Quiet(rc.CA1Sparse):
     fire: CA3 can now fall silent, and k-winners-take-all would otherwise
     pick CA1 cells by their random tie-breaking alone.
 
+    Fix 5, direct entorhinal input at recall. With `coincident` set (rows of
+    0/1, one per CA3 state, marking the CA1 cells whose EC3 input from the
+    test drawing reaches the plateau rule CA1 uses at study) and
+    `plateau_gain` g, a cell with both CA3 input and that EC3 input has its
+    CA3 drive multiplied by g: plateaus need coincident CA3 and EC3 input
+    and raise a cell's firing by about 30% (Bittner and colleagues 2015;
+    Takahashi and Magee 2009). EC3 input alone does not fire a CA1
+    pyramidal cell (Takahashi and Magee 2009), so a cell with no CA3 input
+    stays silent whatever its EC3 input. The drive is rounded to 1e-3 and
+    ties are ordered by a jitter below 0.01, under the smallest gap between
+    distinct drives (0.1 at g = 1.3), so the jitter only orders ties.
+
     The same connections and plasticity draws as CA1Sparse; the connection
     mask is drawn in blocks of rows from the same generator, which gives
     the same numbers without a full-size array of uniforms."""
@@ -419,6 +517,9 @@ class CA1Quiet(rc.CA1Sparse):
         self.T = torch.zeros(0, units)
         self.E = torch.zeros(0, ec_dim)
 
+    coincident = None
+    plateau_gain = None
+
     def respond(self, X):
         X = (X.detach().cpu() > 0).float()
         if X.shape[0] == 1:
@@ -427,8 +528,15 @@ class CA1Quiet(rc.CA1Sparse):
             h = self.W[:, X[0].nonzero().flatten()].sum(dim=1, keepdim=True).T
         else:
             h = X @ self.W.T
-        jitter = 0.5 * torch.rand(h.shape, generator=self.generator)
-        return modules.kwta(h + jitter, self.m) * (h > 0).float()
+        if self.coincident is None or not self.plateau_gain:
+            jitter = 0.5 * torch.rand(h.shape, generator=self.generator)
+            return modules.kwta(h + jitter, self.m) * (h > 0).float()
+        if self.coincident.shape != h.shape:
+            raise ValueError("coincident EC3 input needs one row per CA3 state")
+        boost = 1.0 + (self.plateau_gain - 1.0) * (self.coincident > 0).float()
+        drive = torch.round(h.double() * boost.double() * 1000.0) / 1000.0
+        jitter = 0.01 * torch.rand(h.shape, generator=self.generator)
+        return modules.kwta((drive + jitter.double()).float(), self.m) * (h > 0).float()
 
 
 class CA1Partial(CA1Quiet):
@@ -452,6 +560,7 @@ class CA1Partial(CA1Quiet):
         self.T = torch.zeros(0, self.units)
         self.E = torch.zeros(0, self.ec_dim)
         self.given_plateaus = None
+        self.coincident, self.plateau_gain = None, None
 
     def plateaus(self, E):
         if self.given_plateaus is not None and self.given_plateaus.shape[0] == E.shape[0]:
@@ -544,6 +653,7 @@ class Shared():
         n = study_codes.shape[0]
         self.plateaus, self.test_plateaus = both[:n], both[n:]
         self.alive = ca1_survivors(cfg["ca1_units"], CA1_LOSS, seed)
+        self.seed, self.n_ca3 = seed, cfg["ca3_units"]
         self.vc = (F.normalize(test_codes, dim=1) @ F.normalize(study_codes, dim=1).T).max(
             dim=1).values
 
@@ -558,21 +668,25 @@ class Study():
         self.mossy_fibres = shared.mossy
         self.k = target_count(s["target"], n_ca3)
         self.inhibition = s["inhibition"]
+        self.thorny = thorny_cells(n_ca3, s["athorny"], shared.seed)
+        self.has_types = bool(s["athorny"])
+        mask = self.thorny.float()[None, :]
         if s["inhibition"]:
             g_dg = gains["dg"]["gain"]
             self.g_ca3 = gains["ca3"][gain_name(condition)]["gain"]
             self.theta = s["theta"]
             self.dg_study = dg_inhibition(shared.drive_study, g_dg)
             self.dg_test = dg_inhibition(shared.drive_test, g_dg)
-            exc = dr.mossy_units(shared.mossy, shared.mossy.drive(self.dg_study), s["mossy"])
+            exc = dr.mossy_units(shared.mossy, shared.mossy.drive(self.dg_study) * mask,
+                                 s["mossy"])
             self.stored = feedback_inhibition(exc, self.g_ca3, self.theta)
         else:
             self.g_ca3, self.theta = None, None
             self.dg_study = dg_kwta(shared.drive_study, cfg["dg_k"])
             self.dg_test = dg_kwta(shared.drive_test, cfg["dg_k"])
             self.stored = shared.mossy.patterns(self.dg_study, self.k)
-        self.mossy_raw = shared.mossy.drive(self.dg_test)
-        self.mossy_count = mossy_counts(shared.mossy, self.dg_test)
+        self.mossy_raw = shared.mossy.drive(self.dg_test) * mask
+        self.mossy_count = mossy_counts(shared.mossy, self.dg_test) * mask
         self.dg_pattern = modules.kwta(self.mossy_raw, self.k)
 
     def dg_paired_overlap(self, paired):
@@ -589,15 +703,20 @@ class Study():
         threshold (nothing arrives through the mossy fibres)."""
         return argparse.Namespace(k=self.k, g_ca3=self.g_ca3, theta=self.theta,
                                   inhibition=self.inhibition, mossy_fibres=None,
-                                  mossy_raw=None, mossy_count=None, dg_pattern=None)
+                                  mossy_raw=None, mossy_count=None, dg_pattern=None,
+                                  thorny=self.thorny, has_types=self.has_types)
 
     def log(self):
         size = (self.stored > 0).sum(dim=1).float()
         dg = (self.dg_study > 0).sum(dim=1).float()
+        athorny = ((self.stored > 0) & ~self.thorny[None, :]).sum().item()
         return {"stored_cells_mean": size.mean().item(), "stored_cells_min": size.min().item(),
                 "stored_cells_max": size.max().item(), "stored_empty": int((size == 0).sum()),
                 "dg_cells_mean": dg.mean().item(), "dg_cells_min": dg.min().item(),
-                "dg_cells_max": dg.max().item()}
+                "dg_cells_max": dg.max().item(),
+                "dg_above_saturation": int((dg > dg_cap(self.dg_study.shape[1])).sum()),
+                "athorny_cells": int((~self.thorny).sum()),
+                "stored_athorny_cells": int(athorny)}
 
 
 class Memory():
@@ -628,13 +747,23 @@ class Memory():
             self.ca1p.store(stored > 0, study_codes)
             self.ca1p_state = self.ca1p.generator.get_state()
 
-    def returned(self, state):
+    def returned(self, state, coincident=None, gain=None):
+        """The EC code CA1 returns for CA3 states; with fix 5, the test
+        drawings' EC3 plateau cells (one row per state) and the gain."""
         self.ca1.generator.set_state(self.ca1_state)
-        return self.ca1(state)
+        self.ca1.coincident, self.ca1.plateau_gain = coincident, gain
+        try:
+            return self.ca1(state)
+        finally:
+            self.ca1.coincident, self.ca1.plateau_gain = None, None
 
-    def returned_partial(self, state):
+    def returned_partial(self, state, coincident=None, gain=None):
         self.ca1p.generator.set_state(self.ca1p_state)
-        return self.ca1p(state)
+        self.ca1p.coincident, self.ca1p.plateau_gain = coincident, gain
+        try:
+            return self.ca1p(state)
+        finally:
+            self.ca1p.coincident, self.ca1p.plateau_gain = None, None
 
     def no_ca3(self, shared, codes):
         return bh.cosine_rows(codes, self.ca1.reinstate(shared.test_plateaus))
@@ -658,7 +787,8 @@ def recall(mem, codes, condition, study, arm, W):
                                     "cycle": torch.zeros_like(fixed)}
     ffi = None
     if with_dg and s["ffi"] is not None:
-        ffi = feedforward_inhibition(study.mossy_count, s["ffi"], s["spread"])
+        ffi = feedforward_inhibition(study.mossy_count, s["ffi"], s["spread"],
+                                     study.thorny if study.has_types else None)
     g, theta = study.g_ca3, study.theta
     start = feedback_inhibition(pp_in, g, theta)
     final, rounds, fixed, cycle = fi_dynamics(W, start, pp_in + exc, ffi, g, theta,
@@ -685,6 +815,8 @@ def describe(start, final, after, dyn, mem, study, paired, arm):
         own[has] = symmetric_overlap(final[has], mem.stored[paired[has]])
     d["paired_overlap"] = own.tolist()
     d["best_overlap"] = best_overlap(final, mem.stored).tolist()
+    if getattr(study, "has_types", False):
+        d["athorny_final"] = (A * (~study.thorny).float()[None, :]).sum(dim=1).int().tolist()
     d["rounds"] = dyn["rounds"].tolist()
     d["fixed"] = dyn["fixed"].int().tolist()
     d["cycle"] = dyn["cycle"].int().tolist()
@@ -701,9 +833,9 @@ def describe(start, final, after, dyn, mem, study, paired, arm):
     return d
 
 
-def signals_for(mem, codes, start, final, arm):
+def signals_for(mem, codes, start, final, arm, coincident=None, gain=None):
     zeros = torch.zeros(codes.shape[0])
-    sig = {"r1": bh.cosine_rows(codes, mem.returned(final))}
+    sig = {"r1": bh.cosine_rows(codes, mem.returned(final, coincident, gain))}
     if arm in RECURRENT_ARMS:
         sig["r2"] = rc.self_support(mem.ca3.W, final)
         sig["r3"] = st.start_support(mem.ca3.W, start)
@@ -717,6 +849,10 @@ def signals_for(mem, codes, start, final, arm):
 def recall_arms(mem, codes, condition, study, shared, arms, paired):
     """{arm: signals}, {arm: CA3 log} for the arms one memory serves."""
     sig, log = {r: {} for r in READOUTS}, {}
+    gain = SETTINGS[condition]["plateau_gain"]
+    # Fix 5: the CA1 cells whose EC3 input from each test drawing reaches
+    # the plateau rule (the same projection and rule as at study).
+    coincident = shared.test_plateaus if gain else None
     for arm in arms:
         if arm == "no_ca3":
             r1 = mem.no_ca3(shared, codes)
@@ -732,12 +868,14 @@ def recall_arms(mem, codes, condition, study, shared, arms, paired):
             continue
         W = mem.ca3.W if arm != "no_recurrent" else torch.zeros_like(mem.ca3.W)
         start, final, after, dyn = recall(mem, codes, condition, study, arm, W)
-        s = signals_for(mem, codes, start, final, arm)
+        s = signals_for(mem, codes, start, final, arm, coincident, gain)
         for r in READOUTS:
             sig[r][arm] = s[r]
         log[arm] = describe(start, final, after, dyn, mem, study, paired, arm)
         if arm == "intact" and "ca1_partial" in arms and mem.ca1p is not None:
-            sig["r1"]["ca1_partial"] = bh.cosine_rows(codes, mem.returned_partial(final))
+            part = coincident[:, shared.alive] if gain else None
+            sig["r1"]["ca1_partial"] = bh.cosine_rows(
+                codes, mem.returned_partial(final, part, gain))
             for r in ("r2", "r3", "r3s"):
                 sig[r]["ca1_partial"] = s[r].clone()
     return sig, log
@@ -857,13 +995,16 @@ def gain_drawings(split="background", seeds=range(10), load=rc.HUMAN_LOAD, per_c
 def cmd_gains(args):
     """Sets every gain once, on the study drawings of the background lists
     (seeds 0 to 9), so that mean activity at study equals the target: DG
-    first (2%, threshold 0), then CA3 for each study key from the DG
-    patterns that gain gives."""
+    first (2%, threshold 0, inhibition levelling off at 4% active), then
+    CA3 for each study key from the DG patterns that gain gives, with mossy
+    input only to each list's thorny cells where the key has two cell
+    types."""
     torch.set_num_threads(args.threads)
     cfg = rc.scaled_model(args.denominator)
     start = time.time()
     dg_k = target_count(DG_TARGET, cfg["dg_units"])
-    keep = min(cfg["dg_units"], 5 * dg_k)
+    cap = dg_cap(cfg["dg_units"])
+    keep = min(cfg["dg_units"], 10 * dg_k)
     tops, lists = [], []
     for seed, i, study in gain_drawings(seeds=range(args.seeds)):
         dg = rc.StreamDG(study.shape[1], cfg["dg_units"], cfg["dg_k"], cfg["dg_gamma"],
@@ -873,34 +1014,40 @@ def cmd_gains(args):
         lists.append((seed, i, top.indices.int()))
         print("DG drive, seed {} list {} ({:.0f} s)".format(seed, i, time.time() - start),
               flush=True)
-    g_dg, act_dg, ok_dg = calibrate_gain(torch.cat(tops), dg_k, DG_THETA)
+    g_dg, act_dg, ok_dg = calibrate_gain(torch.cat(tops), dg_k, DG_THETA, cap=cap)
     out = {"dg": {"gain": g_dg, "target_cells": dg_k, "mean_cells": act_dg, "reached": ok_dg,
-                  "theta": DG_THETA},
+                  "theta": DG_THETA, "saturation_cells": cap},
            "ca3": {}, "drawings": sum(t.shape[0] for t in tops),
            "lists": [[s, i] for s, i, _ in lists], "denominator": args.denominator}
     names = list(dict.fromkeys(gain_name(c) for c in INHIBITION_CONDITIONS))
-    norm, dg_cells = [], []
+    norm, dg_cells, list_seeds = [], [], []
     for (seed, i, idx), vals in zip(lists, tops):
         mossy = rc.MossyFibres(cfg["dg_units"], cfg["ca3_units"], cfg["mossy_in_degree"],
                                seed * 1000 + i)
-        count = active_counts(vals, g_dg, DG_THETA)
+        count = active_counts(vals, g_dg, DG_THETA, cap=cap)
         if (count >= keep).any():
             raise SystemExit("a drawing's DG activity reached the {} cells kept".format(keep))
         on = (torch.arange(keep)[None, :] < count[:, None]).float()
         D = torch.zeros(vals.shape[0], cfg["dg_units"]).scatter(1, idx.long(), on)
         dg_cells.append(count.float())
-        norm.append((mossy.drive(D) / mossy.w.mean().item()).sort(dim=1, descending=True).values)
-    norm = torch.cat(norm)
+        norm.append(mossy.drive(D) / mossy.w.mean().item())
+        list_seeds.append(seed * 1000 + i)
     dg_cells = torch.cat(dg_cells)
     out["dg"].update({"cells_sd": dg_cells.std().item(), "cells_min": dg_cells.min().item(),
-                      "cells_max": dg_cells.max().item()})
+                      "cells_max": dg_cells.max().item(),
+                      "drawings_above_saturation": int((dg_cells > cap).sum().item())})
     for name in names:
         s = SETTINGS[name]
         k = target_count(s["target"], cfg["ca3_units"])
-        g, act, ok = calibrate_gain(norm * s["mossy"], k, s["theta"])
-        cells = active_counts(norm * s["mossy"], g, s["theta"]).float()
+        drive = torch.cat([
+            (d * thorny_cells(cfg["ca3_units"], s["athorny"], ls).float()[None, :])
+            for d, ls in zip(norm, list_seeds)]).sort(dim=1, descending=True).values
+        drive = drive * s["mossy"]
+        g, act, ok = calibrate_gain(drive, k, s["theta"])
+        cells = active_counts(drive, g, s["theta"]).float()
+        del drive
         out["ca3"][name] = {"gain": g, "target_cells": k, "mean_cells": act, "reached": ok,
-                            "theta": s["theta"], "mossy": s["mossy"],
+                            "theta": s["theta"], "mossy": s["mossy"], "athorny": s["athorny"],
                             "cells_sd": cells.std().item(), "cells_min": cells.min().item(),
                             "cells_max": cells.max().item(),
                             "empty": int((cells == 0).sum().item()),

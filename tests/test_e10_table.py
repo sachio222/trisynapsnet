@@ -123,6 +123,12 @@ def test_signal_detection_counts_match_the_rates(split):
     assert out["old repeat-foil c"] == pytest.approx(c)
 
 
+def test_the_table_script_knows_every_condition():
+    tb = load_table_script()
+    assert tb.CONDITIONS == fd.CONDITIONS and tb.FIXES == fd.FIXES and tb.MAIN == fd.MAIN
+    assert set(tb.CELL_TYPES) == {c for c, s in fd.SETTINGS.items() if s["athorny"]}
+
+
 def test_every_prediction_is_scored_and_the_tables_build(split):
     tb = load_table_script()
     e9, e9_cal = e9_references(tb, split)
@@ -131,9 +137,10 @@ def test_every_prediction_is_scored_and_the_tables_build(split):
     preds = tb.predictions(split, cal, scores)
     keys = [k for k, _, _ in preds]
     assert keys[:5] == ["H1", "H2", "H3", "H4", "H5"]
-    assert {"6", "7", "8", "9", "10", "11", "12"} <= set(keys)
+    assert {"6", "7", "8", "9", "10", "11", "12", "13", "14"} <= set(keys)
     out = dict((k, v) for k, v, _ in preds)
     assert out["6"] == "held"          # no record: every repeat's DG response is its study one
+    assert out["14"] == "held"         # athorny cells: no mossy input, so never stored
     assert out["10"] == "held"         # by construction
     assert out["11"] == "held"         # by construction
     assert all(v in ("supported", "falsified", "weakened", "not defined", "not run")

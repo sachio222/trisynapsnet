@@ -1,119 +1,177 @@
 {
  "dg": {
-  "gain": 3.191612813679968e-05,
+  "gain": 3.1980491257854744e-05,
   "target_cells": 600,
   "mean_cells": 600.0,
   "reached": true,
   "theta": 0.0,
-  "cells_sd": 147.8207550048828,
+  "saturation_cells": 1200,
+  "cells_sd": 153.82298278808594,
   "cells_min": 168.0,
-  "cells_max": 1371.0
+  "cells_max": 2152.0,
+  "drawings_above_saturation": 32
  },
  "ca3": {
   "inhibition": {
-   "gain": 0.2715671509504318,
+   "gain": 0.2715296000242233,
    "target_cells": 68,
    "mean_cells": 68.0,
    "reached": true,
    "theta": 3.3,
    "mossy": 1.8518518518518516,
-   "cells_sd": 12.090253829956055,
+   "athorny": null,
+   "cells_sd": 12.491293907165527,
    "cells_min": 28.0,
-   "cells_max": 127.0,
+   "cells_max": 183.0,
    "empty": 0,
    "used_by": [
     "inhibition"
    ]
   },
   "invivo": {
-   "gain": 0.09987912699580193,
+   "gain": 0.09985971823334695,
    "target_cells": 68,
    "mean_cells": 68.0,
    "reached": true,
    "theta": 3.3,
    "mossy": 0.857142857142857,
-   "cells_sd": 14.725081443786621,
+   "athorny": null,
+   "cells_sd": 15.226973533630371,
    "cells_min": 19.0,
-   "cells_max": 141.0,
+   "cells_max": 209.0,
    "empty": 0,
    "used_by": [
     "invivo",
+    "ec_ca1"
+   ]
+  },
+  "celltypes": {
+   "gain": 0.09467708691954613,
+   "target_cells": 68,
+   "mean_cells": 68.0,
+   "reached": true,
+   "theta": 3.3,
+   "mossy": 0.857142857142857,
+   "athorny": 0.24,
+   "cells_sd": 15.568724632263184,
+   "cells_min": 19.0,
+   "cells_max": 213.0,
+   "empty": 0,
+   "used_by": [
+    "celltypes",
     "localffi"
    ]
   },
-  "invivo0.32": {
-   "gain": 0.008177000563591719,
+  "mossy0.32": {
+   "gain": 0.00645207311026752,
    "target_cells": 68,
    "mean_cells": 68.0,
    "reached": true,
    "theta": 3.3,
    "mossy": 0.3214285714285714,
-   "cells_sd": 43.094459533691406,
+   "athorny": 0.24,
+   "cells_sd": 49.960960388183594,
    "cells_min": 0.0,
-   "cells_max": 321.0,
-   "empty": 11,
+   "cells_max": 654.0,
+   "empty": 21,
    "used_by": [
-    "invivo0.32"
+    "mossy0.32"
    ]
   },
-  "invivo3.02": {
-   "gain": 0.47282899916172033,
+  "mossy3.02": {
+   "gain": 0.4545718580484391,
    "target_cells": 68,
    "mean_cells": 68.0,
    "reached": true,
    "theta": 3.3,
    "mossy": 3.0178571428571423,
-   "cells_sd": 11.412182807922363,
+   "athorny": 0.24,
+   "cells_sd": 11.939326286315918,
    "cells_min": 30.0,
-   "cells_max": 124.0,
+   "cells_max": 178.0,
    "empty": 0,
    "used_by": [
-    "invivo3.02"
+    "mossy3.02"
    ]
   },
   "target5": {
-   "gain": 0.032929567620158195,
+   "gain": 0.030579413287341595,
    "target_cells": 170,
    "mean_cells": 170.0,
    "reached": true,
    "theta": 3.3,
    "mossy": 0.857142857142857,
-   "cells_sd": 39.46135330200195,
-   "cells_min": 43.0,
-   "cells_max": 371.0,
+   "athorny": 0.24,
+   "cells_sd": 41.90104293823242,
+   "cells_min": 42.0,
+   "cells_max": 564.0,
    "empty": 0,
    "used_by": [
     "target5"
    ]
   },
   "target14": {
-   "gain": 0.008418351877480747,
+   "gain": 0.007387450197711588,
    "target_cells": 476,
    "mean_cells": 476.0,
    "reached": true,
    "theta": 3.3,
    "mossy": 0.857142857142857,
-   "cells_sd": 122.10765838623047,
-   "cells_min": 100.0,
-   "cells_max": 1102.0,
+   "athorny": 0.24,
+   "cells_sd": 129.7928466796875,
+   "cells_min": 92.0,
+   "cells_max": 1669.0,
    "empty": 0,
    "used_by": [
     "target14"
    ]
   },
   "theta7.3": {
-   "gain": 0.04221700690686703,
+   "gain": 0.03718944452702999,
    "target_cells": 68,
    "mean_cells": 68.0,
    "reached": true,
    "theta": 7.3,
    "mossy": 0.857142857142857,
-   "cells_sd": 28.630212783813477,
+   "athorny": 0.24,
+   "cells_sd": 31.57581329345703,
    "cells_min": 0.0,
-   "cells_max": 221.0,
+   "cells_max": 388.0,
    "empty": 3,
    "used_by": [
     "theta7.3"
+   ]
+  },
+  "athorny12": {
+   "gain": 0.09747147187590599,
+   "target_cells": 68,
+   "mean_cells": 68.0,
+   "reached": true,
+   "theta": 3.3,
+   "mossy": 0.857142857142857,
+   "athorny": 0.12,
+   "cells_sd": 15.379472732543945,
+   "cells_min": 19.0,
+   "cells_max": 211.0,
+   "empty": 0,
+   "used_by": [
+    "athorny12"
+   ]
+  },
+  "athorny34": {
+   "gain": 0.09193031117320061,
+   "target_cells": 68,
+   "mean_cells": 68.0,
+   "reached": true,
+   "theta": 3.3,
+   "mossy": 0.857142857142857,
+   "athorny": 0.34,
+   "cells_sd": 15.756293296813965,
+   "cells_min": 18.0,
+   "cells_max": 215.0,
+   "empty": 0,
+   "used_by": [
+    "athorny34"
    ]
   }
  },
@@ -441,6 +499,6 @@
   ]
  ],
  "denominator": 500,
- "seconds": 248.37664794921875,
- "peak_rss_gb": 1.574141952
+ "seconds": 27629.301944732666,
+ "peak_rss_gb": 2.175680512
 }

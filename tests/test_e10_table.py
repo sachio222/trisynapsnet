@@ -108,8 +108,8 @@ def test_signal_detection_counts_match_the_rates(split):
     tb = load_table_script()
     e9, e9_cal = e9_references(tb, split)
     cal = tb.calibrate(split, e9, e9_cal, EDGES)
-    cc = tb.condition_cal(cal, "invivo")
-    items = split["invivo"]["per_seed"]["0"]
+    cc = tb.condition_cal(cal, "full")
+    items = split["full"]["per_seed"]["0"]
     thr = tb.E8C.thresholds_for(cc, "r1", "intact", "fixed")
     out = tb.seed_sdt(items, "r1", "intact", thr, EDGES, "close")
     types, bins, keep = tb.E8B.lure_set(items, "close", EDGES)
@@ -125,8 +125,10 @@ def test_signal_detection_counts_match_the_rates(split):
 
 def test_the_table_script_knows_every_condition():
     tb = load_table_script()
-    assert tb.CONDITIONS == fd.CONDITIONS and tb.FIXES == fd.FIXES and tb.MAIN == fd.MAIN
+    assert tb.CONDITIONS == fd.CONDITIONS and tb.KNOCKOUTS == fd.KNOCKOUTS
+    assert tb.MAIN == fd.MAIN and tb.RANGES == fd.RANGES
     assert set(tb.CELL_TYPES) == {c for c, s in fd.SETTINGS.items() if s["athorny"]}
+    assert set(tb.INHIBITION) == set(fd.INHIBITION_CONDITIONS)
 
 
 def test_every_prediction_is_scored_and_the_tables_build(split):
@@ -140,6 +142,12 @@ def test_every_prediction_is_scored_and_the_tables_build(split):
     assert {"6", "7", "8", "9", "10", "11", "12", "13", "14"} <= set(keys)
     out = dict((k, v) for k, v, _ in preds)
     assert out["6"] == "held"          # no record: every repeat's DG response is its study one
+    # each knockout's effect is reported, with no predicted direction
+    for c in fd.KNOCKOUTS:
+        assert out["effect of {} (reported)".format(c)] == "reported"
+    text6 = dict((k, x) for k, _, x in preds)
+    assert "ko_record" not in text6["6"]
+    assert "R1: ldi" in text6["effect of ko_mossy (reported)"]
     # athorny cells: in the small model the perforant input is too weak for
     # them to store, so 14 is scored and fails here
     assert out["14"] in ("held", "failed")
@@ -148,10 +156,11 @@ def test_every_prediction_is_scored_and_the_tables_build(split):
     assert out["11"] == "held"         # by construction
     assert all(v in ("supported", "falsified", "weakened", "not defined", "not run")
                for k, v in out.items() if k.startswith("H"))
-    assert out["H2 (norecord, reported)"] == "not defined"
+    assert out["H2 (ko_inhibition, reported)"] == "not defined"
     ca3 = {c: tb.ca3_summary(split[c]) for c in tb.NEW}
     dg = {c: tb.dg_summary(split[c]) for c in tb.NEW}
-    assert dg["norecord"]["smallest repeat overlap"] == 1.0
+    assert dg["full"]["smallest repeat overlap"] == 1.0
+    assert dg["ko_record"]["smallest repeat overlap"] < 1.0
     text = tb.tables(cal, scores, ca3, dg, preds)
     assert text.startswith("## Tables") and "Signal detection" in text
     assert "CA1, 57% of cells removed" in text and "No CA1" in text

@@ -7,17 +7,22 @@
                                                    in the calibration passed
     python scripts/make_e10_table.py               scores and tables
 
-E10 (docs/e10_protocol.md) recalls each list under eighteen conditions,
+E10 (docs/e10_protocol.md) recalls each list under twenty-five conditions,
 one result file each, results/e10_<split>_n128_d1_<condition>.json: two
-reproduction conditions on E9's model (e9_ec, e9_dg1.9), then the fixes
-added one at a time (norecord, inhibition, invivo, ec_ca1, naive_synapses,
-celltypes = the main condition; fix 4 is the readout), and, each on the
-main condition, the bounds on the in-vivo mossy values (mossy0.32,
-mossy3.02), CA3 activity targets of 5% and 14% (target5, target14), the
-slice threshold (theta7.3), the bounds on the share of athorny CA3 cells
-(athorny12, athorny34), the lowest and highest measured potentiation
-(ltp_low, ltp_high) and feedforward inhibition delivered only to contacted
-cells (localffi).
+reproduction conditions on E9's model (e9_ec, e9_dg1.9); the full model
+with every fix on (full, the main condition; fix 4 is the readout); six
+knockouts, the full model with one fix removed (ko_record, ko_inhibition,
+ko_mossy, ko_ec_ca1, ko_naive, ko_celltypes); and, each on the full model,
+the 1 Hz, 3 Hz and 10 Hz in-vivo mossy values (mossy0.86, mossy1.59,
+mossy3.02), CA3
+activity targets of 5% and 14% (target5, target14), the slice threshold
+(theta7.3), the bounds on the share of athorny CA3 cells (athorny12,
+athorny34), the lowest and highest measured potentiation (ltp_low,
+ltp_high), the deep and superficial connection rates (rates_watson), equal
+thresholds for both cell types and two other measured ratios
+(athorny_theta1, athorny_theta0.60, athorny_theta0.345), the in-vivo upper
+bound on mossy facilitation (facil_high), and feedforward
+inhibition delivered only to contacted cells (localffi).
 
 --calibrate reads the background files and writes results/e10_calibration.json:
 for each condition, readout (R1, CA1 comparator; R2, final-state support;
@@ -76,34 +81,47 @@ TABLES = RESULTS / "e10.md"
 GAINS = RESULTS / "e10_gains.json"
 E9_CALIBRATION = RESULTS / "e9_calibration.json"
 REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
-FIXES = ("norecord", "inhibition", "invivo", "ec_ca1", "naive_synapses", "celltypes")
-CONDITIONS = tuple(REPRO) + FIXES + ("mossy0.32", "mossy3.02", "target5", "target14",
-                                     "theta7.3", "athorny12", "athorny34", "ltp_low",
-                                     "ltp_high", "localffi")
+KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes")
+RANGES = ("mossy0.86", "mossy1.59", "mossy3.02", "target5", "target14", "theta7.3", "athorny12",
+          "athorny34", "ltp_low", "ltp_high", "rates_watson", "athorny_theta1",
+          "athorny_theta0.60", "athorny_theta0.345", "facil_high")
+CONDITIONS = tuple(REPRO) + ("full",) + KNOCKOUTS + RANGES + ("localffi",)
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
-INHIBITION = tuple(c for c in NEW if c != "norecord")
-CELL_TYPES = tuple(c for c in NEW if c not in ("norecord", "inhibition", "invivo", "ec_ca1",
-                                                "naive_synapses"))
-MAIN = "celltypes"
+INHIBITION = tuple(c for c in NEW if c != "ko_inhibition")
+CELL_TYPES = tuple(c for c in NEW if c != "ko_celltypes")
+MAIN = "full"
 CONDITION_NAMES = {
     "e9_ec": "E9's EC-on control (reproduction)",
     "e9_dg1.9": "E9's model at 1.9 units (reproduction control)",
-    "norecord": "+ no DG record (fix 1)",
-    "inhibition": "+ feedback inhibition in DG (saturating) and CA3 (fix 2)",
-    "invivo": "+ in-vivo mossy input with feedforward inhibition (fix 3)",
-    "ec_ca1": "+ direct entorhinal input to CA1 (fix 5)",
-    "naive_synapses": "+ unpotentiated synapses at their measured strength (fix 6)",
-    "celltypes": "+ two CA3 pyramidal cell types (fix 7; main)",
-    "mossy0.32": "main at the 0.05 Hz mossy values (0.32 units, -5.32)",
-    "mossy3.02": "main at the 10 Hz mossy values (3.02 units, -3.91)",
-    "target5": "main, CA3 target 5%",
-    "target14": "main, CA3 target 14%",
-    "theta7.3": "main, CA3 threshold 7.3 units",
-    "athorny12": "main, 12% athorny CA3 cells",
-    "athorny34": "main, 34% athorny CA3 cells",
-    "ltp_low": "main, lowest measured potentiation (x 1.55 recurrent, x 1.321 perforant)",
-    "ltp_high": "main, highest measured potentiation (x 3.19 recurrent, x 1.567 perforant)",
-    "localffi": "main, feedforward inhibition to contacted thorny cells only (check)"}
+    "full": "the full model, every fix on (main)",
+    "ko_record": "full model, DG record restored (knockout of fix 1)",
+    "ko_inhibition": "full model, E9's k-winners rule in DG and CA3 (knockout of fix 2)",
+    "ko_mossy": "full model, mossy input at slice strength without feedforward inhibition "
+                "(knockout of fix 3)",
+    "ko_ec_ca1": "full model, no direct EC input to CA1 (knockout of fix 5)",
+    "ko_naive": "full model, synapses silent before learning (knockout of fix 6)",
+    "ko_celltypes": "full model, one CA3 cell type (knockout of fix 7)",
+    "mossy0.86": "full at the 1 Hz mossy values (0.86 units, -5.93; the earlier main)",
+    "mossy1.59": "full at the 3 Hz mossy values (1.59 units, -6.91)",
+    "mossy3.02": "full at the 10 Hz mossy values (3.02 units, -3.91)",
+    "target5": "full, CA3 target 5%",
+    "target14": "full, CA3 target 14%",
+    "theta7.3": "full, CA3 threshold 7.3 units",
+    "athorny12": "full, 12% athorny CA3 cells",
+    "athorny34": "full, 34% athorny CA3 cells",
+    "ltp_low": "full, lowest measured potentiation (x 1.55 recurrent, x 1.321 perforant)",
+    "ltp_high": "full, highest measured potentiation (x 3.19 recurrent, x 1.567 perforant)",
+    "rates_watson": "full, connection rates by depth (Watson, Vargas-Barroso and Jonas 2025)",
+    "athorny_theta1": "full, athorny threshold equal to thorny",
+    "athorny_theta0.60": "full, athorny threshold x 0.60 (deep against superficial rheobase)",
+    "athorny_theta0.345": "full, athorny threshold x 0.345 (rheobase in models)",
+    "facil_high": "full, mossy facilitation up to 501% (in vivo, 20 Hz train)",
+    "localffi": "full, feedforward inhibition to contacted thorny cells only (check)"}
+# What each knockout's effect is read on: the difference from the full
+# model, per seed, for each readout (closer lures, fixed thresholds, intact
+# model).
+KNOCKOUT_MEASURES = ("ldi", "rec", "rates lure old", "rates lure similar", "rates foil old",
+                     "rates repeat old")
 READOUTS = E8C.READOUTS
 READOUT_NAMES = E9T.READOUT_NAMES
 YOUNG_TARGETS, OLDER_TARGETS = E8C.YOUNG_TARGETS, E8C.OLDER_TARGETS
@@ -531,7 +549,9 @@ def predictions(records, cal, scores):
                 v, t = fn(f, r)
                 out.append(("{} ({}, {}, reported)".format(name, c, r.upper()), v, t))
     # 6: no record
-    smallest = {c: dg_summary(records[c])["smallest repeat overlap"] for c in NEW}
+    # every E10 condition but the knockout that restores the record
+    smallest = {c: dg_summary(records[c])["smallest repeat overlap"] for c in NEW
+                if c != "ko_record"}
     held = all(v == 1.0 for v in smallest.values())
     out.append(("6", "held" if held else "failed",
                 "smallest repeat DG overlap with its study pattern: " + ", ".join(
@@ -576,9 +596,10 @@ def predictions(records, cal, scores):
     s1 = fixed[("r1", "close")]["no_ca1"]
     held = all(mean(s1, "rates {} new".format(t)) == 1 for t in ("repeat", "lure", "foil"))
     out.append(("11", "held" if held else "failed", "without CA1, R1 calls every item new"))
-    # 13: fix 5, the plateau gain on coincident CA3 and EC3 input
-    a5 = scores["invivo"][3][("r1", "close")]["intact"]
-    b5 = scores["ec_ca1"][3][("r1", "close")]["intact"]
+    # 13: fix 5, the plateau gain on coincident CA3 and EC3 input: the full
+    # model against the knockout without it
+    a5 = scores["ko_ec_ca1"][3][("r1", "close")]["intact"]
+    b5 = scores[MAIN][3][("r1", "close")]["intact"]
     parts, held = [], True
     for pair in ("repeat-foil", "repeat-lure"):
         x, y = mean(a5, "auc " + pair), mean(b5, "auc " + pair)
@@ -618,6 +639,29 @@ def predictions(records, cal, scores):
                 "{:.3f}; young adults {:.3f}, {:.3f}, {:.3f}".format(
                     d_rf, d_lf, c_rf, hum["old repeat-foil dprime"],
                     hum["old lure-foil dprime"], hum["old repeat-foil c"])))
+    out += knockout_effects(scores)
+    return out
+
+
+def knockout_effects(scores):
+    """Each knockout's effect, reported without a predicted direction: the
+    difference from the full model on every readout, per seed (closer
+    lures, fixed thresholds, intact model), as mean +- sd over seeds."""
+    out = []
+    for c in KNOCKOUTS:
+        if c not in scores:
+            continue
+        parts = []
+        for r in READOUTS:
+            a = scores[MAIN][0][(r, "close")]["intact"]
+            b = scores[c][0][(r, "close")]["intact"]
+            cells = []
+            for key in KNOCKOUT_MEASURES:
+                d = [y - x for x, y in zip(a[key]["values"], b[key]["values"])]
+                s = E8B.summarise(d)
+                cells.append("{} {:+.3f} ± {:.3f}".format(key, s["mean"], s["std"]))
+            parts.append("{}: {}".format(r.upper(), ", ".join(cells)))
+        out.append(("effect of {} (reported)".format(c), "reported", "; ".join(parts)))
     return out
 
 

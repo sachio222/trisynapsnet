@@ -2,20 +2,22 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under eighteen conditions, one result file
-# per condition: E9's EC-on control and E9's model at 1.9 units
-# (reproduction); the fixes added one at a time: no DG record, feedback
-# inhibition (DG's saturating at 4% active), in-vivo mossy input with
-# feedforward inhibition, direct entorhinal input to CA1, unpotentiated
-# perforant and recurrent synapses at their measured strength, two CA3
-# pyramidal cell types (the main condition); and, each on the main
-# condition, the 0.05 Hz and 10 Hz mossy bounds, CA3 targets of 5% and 14%,
-# the slice threshold, 12% and 34% athorny cells, the lowest and highest
-# measured potentiation, and feedforward inhibition to contacted cells only.
+# Every run recalls each list under twenty-five conditions, one result
+# file per condition: E9's EC-on control and E9's model at 1.9 units
+# (reproduction); the full model with every fix on (the main condition);
+# six knockouts, the full model with one fix removed (DG record restored,
+# E9's k-winners rule, mossy input at slice strength without feedforward
+# inhibition, no direct EC input to CA1, synapses silent before learning,
+# one CA3 cell type); and, each on the full model, the 1 Hz, 3 Hz and
+# 10 Hz mossy values, CA3 targets of 5% and 14%, the slice threshold, 12% and 34%
+# athorny cells, the lowest and highest measured potentiation, connection
+# rates by depth, three other athorny thresholds, the upper bound on mossy
+# facilitation, and feedforward inhibition to contacted cells only.
 #
 # Phase G: sets each region's inhibition gain once, on the study drawings
 #          of the background lists (seeds 0 to 9), so that mean activity
-#          equals its target; writes results/e10_gains.json.
+#          equals its target; five processes, each setting a fifth of the
+#          studies, then merged into results/e10_gains.json.
 # Phase K: a check that the code runs: one background list, one seed, every
 #          arm and condition, written under results/logs/ and scored by
 #          nothing; reports time, memory and the reproduction conditions'
@@ -34,8 +36,8 @@
 #   PYTHON=/path/to/python picks the interpreter.
 # Phases K, A and C run three processes at once, each under 4 GB resident
 # memory, writing to the same file prefix (one file per condition): the
-# reproduction conditions, the fixes (with the contacted-cells check, which
-# shares the main condition's study), and the ranges on the main condition.
+# reproduction conditions with six of the ranges, the full model with its
+# knockouts and the contacted-cells check, and the other nine ranges.
 # Every run writes its files after each seed and picks up after the last
 # finished seed when started again; it stops if its peak resident memory
 # passes 4 GB.
@@ -61,18 +63,28 @@ run_one() {
 }
 
 REPRO="e9_ec e9_dg1.9"
-FIXES="norecord inhibition invivo ec_ca1 naive_synapses celltypes localffi"
-RANGES="mossy0.32 mossy3.02 target5 target14 theta7.3 athorny12 athorny34 ltp_low ltp_high"
+FIXES="full ko_record ko_inhibition ko_mossy ko_ec_ca1 ko_naive ko_celltypes localffi"
+RANGES_A="mossy0.86 mossy1.59 mossy3.02 target5 theta7.3 athorny12"
+RANGES_B="target14 athorny34 ltp_low ltp_high rates_watson athorny_theta1 athorny_theta0.60 \
+athorny_theta0.345 facil_high"
+# The studies phase G sets (one name per study key), in five parts run at
+# once (each part holds every background list, about 2.5 GB).
+GAINS1="full ko_record ko_inhibition ko_mossy ko_naive"
+GAINS2="ko_celltypes localffi mossy0.86 mossy1.59"
+GAINS3="mossy3.02 target5 target14 theta7.3 athorny12"
+GAINS4="athorny34 ltp_low ltp_high rates_watson"
+GAINS5="athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high"
 
-# Three runs at once: the reproduction conditions, the fixes and the ranges.
+# Three runs at once: the reproduction conditions with six ranges, the full
+# model with the knockouts and the check, and the other nine ranges.
 run_both() {
     local name=$1
     shift
-    run_one "${name}_e9" "$@" --conditions $REPRO &
+    run_one "${name}_e9" "$@" --conditions $REPRO $RANGES_A &
     local a=$!
     run_one "${name}_e10" "$@" --conditions $FIXES &
     local b=$!
-    run_one "${name}_ranges" "$@" --conditions $RANGES &
+    run_one "${name}_ranges" "$@" --conditions $RANGES_B &
     local c=$!
     local ok=0
     wait $a || ok=1
@@ -90,7 +102,17 @@ needs_gains() {
 
 case $PHASE in
 G)
-    run_one e10_gains gains
+    pids=""
+    for i in 1 2 3 4 5; do
+        names_var="GAINS$i"
+        run_one "e10_gains_$i" gains --names ${!names_var} --out "results/logs/e10_gains_$i.json" &
+        pids="$pids $!"
+    done
+    ok=0
+    for p in $pids; do wait "$p" || ok=1; done
+    if [ $ok -ne 0 ]; then exit 1; fi
+    "$PY" -m trisynapsnet.eval.foundations gains --merge results/logs/e10_gains_[1-5].json \
+        --out results/e10_gains.json
     ;;
 K)
     needs_gains

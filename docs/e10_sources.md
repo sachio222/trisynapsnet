@@ -347,7 +347,7 @@ The protocol's "Third amendment before any scored run" rests on the sources belo
 
 - Results: "in awake rats, GCs generated spikes in three out of eight recordings"; "in the subpopulation of firing GCs the proportion of single spikes was 35%, whereas the proportion of bursts was 65% ± 22%, with on average 3.3 ± 0.9 action potentials per burst".
 
-**E10 uses**: an active granule cell's input arrives as a burst of about three spikes, so the facilitation covers three rounds.
+**E10 uses**: an active granule cell's input arrives as a burst of about three spikes, so the facilitation covers three spikes. The 35% of events that are single spikes are not represented: every event is treated as a burst.
 
 **Zucca, Griguoli, Malézieux, Grosjean, Carta and Mulle 2017** (entry above, the Journal of Neuroscience paper, doi 10.1523/JNEUROSCI.2057-16.2016, PMC6596754). Found: `exa.web.search.publications`. Read: `tinyfish.web.fetch`, PubMed Central full text.
 
@@ -391,6 +391,123 @@ The protocol's "Third amendment before any scored run" rests on the sources belo
 **E10 uses**: an active granule cell fires in its field at about 6.44 Hz; the mossy pair at that rate is interpolated between Zucca's 3 Hz and 10 Hz pairs (1.283 mV and −3.044 mV). The average over all time, 0.029 Hz, mixes field firing with long silence and is reported only.
 
 Not found: rheobase by type in the text of Sammons and colleagues 2024 or of the St18 preprint (figures only); the main text of Hunt and colleagues 2018; in-vivo firing rates or active shares of athorny against thorny cells during exploration; mossy facilitation in trains recorded in awake animals.
+
+## Sources for the fourth amendment (2026-10-26)
+
+The protocol's "Fourth amendment before any scored run" rests on the sources below. Every search and fetch went through treg: searches with the Europe PMC search service and the NCBI ID converter, fetched through `tinyfish.web.fetch` (free), or `exa.web.search.publications`; page text with `tinyfish.web.fetch` (PubMed Central pages, Europe PMC full-text XML, bioRxiv), `exa.web.contents.get` ($0.001 per page) or `firecrawl.web.scrape` ($0.005 per page, for a supplementary PDF). Treg spend for the fourth amendment was about $0.04 (balance $16.74 before, $16.70 after).
+
+### Change 10: time-stepped dynamics with leaky membranes
+
+**Kowalski, Gan, Jonas and Pernía-Andrade 2016**, *Intrinsic membrane properties determine hippocampal differential firing pattern in vivo in anesthetized rats*, Hippocampus 26:668, doi 10.1002/hipo.22550, PMC5019144. Found: Europe PMC search through `tinyfish.web.fetch`. Read: `tinyfish.web.fetch`, Europe PMC full-text XML.
+
+- Table 1 (whole-cell in vivo, anaesthetised rats aged 27 to 31 days; mean ± SEM, cells in parentheses): CA3 pyramidal neurons, "Membrane time constant (ms) | 50 ± 4 (9)"; CA1 12 ± 1 (6); granule cells 16 ± 1 (5); CA3 input resistance 186 ± 8 MΩ (41).
+- Methods: "τm was estimated from the slow component of a biexponential fit" to responses to 1-s pulses of −200 pA.
+
+**E10 uses**: τm = 50 ms for both CA3 types (no value by type was found).
+
+**Hemond and colleagues 2008**, Hippocampus 18:411, doi 10.1002/hipo.20404, PMC4339291. Found: Europe PMC search through `tinyfish.web.fetch`. Read: `tinyfish.web.fetch`, PubMed Central page.
+
+- Results (rat CA3b slices, 34 to 35 °C): "Mean values for τm and RN were 61.4 ± 4.0 ms and 126 ± 8 MΩ, respectively (n=35)".
+
+**E10 uses**: reported beside the in-vivo value.
+
+**Bazelot, Dinocourt, Cohen and Miles 2010**, *Unitary inhibitory field potentials in the CA3 region of rat hippocampus*, Journal of Physiology, doi 10.1113/jphysiol.2009.185918, PMC2911213. Found: Europe PMC search through `tinyfish.web.fetch`. Read: `tinyfish.web.fetch`, PubMed Central page.
+
+- Results (rats 7 to 10 weeks, 35 to 37 °C; mean ± SD): "The mean latency of triggered events from 19 interactions was 2.0 ± 0.6 ms" (inhibitory field events triggered by a pyramidal cell's spike).
+- Results: "The decay time constant of intracellular IPSPs was 18.9 ± 6.6 ms"; "As expected for an extracellular potential due to a transmembrane current ... field potentials decayed more quickly than either intracellular event with a mean time constant of 6.9 ± 1.9 ms (n= 7".
+
+**E10 uses**: a time step of 2 ms, the delay of feedback inhibition; the inhibitory current decays with 6.9 ms (the membrane, which the IPSP's 18.9 ms includes, is modelled on its own).
+
+**Bazelot, Teleńczuk and Miles 2016**, Journal of Physiology, doi 10.1113/JP271644, PMC4865576. Found and read as above.
+
+- Results: "The mean delay from the pyramidal cell spike to the first wave of the SPW was 2.7 ± 0.5 ms"; "A delay of 2–3 ms is similar to that between pyramidal cell firing and discharge of a post-synaptic interneurone".
+
+**Miles 1990**, Journal of Physiology 428:61, doi 10.1113/jphysiol.1990.sp018200. Found: Europe PMC search through `tinyfish.web.fetch`. Read: `exa.web.contents.get`, abstract only.
+
+- Abstract: "The latencies of these IPSPs could be as short as 3 ms".
+
+**Guzman, Schlögl, Frotscher and Jonas 2016**, supplementary materials (entry above). Read: `firecrawl.web.scrape` of the supplementary PDF.
+
+- Table S1, "Functional properties of unitary EPSPs and EPSCs at recurrent CA3–CA3 synapses", values at ~22 °C and ~34 °C: EPSP peak amplitude 0.56 ± 0.01 mV (n = 40) and 0.27 ± 0.1 mV (n = 5); EPSP decay time constant 80.1 ± 6.2 ms and 54.4 ± 6.8 ms; EPSC decay time constant 9.5 ± 0.6 ms and 8.7 ± 1.2 ms; EPSC2 / EPSC1 0.84 ± 0.07 (n = 10) and 1.15 ± 0.22 (n = 9); EPSC10 / EPSC1 0.52 ± 0.07 (n = 10) and 1.25 ± 0.23 (n = 9).
+
+**E10 uses**: excitatory currents decay with 8.7 ms; a cell's output is its rate times 54.4 ms (the 34 °C values); recurrent synapses are not depressed (change 13). The unit, 0.56 mV, and the threshold of 3.3 inputs both come from the ~22 °C recordings and are kept together.
+
+**Torborg, Nakashiba, Tonegawa and McBain 2010** (entry above).
+
+- Results: "The 20–80% rise time of MF-mediated EPSCs was 0.63 ± 0.03 ms, which is significantly less than the average EPSC-IPSC onset latency difference of 2.2 ± 0.4 ms".
+
+**E10 uses**: the mossy feedforward inhibition starts one step (2.2 ms) after the excitation.
+
+**Wells and colleagues 2013**, *Novelty and anxiolytic drugs dissociate two components of hippocampal theta in behaving rats*, Journal of Neuroscience, doi 10.1523/JNEUROSCI.5040-12.2013, PMC3715395. Found: Europe PMC search through `tinyfish.web.fetch`. Read: `tinyfish.web.fetch`, PubMed Central page.
+
+- Results: "slope baseline, 2.14 ± 0.15 Hz · m−1 · s−1 ... intercept baseline, 8.56 ± 0.07 Hz" (theta frequency against running speed, 12 rats, 5 to 30 cm/s).
+
+**E10 uses**: theta at 8.93 Hz at 17.5 cm/s, a half-cycle of 56 ms, the study and recall windows.
+
+**Siegle and Wilson 2014**, *Enhancement of encoding and retrieval functions through theta phase-specific manipulation of hippocampus*, eLife 3:e03061, doi 10.7554/eLife.03061. Found: Europe PMC search through `tinyfish.web.fetch`. Read: `tinyfish.web.fetch`, Europe PMC full-text XML.
+
+- Abstract: "Stimulation in the encoding segment enhanced performance when inhibition was triggered by the peak of theta. Conversely, stimulation in the retrieval segment enhanced performance when inhibition was triggered by the trough of theta."
+
+**E10 uses**: encoding and retrieval each take one theta half-cycle.
+
+**Zucca and colleagues 2017** (entry above): the feedforward inhibition lasted "1 Hz, 98.2 ± 11 ms; 10 Hz, 65.4 ± 5.6 ms; n = 14".
+
+**E10 uses**: after the item's input stops, the feedforward inhibition lasts 78.4 ms (6.44 Hz, by interpolation); sustained activity is read in the theta half-cycle after it ends.
+
+### Change 11: thresholds that vary from cell to cell
+
+**Linaro, Levy and Hunt 2022**, S1 Table (entry above): rheobase, median [25th, 75th], thorny 250 [150, 400] pA, a-thorny 100 [50, 150] pA.
+
+**Watson, Vargas-Barroso and Jonas 2025**, Figure 4H (entry above): rheobase, mean ± SEM, superficial 127.7 ± 4.1 pA (n = 354), deep 77.2 ± 2.6 pA (n = 171).
+
+**E10 uses**: each cell's threshold times a log-normal factor with median 1; log-sd 0.727 (thorny) and 0.814 (athorny) from the interquartile ranges, ln(Q3 / Q1) / 1.349 (main); 0.558 and 0.421 from the standard deviations, SEM × √n, as coefficients of variation (range, `spread_watson`); none (`spread0`).
+
+### Change 12: graded firing
+
+**Kowalski and colleagues 2016** (above), Table 1 and Results (CA3 pyramidal neurons in vivo, cell types not separated):
+
+- "AP current threshold (pA) | 18 ± 3 (36)"; "Gain (Hz pA−1) | 10 ± 1 (36)"; "Spike frequency (Hz) | 26.2 ± 1.8 (34)", evoked "by +200 pA current injection"; "Spikes per burst | 4.18 ± 0.34 (34)"; "ISI within burst (ms) | 7.8 ± 0.57 (34)". Granule cells: "ISI within burst (ms) ... 4.06 ± 0.13 (11)".
+- Results: "the corresponding f–I relations were fit with a semi‐logarithmic input‐output function ... The current threshold was quantified as the intersection of the fitted curve with the abscissa, and the gain of the f–I relation was measured as the slope factor of the fitted function."
+
+**E10 uses**: rate = 10 Hz × ln(I / rheobase) above rheobase (10 × ln(200 / 18) = 24.1 Hz at +200 pA against 26.2 Hz measured); a burst lasts 3.18 × 7.8 = 24.8 ms; granule cells' second and third spikes arrive 4.06 and 8.12 ms after the first.
+
+**Linaro, Levy and Hunt 2022**, S1 Table: initial frequency, median [25th, 75th] {range}, thorny 5.7 [4.2, 7.8] {2.2, 59.2} spikes/s, a-thorny 143 [123, 172] {91, 200}; AHP −6.2 against −1.2 mV; ADP −1 against 2.4 mV.
+
+**E10 uses**: an athorny cell that starts to fire bursts at 143 Hz; maximal rates 59.2 Hz (thorny) and 200 Hz (athorny).
+
+### Change 13: recovery after firing
+
+- **Refractory period**: no measured absolute refractory period of CA3 or hippocampal pyramidal cells was found. The shortest intervals recorded in vivo were 4.9 ± 0.2 ms within spontaneous CA3 bursts (Kowalski and colleagues 2016, Results).
+- **Adaptation and afterhyperpolarization**: sizes are measured (AHP −6.2 against −1.2 mV, Linaro, Levy and Hunt 2022, S1 Table; fast AHP 10.2 ± 0.5 mV and an adaptation index of 0.34 ± 0.04, Hemond and colleagues 2008), but no recovery time constant of the afterhyperpolarization of CA3 pyramidal cells was found.
+- **Recurrent synapses**: at ~34 °C, EPSC10 / EPSC1 over a 20 Hz train was 1.25 ± 0.23 (Guzman and colleagues 2016, Table S1), no depression; release probability 0.37 ± 0.04 (Table S2).
+- **Perforant synapses onto CA3**: **Berzhanskaya, Urban and Barrionuevo 1998**, Journal of Neurophysiology 79:2111, doi 10.1152/jn.1998.79.4.2111 (found: Europe PMC search through `tinyfish.web.fetch`; read: `exa.web.contents.get`): paired-pulse facilitation at lateral and paired-pulse depression at medial perforant synapses, with no ratios in the text read.
+- **Mossy boutons over long trains**: **Vandael and colleagues 2020** (entry above), Methods: trains of 100 stimuli at 100 Hz with less than 50% depression were excluded (18% of traces), so most such trains depressed by half or more.
+
+**E10 uses**: none of these is added. A refractory period shorter than the 2 ms step has no effect on rates up to 200 Hz; adaptation has no measured recovery time; recurrent synapses do not depress at physiological temperature; perforant short-term plasticity has no numbers; mossy depletion needs trains far longer than the three-spike bursts of a theta half-cycle.
+
+Not found: τm by CA3 cell type; an awake in-vivo CA3 τm; an absolute refractory period; an afterhyperpolarization recovery time constant; perforant paired-pulse ratios onto CA3; f-I slopes by type in text (figures only); in-vivo activity of athorny against thorny cells during exploration.
+
+### Check: the athorny share
+
+**Zheng and colleagues 2026** (entry above), Nature Neuroscience, doi 10.1038/s41593-026-02388-9. Read: `tinyfish.web.fetch`, Europe PMC full-text XML.
+
+- Results: "We found that many inhibitory cells preferentially target either sparsely thorny cells or thorny cells, as indicated by the differing number of synapses onto each group".
+- Discussion: "Our findings suggest that thorny cells are controlled by stimulus-driven feedforward inhibition, whereas the sparsely thorny cells are controlled by internally driven inhibition from recurrent input." Synapse counts by type appear only in Figure 6.
+
+**Morse-Mora and colleagues 2026** (entry above). Read again from the saved text.
+
+- Results: "GABAzine-sensitive feedforward inhibition was approximately twice the magnitude onto superficial St18− PNs compared to deep St18+ PNs (mean: sup, −2.5 mV; deep, −1.3 mV)" after optogenetic activation of deep cells.
+- Discussion: "Both CA3 PN subtypes are strongly modulated by cholinergic input, which increases superficial and decreases deep PN activity"; "Deep and superficial subnetworks receive independent perisomatic inhibition".
+
+**Hunt and colleagues 2018**, Supplementary Figure 1 (entry above): with carbachol a regular-spiking cell shifts "to burst-firing" and a bursting cell "to regular spiking"; rheobase unchanged (p = 0.2, 8 cells; p = 0.49, 9 cells).
+
+**Marrosu and colleagues 1995**, *Microdialysis measurement of cortical and hippocampal acetylcholine release during sleep-wake cycle in freely moving cats*, Brain Research, doi 10.1016/0006-8993(94)01399-3. Found: `exa.web.search.publications`. Read: abstract, Europe PMC search through `tinyfish.web.fetch`.
+
+- Abstract: "ACh release increased by approximately 100% during quiet waking (QW) and by 175% during active waking (AW) as referred to slow wave sleep (SWS) baseline."
+
+**Mishra, Kim, Guzman and Jonas 2016** (entry above), Results: "the STDP induction curve was nearly symmetric and surprisingly broad, with a maximum near Δ t=0 and a half-duration of 142 ms"; "At near-physiological temperature (∼33 °C) ... (half-duration 133 ms".
+
+**E10 uses**: none of these sets a value. They are the measured mechanisms checked against the athorny share (protocol, fourth amendment) and the reason a pattern is every cell that fires within a half-cycle.
 
 ## Limits the sources set
 

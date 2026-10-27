@@ -509,6 +509,29 @@ Not found: τm by CA3 cell type; an awake in-vivo CA3 τm; an absolute refractor
 
 **E10 uses**: none of these sets a value. They are the measured mechanisms checked against the athorny share (protocol, fourth amendment) and the reason a pattern is every cell that fires within a half-cycle.
 
+## Sources for the fifth amendment (2026-10-26)
+
+Every fetch went through treg. Treg spend for the fifth amendment was about $0.02 (balance $16.70 before, $16.68 after).
+
+### Change 17: inhibition of athorny cells
+
+**Zheng and colleagues 2026**, Figure 6a (entry above). The figure page's text was read with `olostep.web.scrape` (markdown), which gave the image's address; the image itself was obtained with `olostep.web.scrape` (screenshot of the image address, $0.002), and the hosted screenshot was saved as a file. Earlier attempts (Europe PMC image through `firecrawl.web.scrape`; the PubMed Central figure page through `olostep.web.scrape`) returned no image. The values were read off panel a by locating each point's centre and converting with the axis ticks (x: 0 to 1,400 synapses onto thorny cells; y: 0 to 1,400 onto sparsely thorny cells).
+
+- Figure 6 legend: "a, Number of inhibitory synapses to thorny and sparsely thorny cells. Each circle represents the number of synapses from an inhibitory axon. Inhibitory axons are classified as perisomatic-targeting or dendritic-targeting".
+- Results: "From this set, we further selected axons with 200 or more output synapses onto pyramidal cells with known subtypes. We found that many inhibitory cells preferentially target either sparsely thorny cells or thorny cells".
+- Results: "By contrast, inhibitory cells presynaptic to sparsely thorny cells are not driven by MF axons." "Our findings suggest that thorny cells are controlled by stimulus-driven feedforward inhibition, whereas the sparsely thorny cells are controlled by internally driven inhibition from recurrent input."
+- Read off panel a: 37 perisomatic axons, 13,616 synapses onto thorny and 7,862 onto sparsely thorny cells; 4 other axons, 312 and 1,302.
+
+**E10 uses**: athorny cells receive 1.83 times the feedback inhibition of a thorny cell (perisomatic axons; 24% of cells sparsely thorny); half and twice that, run.
+
+**Morse-Mora and colleagues 2026** (entry above): −2.5 mV onto superficial and −1.3 mV onto deep cells after optogenetic activation of deep cells. Reported as a direction conflict.
+
+### Changes 14 to 16
+
+**Mishra, Kim, Guzman and Jonas 2016** (entry above): STDP half-duration 142 ms (133 ms at about 33 °C). **Pernía-Andrade and Jonas 2014** (entry above): 65% ± 22% of firing events bursts, 35% single spikes. **Guzman, Schlögl, Frotscher and Jonas 2016** (entry above): mean connection probability 0.92% in rat CA3.
+
+**E10 uses**: a pattern is the cells that spike at least once in the half-cycle; sparse wiring with the binomial spread of active partners; 65% of granule events are bursts.
+
 ## Limits the sources set
 
 - **Mossy values are from anaesthetised mice, "one or a few" granule cells, and somatic potentials.** No human value, no awake value and no value for exactly one granule cell were found. The model has no spike timing, so the excitation that precedes the inhibition by a few milliseconds becomes one round of excitation before the inhibition starts (Zucca and colleagues 2017).

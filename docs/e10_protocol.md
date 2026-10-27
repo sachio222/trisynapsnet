@@ -134,6 +134,26 @@ Fixes proposed, not yet made (each to be written as its own measured change befo
 
 **What else changes.** Conditions `spread_watson`, `spread0` and `noburst` are added to the ranges (28 conditions). Every E10 condition's gain is set again (phase G) and the probe run again (phase K). Correction 1 stays as written.
 
+## Fifth amendment before any scored run
+
+Written on 2026-10-26, before any background or evaluation run; since the fourth amendment only the gains (phase G) and the probe (phase K) have been run, and neither computes an outcome measure. The fourth amendment's diagnosis found four faults, each tied to a cause; each change below is one measured fix for one cause. Nothing here is set or changed by answers, errors, behavioural scores or the athorny share. Where this section and anything above or below differ, this section holds; the conditions table, the free parameters, the departures and item 31 below are already amended, and items 37 and 38 are written again after phases G and K.
+
+**Change 14. A cell joins a pattern if it fires at least one spike within the half-cycle.** The fourth amendment counted every cell whose rate was above zero at any step, so a cell firing for one 2 ms step near threshold, before the feedback inhibition arrived, joined the pattern (every stored cell of `ko_mossy` and `spread0` was of this kind). A cell now belongs to a stored pattern, to the final state at recall, and to the sustained activity after withdrawal, if its firing rate (with its burst) integrated over the window gives at least one spike. The window stays the theta half-cycle, because CA3-CA3 spike-timing-dependent plasticity pairs spikes up to about 140 ms apart (half-duration 142 ms; 133 ms at about 33 °C; Mishra and colleagues 2016), longer than the half-cycle, so any two cells that both spike within it are paired.
+
+**Change 15. Sparse wiring that keeps the measured spread of recurrent input.** In a rat CA3 each cell connects to about 1% of the others (Guzman and colleagues 2016), so the number of active cells a cell hears from varies from cell to cell: with about 61 active partners on average, the count is binomial with a standard deviation near √61 ≈ 7.8. Dense wiring gives every cell of a type the same recurrent input; at mid-window the within-type standard deviation was 0.00 units against 20.7 (thorny) and 40.0 (athorny) for sparse wiring with the same mean (fourth amendment). The model now wires each type pair at random from the list's seed: a pair is connected with probability p and carries weight w, chosen so that the input from A active presynaptic cells keeps its mean and has the variance of a binomial count at a small connection probability. With e the pair's expected input per active presynaptic cell (the type-pair scale of change 6; 1 for a thorny-to-thorny pair):
+
+- mean: A p w = A e, so p w = e;
+- variance: A p (1 − p) w² = A e (the binomial variance equals the mean when the real connection probability is about 1%), so (1 − p) w = 1;
+- hence w = e + 1 and p = e / (e + 1): thorny to thorny p = 0.5 at weight 2; athorny to athorny 0.652 at 2.875; thorny to athorny 0.579 at 2.375; athorny to thorny 0.333 at 1.5. With one cell type (`ko_celltypes`) every pair has p = 0.5 at weight 2.
+
+Unpotentiated synapses carry w units, potentiated ones w × 1.78 (change 4), and potentiation acts only on connected pairs. No cell connects to itself. Within a type the recurrent input now varies from cell to cell by several units, more than the spread of thresholds (change 11: a log-sd of 0.73 around 3.3 units, about ±2.5 units), so recurrent input dominates which cells cross first; the two spreads are drawn independently.
+
+**Change 16. Granule cells burst in 65% of events.** In awake rats 65% ± 22% of the firing events of granule cells that fired were bursts and 35% single spikes (Pernía-Andrade and Jonas 2014, Results, Figures 2E and 2F). Each active granule cell now bursts or fires singly in each event, at random from the list's seed with probability 0.65 for a burst, at study and at test; only the input from bursting granule cells facilitates over the burst (change 8b). The feedforward inhibition counts every active input, as before.
+
+**Change 17. Athorny cells receive inhibition of their own.** Many inhibitory cells preferentially target either thorny or sparsely thorny cells, "inhibitory cells presynaptic to sparsely thorny cells are not driven by MF axons", and "the sparsely thorny cells are controlled by internally driven inhibition from recurrent input" (Zheng and colleagues 2026, Results, Figure 6). The values are read off panel a of their Figure 6, in which each point is one inhibitory axon with 200 or more output synapses onto pyramidal cells of known type: 41 axons, of which 37 perisomatic, gave 13,616 perisomatic synapses onto thorny and 7,862 onto sparsely thorny cells (all 41: 13,928 and 9,164). With 24% of pyramidal cells sparsely thorny (Zheng and colleagues 2026), a sparsely thorny cell receives (7,862 / 0.24) / (13,616 / 0.76) = 1.83 times the perisomatic inhibitory synapses of a thorny cell (2.08 counting every axon; 4.2 and 1.1 if 12% or 34% of cells are sparsely thorny). The model's feedback inhibition therefore reaches each athorny cell at 1.83 times its strength onto a thorny cell, recruited by the same CA3 output (recurrent drive, as Zheng and colleagues infer); thorny cells keep the feedback inhibition and the mossy feedforward inhibition. Range, run: half and twice the athorny factor (`apool_half` 0.92, `apool_double` 3.66). The values are read off a figure (overlapping points may be undercounted) and come from axons with at least 200 synapses in a volume of about 0.1 mm³. A direction conflict is reported, not resolved: inhibition recruited by optogenetic activation of deep cells reached superficial cells about twice as strongly as deep cells (−2.5 against −1.3 mV; Morse-Mora and colleagues 2026), which by itself would weaken the inhibition of athorny cells relative to thorny cells. The synapse counts are used because they measure the inhibition each type receives from all interneurons, not only the part recruited by deep cells.
+
+**What else changes.** Conditions `apool_half` and `apool_double` are added (30 conditions). Phases K, A and C run six processes at once, each stopping if its peak resident memory passes 6 GB (the machine has 10 cores and 64 GB), with the conditions in six groups of about equal time; phase G runs six processes. The gains (phase G) and the probe (phase K) are run again.
+
 ## Terms
 
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).
@@ -191,13 +211,13 @@ Every list is studied once per study (item 15), and every condition recalls the 
 |---|---|---|---|---|---|---|
 | `e9_ec` | E9's EC-on control | E9's (record, frozen) | 68 cells | none | E9's | reproduction (item 23) |
 | `e9_dg1.9` | E9's model at 1.9 units | E9's (record, frozen) | 68 cells | 1.9 units | E9's | reproduction control (proposal) |
-| `full` | every fix on | no record; feedback inhibition saturating at 4%, 2% | feedback inhibition (linear), θ 3.3, athorny θ × 0.40; 24% athorny; pairs at their type pair's measured rate; unpotentiated 1 and 0.61 units, potentiated × 1.78 and × 1.567; patterns formed in study order with feedforward inhibition and earlier potentiation; own gain | 2.29 units, × 2.57 and × 3.12 over a burst; −5.44 even, thorny cells only | CA3 drive × 1.30 where EC3 reaches the plateau rule | **main condition**, scored with fix 4's readout |
+| `full` | every fix on | no record; feedback inhibition saturating at 4%, 2% | feedback inhibition (linear; × 1.83 onto athorny cells), θ 3.3, athorny θ × 0.40; 24% athorny; sparse wiring at each type pair's measured rate; unpotentiated 1 and 0.61 units, potentiated × 1.78 and × 1.567; patterns formed in study order with feedforward inhibition and earlier potentiation; own gain | 2.29 units, × 2.57 and × 3.12 over a burst (65% of granule events); −5.44 even, thorny cells only | CA3 drive × 1.30 where EC3 reaches the plateau rule | **main condition**, scored with fix 4's readout |
 | `ko_record` | DG record restored | record, frozen at test; own gain | as full, own gain | as full | as full | knockout of fix 1 |
 | `ko_inhibition` | E9's k-winners rule | 600 cells | 68 cells in every round | as full | as full | knockout of fix 2 |
 | `ko_mossy` | slice mossy strength | as full | as full, own gain | 17.1 units, no feedforward inhibition, no facilitation | as full | knockout of fix 3 |
 | `ko_ec_ca1` | no direct EC input to CA1 | as full | as full (shares its study) | as full | CA3 drive alone | knockout of fix 5 |
 | `ko_naive` | synapses silent before learning | as full | unpotentiated synapses silent; potentiated 1 unit × pair scale and 0.61; own gain | as full | as full | knockout of fix 6 |
-| `ko_celltypes` | one CA3 cell type | as full | every cell thorny, every pair 1 unit, θ 3.3; own gain | to every cell | as full | knockout of fix 7 |
+| `ko_celltypes` | one CA3 cell type | as full | every cell thorny, every pair p 0.5 at 2 units, θ 3.3, one inhibition; own gain | to every cell | as full | knockout of fix 7 |
 | `mossy0.86` | 1 Hz mossy pair | as full | as full, own gain | 0.86 units, −5.93 | as full | mossy range (the earlier main) |
 | `mossy1.59` | 3 Hz mossy pair | as full | as full, own gain | 1.59 units, −6.91 | as full | mossy range |
 | `mossy3.02` | 10 Hz mossy pair | as full | as full, own gain | 3.02 units, −3.91 | as full | mossy range |
@@ -216,6 +236,8 @@ Every list is studied once per study (item 15), and every condition recalls the 
 | `spread_watson` | threshold spread from Watson and colleagues 2025 | as full | log-sd 0.558 and 0.421; own gain | as full | as full | variability range |
 | `spread0` | one threshold per cell type | as full | no spread; own gain | as full | as full | variability range |
 | `noburst` | athorny cells without their onset burst | as full | own gain | as full | as full | burst range |
+| `apool_half` | half the athorny-targeting inhibition | as full | feedback inhibition × 0.92 onto athorny cells; own gain | as full | as full | inhibition range |
+| `apool_double` | twice the athorny-targeting inhibition | as full | feedback inhibition × 3.66 onto athorny cells; own gain | as full | as full | inhibition range |
 | `localffi` | inhibition to contacted thorny cells only | as full | as full, own gain | −5.44 per own active input | as full | spread check |
 
 Each condition runs every arm: intact, without recurrent synapses, without CA3, without DG, the three thinned perforant paths, the partial CA1 lesion (E10 conditions only), the vision-code baseline; without CA1 and without a hippocampus are scored by construction.
@@ -244,7 +266,7 @@ Each condition runs every arm: intact, without recurrent synapses, without CA3, 
 28. **Gains**: `scripts/run_e10.sh G` (background study drawings only; writes `results/e10_gains.json`).
 29. **Probe**: `scripts/run_e10.sh K`, one background list, every arm and condition, under `results/logs/`, scored by nothing (item 38).
 30. **Background run** (calibration): `scripts/run_e10.sh A`: 128 drawings, every arm and condition, both lure sets, seeds 0 to 9, 8 lists per seed; then `scripts/make_e10_table.py --calibrate` writes `results/e10_calibration.json` and the reproduction check.
-31. **Evaluation run** (the test), scored once: `scripts/run_e10.sh C`, which first refuses to run unless the reproduction check passed; evaluation alphabets, seeds 300 to 309; then `scripts/make_e10_table.py` writes `results/e10_scores.json` and `results/e10.md`. One result file per condition and split (`results/e10_<split>_n128_d1_<condition>.json`). Phases K, A and C run three processes at once on the same lists, the two reproduction conditions with six of the ranges, the full model with the knockouts and the contacted-cells check, and the other nine ranges (third amendment); each stops if its peak resident memory passes 4 GB.
+31. **Evaluation run** (the test), scored once: `scripts/run_e10.sh C`, which first refuses to run unless the reproduction check passed; evaluation alphabets, seeds 300 to 309; then `scripts/make_e10_table.py` writes `results/e10_scores.json` and `results/e10.md`. One result file per condition and split (`results/e10_<split>_n128_d1_<condition>.json`). Phases K, A and C run six processes at once on the same lists, with the thirty conditions in six groups of five of about equal time (`scripts/run_e10.sh`, GROUP1 to GROUP6; fifth amendment); each stops if its peak resident memory passes 6 GB. The machine has 10 cores and 64 GB.
 
 ## Measures
 
@@ -272,12 +294,15 @@ Each condition runs every arm: intact, without recurrent synapses, without CA3, 
 | Unpotentiated perforant synapse (fix 6) | 0.61 units (0.34 mV) | Baker and colleagues 2011, a model of unitary responses |
 | Potentiated over unpotentiated, recurrent (fix 6) | × 1.78 | pairing in rat acute slices (Mishra and colleagues 2016); 1.55 and 3.19, unitary pairs in cultures (Debanne, Gähwiler and Thompson 1998), run |
 | Potentiated over unpotentiated, perforant (fix 6) | × 1.567 | associative pairing with mossy input (McMahon and Barrionuevo 2002); 1.321 (same paper), run; 1.38 in awake rats (Dieguez and Barea-Rodríguez 2004) inside the range |
-| Recurrent connections | every pair, at its type pair's scale; no input from a cell onto itself | dense stand-in; a thorny cell receives the expected input of about 60 active partners and an athorny cell about 102, against about 61 in rat (Guzman and colleagues 2016); third and fourth amendments |
+| Recurrent connections | each pair connected with probability e / (e + 1) at weight e + 1, e its type pair's scale; no input from a cell onto itself | keeps each cell's expected input and gives it the binomial spread of a real sparse network (connection probability 0.92%, Guzman and colleagues 2016); fifth amendment, change 15 |
+| Feedback inhibition onto athorny cells | × 1.83 a thorny cell's | perisomatic inhibitory synapses per cell, sparsely thorny over thorny (Zheng and colleagues 2026, Figure 6a, read off the figure); × 0.92 and × 3.66, run; fifth amendment, change 17 |
+| Granule events that are bursts | 65% | awake rats (Pernía-Andrade and Jonas 2014); fifth amendment, change 16 |
+| Pattern membership | at least one spike in the window | rate integrated over the window; STDP pairs spikes up to about 140 ms apart (Mishra and colleagues 2016); fifth amendment, change 14 |
 | CA3 threshold | 3.3 units | in-vivo estimate (Guzman and colleagues 2016); 7.3 (slices), run |
 | DG threshold | 0 | none measured in input units (proposal) |
 | DG activity target | 2% (600 cells) | Ramirez-Amaya and colleagues 2013 |
 | CA3 activity target | 2% (68 cells) | stored-pattern size of E8b to E9; 5% and 14%, run; 18% over minutes bounds it from above (Vazdarjanova and Guzowski 2004; Alme and colleagues 2014) |
-| Gains, DG (two) and CA3 (21) | `results/e10_gains.json` | set on background study drawings to the targets (item 2; DG with the record for `ko_record`; CA3 per study, item 15) |
+| Gains, DG (two) and CA3 (27 studies) | `results/e10_gains.json` | set on background study drawings to the targets (item 2; DG with the record for `ko_record`; CA3 per study, item 15) |
 | Partial CA1 lesion | 57% of cells | Case BR's volume loss (Mitchnick 2023), taken as cell loss |
 | Perforant strength | 0.61 units (0.34 / 0.56 mV) | E9's (Baker and colleagues 2011, a model prediction) |
 | Mossy strength in the reproduction control | 1.9 units (1 / 0.54 nS) | E9's lower bound (Jonas, Major and Sakmann 1993; Guzman and colleagues 2016); `ko_mossy` uses E9's main value, 17.1 units |
@@ -370,11 +395,12 @@ Knockout effects, written by the third amendment before any scored run. No direc
 - **Study patterns form in study order, under feedforward inhibition and on synapses earlier drawings potentiated** (third amendment, change 8), not in one round of mossy input.
 - **Recurrent pairs weighted by their measured connection rates** in the dense stand-in (third amendment, change 6).
 - **Mossy facilitation over a burst, and the mossy pair at the field rate of granule cells** (third amendment, change 8b and correction 1); the proposal names the 1 Hz pair, with 0.32 and 3.02 units as bounds.
-- **Time-stepped leaky dynamics with graded firing** (fourth amendment, changes 10 to 13) in place of rounds of binary cells; patterns are the cells that fire within a theta half-cycle.
+- **Time-stepped leaky dynamics with graded firing** (fourth amendment, changes 10 to 13) in place of rounds of binary cells; patterns are the cells that fire at least one spike within a theta half-cycle (fifth amendment, change 14).
+- **Sparse random recurrent wiring, granule cells that burst in 65% of events, and inhibition of athorny cells of its own size** (fifth amendment, changes 15 to 17).
 
 ## Not in E10
 
-- Several interneuron types (perisomatic, dendritic, the slower somatostatin cells), any saturation of CA3 feedback inhibition (unmeasured), and inhibition with spatial structure; one pooled population per region stands in for them.
+- Several interneuron types (perisomatic, dendritic, the slower somatostatin cells), any saturation of CA3 feedback inhibition (unmeasured), and inhibition with spatial structure; one pooled population per region stands in for them, reaching athorny CA3 cells at their own measured strength (fifth amendment, change 17).
 - Athorny cells' bursting and their role in starting sharp waves; any perforant difference between the types (unmeasured); release failures; decay of potentiation; and any learning on the temporoammonic path (amendments).
 - Spikes (cells fire at rates), adaptation and afterhyperpolarization (no recovery time constant found), short-term plasticity at perforant synapses (no ratios found), mossy depletion over long trains, mossy facilitation beyond a burst and its slow frequency dependence (the pair is read at the field rate instead), post-tetanic potentiation, and acetylcholine's encoding and recall modes.
 - Human synaptic values: the human recurrent potency, 0.80 mV (Watson and colleagues 2025, in the proposal's table), would change every ratio.

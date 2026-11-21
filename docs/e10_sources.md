@@ -561,6 +561,20 @@ Read status as recorded in the research note for this amendment: "full text" mea
 
 Reported and not used: Szabó GG and colleagues (2010, European Journal of Neuroscience, full text), perisomatic unitary IPSCs to 28.3%, 30.2% and 6.0% of control at 2 to 5 µM carbachol, mouse, room temperature; Palacios-Filardo J and colleagues (2021, Nature Communications, full text), CA1, light-released acetylcholine depressed the Schaffer collateral and temporoammonic EPSCs to 69 ± 5% and 79 ± 4%; Dannenberg H (2015, thesis, full text), septal cholinergic stimulation raised firing in most CA3 interneurons and lowered it in most principal cells; Rogers and Kesner (2003, 2004) and Hunsaker, Rogers and Kesner (2007), abstracts only, scopolamine in CA3 impaired encoding; Thiel, Huston and Schwarting (1998), abstract only, hippocampal acetylcholine rose with exploration of a novel environment.
 
+### Revision of change 18
+
+**Hasselmo ME, Schnell E and Barkai E (1995)**, Journal of Neuroscience 15:5249, doi:10.1523/JNEUROSCI.15-07-05249.1995. Full text. Rat, submerged slices at 36 ± 1 °C. "The average suppression of the rising slope of synaptic potentials was 16.8 ± 9.8% at 1 µM (percent change ± standard error) (n = 5), 40.5 ± 7.7% at 5 µM (n = 5), 65.8 ± 3.7% at 20 µM (n = 5), and 76.7 ± 4.3% at 100 µM (n = 12)." No numbers for stratum lacunosum-moleculare or lucidum: suppression "appears to be weaker" there.
+
+**E10 uses**: agreement with the main recurrent factor at 5 µM.
+
+**Humphries RE (2023)**, PhD thesis, University of Bristol, "Neuromodulation of CA3 synaptic transmission and integration". Full text. Mouse ChAT-Cre x Ai32, 4 to 7 weeks, slices at 32 to 38 °C, light on cholinergic axons (5 ms pulses at 2 Hz for 5 minutes). "The change in recurrent EPSC amplitude with acetylcholine release was slightly reduced on average by 6.27 ± 5.68 % (n = 14 cells from 8 mice), whereas the perforant path EPSC amplitude was slightly increased by 12.19 ± 9.15 % (n = 12 cells from 8 mice), however neither change was significant." Perisomatic IPSC cut by "13.98 ± 4.99 % (p < 0.05, n = 13 cells from 8 mice)". With 5 µM carbachol in her own cells, recurrent EPSCs fell by 57.56 ± 8.20% (the cells published in Prince and colleagues 2021).
+
+**E10 uses**: ranges, recurrent × 0.937, perforant × 1.122, feedback inhibition × 0.86.
+
+**Hunt DL and colleagues (2018)**, Nature Neuroscience 21:985. Figure legends and images; running text not read; values read off plots are estimates. Light-released acetylcholine in mouse slices: athorny initial firing frequency about 170 to about 105 Hz (n = 11), afterdepolarisation about 2.8 to 1.3 mV (n = 7, P = 0.02), spontaneous intervals under 10 ms about 55% to 22% (P = 4.5 × 10⁻⁸); thorny initial frequency about 10 to about 175 Hz (n = 12), afterdepolarisation about 1.0 to 2.4 mV (n = 8, P = 0.000062), intervals under 10 ms about 2% to 27% (P = 3.1 × 10⁻⁷). Legend: "Note that modulations of the ADP are in opposite directions for regular-spiking cells relative to bursting cells." Rat, 5 µM carbachol: regular-spiking rheobase about 85 to 105 pA (p = 0.2), output about 5 to 55 Hz (p = 0.03); bursting rheobase about 95 to 100 pA (p = 0.49), output about 150 to 60 Hz (p = 0.04). In vivo, juxtacellular units: "Cluster-1 (84.6%) Thorny (n = 9 of 9)" and "Cluster-2 (15.4%) Athorny (n = 4 of 4)"; population panels "cluster-1 (black, n = 117 cells) and cluster-2 (red, n = 23 cells)".
+
+**E10 uses**: athorny burst × 0.5 at study; thorny onset burst at study, 17.5-fold the thorny initial frequency; thresholds unchanged; 15.4% (23 of 140 units) as the in-vivo reference for the athorny share.
+
 ## Limits the sources set
 
 - **Mossy values are from anaesthetised mice, "one or a few" granule cells, and somatic potentials.** No human value, no awake value and no value for exactly one granule cell were found. The model has no spike timing, so the excitation that precedes the inhibition by a few milliseconds becomes one round of excitation before the inhibition starts (Zucca and colleagues 2017).

@@ -456,6 +456,54 @@ def ach_at(s, phase):
     return dict(zip(ACH_PARTS, s["ach"] if on else ACH_OFF))
 
 
+def _circuit_key(s):
+    return tuple(v for k, v in sorted(s.items())
+                 if k not in ("plateau_gain", "ach_recall", "ach"))
+
+
+def recall_settings(condition):
+    """Condition's settings without the cholinergic encoding state: the
+    circuit recall runs in (ninth amendment, change 19)."""
+    return dict(SETTINGS[condition], ach=None, ach_recall=False)
+
+
+def recall_name(condition):
+    """The study whose gain, set without the encoding state, serves this
+    condition at recall: the first condition whose circuit is the same once
+    the encoding state is removed (full for ko_ach and every ach_* range).
+    None where the encoding state is on at recall (ach_recall), which keeps
+    its study gain."""
+    s = SETTINGS[condition]
+    if s["ach"] is not None and s["ach_recall"]:
+        return None
+    key = _circuit_key(s)
+    return next(c for c in SETTINGS if _circuit_key(SETTINGS[c]) == key)
+
+
+def recall_gain(condition, gains):
+    """CA3's gain at recall (change 19): the gain set for the condition's
+    circuit without the encoding state (gains["ca3_recall"], the sixth
+    amendment's phase G), or the study gain where the encoding state is on at
+    recall; None under the k-winners rule."""
+    if not SETTINGS[condition]["inhibition"]:
+        return None
+    name = recall_name(condition)
+    if name is None:
+        return gains["ca3"][gain_name(condition)]["gain"]
+    if "ca3_recall" not in gains or name not in gains["ca3_recall"]:
+        raise SystemExit("recall gains for {} are missing from the gains file (ca3_recall; "
+                         "ninth amendment)".format(name))
+    return gains["ca3_recall"][name]["gain"]
+
+
+def recall_fire(condition, study):
+    """The firing rule at recall for one condition of a study: the recall
+    gain (change 19), the recall cells."""
+    s = SETTINGS[condition]
+    return make_fire(s, phase_gain(s, recall_gain(condition, study.gains), "recall"), study.k,
+                     study.cells)
+
+
 def phase_gain(s, gain, phase):
     """The CA3 feedback-inhibition gain in force in a phase: the gain phase G
     sets times the encoding state's factor on feedback inhibition."""
@@ -1576,7 +1624,7 @@ class Study():
                                  shared.seed)
         self.g_ca3 = gains["ca3"][gain_name(condition)]["gain"] if self.inhibition else None
         self.cells = make_cells(s, self.theta, self.thorny)
-        self.fire = make_fire(s, phase_gain(s, self.g_ca3, "recall"), self.k, self.cells)
+        self.gains = gains
         act = (shared.study_codes.detach().float().cpu() > 0)
         batch_cells = make_cells(s, self.theta[None], self.thorny[None], phase="study")
         res = study_sequence(exc[None], None if ffi is None else ffi[None], act[None],
@@ -1614,8 +1662,8 @@ class Study():
                                   mossy_raw=None, mossy_burst=None, mossy_single=None,
                                   mossy_count=None, dg_pattern=None,
                                   thorny=self.thorny, has_types=self.has_types,
-                                  naive=self.naive, S=self.S, fire=self.fire,
-                                  facilitation=None, cells=self.cells)
+                                  naive=self.naive, S=self.S,
+                                  facilitation=None, cells=self.cells, gains=self.gains)
 
     def log(self):
         size = (self.stored > 0).sum(dim=1).float()
@@ -1710,7 +1758,7 @@ def recall(mem, codes, condition, study, arm, W, block=128):
     if with_dg and s["ffi"] is not None:
         ffi_all = feedforward_inhibition(study.mossy_count, s["ffi"] * f["ffi"], s["spread"],
                                          study.thorny if study.has_types else None)
-    fire = study.fire
+    fire = recall_fire(condition, study)
     rec = DenseRecurrent(W * f["rec"] if f["rec"] != 1.0 else W, chunk=2048)
     parts = []
     for a in range(0, pp_all.shape[0], block):
@@ -1998,14 +2046,16 @@ def calibrate_dg_record(drives, target, gamma, batch=10, rel_tol=1e-4):
     return best, m(best)
 
 
-def ca3_gain(name, cfg, lists, gains, batch=10):
+def ca3_gain(name, cfg, lists, gains, batch=10, settings=None):
     """CA3's feedback-inhibition gain for one study, set on the study
     drawings so that the mean stored pattern equals the target, with the
     stored-pattern statistics at that gain (for the k-winners knockout, the
     statistics only). lists: per list {"seed", "drive" (DG drive at study),
-    "act" (active EC units), "idx" (perforant inputs)}."""
+    "act" (active EC units), "idx" (perforant inputs)}. settings: in place of
+    SETTINGS[name] (the circuit without the encoding state, for recall
+    gains; ninth amendment)."""
     t0 = time.time()
-    s = SETTINGS[name]
+    s = SETTINGS[name] if settings is None else settings
     n_ca3, n_dg = cfg["ca3_units"], cfg["dg_units"]
     k = target_count(s["target"], n_ca3)
     parts = []

@@ -416,6 +416,13 @@ def small_gains(cfg, study, seed):
                                                               study.shape[1], seed))}]
     for name in fd.study_names():
         gains["ca3"][name] = {"gain": fd.ca3_gain(name, cfg, lists, gains)["gain"]}
+    # the gains of the same circuits without the encoding state, for recall
+    # (ninth amendment, change 19)
+    gains["ca3_recall"] = {}
+    for name in dict.fromkeys(fd.recall_name(c) for c in fd.SETTINGS):
+        if name is not None:
+            gains["ca3_recall"][name] = {"gain": fd.ca3_gain(
+                name, cfg, lists, gains, settings=fd.recall_settings(name))["gain"]}
     return gains
 
 
@@ -1432,3 +1439,46 @@ def test_acetylcholine_at_recall_scales_the_recall_inputs(small_run):
     # the same study; only recall differs
     assert a["study"] == b["study"]
     assert a["ca3"]["intact"] != b["ca3"]["intact"]
+
+
+# ------------------------------------------------------------ ninth amendment: inhibition in each state
+
+def test_recall_uses_the_gain_of_the_circuit_without_the_encoding_state():
+    # change 19: at recall the encoding state is off, so recall uses the gain
+    # set for the same circuit without it; conditions that differ from full
+    # only by the encoding state use full's
+    for c in ("full", "ko_ec_ca1", "ko_ach", "ach_rec0.94", "ach_fbi0.86", "ach_burst1"):
+        assert fd.recall_name(c) == "full"
+    for c in ("mossy0.86", "ko_celltypes", "ko_record", "target14", "localffi", "noburst"):
+        assert fd.recall_name(c) == c
+    # the encoding state is on at recall here: its study gain serves both
+    assert fd.recall_name("ach_recall") is None
+    assert fd.recall_settings("full")["ach"] is None
+    gains = {"ca3": {n: {"gain": 0.5 + i / 100} for i, n in enumerate(fd.study_names())},
+             "ca3_recall": {"full": {"gain": 1.242}, "mossy0.86": {"gain": 1.238}}}
+    gains["ca3"]["ko_inhibition"]["gain"] = None
+    assert fd.recall_gain("full", gains) == 1.242
+    assert fd.recall_gain("ach_rec0.94", gains) == 1.242
+    assert fd.recall_gain("mossy0.86", gains) == 1.238
+    assert fd.recall_gain("ach_recall", gains) == gains["ca3"]["full"]["gain"]
+    assert fd.recall_gain("ko_inhibition", gains) is None
+    with pytest.raises(SystemExit, match="recall gains"):
+        fd.recall_gain("full", {"ca3": gains["ca3"]})
+
+
+def test_study_uses_the_study_gain_and_recall_the_recall_gain():
+    codes, lst, close, study_codes = small_list()
+    cfg = rc.scaled_model(8000)
+    gains = small_gains(cfg, study_codes, 3)
+    test = codes.dense([codes.index(c, d) for c, d in lst["test"].tolist()])
+    shared = fd.Shared(study_codes, test, 3, cfg, torch.zeros(600))
+    st = fd.Study(shared, "full", cfg, gains)
+    assert st.g_ca3 == gains["ca3"]["full"]["gain"]
+    assert gains["ca3_recall"]["full"]["gain"] != gains["ca3"]["full"]["gain"]
+    for c, g in (("full", gains["ca3_recall"]["full"]["gain"]),
+                 ("ko_ec_ca1", gains["ca3_recall"]["full"]["gain"]),
+                 ("ach_recall", gains["ca3"]["full"]["gain"])):
+        assert fd.recall_fire(c, st).gain == pytest.approx(g)
+    # the study runs at the study gain, whatever the recall gain
+    other = dict(gains, ca3_recall={k: {"gain": 99.0} for k in gains["ca3_recall"]})
+    assert torch.equal(st.stored, fd.Study(shared, "full", cfg, other).stored)

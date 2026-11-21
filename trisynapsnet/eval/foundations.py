@@ -1094,11 +1094,6 @@ def calibrate_study_gain(batches, s, target, name, rel_tol=5e-3, start=2.0):
     # and widens upwards; a target no gain reaches shows as an activity far
     # from it.
     lo, hi = 0.0, start
-    if mean(hi) <= target and mean(0.0) <= target:
-        # Even without inhibition activity stays at or below the target: no
-        # gain can reach it from above, so the gain is 0 (item 2), reported
-        # as reached only if activity is within one cell of the target.
-        return 0.0, mean(0.0), abs(mean(0.0) - target) <= 1.0, at(0.0)
     while mean(hi) > target:
         lo, hi = hi, hi * 2.0
         if hi > 1e4:
@@ -1107,6 +1102,13 @@ def calibrate_study_gain(batches, s, target, name, rel_tol=5e-3, start=2.0):
             # target cannot be reached, which is reported.
             return hi, mean(hi), False, at(hi)
     while hi - lo > rel_tol * hi:
+        if lo == 0.0 and hi < start / 4096 and mean(0.0) <= target:
+            # Even without inhibition activity stays at or below the target:
+            # no gain reaches it, so the gain is 0 (item 2), reported as
+            # reached only if activity is within one cell of the target.
+            # (Activity without inhibition is slow to compute, so it is
+            # checked only once the bisection has come down near 0.)
+            return 0.0, mean(0.0), abs(mean(0.0) - target) <= 1.0, at(0.0)
         mid = 0.5 * (lo + hi)
         if mean(mid) > target:
             lo = mid

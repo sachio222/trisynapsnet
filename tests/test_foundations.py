@@ -1298,4 +1298,6 @@ def test_a_study_target_no_gain_can_reach_leaves_the_gain_at_0():
     finally:
         fd.run_batches = real
     assert gain == 0.0 and act == 0.0 and not ok
-    assert len(calls) <= 3
+    # the bisection comes down to 1/4096 of its first gain, then checks no
+    # inhibition once
+    assert len(calls) <= 16

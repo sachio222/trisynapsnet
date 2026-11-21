@@ -96,7 +96,7 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
     removed = {"ko_record": {"record"}, "ko_inhibition": {"inhibition"},
                "ko_mossy": {"mossy", "ffi", "spread", "facilitation"},
                "ko_ec_ca1": {"plateau_gain"}, "ko_naive": {"naive", "rec_ltp", "pp_ltp"},
-               "ko_celltypes": {"athorny", "rates", "athorny_theta"}}
+               "ko_celltypes": {"athorny", "rates", "athorny_theta", "athorny_inhibition"}}
     assert tuple(removed) == fd.KNOCKOUTS
     for c, keys in removed.items():
         d = {k for k in s[c] if s[c][k] != full[k]}
@@ -112,7 +112,9 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                        ("rates_watson", {"rates"}), ("athorny_theta1", {"athorny_theta"}),
                        ("athorny_theta0.60", {"athorny_theta"}),
                        ("athorny_theta0.345", {"athorny_theta"}),
-                       ("facil_high", {"facilitation"})):
+                       ("facil_high", {"facilitation"}),
+                       ("apool_half", {"athorny_inhibition"}),
+                       ("apool_double", {"athorny_inhibition"})):
         d = {k for k in s[c] if s[c][k] != full[k]}
         assert d == changed
     assert (s["ltp_low"]["rec_ltp"], s["ltp_low"]["pp_ltp"]) == (1.55, 1.321)
@@ -627,18 +629,22 @@ def test_fix_5_changes_what_ca1_returns_for_a_state_with_ca3_input():
 # ------------------------------------------------------------ fixes 6 and 7: CA3's synapses
 
 def test_recurrent_pairs_carry_their_type_pairs_measured_rate():
-    n = 40
-    assert fd.recurrent_scale(n, None, fd.SAMMONS_RATES) is None
-    thorny = fd.thorny_cells(n, 0.25, seed=1)
-    assert fd.recurrent_scale(n, thorny, None) is None
-    S = fd.recurrent_scale(n, thorny, fd.SAMMONS_RATES)
+    # each pair's expected input per active presynaptic cell is its measured
+    # rate over the thorny-to-thorny rate (Sammons and colleagues 2024),
+    # carried by sparse connections at p = e / (e + 1) and weight e + 1
+    n = 3000
+    thorny = fd.thorny_cells(n, 0.24, seed=1)
+    S = fd.recurrent_scale(n, thorny, fd.SAMMONS_RATES, seed=2)
     A, T = ~thorny, thorny
-    def near(x, v):
-        return torch.allclose(x, torch.full_like(x, v))
-    assert near(S[A][:, A], 1.875) and near(S[T][:, A], 1.375)
-    assert near(S[T][:, T], 1.0) and near(S[A][:, T], 0.5)
-    # each cell's own activity counts once at its own type pair's scale
-    assert torch.allclose(S.diagonal(), torch.where(thorny, 1.0, 1.875))
+    for pre, post, e in ((A, A, 1.875), (T, A, 1.375), (T, T, 1.0), (A, T, 0.5)):
+        block = S[pre][:, post]
+        if pre is post:
+            off = ~torch.eye(block.shape[0], dtype=torch.bool)
+            block = block[off]
+        assert block.mean().item() == pytest.approx(e, rel=0.02)
+        assert set(block.unique().tolist()) == {0.0, e + 1.0}
+    # no cell connects to itself
+    assert torch.all(S.diagonal() == 0)
 
 
 def test_unpotentiated_synapses_carry_their_measured_strength():
@@ -760,48 +766,58 @@ def test_firing_follows_the_measured_f_i_curve_and_athorny_cells_burst():
 
 
 def slow_steps(state, ext, W, fire, n_steps, mossy=None, facilitation=None, ffi=None,
-               ffi_from=1):
+               ffi_from=1, mossy_single=None):
     """step_dynamics with the recurrent input recomputed in full each step
-    from the exact outputs."""
+    from the exact outputs, written out: athorny cells receive their own
+    share of the pooled inhibition, only bursting granule cells' input
+    facilitates, and a cell is counted when its rate integrated over the
+    window gives at least one spike."""
     c = fire.cells
     V, age, inh, syn = state.V.clone(), state.age.clone(), state.inh.clone(), state.exc.clone()
     keep = math.exp(-fd.DT_MS / fd.IPSC_DECAY_MS)
     keep_e = math.exp(-fd.DT_MS / fd.EPSC_DECAY_MS)
     r = fire.rates(V)
     out = c.output(r, age)
+    spikes = torch.zeros_like(V)
     for k in range(n_steps):
         E = out @ W + ext
         if mossy is not None:
             E = E + fd.facilitated(mossy, facilitation, k)
+        if mossy_single is not None:
+            E = E + mossy_single
         if ffi is not None and ffi_from <= k:
             E = E - ffi
         syn = keep_e * syn + (1 - keep_e) * E
         inh = keep * inh + (1 - keep) * fire.gain * out.sum(dim=1, keepdim=True)
-        V = c.decay * V + (1 - c.decay) * (syn - inh)
+        V = c.decay * V + (1 - c.decay) * (syn - inh * c.inh_scale)
         new = fire.rates(V)
         age = torch.where(new > 0, torch.where(r > 0, age + 1, torch.zeros_like(age)),
                           torch.zeros_like(age))
         out = c.output(new, age)
+        spikes = spikes + c.firing(new, age) * (fd.DT_MS / 1000.0)
         r = new
-    return V, age, inh
+    return V, age, inh, spikes >= 1.0
 
 
 def test_time_steps_update_the_input_from_what_changed():
     n = 60
     c, thorny, th = toy_cells(n)
+    c = fd.Cells(th, thorny, athorny_inhibition=fd.ATHORNY_INHIBITION)
     g = torch.Generator().manual_seed(2)
     W = (torch.rand(n, n, generator=g) < 0.2).float() * 1.5
     W.fill_diagonal_(0)
     ext = torch.rand(5, n, generator=g) * 6
     mossy = torch.rand(5, n, generator=g) * 2 * thorny.float()
+    single = torch.rand(5, n, generator=g) * thorny.float()
     ffi = torch.full((5, n), 1.0) * thorny.float()
     fire = fd.Fire(0.05, c)
     st0 = fire.start(ext)
-    st, last, fixed, _ = fd.step_dynamics(st0, ext, fd.DenseRecurrent(W, chunk=7), fire, 40,
-                                       mossy=mossy, facilitation=fd.FACILITATION, ffi=ffi,
-                                       ffi_from=2)
-    V2, age2, inh2 = slow_steps(st0, ext, W, fire, 40, mossy=mossy,
-                                facilitation=fd.FACILITATION, ffi=ffi, ffi_from=2)
+    st, last, fixed, fired = fd.step_dynamics(st0, ext, fd.DenseRecurrent(W, chunk=7), fire, 40,
+                                              mossy=mossy, facilitation=fd.FACILITATION,
+                                              ffi=ffi, ffi_from=2, mossy_single=single)
+    V2, age2, inh2, fired2 = slow_steps(st0, ext, W, fire, 40, mossy=mossy,
+                                        facilitation=fd.FACILITATION, ffi=ffi, ffi_from=2,
+                                        mossy_single=single)
     # outputs below OUT_TOL wait to be passed on, so each partner's input
     # (weight 1.5, about 12 partners) lags by at most that much, and the
     # difference stays within twice that while it passes through the filters
@@ -811,12 +827,14 @@ def test_time_steps_update_the_input_from_what_changed():
     old = fd.OUT_TOL
     fd.OUT_TOL = 0.0
     try:
-        st, _, _, _ = fd.step_dynamics(st0, ext, fd.DenseRecurrent(W), fire, 40, mossy=mossy,
-                                    facilitation=fd.FACILITATION, ffi=ffi, ffi_from=2)
+        st, _, _, fired = fd.step_dynamics(st0, ext, fd.DenseRecurrent(W), fire, 40, mossy=mossy,
+                                           facilitation=fd.FACILITATION, ffi=ffi, ffi_from=2,
+                                           mossy_single=single)
     finally:
         fd.OUT_TOL = old
     assert torch.allclose(st.V, V2, atol=1e-4) and torch.equal(st.age, age2)
     assert torch.allclose(st.inh, inh2, atol=1e-4)
+    assert torch.equal(fired, fired2) and fired.any() and not fired.all()
 
 
 def test_the_starting_state_is_the_fixed_point_of_pooled_inhibition():
@@ -899,11 +917,11 @@ def test_feedforward_inhibition_arrives_after_its_delay():
     assert fd.steps_of(fd.FFI_DELAY_MS) == 1
 
 
-def slow_study(mossy, ffi, codes, C, thorny, fire, s):
-    """study_sequence written out with full weight matrices, one list."""
+def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None):
+    """study_sequence written out with full weight matrices, one list. S is
+    the sparse recurrent wiring (weight of each connected pair, 0 where
+    unconnected); potentiation acts only on connected pairs."""
     d, n = mossy.shape
-    S = fd.recurrent_scale(n, thorny if s["athorny"] else None, s["rates"])
-    S = torch.ones(n, n) if S is None else S
     P = torch.zeros(n, n)
     pp = rc.Perforant(codes.shape[1], n, 1, "willshaw", seed=0, connections=C)
     out = torch.zeros(d, n)
@@ -915,11 +933,13 @@ def slow_study(mossy, ffi, codes, C, thorny, fire, s):
             del pp._counts
         p_in = fd.perforant_input(pp, x, s["naive"], s["pp_ltp"])
         f = None if ffi is None else ffi[i:i + 1]
+        single = None if mossy_single is None else mossy_single[i:i + 1]
         _, _, _, fired = fd.step_dynamics(fd.State(torch.zeros(1, n)), p_in,
                                           fd.DenseRecurrent(W), fire,
                                           fd.steps_of(fd.STUDY_WINDOW_MS),
                                           mossy=mossy[i:i + 1], facilitation=s["facilitation"],
-                                          ffi=f, ffi_from=fd.steps_of(fd.FFI_DELAY_MS))
+                                          ffi=f, ffi_from=fd.steps_of(fd.FFI_DELAY_MS),
+                                          mossy_single=single)
         on = fired[0]
         out[i] = on.float()
         P[on[:, None] & on[None, :]] = 1.0
@@ -937,7 +957,9 @@ def test_study_sequence_is_the_study_written_out(name):
     s = dict(fd.SETTINGS[name], athorny=None if name == "ko_celltypes" else 0.25)
     thorny = fd.thorny_cells(n, s["athorny"], seed=3)
     counts = torch.poisson(torch.full((d, n), 3.0), generator=g) * thorny.float()
-    mossy = counts * s["mossy"]
+    # 65% of the active inputs come from bursting granule cells
+    mossy = counts * s["mossy"] * 0.65
+    single = counts * s["mossy"] * 0.35
     # inhibition weaker than measured, so that thorny cells also store here
     ffi = (None if s["ffi"] is None else
            fd.feedforward_inhibition(counts, 0.5, s["spread"], thorny if s["athorny"] else None))
@@ -947,32 +969,36 @@ def test_study_sequence_is_the_study_written_out(name):
     theta = fd.cell_thresholds(3.3, thorny, 0.4 if s["athorny"] else None, s["theta_spread"], 3)
     cells = fd.make_cells(s, theta, thorny)
     fire = fd.make_fire(s, 0.05, 6, cells)
-    ref = slow_study(mossy, ffi, codes, C, thorny, fire, s)
+    S = fd.recurrent_scale(n, thorny if s["athorny"] else None, s["rates"], seed=3)
+    ref = slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=single)
     idx = fd.perforant_inputs_of(C).long()
     bcells = fd.make_cells(s, theta[None], thorny[None])
     got, last, fixed, _ = fd.study_sequence(
         mossy[None], None if ffi is None else ffi[None], (codes > 0)[None], idx[None],
-        thorny[None], fd.make_fire(s, 0.05, 6, bcells), s)
+        thorny[None], fd.make_fire(s, 0.05, 6, bcells), s, (S > 0)[None],
+        mossy_single=single[None])
     assert torch.equal((got[0] > 0).float(), ref)
     assert ref.sum() > 0
 
 
 def test_feedforward_inhibition_acts_at_study():
     # one thorny cell with strong mossy input and inhibition that silences
-    # it after the delay: without other input it stores nothing
+    # it after the delay: it fires for a few steps, less than one spike, and
+    # stores nothing
     s = dict(fd.SETTINGS["full"], athorny=None, rates=None, athorny_theta=None,
-             facilitation=None, theta_spread=None)
+             facilitation=None, theta_spread=None, athorny_inhibition=None)
     n = 5
-    mossy = torch.tensor([[[5.0, 0, 0, 0, 0]]])
-    ffi = torch.tensor([[[4.0, 4, 4, 4, 4]]])
+    mossy = torch.tensor([[[40.0, 0, 0, 0, 0]]])
+    ffi = torch.tensor([[[38.0, 38, 38, 38, 38]]])
     act = torch.zeros(1, 1, 10, dtype=torch.bool)
     idx = torch.zeros(1, n, 2, dtype=torch.long)
     thorny = torch.ones(1, n, dtype=torch.bool)
     cells = fd.make_cells(s, torch.full((1, n), 3.3), thorny)
     cells.decay = torch.zeros(1, n)       # membranes follow their input at once
+    unconnected = torch.zeros(1, n, n, dtype=torch.bool)
 
     def study(ss, f):
-        return fd.study_sequence(mossy, f, act, idx, thorny, fd.Fire(0.0, cells), ss)
+        return fd.study_sequence(mossy, f, act, idx, thorny, fd.Fire(0.0, cells), ss, unconnected)
 
     out, _, fixed, _ = study(s, ffi)
     assert out.sum() == 0 and fixed.all()
@@ -991,7 +1017,7 @@ def test_the_study_gain_reaches_the_target():
     for seed in (1, 2):
         thorny = fd.thorny_cells(n, 0.25, seed)
         counts = torch.poisson(torch.full((d, n), 5.0), generator=g) * thorny.float()
-        parts.append({"exc": counts * s["mossy"],
+        parts.append({"exc": counts * s["mossy"] * 0.65, "exc_single": counts * s["mossy"] * 0.35,
                       "ffi": fd.feedforward_inhibition(counts, s["ffi"], "even", thorny),
                       "act": torch.rand(d, ec, generator=g) < 0.1,
                       "idx": fd.perforant_inputs_of(rc.wire_perforant(n, ec, seed)),
@@ -1025,3 +1051,251 @@ def test_recall_in_blocks_of_rows_gives_the_same_states():
         assert torch.equal(a, b)
     for k in whole[3]:
         assert torch.equal(whole[3][k], parts[3][k])
+
+
+# ------------------------------------------------------------ fifth amendment
+
+def test_fifth_amendment_values_are_the_measured_ones():
+    # change 17: perisomatic inhibitory synapses read off Zheng and
+    # colleagues 2026, Figure 6a (37 perisomatic axons), onto thorny and
+    # sparsely thorny cells, per cell with 24% of cells sparsely thorny
+    assert fd.ZHENG_PERISOMATIC_SYNAPSES == (13616, 7862)
+    assert fd.ATHORNY_INHIBITION == pytest.approx((7862 / 0.24) / (13616 / 0.76))
+    assert round(fd.ATHORNY_INHIBITION, 2) == 1.83
+    assert fd.ATHORNY_INHIBITION_RANGE == pytest.approx(
+        {"apool_half": fd.ATHORNY_INHIBITION / 2, "apool_double": fd.ATHORNY_INHIBITION * 2})
+    assert [round(v, 2) for v in fd.ATHORNY_INHIBITION_RANGE.values()] == [0.91, 3.66]
+    s = fd.SETTINGS
+    assert s["full"]["athorny_inhibition"] == fd.ATHORNY_INHIBITION
+    assert s["ko_celltypes"]["athorny_inhibition"] is None
+    # change 16: 65% of granule cells' firing events are bursts
+    # (Pernia-Andrade and Jonas 2014)
+    assert fd.GRANULE_BURST_SHARE == 0.65
+    # change 14: a cell joins a pattern with one spike in the window
+    assert fd.SPIKES_TO_JOIN == 1.0
+    # change 15: p = e / (e + 1) at weight e + 1
+    p, w = fd.sparse_pairs(fd.type_scales(fd.SAMMONS_RATES))
+    assert torch.allclose(p, torch.tensor([[1.875 / 2.875, 0.5 / 1.5], [1.375 / 2.375, 0.5]]))
+    assert torch.allclose(w, torch.tensor([[2.875, 1.5], [2.375, 2.0]]))
+    assert [round(x, 3) for x in p.flatten().tolist()] == [0.652, 0.333, 0.579, 0.5]
+    # thirty conditions
+    assert len(fd.CONDITIONS) == 30
+    assert fd.RANGES[-2:] == ("apool_half", "apool_double")
+
+
+def test_sparse_wiring_keeps_the_mean_and_gives_the_binomial_spread():
+    n = 3000
+    thorny = fd.thorny_cells(n, 0.24, seed=4)
+    S = fd.recurrent_scale(n, thorny, fd.SAMMONS_RATES, seed=5)
+    assert torch.equal(S, fd.recurrent_scale(n, thorny, fd.SAMMONS_RATES, seed=5))
+    assert not torch.equal(S, fd.recurrent_scale(n, thorny, fd.SAMMONS_RATES, seed=6))
+    # connected share of each type pair at p = e / (e + 1)
+    A, T = ~thorny, thorny
+    for pre, post, e in ((A, A, 1.875), (T, A, 1.375), (T, T, 1.0), (A, T, 0.5)):
+        block = S[pre][:, post]
+        off = ~torch.eye(block.shape[0], dtype=torch.bool) if pre is post else \
+            torch.ones_like(block, dtype=torch.bool)
+        assert (block[off] > 0).float().mean().item() == pytest.approx(e / (e + 1), abs=0.01)
+    # 60 active thorny cells: the input onto thorny cells keeps its mean (60
+    # units) and has the binomial variance, about the mean
+    g = torch.Generator().manual_seed(7)
+    pre = T.nonzero().flatten()
+    on = torch.zeros(n)
+    on[pre[torch.randperm(len(pre), generator=g)[:60]]] = 1
+    x = (on @ S)[T & (on == 0)]
+    assert x.mean().item() == pytest.approx(60, rel=0.03)
+    assert x.var().item() == pytest.approx(60, rel=0.15)
+    # with one cell type every pair is connected with p 0.5 at weight 2
+    one = fd.recurrent_scale(n, None, None, seed=5)
+    off = ~torch.eye(n, dtype=torch.bool)
+    assert set(one[off].unique().tolist()) == {0.0, 2.0}
+    assert (one[off] > 0).float().mean().item() == pytest.approx(0.5, abs=0.005)
+    assert torch.all(one.diagonal() == 0)
+
+
+def test_potentiation_acts_only_on_connected_pairs():
+    # cells 0 and 1 thorny, cell 2 athorny: T->T weight 2, T->A 2.375, A->T
+    # 1.5; pairs 0->2, 1->0 and the diagonal unconnected
+    S = torch.tensor([[0.0, 2.0, 0.0], [0.0, 0.0, 2.375], [1.5, 1.5, 0.0]])
+    P = torch.ones(3, 3) - torch.eye(3)
+    # every pair potentiated: connected pairs carry w x 1.78, others nothing
+    assert torch.allclose(fd.recurrent_weights(P * S, S, True, 1.78), S * 1.78)
+    # synapses silent before learning (ko_naive): a potentiated connected
+    # pair carries its weight, whose expected input is the pair's scale
+    assert torch.equal(fd.recurrent_weights(P * S, S, False, None), S)
+    # at study: the clipped binary rule raises connected pairs only
+    thorny = torch.tensor([[True, True, False]])
+    s = dict(fd.SETTINGS["full"])
+    rec = fd.StudyRecurrent(thorny, s, (S > 0)[None])
+    assert torch.equal(rec.W[0], S * fd.REC_BASE)
+    rec.potentiate(0, torch.tensor([0, 1, 2]))
+    assert torch.allclose(rec.W[0], S * fd.REC_LTP)
+
+
+def test_a_cell_joins_a_pattern_after_one_spike_in_the_window():
+    # a thorny cell at a steady rate r fires r x 56 ms spikes in the window:
+    # 17 Hz gives 0.95 spikes (not counted), 18.5 Hz 1.04 (counted)
+    n = 2
+    thorny = torch.ones(n, dtype=torch.bool)
+    c = fd.Cells(torch.full((n,), 3.3), thorny)
+    c.decay = torch.zeros(n)
+    fire = fd.Fire(0.0, c)
+    E = 3.3 * torch.exp(torch.tensor([[1.7, 1.85]]))
+    zero = fd.DenseRecurrent(torch.zeros(n, n))
+    steps = fd.steps_of(fd.RECALL_WINDOW_MS)
+    st, _, _, fired = fd.step_dynamics(fd.State(E.clone(), exc=E.clone()), E, zero, fire, steps)
+    assert torch.allclose(fire.rates(st.V), torch.tensor([[17.0, 18.5]]))
+    assert fired.tolist() == [[False, True]]
+    # counted from count_from on only
+    _, _, _, late = fd.step_dynamics(fd.State(E.clone(), exc=E.clone()), E, zero, fire, steps,
+                                     count_from=1)
+    assert late.tolist() == [[False, False]]
+    # an athorny cell that starts to fire bursts at 143 Hz: about 3.4 spikes
+    # in its first 24.8 ms, so it joins even at a low sustained rate
+    types = torch.tensor([True, False])
+    c2 = fd.Cells(torch.full((n,), 3.3), types)
+    c2.decay = torch.zeros(n)
+    low = torch.full((1, n), 3.3 * math.exp(0.1))      # 1 Hz sustained
+    _, _, _, fired = fd.step_dynamics(fd.State(torch.zeros(1, n), exc=low.clone()), low, zero,
+                                      fd.Fire(0.0, c2), steps)
+    assert fired.tolist() == [[False, True]]
+
+
+def test_granule_cells_burst_in_65_percent_of_events():
+    b = fd.granule_bursts(400, 3000, seed=8, phase="study")
+    assert b.dtype == torch.bool and b.shape == (400, 3000)
+    assert b.float().mean().item() == pytest.approx(0.65, abs=0.005)
+    assert torch.equal(b, fd.granule_bursts(400, 3000, seed=8, phase="study"))
+    assert not torch.equal(b, fd.granule_bursts(400, 3000, seed=8, phase="test"))
+    assert not torch.equal(b, fd.granule_bursts(400, 3000, seed=9, phase="study"))
+    # the first events' draws do not depend on how many events follow
+    assert torch.equal(fd.granule_bursts(10, 3000, seed=8, phase="study"), b[:10])
+    # bursting and single-spike inputs add up to the whole mossy input
+    mossy = rc.MossyFibres(3000, 50, in_degree=40, seed=2)
+    D = (torch.rand(6, 3000, generator=torch.Generator().manual_seed(3)) < 0.05).float()
+    mask = torch.ones(1, 50)
+    mask[0, :10] = 0
+    burst, single = fd.mossy_excitation(mossy, D, b[:6], 2.29, mask)
+    whole = dr.mossy_units(mossy, mossy.drive(D) * mask, 2.29)
+    assert torch.allclose(burst + single, whole, atol=1e-4)
+    assert torch.equal(burst[:, :10], torch.zeros(6, 10))
+    assert burst.sum() > single.sum() > 0
+    # in time steps only the bursting part facilitates: with no recurrent
+    # input and membranes that follow their input at once, a cell's input
+    # is burst x facilitation + single
+    n = 50
+    c = fd.Cells(torch.full((n,), 1e6), torch.ones(n, dtype=torch.bool))
+    c.decay = torch.zeros(n)
+    zero = fd.DenseRecurrent(torch.zeros(n, n))
+    for steps, f in ((1, 1.0), (4, 2.57), (6, 3.12)):
+        st, _, _, _ = fd.step_dynamics(fd.State(torch.zeros(6, n)), torch.zeros(6, n), zero,
+                                       fd.Fire(0.0, c), steps, mossy=burst,
+                                       facilitation=fd.FACILITATION, mossy_single=single)
+        # the synaptic current's last move was toward burst x f + single
+        keep = math.exp(-fd.DT_MS / fd.EPSC_DECAY_MS)
+        st0, _, _, _ = fd.step_dynamics(fd.State(torch.zeros(6, n)), torch.zeros(6, n), zero,
+                                        fd.Fire(0.0, c), steps - 1, mossy=burst,
+                                        facilitation=fd.FACILITATION, mossy_single=single)
+        assert torch.allclose(st.exc, keep * st0.exc + (1 - keep) * (burst * f + single),
+                              atol=1e-4)
+
+
+def test_study_parts_split_the_mossy_input_and_count_every_input_for_the_inhibition():
+    s = fd.SETTINGS["full"]
+    n_ca3 = 200
+    mossy = rc.MossyFibres(3000, n_ca3, in_degree=40, seed=2)
+    D = (torch.rand(6, 3000, generator=torch.Generator().manual_seed(3)) < 0.05).float()
+    b = fd.granule_bursts(6, 3000, seed=11, phase="study")
+    exc, single, ffi, thorny, theta = fd.study_parts(s, n_ca3, mossy, D, 11, b)
+    mask = thorny.float()[None, :]
+    whole = dr.mossy_units(mossy, mossy.drive(D) * mask, s["mossy"])
+    assert torch.allclose(exc + single, whole, atol=1e-4)
+    assert torch.allclose(ffi, fd.feedforward_inhibition(fd.mossy_counts(mossy, D) * mask,
+                                                         s["ffi"], "even", thorny))
+
+
+def test_athorny_cells_receive_their_own_share_of_feedback_inhibition():
+    # cells 0 and 1 have the same threshold and input; cell 1 is athorny and
+    # receives 1.83 times the pooled inhibition; cell 2 drives the inhibition
+    thorny = torch.tensor([True, False, True])
+    c = fd.Cells(torch.full((3,), 3.3), thorny, athorny_inhibition=fd.ATHORNY_INHIBITION)
+    assert torch.allclose(c.inh_scale, torch.tensor([1.0, fd.ATHORNY_INHIBITION, 1.0]))
+    c.decay = torch.zeros(3)
+    fire = fd.Fire(0.5, c)
+    E = torch.tensor([[20.0, 20.0, 200.0]])
+    zero = fd.DenseRecurrent(torch.zeros(3, 3))
+    st, _, _, _ = fd.step_dynamics(fd.State(torch.zeros(1, 3), exc=E.clone()), E, zero, fire, 10)
+    assert st.inh.item() > 0
+    assert st.V[0, 0].item() == pytest.approx((st.exc[0, 0] - st.inh[0, 0]).item(), rel=1e-5)
+    assert st.V[0, 1].item() == pytest.approx(
+        (st.exc[0, 1] - fd.ATHORNY_INHIBITION * st.inh[0, 0]).item(), rel=1e-5)
+    # the starting state's fixed point uses the same shares
+    st0 = fire.start(E)
+    assert torch.allclose(st0.V, E - st0.inh * c.inh_scale)
+    # one cell type, or no factor: every cell receives the pooled inhibition
+    assert torch.equal(fd.Cells(torch.full((3,), 3.3), thorny, types=False,
+                                athorny_inhibition=2.0).inh_scale, torch.ones(3))
+    assert torch.equal(fd.Cells(torch.full((3,), 3.3), thorny).inh_scale, torch.ones(3))
+    # the settings reach the cells
+    for name, f in (("full", fd.ATHORNY_INHIBITION),
+                    ("apool_half", fd.ATHORNY_INHIBITION / 2),
+                    ("apool_double", fd.ATHORNY_INHIBITION * 2)):
+        cells = fd.make_cells(fd.SETTINGS[name], torch.full((3,), 3.3), thorny)
+        assert cells.inh_scale[1].item() == pytest.approx(f)
+
+
+def run_script_groups(prefix):
+    import re
+    text = (REPO / "scripts" / "run_e10.sh").read_text().replace("\\\n", " ")
+    return {int(m.group(1)): m.group(2).split()
+            for m in re.finditer(r'^{}(\d)="([^"]*)"'.format(prefix), text, re.M)}
+
+
+REPO = __import__("pathlib").Path(__file__).resolve().parents[1]
+
+
+def test_the_run_script_runs_six_groups_of_five_conditions_and_six_gain_parts():
+    groups = run_script_groups("GROUP")
+    assert sorted(groups) == [1, 2, 3, 4, 5, 6]
+    names = [c for g in groups.values() for c in g]
+    assert sorted(names) == sorted(fd.CONDITIONS) and len(names) == len(set(names))
+    assert all(len(g) == 5 for g in groups.values())
+    # conditions that share a study run in the same process
+    for g in groups.values():
+        for c in g:
+            if c in fd.SETTINGS:
+                partners = [x for x in fd.SETTINGS if fd.study_key(x) == fd.study_key(c)]
+                assert set(partners) <= set(g)
+    gains = run_script_groups("GAINS")
+    assert sorted(gains) == [1, 2, 3, 4, 5, 6]
+    studies = [c for g in gains.values() for c in g]
+    assert sorted(studies) == sorted(fd.study_names()) and len(studies) == len(set(studies))
+    text = (REPO / "scripts" / "run_e10.sh").read_text()
+    assert "--max-gb 6" in text
+
+
+def test_a_study_target_no_gain_can_reach_leaves_the_gain_at_0():
+    # item 2: if even no inhibition leaves fewer active cells than the
+    # target, the gain is 0 and the target is reported as not reached
+    n, ec, d = 40, 100, 4
+    s = dict(fd.SETTINGS["full"], athorny=0.25)
+    thorny = fd.thorny_cells(n, 0.25, 1)
+    parts = [{"exc": torch.zeros(d, n), "exc_single": torch.zeros(d, n),
+              "ffi": torch.zeros(d, n), "act": torch.zeros(d, ec, dtype=torch.bool),
+              "idx": fd.perforant_inputs_of(rc.wire_perforant(n, ec, 1)), "thorny": thorny,
+              "seed": 1, "theta": fd.cell_thresholds(3.3, thorny, 0.4, fd.THETA_SPREAD, 1)}]
+    batches = fd.batches_of(parts, 1)
+    calls = []
+    real = fd.run_batches
+
+    def counted(*a, **k):
+        calls.append(1)
+        return real(*a, **k)
+
+    fd.run_batches = counted
+    try:
+        gain, act, ok, res = fd.calibrate_study_gain(batches, s, 6, "full")
+    finally:
+        fd.run_batches = real
+    assert gain == 0.0 and act == 0.0 and not ok
+    assert len(calls) <= 3

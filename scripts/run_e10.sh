@@ -2,8 +2,8 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under twenty-eight conditions, one result
-# file per condition: E9's EC-on control and E9's model at 1.9 units
+# Every run recalls each list under thirty conditions, one result file per
+# condition: E9's EC-on control and E9's model at 1.9 units
 # (reproduction); the full model with every fix on (the main condition);
 # six knockouts, the full model with one fix removed (DG record restored,
 # E9's k-winners rule, mossy input at slice strength without feedforward
@@ -13,13 +13,13 @@
 # athorny cells, the lowest and highest measured potentiation, connection
 # rates by depth, three other athorny thresholds, the upper bound on mossy
 # facilitation, the other measured threshold spread and none, athorny cells
-# without their onset burst, and
-# feedforward inhibition to contacted cells only.
+# without their onset burst, half and twice the feedback inhibition onto
+# athorny cells, and feedforward inhibition to contacted cells only.
 #
 # Phase G: sets each region's inhibition gain once, on the study drawings
 #          of the background lists (seeds 0 to 9), so that mean activity
-#          equals its target; five processes, each setting a fifth of the
-#          studies, then merged into results/e10_gains.json.
+#          equals its target; six processes, each setting about a sixth of
+#          the studies, then merged into results/e10_gains.json.
 # Phase K: a check that the code runs: one background list, one seed, every
 #          arm and condition, written under results/logs/ and scored by
 #          nothing; reports time, memory and the reproduction conditions'
@@ -36,13 +36,12 @@
 #
 # Usage: scripts/run_e10.sh [G|K|A|C]
 #   PYTHON=/path/to/python picks the interpreter.
-# Phases K, A and C run three processes at once, each under 4 GB resident
-# memory, writing to the same file prefix (one file per condition): the
-# reproduction conditions with eight of the ranges, the full model with its
-# knockouts and the contacted-cells check, and the other ten ranges.
-# Every run writes its files after each seed and picks up after the last
-# finished seed when started again; it stops if its peak resident memory
-# passes 4 GB.
+# Phases K, A and C run six processes at once, GROUP1 to GROUP6, five
+# conditions each, of about equal time, writing to the same file prefix
+# (one file per condition); conditions that share a study run in the same
+# process. Every run writes its files after each seed and picks up after
+# the last finished seed when started again; it stops if its peak resident
+# memory passes 6 GB (the machine has 10 cores and 64 GB).
 # Set TSN_AHA4 (or AHA4) when aha4 does not sit next to this repo.
 
 set -euo pipefail
@@ -64,34 +63,35 @@ run_one() {
     fi
 }
 
-REPRO="e9_ec e9_dg1.9"
-FIXES="full ko_record ko_inhibition ko_mossy ko_ec_ca1 ko_naive ko_celltypes localffi"
-RANGES_A="mossy0.86 mossy1.59 mossy3.02 target5 theta7.3 athorny12 spread0 noburst"
-RANGES_B="target14 athorny34 ltp_low ltp_high rates_watson athorny_theta1 athorny_theta0.60 \
-athorny_theta0.345 facil_high spread_watson"
-# The studies phase G sets (one name per study key), in five parts run at
-# once (each part holds every background list, about 2.5 GB).
-GAINS1="full ko_record ko_inhibition ko_mossy ko_naive"
-GAINS2="ko_celltypes localffi mossy0.86 mossy1.59 spread0"
-GAINS3="mossy3.02 target5 target14 theta7.3 athorny12"
-GAINS4="athorny34 ltp_low ltp_high rates_watson noburst"
-GAINS5="athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high spread_watson"
+# The thirty conditions in six groups of five, one process each.
+GROUP1="e9_ec e9_dg1.9 full ko_ec_ca1 target14"
+GROUP2="ko_record ko_inhibition ko_mossy ko_naive ko_celltypes"
+GROUP3="localffi mossy0.86 mossy1.59 mossy3.02 target5"
+GROUP4="theta7.3 athorny12 athorny34 ltp_low ltp_high"
+GROUP5="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high"
+GROUP6="spread_watson spread0 noburst apool_half apool_double"
+# The studies phase G sets (one name per study key), in six parts run at
+# once (each part holds every background list), balanced by the time each
+# study took before.
+GAINS1="noburst ko_naive ko_record athorny_theta0.345"
+GAINS2="ko_celltypes athorny34 target5 theta7.3"
+GAINS3="spread_watson mossy3.02 ltp_low athorny_theta0.60 ko_inhibition"
+GAINS4="spread0 mossy1.59 apool_half mossy0.86 ltp_high"
+GAINS5="target14 athorny_theta1 full localffi facil_high"
+GAINS6="athorny12 ko_mossy apool_double rates_watson"
 
-# Three runs at once: the reproduction conditions with eight ranges, the full
-# model with the knockouts and the check, and the other ten ranges.
-run_both() {
+# Six runs at once, one per group.
+run_six() {
     local name=$1
     shift
-    run_one "${name}_e9" "$@" --conditions $REPRO $RANGES_A &
-    local a=$!
-    run_one "${name}_e10" "$@" --conditions $FIXES &
-    local b=$!
-    run_one "${name}_ranges" "$@" --conditions $RANGES_B &
-    local c=$!
+    local pids=""
+    for i in 1 2 3 4 5 6; do
+        local names_var="GROUP$i"
+        run_one "${name}_$i" "$@" --max-gb 6 --conditions ${!names_var} &
+        pids="$pids $!"
+    done
     local ok=0
-    wait $a || ok=1
-    wait $b || ok=1
-    wait $c || ok=1
+    for p in $pids; do wait "$p" || ok=1; done
     return $ok
 }
 
@@ -105,7 +105,7 @@ needs_gains() {
 case $PHASE in
 G)
     pids=""
-    for i in 1 2 3 4 5; do
+    for i in 1 2 3 4 5 6; do
         names_var="GAINS$i"
         run_one "e10_gains_$i" gains --names ${!names_var} --out "results/logs/e10_gains_$i.json" &
         pids="$pids $!"
@@ -113,19 +113,17 @@ G)
     ok=0
     for p in $pids; do wait "$p" || ok=1; done
     if [ $ok -ne 0 ]; then exit 1; fi
-    "$PY" -m trisynapsnet.eval.foundations gains --merge results/logs/e10_gains_[1-5].json \
+    "$PY" -m trisynapsnet.eval.foundations gains --merge results/logs/e10_gains_[1-6].json \
         --out results/e10_gains.json
     ;;
 K)
     needs_gains
-    run_both e10_probe probe
-    tail -1 results/logs/e10_probe_e9.log
-    tail -1 results/logs/e10_probe_e10.log
-    tail -1 results/logs/e10_probe_ranges.log
+    run_six e10_probe probe
+    for i in 1 2 3 4 5 6; do tail -1 "results/logs/e10_probe_$i.log"; done
     ;;
 A)
     needs_gains
-    run_both e10_background_n128_d1 run --split background --load 128 \
+    run_six e10_background_n128_d1 run --split background --load 128 \
         --out results/e10_background_n128_d1
     "$PY" scripts/make_e10_table.py --calibrate
     ;;
@@ -139,7 +137,7 @@ C)
         echo "the reproduction check did not pass; the evaluation run does not start" >&2
         exit 1
     fi
-    run_both e10_evaluation_n128_d1 run --split evaluation --first-seed 300 --load 128 \
+    run_six e10_evaluation_n128_d1 run --split evaluation --first-seed 300 --load 128 \
         --out results/e10_evaluation_n128_d1
     "$PY" scripts/make_e10_table.py
     ;;

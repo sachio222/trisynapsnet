@@ -7,7 +7,7 @@
                                                    in the calibration passed
     python scripts/make_e10_table.py               scores and tables
 
-E10 (docs/e10_protocol.md) recalls each list under twenty-eight conditions,
+E10 (docs/e10_protocol.md) recalls each list under thirty conditions,
 one result file each, results/e10_<split>_n128_d1_<condition>.json: two
 reproduction conditions on E9's model (e9_ec, e9_dg1.9); the full model
 with every fix on (full, the main condition; fix 4 is the readout); six
@@ -23,8 +23,9 @@ thresholds for both cell types and two other measured ratios
 (athorny_theta1, athorny_theta0.60, athorny_theta0.345), the in-vivo upper
 bound on mossy facilitation (facil_high), the other measured spread of
 thresholds within a type and none (spread_watson, spread0), athorny cells
-without their onset burst (noburst), and feedforward
-inhibition delivered only to contacted cells (localffi).
+without their onset burst (noburst), half and twice the feedback inhibition
+onto athorny cells (apool_half, apool_double), and feedforward inhibition
+delivered only to contacted cells (localffi).
 
 --calibrate reads the background files and writes results/e10_calibration.json:
 for each condition, readout (R1, CA1 comparator; R2, final-state support;
@@ -87,7 +88,7 @@ KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", 
 RANGES = ("mossy0.86", "mossy1.59", "mossy3.02", "target5", "target14", "theta7.3", "athorny12",
           "athorny34", "ltp_low", "ltp_high", "rates_watson", "athorny_theta1",
           "athorny_theta0.60", "athorny_theta0.345", "facil_high", "spread_watson", "spread0",
-          "noburst")
+          "noburst", "apool_half", "apool_double")
 CONDITIONS = tuple(REPRO) + ("full",) + KNOCKOUTS + RANGES + ("localffi",)
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
 INHIBITION = tuple(c for c in NEW if c != "ko_inhibition")
@@ -122,6 +123,8 @@ CONDITION_NAMES = {
     "spread_watson": "full, threshold spread within type from Watson and colleagues 2025",
     "spread0": "full, one threshold per cell type",
     "noburst": "full, athorny cells without their onset burst",
+    "apool_half": "full, half the feedback inhibition onto athorny cells (x 0.91)",
+    "apool_double": "full, twice the feedback inhibition onto athorny cells (x 3.66)",
     "localffi": "full, feedforward inhibition to contacted thorny cells only (check)"}
 # What each knockout's effect is read on: the difference from the full
 # model, per seed, for each readout (closer lures, fixed thresholds, intact

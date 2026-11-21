@@ -96,7 +96,8 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
     removed = {"ko_record": {"record"}, "ko_inhibition": {"inhibition"},
                "ko_mossy": {"mossy", "ffi", "spread", "facilitation"},
                "ko_ec_ca1": {"plateau_gain"}, "ko_naive": {"naive", "rec_ltp", "pp_ltp"},
-               "ko_celltypes": {"athorny", "rates", "athorny_theta", "athorny_inhibition"}}
+               "ko_celltypes": {"athorny", "rates", "athorny_theta", "athorny_inhibition"},
+               "ko_ach": {"ach"}}
     assert tuple(removed) == fd.KNOCKOUTS
     for c, keys in removed.items():
         d = {k for k in s[c] if s[c][k] != full[k]}
@@ -114,7 +115,10 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                        ("athorny_theta0.345", {"athorny_theta"}),
                        ("facil_high", {"facilitation"}),
                        ("apool_half", {"athorny_inhibition"}),
-                       ("apool_double", {"athorny_inhibition"})):
+                       ("apool_double", {"athorny_inhibition"}),
+                       ("ach_rec0.524", {"ach"}), ("ach_rec0.52", {"ach"}),
+                       ("ach_mossy1", {"ach"}), ("ach_ffi0.293", {"ach"}), ("ach_pp1", {"ach"}),
+                       ("ach_noburst", {"ach_burst"}), ("ach_recall", {"ach_recall"})):
         d = {k for k in s[c] if s[c][k] != full[k]}
         assert d == changed
     assert (s["ltp_low"]["rec_ltp"], s["ltp_low"]["pp_ltp"]) == (1.55, 1.321)
@@ -129,9 +133,11 @@ def test_only_the_ca1_plateau_gain_leaves_the_study_unchanged():
     # drawings' potentiated synapses are present as each pattern forms)
     assert fd.study_key("ko_ec_ca1") == fd.study_key("full")
     assert fd.gain_name("ko_ec_ca1") == "full"
+    # acetylcholine at recall as well acts at recall only
+    assert fd.study_key("ach_recall") == fd.study_key("full")
     for c in ("ltp_low", "ltp_high", "localffi"):
         assert fd.study_key(c) != fd.study_key("full")
-    assert len(fd.study_names()) == len(fd.SETTINGS) - 1
+    assert len(fd.study_names()) == len(fd.SETTINGS) - 2
 
 
 # ------------------------------------------------------------ fix 1: no DG record
@@ -596,7 +602,10 @@ def test_the_k_winners_knockout_has_no_sustained_activity_and_the_record_knockou
     assert "sustained_share" not in ko["ca3"]["intact"]
     # in every step the k most excited cells fire at their f-I rate; the
     # pattern is every cell that fired within the window
-    assert ko["study"]["stored_cells_mean"] > 0
+    # (in this small model the encoding state can leave the k most excited
+    # cells below one spike in the window, so the pattern may be empty)
+    k = fd.target_count(fd.SETTINGS["ko_inhibition"]["target"], cfg["ca3_units"])
+    assert 0 <= ko["study"]["stored_cells_mean"] <= k * fd.steps_of(fd.STUDY_WINDOW_MS)
     rec, full = out["conditions"]["ko_record"], out["conditions"]["full"]
     # with the record, a repeat's DG response at test is no longer its study pattern
     reps = [v for v, t in zip(rec["dg_paired_overlap"], out["types"]) if t == 0]
@@ -925,13 +934,14 @@ def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None):
     P = torch.zeros(n, n)
     pp = rc.Perforant(codes.shape[1], n, 1, "willshaw", seed=0, connections=C)
     out = torch.zeros(d, n)
+    fa = fd.ach_at(s, "study")
     for i in range(d):
         x = codes[i:i + 1]
-        W = fd.recurrent_weights(P * S, S, s["naive"], s["rec_ltp"]).clone()
+        W = fd.recurrent_weights(P * S, S, s["naive"], s["rec_ltp"]).clone() * fa["rec"]
         W.fill_diagonal_(0.0)
         if hasattr(pp, "_counts"):
             del pp._counts
-        p_in = fd.perforant_input(pp, x, s["naive"], s["pp_ltp"])
+        p_in = fd.perforant_input(pp, x, s["naive"], s["pp_ltp"]) * fa["pp"]
         f = None if ffi is None else ffi[i:i + 1]
         single = None if mossy_single is None else mossy_single[i:i + 1]
         _, _, _, fired = fd.step_dynamics(fd.State(torch.zeros(1, n)), p_in,
@@ -948,7 +958,7 @@ def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None):
     return out
 
 
-@pytest.mark.parametrize("name", ["full", "ko_naive", "ko_celltypes", "localffi"])
+@pytest.mark.parametrize("name", ["full", "ko_naive", "ko_celltypes", "localffi", "ko_ach"])
 def test_study_sequence_is_the_study_written_out(name):
     # each drawing's pattern forms under feedforward inhibition and on the
     # synapses every earlier drawing potentiated
@@ -986,7 +996,7 @@ def test_feedforward_inhibition_acts_at_study():
     # it after the delay: it fires for a few steps, less than one spike, and
     # stores nothing
     s = dict(fd.SETTINGS["full"], athorny=None, rates=None, athorny_theta=None,
-             facilitation=None, theta_spread=None, athorny_inhibition=None)
+             facilitation=None, theta_spread=None, athorny_inhibition=None, ach=None)
     n = 5
     mossy = torch.tensor([[[40.0, 0, 0, 0, 0]]])
     ffi = torch.tensor([[[38.0, 38, 38, 38, 38]]])
@@ -1078,9 +1088,9 @@ def test_fifth_amendment_values_are_the_measured_ones():
     assert torch.allclose(p, torch.tensor([[1.875 / 2.875, 0.5 / 1.5], [1.375 / 2.375, 0.5]]))
     assert torch.allclose(w, torch.tensor([[2.875, 1.5], [2.375, 2.0]]))
     assert [round(x, 3) for x in p.flatten().tolist()] == [0.652, 0.333, 0.579, 0.5]
-    # thirty conditions
-    assert len(fd.CONDITIONS) == 30
-    assert fd.RANGES[-2:] == ("apool_half", "apool_double")
+    # thirty-eight conditions since the eighth amendment
+    assert len(fd.CONDITIONS) == 38
+    assert fd.RANGES[18:20] == ("apool_half", "apool_double")
 
 
 def test_sparse_wiring_keeps_the_mean_and_gives_the_binomial_spread():
@@ -1125,7 +1135,7 @@ def test_potentiation_acts_only_on_connected_pairs():
     assert torch.equal(fd.recurrent_weights(P * S, S, False, None), S)
     # at study: the clipped binary rule raises connected pairs only
     thorny = torch.tensor([[True, True, False]])
-    s = dict(fd.SETTINGS["full"])
+    s = dict(fd.SETTINGS["ko_ach"])        # without the encoding state (eighth amendment)
     rec = fd.StudyRecurrent(thorny, s, (S > 0)[None])
     assert torch.equal(rec.W[0], S * fd.REC_BASE)
     rec.potentiate(0, torch.tensor([0, 1, 2]))
@@ -1201,7 +1211,7 @@ def test_granule_cells_burst_in_65_percent_of_events():
 
 
 def test_study_parts_split_the_mossy_input_and_count_every_input_for_the_inhibition():
-    s = fd.SETTINGS["full"]
+    s = fd.SETTINGS["ko_ach"]
     n_ca3 = 200
     mossy = rc.MossyFibres(3000, n_ca3, in_degree=40, seed=2)
     D = (torch.rand(6, 3000, generator=torch.Generator().manual_seed(3)) < 0.05).float()
@@ -1254,12 +1264,13 @@ def run_script_groups(prefix):
 REPO = __import__("pathlib").Path(__file__).resolve().parents[1]
 
 
-def test_the_run_script_runs_six_groups_of_five_conditions_and_six_gain_parts():
+def test_the_run_script_runs_six_groups_of_conditions_and_six_gain_parts():
     groups = run_script_groups("GROUP")
     assert sorted(groups) == [1, 2, 3, 4, 5, 6]
     names = [c for g in groups.values() for c in g]
     assert sorted(names) == sorted(fd.CONDITIONS) and len(names) == len(set(names))
-    assert all(len(g) == 5 for g in groups.values())
+    sizes = [len(g) for g in groups.values()]
+    assert max(sizes) - min(sizes) <= 2
     # conditions that share a study run in the same process
     for g in groups.values():
         for c in g:
@@ -1320,3 +1331,72 @@ def test_recurrent_updates_are_the_product_row_by_row():
     # the sparse product, not a row copy per changed cell
     import inspect
     assert "sparse" in inspect.getsource(fd.DenseRecurrent.delta)
+
+
+# ------------------------------------------------------------ eighth amendment: acetylcholine
+
+def test_eighth_amendment_values_are_the_measured_ones():
+    # Prince and colleagues 2021, 5 uM carbachol: recurrent EPSC to 42.4%,
+    # mossy EPSC to 75.6%, first feedforward IPSC unchanged; perforant field
+    # EPSP suppressed 35.5% at 5 uM (Kremin and Hasselmo 2007)
+    assert fd.ACH == (0.424, 0.756, 0.645, 1.0)
+    s = fd.SETTINGS
+    assert s["full"]["ach"] == fd.ACH and s["full"]["ach_burst"] and not s["full"]["ach_recall"]
+    assert s["ko_ach"]["ach"] is None
+    assert s["ach_rec0.524"]["ach"] == (0.524, 0.756, 0.645, 1.0)
+    assert s["ach_rec0.52"]["ach"] == (0.52, 0.756, 0.645, 1.0)
+    assert s["ach_mossy1"]["ach"] == (0.424, 1.0, 0.645, 1.0)
+    assert s["ach_ffi0.293"]["ach"] == (0.424, 0.756, 0.645, 0.293)
+    assert s["ach_pp1"]["ach"] == (0.424, 0.756, 1.0, 1.0)
+    assert not s["ach_noburst"]["ach_burst"] and s["ach_recall"]["ach_recall"]
+    # one cell type keeps the encoding state
+    assert s["ko_celltypes"]["ach"] == fd.ACH
+    # the factors by phase
+    assert fd.ach_at(s["full"], "study") == {"rec": 0.424, "mossy": 0.756, "pp": 0.645,
+                                             "ffi": 1.0, "burst": True}
+    one = {"rec": 1.0, "mossy": 1.0, "pp": 1.0, "ffi": 1.0, "burst": True}
+    assert fd.ach_at(s["full"], "recall") == one and fd.ach_at(s["ko_ach"], "study") == one
+    assert fd.ach_at(s["ach_recall"], "recall") == fd.ach_at(s["full"], "study")
+    assert fd.ach_at(s["ach_noburst"], "study")["burst"] is False
+    assert fd.ach_at(s["ach_noburst"], "recall")["burst"] is True
+
+
+def test_the_encoding_state_scales_mossy_input_and_feedforward_inhibition_at_study():
+    n_ca3 = 200
+    mossy = rc.MossyFibres(3000, n_ca3, in_degree=40, seed=2)
+    D = (torch.rand(6, 3000, generator=torch.Generator().manual_seed(3)) < 0.05).float()
+    b = fd.granule_bursts(6, 3000, seed=11, phase="study")
+    a = fd.study_parts(fd.SETTINGS["full"], n_ca3, mossy, D, 11, b)
+    z = fd.study_parts(fd.SETTINGS["ko_ach"], n_ca3, mossy, D, 11, b)
+    assert torch.allclose(a[0], z[0] * 0.756) and torch.allclose(a[1], z[1] * 0.756)
+    assert torch.allclose(a[2], z[2])
+    f = fd.study_parts(fd.SETTINGS["ach_ffi0.293"], n_ca3, mossy, D, 11, b)
+    assert torch.allclose(f[2], z[2] * 0.293)
+
+
+def test_the_encoding_state_scales_every_recurrent_synapse_at_study():
+    S = torch.tensor([[0.0, 2.0, 0.0], [0.0, 0.0, 2.375], [1.5, 1.5, 0.0]])
+    thorny = torch.tensor([[True, True, False]])
+    rec = fd.StudyRecurrent(thorny, fd.SETTINGS["full"], (S > 0)[None])
+    assert torch.allclose(rec.W[0], S * 0.424)
+    rec.potentiate(0, torch.tensor([0, 1, 2]))
+    assert torch.allclose(rec.W[0], S * fd.REC_LTP * 0.424)
+    plain = fd.StudyRecurrent(thorny, fd.SETTINGS["ko_ach"], (S > 0)[None])
+    assert torch.allclose(plain.W[0], S)
+
+
+def test_athorny_cells_do_not_burst_at_study_without_the_burst_range():
+    thorny = torch.tensor([True, False])
+    th = torch.tensor([3.3, 1.32])
+    s = fd.SETTINGS["ach_noburst"]
+    assert torch.equal(fd.make_cells(s, th, thorny, phase="study").burst_hz, torch.zeros(2))
+    assert fd.make_cells(s, th, thorny, phase="recall").burst_hz[1] == 143.0
+    assert fd.make_cells(fd.SETTINGS["full"], th, thorny, phase="study").burst_hz[1] == 143.0
+
+
+def test_acetylcholine_at_recall_scales_the_recall_inputs(small_run):
+    codes, lst, close, cfg, gains, out = small_run
+    a, b = out["conditions"]["full"], out["conditions"]["ach_recall"]
+    # the same study; only recall differs
+    assert a["study"] == b["study"]
+    assert a["ca3"]["intact"] != b["ca3"]["intact"]

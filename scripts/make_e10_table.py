@@ -7,7 +7,7 @@
                                                    in the calibration passed
     python scripts/make_e10_table.py               scores and tables
 
-E10 (docs/e10_protocol.md) recalls each list under thirty conditions,
+E10 (docs/e10_protocol.md) recalls each list under thirty-eight conditions,
 one result file each, results/e10_<split>_n128_d1_<condition>.json: two
 reproduction conditions on E9's model (e9_ec, e9_dg1.9); the full model
 with every fix on (full, the main condition; fix 4 is the readout); six
@@ -84,11 +84,13 @@ TABLES = RESULTS / "e10.md"
 GAINS = RESULTS / "e10_gains.json"
 E9_CALIBRATION = RESULTS / "e9_calibration.json"
 REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
-KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes")
+KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes",
+             "ko_ach")
 RANGES = ("mossy0.86", "mossy1.59", "mossy3.02", "target5", "target14", "theta7.3", "athorny12",
           "athorny34", "ltp_low", "ltp_high", "rates_watson", "athorny_theta1",
           "athorny_theta0.60", "athorny_theta0.345", "facil_high", "spread_watson", "spread0",
-          "noburst", "apool_half", "apool_double")
+          "noburst", "apool_half", "apool_double", "ach_rec0.524", "ach_rec0.52", "ach_mossy1",
+          "ach_ffi0.293", "ach_pp1", "ach_noburst", "ach_recall")
 CONDITIONS = tuple(REPRO) + ("full",) + KNOCKOUTS + RANGES + ("localffi",)
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
 INHIBITION = tuple(c for c in NEW if c != "ko_inhibition")
@@ -105,6 +107,7 @@ CONDITION_NAMES = {
     "ko_ec_ca1": "full model, no direct EC input to CA1 (knockout of fix 5)",
     "ko_naive": "full model, synapses silent before learning (knockout of fix 6)",
     "ko_celltypes": "full model, one CA3 cell type (knockout of fix 7)",
+    "ko_ach": "full model, no cholinergic encoding state at study (knockout of change 18)",
     "mossy0.86": "full at the 1 Hz mossy values (0.86 units, -5.93; the earlier main)",
     "mossy1.59": "full at the 3 Hz mossy values (1.59 units, -6.91)",
     "mossy3.02": "full at the 10 Hz mossy values (3.02 units, -3.91)",
@@ -125,6 +128,13 @@ CONDITION_NAMES = {
     "noburst": "full, athorny cells without their onset burst",
     "apool_half": "full, half the feedback inhibition onto athorny cells (x 0.91)",
     "apool_double": "full, twice the feedback inhibition onto athorny cells (x 3.66)",
+    "ach_rec0.524": "full, recurrent synapses x 0.524 at study (Kremin and Hasselmo 2007)",
+    "ach_rec0.52": "full, recurrent synapses x 0.52 at study (Vogt and Regehr 2001)",
+    "ach_mossy1": "full, mossy excitation unchanged at study",
+    "ach_ffi0.293": "full, mossy feedforward inhibition x 0.293 at study",
+    "ach_pp1": "full, perforant synapses unchanged at study",
+    "ach_noburst": "full, no athorny onset burst at study",
+    "ach_recall": "full, the cholinergic encoding state at study and at recall",
     "localffi": "full, feedforward inhibition to contacted thorny cells only (check)"}
 # What each knockout's effect is read on: the difference from the full
 # model, per seed, for each readout (closer lures, fixed thresholds, intact

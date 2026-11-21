@@ -1,4 +1,5 @@
-"""E10 storage check (docs/e10_protocol.md, seventh amendment).
+"""E10 storage check (docs/e10_protocol.md, seventh amendment; run again on the
+model with the cholinergic encoding state, eighth amendment).
 
 How much do CA3's stored patterns depend on DG? On the background study
 drawings phase G used (seeds 0 to 9), with the gains in
@@ -39,6 +40,7 @@ from trisynapsnet.eval import recognition as rc  # noqa: E402
 OUT_JSON = REPO / "results" / "e10_storage_check.json"
 OUT_MD = REPO / "results" / "e10_storage_check.md"
 CONDITIONS = ("full", "ko_celltypes")
+MAX_GB = 6.0                 # the runs' limit on peak resident memory per process
 
 
 def dg_effect(intact, nodg):
@@ -82,18 +84,31 @@ def study_parts_of(name, cfg, lists, gains):
     return parts
 
 
-def study_both(name, cfg, lists, gains, batch=10):
+def check_memory(max_gb):
+    if rc.peak_rss_gb() > max_gb:
+        raise SystemExit("peak resident memory {:.2f} GB passed {} GB".format(
+            rc.peak_rss_gb(), max_gb))
+
+
+def study_both(name, cfg, lists, gains, batch=5, max_gb=MAX_GB):
     """The stored patterns of every drawing, (drawings, n) bool, intact and
-    without DG's output at study, at the condition's phase G gain."""
+    without DG's output at study, at the condition's phase G gain. Stops if
+    peak resident memory passes max_gb (checked after every batch)."""
     s = fd.SETTINGS[name]
     k = fd.target_count(s["target"], cfg["ca3_units"])
     gain = gains["ca3"][fd.gain_name(name)]["gain"]
     parts = study_parts_of(name, cfg, lists, gains)
+    check_memory(max_gb)
     out = []
     for p in (parts, [without_dg(q) for q in parts]):
-        res = fd.run_batches(fd.batches_of(p, batch), s, gain, k, name)
-        out.append(torch.cat([r[0].flatten(0, 1) for r in res]))
-        fd.release_memory()
+        stored = []
+        for bt in fd.batches_of(p, batch):
+            res = fd.run_batches([bt], s, gain, k, name)
+            stored.append(res[0][0].flatten(0, 1))
+            del res
+            fd.release_memory()
+            check_memory(max_gb)
+        out.append(torch.cat(stored))
     return out[0], out[1]
 
 
@@ -150,12 +165,12 @@ def athorny_shares(stored, lists, name, cfg):
 def run(args):
     torch.set_num_threads(args.threads)
     cfg = rc.scaled_model(rc.DENOMINATOR)
-    gains = json.loads((REPO / "results" / "e10_gains.json").read_text())
+    gains = json.loads(Path(args.gains).read_text())
     lists = lists_of(args.seeds, cfg)
     out = {"conditions": {}, "seeds": args.seeds, "lists": len(lists)}
     for name in args.names:
         t0 = time.time()
-        intact, nodg = study_both(name, cfg, lists, gains, args.batch)
+        intact, nodg = study_both(name, cfg, lists, gains, args.batch, args.max_gb)
         summ = summarise(intact, nodg)
         summ["athorny_share_intact"] = athorny_shares(intact, lists, name, cfg)
         summ["athorny_share_nodg"] = athorny_shares(nodg, lists, name, cfg)
@@ -179,7 +194,7 @@ def merge(args):
     f, o = (out["conditions"][c]["dg_effect_mean"] for c in CONDITIONS)
     out["half_of_one_type"] = 0.5 * o
     out["decision"] = decision(f, o)
-    OUT_JSON.write_text(json.dumps(out, indent=1))
+    Path(args.out_json).write_text(json.dumps(out, indent=1))
     rows = ["| | `full` | `ko_celltypes` |", "|---|---|---|"]
     C = [out["conditions"][c] for c in CONDITIONS]
 
@@ -198,19 +213,20 @@ def merge(args):
     row("athorny share of stored cells without DG", "{:.3f}", "athorny_share_nodg")
     row("CA3 gain (phase G)", "{:.4g}", "gain")
     row("seconds", "{:.0f}", "seconds")
-    text = ["# E10 storage check", "",
+    text = ["# " + args.title, "",
             "Each of the {} background study drawings (seeds 0 to 9) was stored twice under the "
             "full model and under one CA3 cell type, intact and with DG's output removed at study "
             "(no mossy excitation, no mossy feedforward inhibition), at the phase G gains "
             "(`docs/e10_protocol.md`, seventh amendment). DG effect = 1 - |S_intact and S_noDG| / "
             "|S_intact| per drawing; the chance value is 1 - |S_noDG| / 3,400. Activity only: no "
-            "recall state, CA1 signal or answer was read.".format(C[0]["drawings"]), "",
+            "recall state, CA1 signal or answer was read.".format(C[0]["drawings"])
+            + (" " + args.note if args.note else ""), "",
             *rows, "",
             "Rule: the run goes ahead unchanged if the full model's DG effect ({:.3f}) is at least "
             "half of the one-type model's ({:.3f}). Decision: **{}**.".format(
                 f, 0.5 * o, "the run goes ahead unchanged" if out["decision"] == "launch"
                 else "acetylcholine's encoding effects are researched before launch"), ""]
-    OUT_MD.write_text("\n".join(text))
+    Path(args.out_md).write_text("\n".join(text))
     print(json.dumps({c: (out["conditions"][c]["dg_effect_mean"],
                           out["conditions"][c]["chance_mean"]) for c in CONDITIONS}),
           out["decision"])
@@ -221,7 +237,13 @@ def main(argv=None):
     p.add_argument("--names", nargs="+", default=list(CONDITIONS), choices=list(CONDITIONS))
     p.add_argument("--seeds", type=int, default=10)
     p.add_argument("--threads", type=int, default=2)
-    p.add_argument("--batch", type=int, default=10)
+    p.add_argument("--batch", type=int, default=5)
+    p.add_argument("--max-gb", type=float, default=MAX_GB)
+    p.add_argument("--gains", default=str(REPO / "results" / "e10_gains.json"))
+    p.add_argument("--out-json", default=str(OUT_JSON))
+    p.add_argument("--out-md", default=str(OUT_MD))
+    p.add_argument("--title", default="E10 storage check")
+    p.add_argument("--note", default="", help="a sentence added after the description")
     p.add_argument("--out", default=str(REPO / "results" / "logs" / "e10_storage.json"))
     p.add_argument("--merge", nargs="+", default=None)
     args = p.parse_args(argv)

@@ -2,8 +2,8 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under thirty conditions, one result file per
-# condition: E9's EC-on control and E9's model at 1.9 units
+# Every run recalls each list under thirty-eight conditions, one result file
+# per condition: E9's EC-on control and E9's model at 1.9 units
 # (reproduction); the full model with every fix on (the main condition);
 # six knockouts, the full model with one fix removed (DG record restored,
 # E9's k-winners rule, mossy input at slice strength without feedforward
@@ -36,8 +36,8 @@
 #
 # Usage: scripts/run_e10.sh [G|K|A|C]
 #   PYTHON=/path/to/python picks the interpreter.
-# Phases K, A and C run six processes at once, GROUP1 to GROUP6, five
-# conditions each, of about equal time, writing to the same file prefix
+# Phases K, A and C run six processes at once, GROUP1 to GROUP6, six or
+# seven conditions each, of about equal time, writing to the same file prefix
 # (one file per condition); conditions that share a study run in the same
 # process. Every run writes its files after each seed and picks up after
 # the last finished seed when started again; it stops if its peak resident
@@ -63,22 +63,22 @@ run_one() {
     fi
 }
 
-# The thirty conditions in six groups of five, one process each.
-GROUP1="e9_ec e9_dg1.9 full ko_ec_ca1 target14"
-GROUP2="ko_record ko_inhibition ko_mossy ko_naive ko_celltypes"
-GROUP3="localffi mossy0.86 mossy1.59 mossy3.02 target5"
-GROUP4="theta7.3 athorny12 athorny34 ltp_low ltp_high"
-GROUP5="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high"
-GROUP6="spread_watson spread0 noburst apool_half apool_double"
+# The thirty-eight conditions in six groups, one process each.
+GROUP1="e9_ec e9_dg1.9 full ko_ec_ca1 ach_recall target14"
+GROUP2="ko_record ko_inhibition ko_mossy ko_naive ko_celltypes ko_ach"
+GROUP3="localffi mossy0.86 mossy1.59 mossy3.02 target5 ach_rec0.524"
+GROUP4="theta7.3 athorny12 athorny34 ltp_low ltp_high ach_rec0.52 ach_mossy1"
+GROUP5="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high ach_ffi0.293"
+GROUP6="spread_watson spread0 noburst apool_half apool_double ach_pp1 ach_noburst"
 # The studies phase G sets (one name per study key), in six parts run at
 # once (each part holds every background list), balanced by the time each
 # study took before.
-GAINS1="noburst ko_naive ko_record athorny_theta0.345"
-GAINS2="ko_celltypes athorny34 target5 theta7.3"
-GAINS3="spread_watson mossy3.02 ltp_low athorny_theta0.60 ko_inhibition"
-GAINS4="spread0 mossy1.59 apool_half mossy0.86 ltp_high"
+GAINS1="noburst ko_naive ko_record athorny_theta0.345 ach_rec0.524"
+GAINS2="ko_celltypes athorny34 target5 theta7.3 ach_rec0.52"
+GAINS3="spread_watson mossy3.02 ltp_low athorny_theta0.60 ko_inhibition ach_mossy1"
+GAINS4="spread0 mossy1.59 apool_half mossy0.86 ltp_high ach_ffi0.293"
 GAINS5="target14 athorny_theta1 full localffi facil_high"
-GAINS6="athorny12 ko_mossy apool_double rates_watson"
+GAINS6="athorny12 ko_mossy apool_double rates_watson ko_ach ach_pp1 ach_noburst"
 
 # Six runs at once, one per group.
 run_six() {

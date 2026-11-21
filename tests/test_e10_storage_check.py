@@ -86,3 +86,11 @@ def test_the_decision_rule_compares_full_with_half_of_one_cell_type():
     assert sc.decision(0.30, 0.50) == "launch"
     assert sc.decision(0.25, 0.50) == "launch"
     assert sc.decision(0.24, 0.50) == "acetylcholine"
+
+
+def test_the_check_stops_when_resident_memory_passes_its_limit(small):
+    cfg, lists, gains = small
+    with pytest.raises(SystemExit, match="peak resident memory"):
+        sc.study_both("full", cfg, lists, gains, max_gb=0.001)
+    # the limit is 6 GB unless set otherwise
+    assert sc.MAX_GB == 6.0

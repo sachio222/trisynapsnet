@@ -108,6 +108,7 @@ import json
 import math
 import platform
 import time
+import warnings
 from pathlib import Path
 
 import torch
@@ -797,12 +798,14 @@ class DenseRecurrent():
         return out @ self.W
 
     def delta(self, change):
-        result = torch.zeros(change.shape[0], self.W.shape[1])
-        nz = change.nonzero()
-        for a in range(0, len(nz), self.chunk):
-            z = nz[a:a + self.chunk]
-            result.index_add_(0, z[:, 0], change[z[:, 0], z[:, 1]][:, None] * self.W[z[:, 1]])
-        return result
+        """change @ W for a sparse change, as a sparse (CSR) times dense
+        product: each row is summed over its own nonzero entries, so a row's
+        result does not depend on the other rows of its block."""
+        if not change.any():
+            return torch.zeros(change.shape[0], self.W.shape[1])
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)   # CSR support is marked beta
+            return torch.sparse.mm(change.to_sparse_csr(), self.W)
 
 
 def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,

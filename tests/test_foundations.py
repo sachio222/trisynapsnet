@@ -1301,3 +1301,22 @@ def test_a_study_target_no_gain_can_reach_leaves_the_gain_at_0():
     # the bisection comes down to 1/4096 of its first gain, then checks no
     # inhibition once
     assert len(calls) <= 16
+
+
+def test_recurrent_updates_are_the_product_row_by_row():
+    # the recurrent input update is change @ W, each row computed on its
+    # own, so recall in blocks of rows gives the same numbers
+    n = 400
+    thorny = fd.thorny_cells(n, 0.24, 1)
+    W = fd.recurrent_scale(n, thorny, fd.SAMMONS_RATES, 3) * 1.3
+    g = torch.Generator().manual_seed(0)
+    change = (torch.rand(20, n, generator=g) < 0.05).float() * \
+        (torch.rand(20, n, generator=g) * 3 - 1)
+    rec = fd.DenseRecurrent(W)
+    d = rec.delta(change)
+    assert torch.allclose(d, change @ W, atol=1e-4)
+    assert torch.equal(rec.delta(change[3:7]), d[3:7])
+    assert torch.equal(rec.delta(torch.zeros(2, n)), torch.zeros(2, n))
+    # the sparse product, not a row copy per changed cell
+    import inspect
+    assert "sparse" in inspect.getsource(fd.DenseRecurrent.delta)

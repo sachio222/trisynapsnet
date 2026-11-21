@@ -117,8 +117,10 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                        ("apool_half", {"athorny_inhibition"}),
                        ("apool_double", {"athorny_inhibition"}),
                        ("ach_rec0.524", {"ach"}), ("ach_rec0.52", {"ach"}),
-                       ("ach_mossy1", {"ach"}), ("ach_ffi0.293", {"ach"}), ("ach_pp1", {"ach"}),
-                       ("ach_noburst", {"ach_burst"}), ("ach_recall", {"ach_recall"})):
+                       ("ach_rec0.94", {"ach"}), ("ach_mossy1", {"ach"}),
+                       ("ach_ffi0.293", {"ach"}), ("ach_pp1", {"ach"}), ("ach_pp1.12", {"ach"}),
+                       ("ach_fbi0.86", {"ach"}), ("ach_burst0", {"ach"}), ("ach_burst1", {"ach"}),
+                       ("ach_recall", {"ach_recall"})):
         d = {k for k in s[c] if s[c][k] != full[k]}
         assert d == changed
     assert (s["ltp_low"]["rec_ltp"], s["ltp_low"]["pp_ltp"]) == (1.55, 1.321)
@@ -1088,8 +1090,8 @@ def test_fifth_amendment_values_are_the_measured_ones():
     assert torch.allclose(p, torch.tensor([[1.875 / 2.875, 0.5 / 1.5], [1.375 / 2.375, 0.5]]))
     assert torch.allclose(w, torch.tensor([[2.875, 1.5], [2.375, 2.0]]))
     assert [round(x, 3) for x in p.flatten().tolist()] == [0.652, 0.333, 0.579, 0.5]
-    # thirty-eight conditions since the eighth amendment
-    assert len(fd.CONDITIONS) == 38
+    # forty-two conditions since the revision of the eighth amendment
+    assert len(fd.CONDITIONS) == 42
     assert fd.RANGES[18:20] == ("apool_half", "apool_double")
 
 
@@ -1338,27 +1340,66 @@ def test_recurrent_updates_are_the_product_row_by_row():
 def test_eighth_amendment_values_are_the_measured_ones():
     # Prince and colleagues 2021, 5 uM carbachol: recurrent EPSC to 42.4%,
     # mossy EPSC to 75.6%, first feedforward IPSC unchanged; perforant field
-    # EPSP suppressed 35.5% at 5 uM (Kremin and Hasselmo 2007)
-    assert fd.ACH == (0.424, 0.756, 0.645, 1.0)
+    # EPSP suppressed 35.5% at 5 uM (Kremin and Hasselmo 2007); revision:
+    # athorny burst x 0.5, thorny onset burst 17.5 x 5.7 Hz (Hunt and
+    # colleagues 2018, figures; Linaro, Levy and Hunt 2022)
+    assert fd.THORNY_ACH_BURST_HZ == pytest.approx(5.7 * 175 / 10)
+    assert fd.ACH == (0.424, 0.756, 0.645, 1.0, 1.0, 0.5, fd.THORNY_ACH_BURST_HZ)
+    assert fd.ACH_PARTS == ("rec", "mossy", "pp", "ffi", "fbi", "athorny_burst", "thorny_burst")
     s = fd.SETTINGS
-    assert s["full"]["ach"] == fd.ACH and s["full"]["ach_burst"] and not s["full"]["ach_recall"]
+    assert s["full"]["ach"] == fd.ACH and not s["full"]["ach_recall"]
+    assert "ach_burst" not in s["full"]
     assert s["ko_ach"]["ach"] is None
-    assert s["ach_rec0.524"]["ach"] == (0.524, 0.756, 0.645, 1.0)
-    assert s["ach_rec0.52"]["ach"] == (0.52, 0.756, 0.645, 1.0)
-    assert s["ach_mossy1"]["ach"] == (0.424, 1.0, 0.645, 1.0)
-    assert s["ach_ffi0.293"]["ach"] == (0.424, 0.756, 0.645, 0.293)
-    assert s["ach_pp1"]["ach"] == (0.424, 0.756, 1.0, 1.0)
-    assert not s["ach_noburst"]["ach_burst"] and s["ach_recall"]["ach_recall"]
-    # one cell type keeps the encoding state
+    with_ = {name: dict(zip(fd.ACH_PARTS, s[name]["ach"])) for name in s if s[name]["ach"]}
+    changes = {"ach_rec0.524": {"rec": 0.524}, "ach_rec0.52": {"rec": 0.52},
+               "ach_rec0.94": {"rec": 1 - 0.0627}, "ach_mossy1": {"mossy": 1.0},
+               "ach_ffi0.293": {"ffi": 0.293}, "ach_pp1": {"pp": 1.0},
+               "ach_pp1.12": {"pp": 1 + 0.1219}, "ach_fbi0.86": {"fbi": 1 - 0.1398},
+               "ach_burst0": {"athorny_burst": 0.0}, "ach_burst1": {"athorny_burst": 1.0}}
+    main = dict(zip(fd.ACH_PARTS, fd.ACH))
+    for name, ch in changes.items():
+        assert with_[name] == pytest.approx({**main, **ch})
+    assert s["ach_recall"]["ach_recall"] and s["ach_recall"]["ach"] == fd.ACH
     assert s["ko_celltypes"]["ach"] == fd.ACH
     # the factors by phase
-    assert fd.ach_at(s["full"], "study") == {"rec": 0.424, "mossy": 0.756, "pp": 0.645,
-                                             "ffi": 1.0, "burst": True}
-    one = {"rec": 1.0, "mossy": 1.0, "pp": 1.0, "ffi": 1.0, "burst": True}
-    assert fd.ach_at(s["full"], "recall") == one and fd.ach_at(s["ko_ach"], "study") == one
-    assert fd.ach_at(s["ach_recall"], "recall") == fd.ach_at(s["full"], "study")
-    assert fd.ach_at(s["ach_noburst"], "study")["burst"] is False
-    assert fd.ach_at(s["ach_noburst"], "recall")["burst"] is True
+    assert fd.ach_at(s["full"], "study") == main
+    off = {"rec": 1.0, "mossy": 1.0, "pp": 1.0, "ffi": 1.0, "fbi": 1.0, "athorny_burst": 1.0,
+           "thorny_burst": 0.0}
+    assert fd.ach_at(s["full"], "recall") == off and fd.ach_at(s["ko_ach"], "study") == off
+    assert fd.ach_at(s["ach_recall"], "recall") == main
+
+
+def test_the_encoding_state_changes_the_onset_burst_by_cell_type():
+    thorny = torch.tensor([True, False])
+    th = torch.tensor([3.3, 1.32])
+    s = fd.SETTINGS
+    study = fd.make_cells(s["full"], th, thorny, phase="study").burst_hz
+    recall = fd.make_cells(s["full"], th, thorny, phase="recall").burst_hz
+    assert torch.allclose(study, torch.tensor([fd.THORNY_ACH_BURST_HZ, 0.5 * 143.0]))
+    assert torch.allclose(recall, torch.tensor([0.0, 143.0]))
+    assert torch.allclose(fd.make_cells(s["ach_burst0"], th, thorny, phase="study").burst_hz,
+                          torch.tensor([fd.THORNY_ACH_BURST_HZ, 0.0]))
+    assert torch.allclose(fd.make_cells(s["ach_burst1"], th, thorny, phase="study").burst_hz,
+                          torch.tensor([fd.THORNY_ACH_BURST_HZ, 143.0]))
+    # athorny cells without their burst (noburst) keep none; thorny cells
+    # still gain theirs at study
+    assert torch.allclose(fd.make_cells(s["noburst"], th, thorny, phase="study").burst_hz,
+                          torch.tensor([fd.THORNY_ACH_BURST_HZ, 0.0]))
+    assert torch.equal(fd.make_cells(s["ko_ach"], th, thorny, phase="study").burst_hz,
+                       torch.tensor([0.0, 143.0]))
+    # one cell type: every cell is thorny and bursts at study
+    one = fd.make_cells(s["ko_celltypes"], th, thorny, phase="study").burst_hz
+    assert torch.allclose(one, torch.full((2,), fd.THORNY_ACH_BURST_HZ))
+    # thresholds do not change
+    assert fd.make_cells(s["full"], th, thorny, phase="study").theta is th
+
+
+def test_feedback_inhibition_in_the_encoding_state_scales_the_gain_by_phase():
+    s = fd.SETTINGS
+    assert fd.phase_gain(s["full"], 2.0, "study") == 2.0
+    assert fd.phase_gain(s["ach_fbi0.86"], 2.0, "study") == pytest.approx(2.0 * (1 - 0.1398))
+    assert fd.phase_gain(s["ach_fbi0.86"], 2.0, "recall") == 2.0
+    assert fd.phase_gain(s["ko_inhibition"], None, "study") is None
 
 
 def test_the_encoding_state_scales_mossy_input_and_feedforward_inhibition_at_study():
@@ -1383,15 +1424,6 @@ def test_the_encoding_state_scales_every_recurrent_synapse_at_study():
     assert torch.allclose(rec.W[0], S * fd.REC_LTP * 0.424)
     plain = fd.StudyRecurrent(thorny, fd.SETTINGS["ko_ach"], (S > 0)[None])
     assert torch.allclose(plain.W[0], S)
-
-
-def test_athorny_cells_do_not_burst_at_study_without_the_burst_range():
-    thorny = torch.tensor([True, False])
-    th = torch.tensor([3.3, 1.32])
-    s = fd.SETTINGS["ach_noburst"]
-    assert torch.equal(fd.make_cells(s, th, thorny, phase="study").burst_hz, torch.zeros(2))
-    assert fd.make_cells(s, th, thorny, phase="recall").burst_hz[1] == 143.0
-    assert fd.make_cells(fd.SETTINGS["full"], th, thorny, phase="study").burst_hz[1] == 143.0
 
 
 def test_acetylcholine_at_recall_scales_the_recall_inputs(small_run):

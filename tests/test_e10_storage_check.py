@@ -94,3 +94,8 @@ def test_the_check_stops_when_resident_memory_passes_its_limit(small):
         sc.study_both("full", cfg, lists, gains, max_gb=0.001)
     # the limit is 6 GB unless set otherwise
     assert sc.MAX_GB == 6.0
+
+
+def test_the_check_runs_on_the_endogenous_recurrent_range_as_well():
+    assert sc.CONDITIONS == ("full", "ko_celltypes")
+    assert "ach_rec0.94" in sc.CHECKED

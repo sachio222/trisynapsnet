@@ -39,7 +39,8 @@ from trisynapsnet.eval import recognition as rc  # noqa: E402
 
 OUT_JSON = REPO / "results" / "e10_storage_check.json"
 OUT_MD = REPO / "results" / "e10_storage_check.md"
-CONDITIONS = ("full", "ko_celltypes")
+CONDITIONS = ("full", "ko_celltypes")      # the decision rule compares these two
+CHECKED = CONDITIONS + ("ach_rec0.94",)    # also run: the endogenous recurrent value
 MAX_GB = 6.0                 # the runs' limit on peak resident memory per process
 
 
@@ -190,18 +191,20 @@ def merge(args):
         out["conditions"].update(d["conditions"])
         out["peak_rss_gb"] = max(out["peak_rss_gb"], d["peak_rss_gb"])
         out["seeds"], out["lists"] = d["seeds"], d["lists"]
-    out["conditions"] = {c: out["conditions"][c] for c in CONDITIONS}
+    out["conditions"] = {c: out["conditions"][c] for c in CHECKED if c in out["conditions"]}
     f, o = (out["conditions"][c]["dg_effect_mean"] for c in CONDITIONS)
     out["half_of_one_type"] = 0.5 * o
     out["decision"] = decision(f, o)
     Path(args.out_json).write_text(json.dumps(out, indent=1))
-    rows = ["| | `full` | `ko_celltypes` |", "|---|---|---|"]
-    C = [out["conditions"][c] for c in CONDITIONS]
+    names = list(out["conditions"])
+    rows = ["| | " + " | ".join("`{}`".format(c) for c in names) + " |",
+            "|---" * (len(names) + 1) + "|"]
+    C = [out["conditions"][c] for c in names]
 
     def row(label, fmt, key, sd=None):
-        rows.append("| {} | {} | {} |".format(label, *[
+        rows.append("| {} | ".format(label) + " | ".join([
             (fmt.format(c[key]) + ("" if sd is None else " (sd " + fmt.format(c[sd]) + ")"))
-            for c in C]))
+            for c in C]) + " |")
 
     row("DG effect, mean (sd)", "{:.3f}", "dg_effect_mean", "dg_effect_sd")
     row("chance value, mean (sd)", "{:.3f}", "chance_mean", "chance_sd")
@@ -234,7 +237,7 @@ def merge(args):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--names", nargs="+", default=list(CONDITIONS), choices=list(CONDITIONS))
+    p.add_argument("--names", nargs="+", default=list(CONDITIONS), choices=list(CHECKED))
     p.add_argument("--seeds", type=int, default=10)
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--batch", type=int, default=5)

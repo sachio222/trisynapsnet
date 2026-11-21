@@ -58,7 +58,9 @@ Figure 6a).
 Eighth amendment: at study, the cholinergic encoding state (Prince and
 colleagues 2021, 5 uM carbachol): recurrent synapses x 0.424, mossy
 excitation x 0.756, perforant synapses x 0.645 (Kremin and Hasselmo 2007),
-mossy feedforward inhibition unchanged; recall as before.
+mossy feedforward inhibition unchanged; athorny burst x 0.5 and a thorny
+onset burst at 99.75 Hz (revision; Hunt and colleagues 2018); recall as
+before.
 
 Conditions:
     e9_ec, e9_dg1.9   E9's runner, unchanged (reproduction)
@@ -87,9 +89,11 @@ Conditions:
                       the other measured threshold spread, and none
     noburst           athorny cells without their onset burst
     ko_ach            no cholinergic encoding state at study (eighth amendment)
-    ach_rec0.524, ach_rec0.52, ach_mossy1, ach_ffi0.293, ach_pp1
+    ach_rec0.524, ach_rec0.52, ach_rec0.94, ach_mossy1, ach_ffi0.293, ach_pp1,
+    ach_pp1.12, ach_fbi0.86
                       other measured cholinergic factors at study
-    ach_noburst       no athorny onset burst at study
+    ach_burst0, ach_burst1
+                      no athorny onset burst at study, or the burst unchanged
     ach_recall        the encoding state at study and at recall
     apool_half, apool_double
                       half and twice the feedback inhibition onto athorny cells
@@ -305,11 +309,32 @@ ATHORNY_INHIBITION_RANGE = {"apool_half": ATHORNY_INHIBITION / 2,
 # Hasselmo 2007). Ranges: recurrent x 0.524 (Kremin and Hasselmo 2007) and
 # x 0.52 (Vogt and Regehr 2001); mossy and perforant unchanged; feedforward
 # inhibition x 0.293 (Prince and colleagues 2021, fourth IPSC of a train).
-ACH = (0.424, 0.756, 0.645, 1.0)
-ACH_PARTS = ("rec", "mossy", "pp", "ffi")
-ACH_RANGE = {"ach_rec0.524": (0.524, 0.756, 0.645, 1.0), "ach_rec0.52": (0.52, 0.756, 0.645, 1.0),
-             "ach_mossy1": (0.424, 1.0, 0.645, 1.0), "ach_ffi0.293": (0.424, 0.756, 0.645, 0.293),
-             "ach_pp1": (0.424, 0.756, 1.0, 1.0)}
+# Revision of change 18: firing by cell type (Hunt and colleagues 2018,
+# figures, values read off plots): athorny bursting at about 0.4 to 0.6 of
+# baseline, so the athorny burst frequency x 0.5 (ranges x 0 and x 1);
+# thorny initial frequency about 10 to about 175 Hz with light-released
+# acetylcholine, 17.5-fold, applied to the recorded thorny median 5.7 Hz
+# (Linaro, Levy and Hunt 2022) as an onset burst; rheobase unchanged.
+# Ranges from light-released acetylcholine in CA3 (Humphries 2023):
+# recurrent EPSC 6.27% smaller, perforant EPSC 12.19% larger, perisomatic
+# IPSC 13.98% smaller (feedback inhibition).
+THORNY_ACH_BURST_HZ = 5.7 * 175 / 10
+ACH_PARTS = ("rec", "mossy", "pp", "ffi", "fbi", "athorny_burst", "thorny_burst")
+ACH = (0.424, 0.756, 0.645, 1.0, 1.0, 0.5, THORNY_ACH_BURST_HZ)
+ACH_OFF = (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
+
+
+def _ach(**changes):
+    f = dict(zip(ACH_PARTS, ACH))
+    f.update(changes)
+    return tuple(f[k] for k in ACH_PARTS)
+
+
+ACH_RANGE = {"ach_rec0.524": _ach(rec=0.524), "ach_rec0.52": _ach(rec=0.52),
+             "ach_rec0.94": _ach(rec=1 - 0.0627), "ach_mossy1": _ach(mossy=1.0),
+             "ach_ffi0.293": _ach(ffi=0.293), "ach_pp1": _ach(pp=1.0),
+             "ach_pp1.12": _ach(pp=1 + 0.1219), "ach_fbi0.86": _ach(fbi=1 - 0.1398),
+             "ach_burst0": _ach(athorny_burst=0.0), "ach_burst1": _ach(athorny_burst=1.0)}
 
 
 def units(mv):
@@ -333,15 +358,13 @@ def zucca_at(hz):
 def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TARGET,
             plateau_gain=None, athorny=None, naive=False, rec_ltp=None, pp_ltp=None,
             rates=None, athorny_theta=None, record=False, facilitation=None,
-            theta_spread=None, burst=True, athorny_inhibition=None, ach=None, ach_burst=True,
-            ach_recall=False):
+            theta_spread=None, burst=True, athorny_inhibition=None, ach=None, ach_recall=False):
     return {"inhibition": inhibition, "mossy": mossy, "ffi": ffi, "spread": spread,
             "theta": theta, "target": target, "plateau_gain": plateau_gain,
             "athorny": athorny, "naive": naive, "rec_ltp": rec_ltp, "pp_ltp": pp_ltp,
             "rates": rates, "athorny_theta": athorny_theta, "record": record,
             "facilitation": facilitation, "theta_spread": theta_spread, "burst": burst,
-            "athorny_inhibition": athorny_inhibition, "ach": ach, "ach_burst": ach_burst,
-            "ach_recall": ach_recall}
+            "athorny_inhibition": athorny_inhibition, "ach": ach, "ach_recall": ach_recall}
 
 
 def _main(**changes):
@@ -393,7 +416,6 @@ SETTINGS = {
     "noburst": _main(burst=False),
     **{name: _main(athorny_inhibition=f) for name, f in ATHORNY_INHIBITION_RANGE.items()},
     **{name: _main(ach=a) for name, a in ACH_RANGE.items()},
-    "ach_noburst": _main(ach_burst=False),
     "ach_recall": _main(ach_recall=True),
     # the spread check
     "localffi": _main(spread="local"),
@@ -427,13 +449,17 @@ def study_key(condition):
 
 def ach_at(s, phase):
     """The cholinergic factors in force in a phase ("study" or "recall") under
-    setting s (eighth amendment, change 18): at study whenever the encoding
-    state is on, at recall only under ach_recall; 1 everywhere otherwise.
-    burst: whether athorny cells fire their onset burst."""
+    setting s (eighth amendment, change 18, revised): at study whenever the
+    encoding state is on, at recall only under ach_recall; otherwise every
+    factor 1 and no thorny onset burst. thorny_burst is a frequency (Hz)."""
     on = s["ach"] is not None and (phase == "study" or s["ach_recall"])
-    f = dict(zip(ACH_PARTS, s["ach"] if on else (1.0, 1.0, 1.0, 1.0)))
-    f["burst"] = bool(s["ach_burst"]) if on else True
-    return f
+    return dict(zip(ACH_PARTS, s["ach"] if on else ACH_OFF))
+
+
+def phase_gain(s, gain, phase):
+    """The CA3 feedback-inhibition gain in force in a phase: the gain phase G
+    sets times the encoding state's factor on feedback inhibition."""
+    return None if gain is None else gain * ach_at(s, phase)["fbi"]
 
 
 def gain_name(condition):
@@ -1064,11 +1090,15 @@ def study_parts(s, n_ca3, mossy, D, seed, bursts):
 
 def make_cells(s, theta, thorny, phase="recall"):
     """The Cells of one list or a batch of lists under setting s, at study or
-    at recall (the encoding state can remove the athorny burst at study)."""
+    at recall. In the encoding state the athorny burst frequency is scaled
+    and thorny cells gain an onset burst (revision of change 18); noburst
+    removes the athorny burst. Thresholds are not changed."""
     cells = Cells(theta, thorny, types=bool(s["athorny"]),
                   athorny_inhibition=s["athorny_inhibition"])
-    if not s["burst"] or not ach_at(s, phase)["burst"]:
-        cells.burst_hz = torch.zeros_like(cells.burst_hz)
+    f = ach_at(s, phase)
+    athorny_hz = BURST_HZ[1] * f["athorny_burst"] * (1.0 if s["burst"] else 0.0)
+    cells.burst_hz = torch.where(cells.thorny, torch.tensor(float(f["thorny_burst"])),
+                                 torch.tensor(float(athorny_hz)))
     return cells
 
 
@@ -1105,7 +1135,8 @@ def run_batches(batches, s, gain, k, name):
         n = thorny.shape[1]
         C = torch.stack([recurrent_wiring(n, thorny[b] if s["athorny"] else None, s["rates"], seed)
                          for b, seed in enumerate(bt["seeds"])])
-        fire = make_fire(s, gain, k, make_cells(s, bt["theta"], thorny, phase="study"))
+        fire = make_fire(s, phase_gain(s, gain, "study"), k,
+                         make_cells(s, bt["theta"], thorny, phase="study"))
         out, last, fixed, cycle = study_sequence(bt["exc"], bt["ffi"], bt["act"], idx_l, thorny,
                                                  fire, s, C, mossy_single=bt["exc_single"])
         res.append((out > 0, last, fixed, cycle))
@@ -1545,12 +1576,13 @@ class Study():
                                  shared.seed)
         self.g_ca3 = gains["ca3"][gain_name(condition)]["gain"] if self.inhibition else None
         self.cells = make_cells(s, self.theta, self.thorny)
-        self.fire = make_fire(s, self.g_ca3, self.k, self.cells)
+        self.fire = make_fire(s, phase_gain(s, self.g_ca3, "recall"), self.k, self.cells)
         act = (shared.study_codes.detach().float().cpu() > 0)
         batch_cells = make_cells(s, self.theta[None], self.thorny[None], phase="study")
         res = study_sequence(exc[None], None if ffi is None else ffi[None], act[None],
                              shared.pp_idx.long()[None], self.thorny[None],
-                             make_fire(s, self.g_ca3, self.k, batch_cells), s,
+                             make_fire(s, phase_gain(s, self.g_ca3, "study"), self.k,
+                                       batch_cells), s,
                              (self.S > 0)[None], mossy_single=single[None])
         self.stored = (res[0][0] > 0).float()
         self.study_log = {"study_last_change_mean": res[1].float().mean().item(),

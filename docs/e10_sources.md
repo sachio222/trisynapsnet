@@ -532,6 +532,35 @@ Every fetch went through treg. Treg spend for the fifth amendment was about $0.0
 
 **E10 uses**: a pattern is the cells that spike at least once in the half-cycle; sparse wiring with the binomial spread of active partners; 65% of granule events are bursts.
 
+## Sources for the eighth amendment (2026-11-21)
+
+Read status as recorded in the research note for this amendment: "full text" means the methods and results were read, "abstract only" that only the abstract was. Values from abstract-only or secondhand sources are reported and not used.
+
+**Prince LY and colleagues (2021)**, PLoS Computational Biology 17:e1009435, doi:10.1371/journal.pcbi.1009435. Full text. Mouse C57BL/6, 4 to 6 weeks, slices at 33 to 35 °C, carbachol 5 µM.
+- Recurrent: "5 μM CCh caused a ~50% depression in excitatory synaptic transmission (Fig 6A and 6C; 42.4 ± 8.2% of baseline measured at 1st pulse, n = 4, p < 0.05) accompanied by an increase in PPR."
+- Mossy: "Application of 5 μM CCh depressed EPSC amplitudes by ~25%": 75.6 ± 17.0% (first pulse) and 66.2 ± 11.9% (fourth) of baseline, n = 7, paired-pulse ratio unchanged (Fig 1C).
+- Mossy feedforward inhibition: "no consistent effect on the 1st IPSC in a train but depressed subsequent IPSC amplitudes"; fourth IPSC 29.3 ± 13.5% of baseline, n = 6 (Fig 1D).
+- Pyramidal cells: depolarisation 4.8 ± 1.5 mV, n = 5; input resistance +9.0 ± 9.2 MΩ, p = 0.24 (Fig 6D).
+- Discussion: "The concentration of CCh used (5 μM) produces effects in the hippocampus that closely match those caused by optogenetically induced release."
+
+**E10 uses**: recurrent × 0.424, mossy excitation × 0.756, feedforward inhibition unchanged (× 0.293 as a range); the depolarisation is reported, not entered.
+
+**Kremin T and Hasselmo ME (2007)**, Neuroscience, doi:10.1016/j.neuroscience.2007.07.007. Full text. Rat, 5 to 8 weeks, slices at 33 to 34 °C. At 5 µM carbachol, stratum radiatum field EPSP suppressed by 47.6 ± 7.9% and stratum lacunosum-moleculare by 35.5 ± 5.5% (p = .22); at 1 µM 31.7 ± 4.8% against 16.6 ± 3.6% (p = .03); at 20 µM 84.2 ± 3.3% against 52.1 ± 6.1%; suppression in both strata "completely eliminated by atropine challenge".
+
+**E10 uses**: perforant × 0.645 (main), recurrent × 0.524 (range).
+
+**Vogt KE and Regehr WG (2001)**, Journal of Neuroscience 21:75, doi:10.1523/JNEUROSCI.21-01-00075.2001. Full text. Rat, 15 to 21 days, slices at room temperature, muscarine 10 µM. Recurrent NMDA-receptor EPSC to 52% of control; mossy transmission 99 ± 7% of control with the dentate gyrus cut and GABA-B receptors blocked; "Direct presynaptic inhibition is only present at A/C terminals, whereas MF transmission was affected by two indirect mechanisms"; spontaneous IPSC frequency from 0.3 ± 0.2 to 2.0 ± 0.4 Hz.
+
+**E10 uses**: recurrent × 0.52 (range); mossy unchanged (range).
+
+**Kis N and colleagues (2024)**, PNAS 121:e2321501121, doi:10.1073/pnas.2321501121. Full text. "As another difference, cholinergic stimulation suppressed bursting in athorny cells (33) whereas we uniformly observed facilitation of CSBs" (reference 33 is Hunt and colleagues 2018). Carbachol 2 µM in adult rat CA3 "facilitated CSB firing"; "In our rat dataset apparently all cells possess TEs albeit in varying densities."
+
+**Hunt DL and colleagues (2018)**, Nature Neuroscience 21:985, doi:10.1038/s41593-018-0172-7. Abstract only: thorny and athorny cells "are differentially modulated by acetylcholine."
+
+**E10 uses**: the direction of the athorny effect only (no burst at study, as a range).
+
+Reported and not used: Szabó GG and colleagues (2010, European Journal of Neuroscience, full text), perisomatic unitary IPSCs to 28.3%, 30.2% and 6.0% of control at 2 to 5 µM carbachol, mouse, room temperature; Palacios-Filardo J and colleagues (2021, Nature Communications, full text), CA1, light-released acetylcholine depressed the Schaffer collateral and temporoammonic EPSCs to 69 ± 5% and 79 ± 4%; Dannenberg H (2015, thesis, full text), septal cholinergic stimulation raised firing in most CA3 interneurons and lowered it in most principal cells; Rogers and Kesner (2003, 2004) and Hunsaker, Rogers and Kesner (2007), abstracts only, scopolamine in CA3 impaired encoding; Thiel, Huston and Schwarting (1998), abstract only, hippocampal acetylcholine rose with exploration of a novel environment.
+
 ## Limits the sources set
 
 - **Mossy values are from anaesthetised mice, "one or a few" granule cells, and somatic potentials.** No human value, no awake value and no value for exactly one granule cell were found. The model has no spike timing, so the excitation that precedes the inhibition by a few milliseconds becomes one round of excitation before the inhibition starts (Zucca and colleagues 2017).

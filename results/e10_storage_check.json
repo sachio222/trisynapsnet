@@ -1,0 +1,46 @@
+{
+ "conditions": {
+  "full": {
+   "drawings": 10240,
+   "dg_effect_mean": 0.29077724417438733,
+   "dg_effect_sd": 0.2003260248538795,
+   "chance_mean": 0.9802345525764394,
+   "chance_sd": 0.001031865535812143,
+   "intact_cells_mean": 67.67724609375,
+   "intact_empty": 0,
+   "nodg_cells_mean": 67.2025375366211,
+   "nodg_cells_sd": 3.508336067199707,
+   "nodg_empty": 0,
+   "drawings_scored": 10240,
+   "athorny_share_intact": 0.9999985570297901,
+   "athorny_share_nodg": 1.0,
+   "gain": 1.2421875,
+   "phase_g_mean_cells": 67.67724609375,
+   "seconds": 348.5670828819275
+  },
+  "ko_celltypes": {
+   "drawings": 10240,
+   "dg_effect_mean": 0.9099941441629864,
+   "dg_effect_sd": 0.04947341481095606,
+   "chance_mean": 0.9975386206155272,
+   "chance_sd": 0.001124818057984004,
+   "intact_cells_mean": 68.3036117553711,
+   "intact_empty": 4,
+   "nodg_cells_mean": 8.366015434265137,
+   "nodg_cells_sd": 3.826087713241577,
+   "nodg_empty": 181,
+   "drawings_scored": 10236,
+   "athorny_share_intact": 0.0,
+   "athorny_share_nodg": 0.0,
+   "gain": 1.5078125,
+   "phase_g_mean_cells": 68.3036117553711,
+   "seconds": 450.8740520477295
+  }
+ },
+ "seconds": 0.0,
+ "peak_rss_gb": 6.580338688,
+ "seeds": 10,
+ "lists": 80,
+ "half_of_one_type": 0.4549970720814932,
+ "decision": "acetylcholine"
+}

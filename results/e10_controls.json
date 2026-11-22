@@ -1,0 +1,725 @@
+{
+ "controls": {
+  "full": {
+   "ratio": 5.4504626988242055,
+   "first": 3.1136660442635327,
+   "last": 11.190235580903906,
+   "top6": 0.46780999839297366,
+   "gain": 0.59765625,
+   "cells": 68.490234375,
+   "reached": true,
+   "thorny": 0.9896483873727436,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "no potentiation": {
+   "ratio": 2.537163969802088,
+   "first": 2.5270796261447157,
+   "last": 2.569193435725725,
+   "top6": 0.2933847228987895,
+   "gain": 0.56640625,
+   "cells": 67.564453125,
+   "reached": true,
+   "thorny": 0.9609747636805134,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "perforant potentiation only": {
+   "ratio": 3.258551751031314,
+   "first": 2.8172097552618416,
+   "last": 3.6954711536229707,
+   "top6": 0.3455528600769563,
+   "gain": 0.58203125,
+   "cells": 67.373046875,
+   "reached": true,
+   "thorny": 0.9803739672416292,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "recurrent potentiation only": {
+   "ratio": 17.42075944891034,
+   "first": 3.383248832415227,
+   "last": 49.64760291071369,
+   "top6": 0.6749335350447297,
+   "gain": 0.55078125,
+   "cells": 68.3359375,
+   "reached": true,
+   "thorny": 0.43792157311078084,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "EC codes independent": {
+   "ratio": 11.213161940523408,
+   "first": 3.029543198846918,
+   "last": 29.75600147656362,
+   "top6": 0.5115901247686131,
+   "gain": 0.5625,
+   "cells": 68.384765625,
+   "reached": true,
+   "thorny": 0.6998829006369063,
+   "ec_ratio": 1.0008297608577421,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "EC independent, no potentiation": {
+   "ratio": 2.3742281748798995,
+   "first": 2.4016872932505353,
+   "last": 2.351477519424936,
+   "top6": 0.28527274987917195,
+   "gain": 0.56640625,
+   "cells": 67.650390625,
+   "reached": true,
+   "thorny": 0.9565782255969051,
+   "ec_ratio": 1.0008297608577421,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "EC independent, recurrent potentiation only": {
+   "ratio": 8.409991565279633,
+   "first": 2.7879897363583264,
+   "last": 24.21856542771851,
+   "top6": 0.4479261413473742,
+   "gain": 0.5625,
+   "cells": 68.0703125,
+   "reached": true,
+   "thorny": 0.7768851141971767,
+   "ec_ratio": 1.0008297608577421,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "EC hub units dropped": {
+   "ratio": 31.98841099660455,
+   "first": 7.544841530827472,
+   "last": 47.83144412158856,
+   "top6": 0.8656751412685645,
+   "gain": 0.53125,
+   "cells": 67.984375,
+   "reached": true,
+   "thorny": 0.18541714548379684,
+   "ec_ratio": 6.07170859758465,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "no threshold spread": {
+   "ratio": 20.33826405053703,
+   "first": 2.590645599384161,
+   "last": 40.510493144037525,
+   "top6": 0.7433721102604657,
+   "gain": 0.5390625,
+   "cells": 68.470703125,
+   "reached": true,
+   "thorny": 0.3048749179907009,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "no threshold spread, no potentiation": {
+   "ratio": 5.395179198765598,
+   "first": 5.8467319001161,
+   "last": 5.101790906813991,
+   "top6": 0.49491740581549853,
+   "gain": 0.49609375,
+   "cells": 66.80859375,
+   "reached": false,
+   "thorny": 0.27705665672689,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "one cell type": {
+   "ratio": 9.057454859663338,
+   "first": 3.0599892157322044,
+   "last": 23.615062902411957,
+   "top6": 0.5766978880805472,
+   "gain": 0.64453125,
+   "cells": 68.76953125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "one cell type, EC independent": {
+   "ratio": 2.8656945274024603,
+   "first": 2.3974645759930855,
+   "last": 4.0350303048698,
+   "top6": 0.3253547223747067,
+   "gain": 0.62109375,
+   "cells": 67.869140625,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 1.0008297608577421,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "one cell type, no threshold spread": {
+   "ratio": 1.8119626278540257,
+   "first": 1.5782566693397304,
+   "last": 2.0834298399381033,
+   "top6": 0.24496980900431628,
+   "gain": 0.61328125,
+   "cells": 67.552734375,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "one cell type, no potentiation": {
+   "ratio": 2.223573898392007,
+   "first": 2.3164961100393087,
+   "last": 2.2108158218478806,
+   "top6": 0.27750852715203905,
+   "gain": 0.61328125,
+   "cells": 68.314453125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "one cell type, recurrent potentiation only": {
+   "ratio": 2.9241044984926097,
+   "first": 2.517075616693721,
+   "last": 3.714414847921697,
+   "top6": 0.32962228792591,
+   "gain": 0.62109375,
+   "cells": 67.580078125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "one cell type, perforant potentiation only": {
+   "ratio": 2.9516413692476444,
+   "first": 2.59295262525509,
+   "last": 3.3558942110484287,
+   "top6": 0.32864668358924726,
+   "gain": 0.62109375,
+   "cells": 67.5703125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "one cell type, recurrent only, EC independent": {
+   "ratio": 2.598717292684256,
+   "first": 2.335985544745488,
+   "last": 3.072506028807406,
+   "top6": 0.3074569220971171,
+   "gain": 0.6171875,
+   "cells": 68.650390625,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 1.0008297608577421,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "no recurrent input at study": {
+   "ratio": 3.5364550285183074,
+   "first": 3.06170973402308,
+   "last": 4.111542466013163,
+   "top6": 0.3609180679616012,
+   "gain": 0.169921875,
+   "cells": 67.966796875,
+   "reached": true,
+   "thorny": 0.9990804333457858,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "no perforant input at study": {
+   "ratio": 2.731947446947098,
+   "first": 2.620855122478944,
+   "last": 2.9100373802909534,
+   "top6": 0.313884417133218,
+   "gain": 0.49609375,
+   "cells": 68.47265625,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "mossy at 10 Hz": {
+   "ratio": 3.8437213497369935,
+   "first": 2.8999415626740483,
+   "last": 5.65515639641358,
+   "top6": 0.3816880332613666,
+   "gain": 0.72265625,
+   "cells": 68.259765625,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "mossy x3": {
+   "ratio": 2.2114419553861713,
+   "first": 2.129804062581404,
+   "last": 2.2957580975876617,
+   "top6": 0.2693625936487411,
+   "gain": 1.078125,
+   "cells": 67.845703125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "mossy factor 1.0": {
+   "ratio": 3.446720914637616,
+   "first": 2.744958784517619,
+   "last": 4.650727083572507,
+   "top6": 0.36155967786979387,
+   "gain": 0.6796875,
+   "cells": 67.525390625,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "mossy factor 1.7": {
+   "ratio": 2.4584834089840233,
+   "first": 2.2925260467400967,
+   "last": 2.686585780500883,
+   "top6": 0.28944166541885846,
+   "gain": 0.8984375,
+   "cells": 68.376953125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "facilitation high": {
+   "ratio": 2.7821517596627348,
+   "first": 2.450554906399759,
+   "last": 3.3243920158645563,
+   "top6": 0.3155143520938709,
+   "gain": 0.7109375,
+   "cells": 67.771484375,
+   "reached": true,
+   "thorny": 0.9999711807256694,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "athorny inhibition x2": {
+   "ratio": 8.624905545298049,
+   "first": 3.602210015779674,
+   "last": 20.99812324109071,
+   "top6": 0.5851822699613036,
+   "gain": 0.6328125,
+   "cells": 67.669921875,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "no athorny burst": {
+   "ratio": 10.499307316915447,
+   "first": 3.7726239777032937,
+   "last": 26.338651100636437,
+   "top6": 0.6351253027155536,
+   "gain": 0.640625,
+   "cells": 68.708984375,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "mossy inhibition local": {
+   "ratio": 48.485415550033004,
+   "first": 47.19226189479725,
+   "last": 48.83005445633458,
+   "top6": 1.0,
+   "gain": 0.55859375,
+   "cells": 67.697265625,
+   "reached": true,
+   "thorny": 0.00023080695882980872,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": true,
+    "pass": false
+   }
+  },
+  "no mossy feedforward inhibition": {
+   "ratio": 11.066823921230862,
+   "first": 3.682551636345822,
+   "last": 29.757829141950587,
+   "top6": 0.6335284544346821,
+   "gain": 0.7890625,
+   "cells": 68.29296875,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "recurrent factor 0.2 at study": {
+   "ratio": 3.9038670969345253,
+   "first": 3.028525776942771,
+   "last": 5.197881070058114,
+   "top6": 0.38440113116023894,
+   "gain": 0.36328125,
+   "cells": 68.291015625,
+   "reached": true,
+   "thorny": 0.9923351923351923,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "recurrent LTP 1.55": {
+   "ratio": 4.112603347850486,
+   "first": 2.977343513111116,
+   "last": 6.068478650112523,
+   "top6": 0.39824032865964065,
+   "gain": 0.58984375,
+   "cells": 67.755859375,
+   "reached": true,
+   "thorny": 0.9830503588827073,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "potentiation onto thorny only": {
+   "ratio": 5.044363101061679,
+   "first": 3.1517849058273177,
+   "last": 9.566107224060032,
+   "top6": 0.45072954737310245,
+   "gain": 0.59765625,
+   "cells": 67.671875,
+   "reached": true,
+   "thorny": 0.9936792888478412,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "potentiation thorny pairs only": {
+   "ratio": 4.842077959084237,
+   "first": 3.103510287182628,
+   "last": 8.887052628441186,
+   "top6": 0.43990104326267176,
+   "gain": 0.59765625,
+   "cells": 67.482421875,
+   "reached": true,
+   "thorny": 0.9932563456918758,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "no athorny-to-athorny potentiation": {
+   "ratio": 5.14691493679441,
+   "first": 3.1137718580008413,
+   "last": 9.87571708486028,
+   "top6": 0.4550687261604992,
+   "gain": 0.59765625,
+   "cells": 68.140625,
+   "reached": true,
+   "thorny": 0.9925762439807384,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "onto thorny only, EC independent": {
+   "ratio": 2.8809675977985183,
+   "first": 2.6115756782386104,
+   "last": 3.299164933104339,
+   "top6": 0.3280509507703744,
+   "gain": 0.57421875,
+   "cells": 68.2734375,
+   "reached": true,
+   "thorny": 0.9706202082618148,
+   "ec_ratio": 1.0008297608577421,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "onto thorny only, recurrent potentiation only": {
+   "ratio": 2.884802486963401,
+   "first": 2.647884309901792,
+   "last": 3.2140237617915375,
+   "top6": 0.3239839404072906,
+   "gain": 0.57421875,
+   "cells": 67.470703125,
+   "reached": true,
+   "thorny": 0.9749601968446954,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "onto thorny only, n = 2": {
+   "ratio": 2.9549577346059186,
+   "first": 2.646377434359404,
+   "last": 3.361207442763819,
+   "top6": 0.3240867755294684,
+   "gain": 0.57421875,
+   "cells": 67.521484375,
+   "reached": true,
+   "thorny": 0.9715079112550982,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "n = 2": {
+   "ratio": 3.822620675239417,
+   "first": 2.7477690528735517,
+   "last": 6.793896406302133,
+   "top6": 0.34623802317710195,
+   "gain": 0.5703125,
+   "cells": 68.326171875,
+   "reached": true,
+   "thorny": 0.9341108538432953,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "one cell type, half of the EC code kept": {
+   "ratio": 3.526926615824005,
+   "first": 2.498473409128573,
+   "last": 6.01947983757203,
+   "top6": 0.36017278153377935,
+   "gain": 0.625,
+   "cells": 67.548828125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 2.208953345657501,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "one cell type, EC hub units swapped": {
+   "ratio": 3.9994988743011,
+   "first": 2.5460886424746385,
+   "last": 8.20536426827513,
+   "top6": 0.3920396238526802,
+   "gain": 0.625,
+   "cells": 68.50390625,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 3.0503247193426763,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "onto thorny only, half of the EC code kept": {
+   "ratio": 3.0560583256937552,
+   "first": 2.6446364481699582,
+   "last": 3.7560607005519584,
+   "top6": 0.3400169880347263,
+   "gain": 0.578125,
+   "cells": 67.884765625,
+   "reached": true,
+   "thorny": 0.9777311045257071,
+   "ec_ratio": 2.208953345657501,
+   "verdict": {
+    "ratio_ok": true,
+    "trend_ok": true,
+    "pass": true
+   }
+  },
+  "facilitation once: 0.48 mV with burst ratios": {
+   "ratio": 49.41567926985779,
+   "first": 48.34795029050265,
+   "last": 49.61756841529695,
+   "top6": 1.0,
+   "gain": 0.55859375,
+   "cells": 67.02734375,
+   "reached": true,
+   "thorny": 0.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": true,
+    "pass": false
+   }
+  },
+  "facilitation once: 1.283 mV, no burst ratio": {
+   "ratio": 48.93313648244554,
+   "first": 47.79193689654191,
+   "last": 49.5679427592955,
+   "top6": 1.0,
+   "gain": 0.55859375,
+   "cells": 67.12109375,
+   "reached": true,
+   "thorny": 0.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": true,
+    "pass": false
+   }
+  },
+  "one inhibitory response per event": {
+   "ratio": 10.076599640560216,
+   "first": 3.6495417138691706,
+   "last": 27.471166248062058,
+   "top6": 0.6122006198253189,
+   "gain": 0.7578125,
+   "cells": 68.44921875,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "0.48 mV with burst ratios, one response": {
+   "ratio": 37.74634910313486,
+   "first": 18.471120015010616,
+   "last": 44.16697748844209,
+   "top6": 0.9617876797755102,
+   "gain": 0.6640625,
+   "cells": 68.0546875,
+   "reached": true,
+   "thorny": 0.9999139019630352,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "1.283 mV no burst ratio, one response": {
+   "ratio": 32.350884524370066,
+   "first": 11.219189732479338,
+   "last": 41.3079184637848,
+   "top6": 0.9380081088037464,
+   "gain": 0.6875,
+   "cells": 68.908203125,
+   "reached": true,
+   "thorny": 1.0,
+   "ec_ratio": 6.605836616864721,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  }
+ },
+ "peak_rss_gb": 3.941941248
+}

@@ -93,7 +93,7 @@ RANGES = ("mossy0.86", "mossy1.59", "mossy3.02", "target5", "target14", "theta7.
           "ach_mossy1", "ach_ffi0.293", "ach_pp1", "ach_pp1.12", "ach_fbi0.86", "ach_burst0",
           "ach_burst1", "ach_recall", "adapt_tau50", "adapt_athorny0.63", "adapt_study",
           "n2", "n14", "n27", "eta0.82", "eta2.13", "express_ca1", "ach_mossy1.7", "rearm130",
-          "rearm260", "inh0.86")
+          "rearm260", "inh0.86", "pp0", "pp_f1")
 CONDITIONS = tuple(REPRO) + ("full",) + KNOCKOUTS + RANGES + ("localffi",)
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
 INHIBITION = tuple(c for c in NEW if c != "ko_inhibition")
@@ -159,6 +159,8 @@ CONDITION_NAMES = {
     "rearm130": "full, athorny cells can burst again 130 ms after a whole spike",
     "rearm260": "full, athorny cells can burst again 260 ms after a whole spike",
     "inh0.86": "full, recall gain = study gain / 0.86 (perisomatic IPSC ratio)",
+    "pp0": "full, no perforant synapse potentiates within the list (lower bound)",
+    "pp_f1": "full, every eligible perforant synapse potentiates at once (upper bound)",
     "localffi": "full, feedforward inhibition to contacted thorny cells only (check)"}
 # What each knockout's effect is read on: the difference from the full
 # model, per seed, for each readout (closer lures, fixed thresholds, intact

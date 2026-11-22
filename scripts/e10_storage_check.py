@@ -42,7 +42,8 @@ from trisynapsnet.eval import recognition as rc  # noqa: E402
 OUT_JSON = REPO / "results" / "e10_storage_check.json"
 OUT_MD = REPO / "results" / "e10_storage_check.md"
 CONDITIONS = ("full", "ko_celltypes")      # the decision rule compares these two
-CHECKED = CONDITIONS + ("ach_rec0.94",)    # also run: the endogenous recurrent value
+CHECKED = CONDITIONS + ("ach_rec0.94", "pp0")    # also run: the endogenous recurrent value; no
+                                                 # perforant potentiation (twelfth amendment)
 MAX_GB = 6.0                 # the runs' limit on peak resident memory per process
 
 

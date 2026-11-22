@@ -99,6 +99,9 @@ def test_the_check_stops_when_resident_memory_passes_its_limit(small):
 def test_the_check_runs_on_the_endogenous_recurrent_range_as_well():
     assert sc.CONDITIONS == ("full", "ko_celltypes")
     assert "ach_rec0.94" in sc.CHECKED
+    # the twelfth amendment checks pp0 too; the decision rule stays full against
+    # one cell type
+    assert "pp0" in sc.CHECKED and "pp0" not in sc.CONDITIONS
 
 
 def test_the_overlap_ratio_is_reported_by_list_intact_and_without_dg():

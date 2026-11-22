@@ -367,6 +367,20 @@ def event_fraction(n, eta=POT_ETA):
     return min(1.0, eta * n / POT_FULL)
 
 
+def perforant_fraction(s):
+    """The probability that one event potentiates a perforant synapse under
+    setting s: the recurrent event fraction, or its own where set (change 25;
+    0 for pp0, 1 for pp_f1)."""
+    return s["event_f"] if s["pp_f"] is None else s["pp_f"]
+
+
+def needs_seeds(s):
+    """Whether a study under s draws which synapses switch, so needs a seed per
+    list: some population switches with a probability strictly between 0 and
+    1 (a probability of 0 or 1 draws nothing)."""
+    return 0.0 < s["event_f"] < 1.0 or 0.0 < perforant_fraction(s) < 1.0
+
+
 def expression(drawings_since):
     """The expressed share of potentiation drawings_since drawings after its
     event (2.5 s each): 0 until 3 s, linear to 1 at 22.5 s (express_ca1)."""
@@ -415,7 +429,7 @@ def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TAR
             rates=None, athorny_theta=None, record=False, facilitation=None,
             theta_spread=None, burst=True, athorny_inhibition=None, ach=None, ach_recall=False,
             adapt=None, adapt_study=False, event_f=None, express=False, rearm=REARM_MS,
-            recall_ratio=None):
+            recall_ratio=None, pp_f=None):
     return {"inhibition": inhibition, "mossy": mossy, "ffi": ffi, "spread": spread,
             "theta": theta, "target": target, "plateau_gain": plateau_gain,
             "athorny": athorny, "naive": naive, "rec_ltp": rec_ltp, "pp_ltp": pp_ltp,
@@ -424,7 +438,7 @@ def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TAR
             "athorny_inhibition": athorny_inhibition, "ach": ach, "ach_recall": ach_recall,
             "adapt": adapt, "adapt_study": adapt_study,
             "event_f": event_fraction(POT_SPIKES) if event_f is None else event_f,
-            "express": express, "rearm": rearm, "recall_ratio": recall_ratio}
+            "express": express, "rearm": rearm, "recall_ratio": recall_ratio, "pp_f": pp_f}
 
 
 def _main(**changes):
@@ -497,6 +511,9 @@ SETTINGS = {
     "rearm130": _main(rearm=130.0),
     "rearm260": _main(rearm=260.0),
     "inh0.86": _main(recall_ratio=0.86),
+    # twelfth amendment: the two ends of the perforant rate (change 25)
+    "pp0": _main(pp_f=0.0),
+    "pp_f1": _main(pp_f=1.0),
     # the spread check
     "localffi": _main(spread="local"),
 }
@@ -1380,7 +1397,7 @@ def potentiated_set(stored, act, conn, idx, s, seed):
     potentiation at the end of the list (under express_ca1 for a test item
     one spacing after the last drawing, else 0 or 1), and "rec_set" and
     "pp_set" bool, the synapses that have switched."""
-    f, d = s["event_f"], stored.shape[0]
+    f, pf, d = s["event_f"], perforant_fraction(s), stored.shape[0]
     n, deg = idx.shape
     rec, pp = torch.zeros(n, n), torch.zeros(n, deg)
     rec_set = torch.zeros(n, n, dtype=torch.bool)
@@ -1396,7 +1413,7 @@ def potentiated_set(stored, act, conn, idx, s, seed):
         active = act[i][idx[on]]
         if f < 1.0:
             sub = sub & (event_draws(seed, i, "recurrent", (k, k)) < f)
-            active = active & (event_draws(seed, i, "perforant", (k, deg)) < f)
+        active = perforant_hits(active, pf, seed, i)
         new = sub & ~rec_set[on[:, None], on[None, :]]
         rec[on[:, None], on[None, :]] = torch.where(new, torch.tensor(share),
                                                     rec[on[:, None], on[None, :]])
@@ -1405,6 +1422,17 @@ def potentiated_set(stored, act, conn, idx, s, seed):
         pp[on] = torch.where(newp, torch.tensor(share), pp[on])
         pp_set[on] |= active
     return {"rec": rec, "pp": pp, "rec_set": rec_set, "pp_set": pp_set}
+
+
+def perforant_hits(eligible, pf, seed, drawing):
+    """Which of one drawing's eligible perforant synapses (cells, deg) bool
+    switch: none at pf 0, every one at pf 1, else each with probability pf,
+    drawn from the list, drawing and population."""
+    if pf <= 0.0:
+        return torch.zeros_like(eligible)
+    if pf >= 1.0:
+        return eligible
+    return eligible & (event_draws(seed, drawing, "perforant", eligible.shape) < pf)
 
 
 def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None, seeds=None,
@@ -1423,7 +1451,8 @@ def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None, 
     by earlier drawings at the potentiated strength. Then each recurrent
     synapse among its firing cells, and each perforant synapse from its
     active EC units onto them, that is not yet potentiated switches with
-    probability s["event_f"] (change 21), seeded by the list (seeds[b]), the
+    probability s["event_f"] (change 21; the perforant ones with
+    perforant_fraction(s), change 25), seeded by the list (seeds[b]), the
     drawing and the population. Adaptation starts at rest for each drawing.
 
     mossy (B, d, n) units from bursting granule cells and mossy_single (B,
@@ -1439,8 +1468,9 @@ def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None, 
     """
     B, d, n = mossy.shape
     naive, pp_ltp, f = s["naive"], s["pp_ltp"], s["event_f"]
-    if f < 1.0 and seeds is None:
-        raise ValueError("a study with event_f below 1 needs the lists' seeds")
+    pf = perforant_fraction(s)
+    if needs_seeds(s) and seeds is None:
+        raise ValueError("a study that draws which synapses switch needs the lists' seeds")
     Wpp = torch.zeros(B, n, idx.shape[2])
     rec = StudyRecurrent(thorny, s, C)
     if keep:
@@ -1489,9 +1519,7 @@ def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None, 
                 continue
             seed = None if seeds is None else seeds[b]
             rec.potentiate(b, on, event=i, f=f, seed=seed)
-            hit = conn[b, on] > 0
-            if f < 1.0:
-                hit = hit & (event_draws(seed, i, "perforant", (len(on), idx.shape[2])) < f)
+            hit = perforant_hits(conn[b, on] > 0, pf, seed, i)
             if s["express"]:
                 new = hit & ~switched_pp[b, on]
                 cj = new.nonzero()
@@ -2430,7 +2458,7 @@ def run_list(codes, lst, seed, baseline, arms, cfg, gains, close=None, condition
         for c in new:
             s = SETTINGS[c]
             key = (target_count(s["target"], cfg["ca3_units"]), s["athorny"], s["rates"],
-                   s["event_f"], s["express"])
+                   s["event_f"], s["express"], s["pp_f"])
             by_k.setdefault(key, []).append(c)
         for (k, *_), group in by_k.items():
             stored = pp_patterns(shared.C, study_codes, k)

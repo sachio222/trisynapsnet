@@ -77,3 +77,31 @@ def test_the_check_reads_the_stored_patterns_of_the_study(small, tmp_path):  # n
     text = (tmp_path / "m.md").read_text()
     assert "Result: **pass**" in text and "`n27`" in text
     assert rc.peak_rss_gb() > 0
+
+
+def test_the_list_index_and_first_seed_pick_the_lists():
+    lists = [{"seed": s * 1000 + i} for s in range(10, 13) for i in range(8)]
+    assert [l["seed"] for l in dt.first_lists(lists)] == [10000, 11000, 12000]
+    assert [l["seed"] for l in dt.first_lists(lists, 1)] == [10001, 11001, 12001]
+
+
+def test_held_out_seeds_are_drawn_from_the_first_seed():
+    a = dt.parser().parse_args(["--first-seed", "10", "--seeds", "10"])
+    assert list(dt.seed_range(a)) == list(range(10, 20))
+    assert list(dt.seed_range(dt.parser().parse_args([]))) == list(range(10))
+
+
+def test_the_rule_is_applied_to_every_condition_asked_for(small, tmp_path):  # noqa: F811
+    cfg, lists, gains = small
+    rows = dt.check("full", cfg, [dict(l, seed=0) for l in lists], gains)
+    means = {k: dt.mean_of(rows, k) for k in dt.MEAN_KEYS}
+    part = tmp_path / "p.json"
+    part.write_text(json.dumps({"conditions": {
+        "full": {"lists": rows, "mean": means, "verdict": dt.verdict(6.5, 3.0, 9.0)},
+        "pp0": {"lists": rows, "mean": means, "verdict": dt.verdict(2.9, 2.8, 3.0)}},
+        "peak_rss_gb": 1.0, "first_seed": 10, "seeds": 10, "list_index": 0}))
+    dt.main(["--merge", str(part), "--out-json", str(tmp_path / "j.json"), "--out-md",
+             str(tmp_path / "m.md"), "--title", "Held-out lists"])
+    text = (tmp_path / "m.md").read_text()
+    assert "Held-out lists" in text and "seeds 10 to 19" in text and "list 0" in text
+    assert "`full`: fail" in text and "`pp0`: pass" in text

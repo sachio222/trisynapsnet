@@ -127,7 +127,7 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                        ("eta0.82", {"event_f"}), ("eta2.13", {"event_f"}),
                        ("express_ca1", {"express"}), ("ach_mossy1.7", {"ach"}),
                        ("rearm130", {"rearm"}), ("rearm260", {"rearm"}),
-                       ("inh0.86", {"recall_ratio"})):
+                       ("inh0.86", {"recall_ratio"}), ("pp0", {"pp_f"}), ("pp_f1", {"pp_f"})):
         d = {k for k in s[c] if s[c][k] != full[k]}
         assert d == changed
     assert (s["ltp_low"]["rec_ltp"], s["ltp_low"]["pp_ltp"]) == (1.55, 1.321)
@@ -962,6 +962,7 @@ def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None, seed
     d, n = mossy.shape
     P = torch.zeros(n, n)
     f_event = s["event_f"]
+    f_pp = s["event_f"] if s["pp_f"] is None else s["pp_f"]
     cidx = fd.perforant_inputs_of(C).long()
     pp = rc.Perforant(codes.shape[1], n, 1, "willshaw", seed=0, connections=C)
     out = torch.zeros(d, n)
@@ -992,7 +993,7 @@ def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None, seed
                 for b in range(k):
                     if a != b and sw[a, b] and S[cells_on[a], cells_on[b]] > 0:
                         P[cells_on[a], cells_on[b]] = 1.0
-            swp = fd.event_draws(seed, i, "perforant", (k, cidx.shape[1])) < f_event
+            swp = fd.event_draws(seed, i, "perforant", (k, cidx.shape[1])) < f_pp
             for a in range(k):
                 for j in range(cidx.shape[1]):
                     ec_unit = cidx[cells_on[a], j]
@@ -1002,7 +1003,7 @@ def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None, seed
 
 
 @pytest.mark.parametrize("name", ["full", "ko_naive", "ko_celltypes", "localffi", "ko_ach",
-                                  "ko_graded", "n27"])
+                                  "ko_graded", "n27", "pp0", "pp_f1"])
 def test_study_sequence_is_the_study_written_out(name):
     # each drawing's pattern forms under feedforward inhibition and on the
     # synapses every earlier drawing potentiated
@@ -1133,8 +1134,8 @@ def test_fifth_amendment_values_are_the_measured_ones():
     assert torch.allclose(p, torch.tensor([[1.875 / 2.875, 0.5 / 1.5], [1.375 / 2.375, 0.5]]))
     assert torch.allclose(w, torch.tensor([[2.875, 1.5], [2.375, 2.0]]))
     assert [round(x, 3) for x in p.flatten().tolist()] == [0.652, 0.333, 0.579, 0.5]
-    # fifty-eight conditions since the eleventh amendment
-    assert len(fd.CONDITIONS) == 58
+    # sixty conditions since the twelfth amendment
+    assert len(fd.CONDITIONS) == 60
     assert fd.RANGES[18:20] == ("apool_half", "apool_double")
 
 
@@ -2160,3 +2161,172 @@ def test_the_study_log_reports_overlap_and_potentiation():
     assert 0 <= log["potentiated_recurrent_share"] <= 1
     one = fd.Study(shared, "ko_graded", cfg, gains).log()
     assert one["potentiated_recurrent_share"] >= log["potentiated_recurrent_share"]
+
+
+# ------------------------------------------------------------ twelfth amendment: the perforant rate
+
+def test_the_perforant_fraction_defaults_to_the_event_fraction():
+    s = fd.SETTINGS
+    for c in s:
+        if c not in ("pp0", "pp_f1"):
+            assert s[c]["pp_f"] is None
+            assert fd.perforant_fraction(s[c]) == s[c]["event_f"]
+    assert s["pp0"]["pp_f"] == 0.0 and fd.perforant_fraction(s["pp0"]) == 0.0
+    assert s["pp_f1"]["pp_f"] == 1.0 and fd.perforant_fraction(s["pp_f1"]) == 1.0
+    # the recurrent rate is full's in both
+    for c in ("pp0", "pp_f1"):
+        assert s[c]["event_f"] == s["full"]["event_f"]
+        assert s[c]["rec_ltp"] == 1.78 and s[c]["pp_ltp"] == pytest.approx(1.567)
+    # each has a study and a recall circuit of its own
+    for c in ("pp0", "pp_f1"):
+        assert fd.gain_name(c) == c and fd.recall_name(c) == c
+
+
+def test_an_equal_perforant_fraction_changes_nothing():
+    # the switch written explicitly equals the default, study and set alike
+    s, run, S, idx, codes = small_study_inputs()
+    stored = run()[0]
+    explicit = dict(s, pp_f=s["event_f"])
+    _, run2, _, _, _ = small_study_inputs()
+    a = fd.potentiated_set(stored[0] > 0, codes > 0, S > 0, idx, s, 3)
+    b = fd.potentiated_set(stored[0] > 0, codes > 0, S > 0, idx, explicit, 3)
+    for k in ("rec", "pp", "rec_set", "pp_set"):
+        assert torch.equal(a[k], b[k])
+
+
+def run_small(pp_f, seeds=(3,), keep=False):
+    g = torch.Generator().manual_seed(11)
+    n, ec, d = 120, 300, 12
+    s = dict(fd.SETTINGS["full"], athorny=0.25, pp_f=pp_f)
+    thorny = fd.thorny_cells(n, 0.25, seed=3)
+    counts = torch.poisson(torch.full((d, n), 3.0), generator=g) * thorny.float()
+    ffi = fd.feedforward_inhibition(counts, 0.5, s["spread"], thorny)
+    codes = (torch.rand(d, ec, generator=g) < 0.08).float()
+    codes[6:] = codes[:6]
+    C = rc.wire_perforant(n, ec, 5)
+    theta = fd.cell_thresholds(3.3, thorny, 0.4, s["theta_spread"], 3)
+    S = fd.recurrent_scale(n, thorny, s["rates"], seed=3)
+    idx = fd.perforant_inputs_of(C).long()
+    cells = fd.make_cells(s, theta[None], thorny[None])
+    out = fd.study_sequence(counts[None] * s["mossy"] * 0.65, ffi[None], (codes > 0)[None],
+                            idx[None], thorny[None], fd.make_fire(s, 0.05, 6, cells), s,
+                            (S > 0)[None], mossy_single=counts[None] * s["mossy"] * 0.35,
+                            seeds=list(seeds), keep=keep)
+    return s, out, S, idx, codes
+
+
+def test_pp0_switches_no_perforant_synapse_at_study_or_in_the_set():
+    s, out, S, idx, codes = run_small(0.0, keep=True)
+    stored = out[0][0] > 0
+    assert stored.any()
+    # study: no perforant synapse switched, recurrent ones did
+    assert out[4]["pp"].sum() == 0 and out[4]["rec"].sum() > 0
+    got = fd.potentiated_set(stored, codes > 0, S > 0, idx, s, 3)
+    assert not got["pp_set"].any() and got["pp"].sum() == 0
+    assert torch.equal(got["rec_set"], out[4]["rec"][0])
+    # the recurrent draws are the ones full makes
+    full = fd.potentiated_set(stored, codes > 0, S > 0, idx, dict(s, pp_f=None), 3)
+    assert torch.equal(got["rec"], full["rec"]) and full["pp_set"].any()
+
+
+def test_pp_f1_switches_every_eligible_perforant_synapse_and_no_extra_recurrent_one():
+    s, out, S, idx, codes = run_small(1.0, keep=True)
+    stored = out[0][0] > 0
+    got = fd.potentiated_set(stored, codes > 0, S > 0, idx, s, 3)
+    eligible = torch.zeros_like(got["pp_set"])
+    for i in range(stored.shape[0]):
+        on = stored[i].nonzero().flatten()
+        eligible[on] |= (codes[i] > 0)[idx[on]]
+    assert torch.equal(got["pp_set"], eligible) and torch.equal(out[4]["pp"][0] > 0, eligible)
+    full = fd.potentiated_set(stored, codes > 0, S > 0, idx, dict(s, pp_f=None), 3)
+    assert torch.equal(got["rec_set"], full["rec_set"])
+    assert got["pp_set"].sum() > full["pp_set"].sum()
+
+
+def test_each_perforant_end_is_a_study_of_its_own_and_needs_no_seeds_for_pp():
+    # a study with f = 1 on both populations needs no seeds; with pp0 the
+    # recurrent draws still do
+    s = dict(fd.SETTINGS["full"], event_f=1.0, pp_f=0.0)
+    assert fd.needs_seeds(s) is False
+    assert fd.needs_seeds(dict(fd.SETTINGS["pp0"])) is True
+    assert fd.needs_seeds(dict(fd.SETTINGS["pp_f1"])) is True
+    with pytest.raises(ValueError, match="seeds"):
+        run_small_without_seeds()
+
+
+def run_small_without_seeds():
+    g = torch.Generator().manual_seed(11)
+    n, ec, d = 40, 60, 2
+    s = dict(fd.SETTINGS["pp0"], athorny=0.25)
+    thorny = fd.thorny_cells(n, 0.25, seed=3)
+    counts = torch.poisson(torch.full((d, n), 3.0), generator=g)
+    C = rc.wire_perforant(n, ec, 5)
+    theta = fd.cell_thresholds(3.3, thorny, 0.4, s["theta_spread"], 3)
+    S = fd.recurrent_scale(n, thorny, s["rates"], seed=3)
+    cells = fd.make_cells(s, theta[None], thorny[None])
+    return fd.study_sequence(counts[None], None, torch.rand(1, d, ec, generator=g) < 0.1,
+                             fd.perforant_inputs_of(C).long()[None], thorny[None],
+                             fd.make_fire(s, 0.05, 6, cells), s, (S > 0)[None])
+
+
+def test_recall_under_pp0_reads_no_potentiated_perforant_synapse_and_stays_finite():
+    codes, lst, close, study_codes = small_list()
+    cfg = rc.scaled_model(8000)
+    gains = small_gains(cfg, study_codes, 3)
+    test = codes.dense([codes.index(c, d) for c, d in lst["test"].tolist()])
+    shared = fd.Shared(study_codes, test, 3, cfg, torch.zeros(600))
+    for name in ("pp0", "pp_f1", "full"):
+        st = fd.Study(shared, name, cfg, gains)
+        mem = fd.Memory(study_codes, st.stored, shared.C, 3, torch.zeros(600), cfg, shared, st.k,
+                        scale=st.S, potentiated=st.potentiated)
+        s = fd.SETTINGS[name]
+        # recall reads only what the study left
+        base = fd.PP_BASE * fd.perforant_counts(shared.C, test)
+        got = fd.perforant_input(mem.pp, test, s["naive"], s["pp_ltp"])
+        if name == "pp0":
+            assert mem.pp.W.sum() == 0
+            assert torch.allclose(got, base)
+        else:
+            assert mem.pp.W.sum() > 0 and not torch.allclose(got, base)
+        sig, log = fd.recall_arms(mem, test, name, st, shared, ["intact", "no_recurrent"],
+                                  lst["paired"])
+        for r in sig:
+            for arm in sig[r]:
+                assert torch.isfinite(sig[r][arm]).all()
+        for v in log["intact"].values():
+            assert all(x == x for x in v)
+        # the log's shares are numbers, not a division by zero
+        sl = st.log()
+        assert sl["potentiated_perforant_share"] == (0.0 if name == "pp0" else pytest.approx(
+            sl["potentiated_perforant_share"]))
+        assert sl["overlap_ratio"] == sl["overlap_ratio"]
+
+
+def test_conditions_that_differ_only_in_the_perforant_rate_get_their_own_no_dg_memory(
+        monkeypatch):
+    codes, lst, close, study_codes = small_list()
+    cfg = rc.scaled_model(8000)
+    gains = small_gains(cfg, study_codes, 3)
+    seen = []
+    real = fd.Memory
+
+    def spy(*a, **k):
+        seen.append(None if k.get("potentiated") is None else float(k["potentiated"]["pp"].sum()))
+        return real(*a, **k)
+
+    monkeypatch.setattr(fd, "Memory", spy)
+    out = fd.run_list(codes, lst, 3, torch.zeros(600), ["no_dg"], cfg, gains,
+                      conditions=("full", "pp0", "pp_f1"))
+    assert len(seen) == 3 and seen.count(0.0) == 1 and len(set(seen)) == 3
+    for c in ("full", "pp0", "pp_f1"):
+        assert all(x == x for x in out["conditions"][c]["signal"]["r1"]["no_dg"])
+
+
+def test_the_probe_list_of_full_is_not_affected_by_the_new_setting():
+    # every existing condition's study key and circuit are the ones it had:
+    # the setting is None there
+    keys = {c: fd.study_key(c) for c in fd.SETTINGS if c not in ("pp0", "pp_f1")}
+    assert fd.study_key("ko_ec_ca1") == keys["full"] and fd.study_key("inh0.86") == keys["full"]
+    assert fd.study_key("pp0") not in keys.values() and fd.study_key("pp_f1") not in keys.values()
+    assert fd.recall_name("ko_ach") == "full"
+    assert len(fd.study_names()) == len(fd.SETTINGS) - 6

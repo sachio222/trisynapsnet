@@ -10,8 +10,13 @@ k_i k_j / N. `full` passes if the mean over its ten lists is at most 5.8 and the
 mean ratio of the last 32 drawings is at most twice that of the first 32. The
 share of memberships held by the top 6% of cells is reported beside 31 to 38%.
 
+With --first-seed, --list-index and --all-lists the check runs every named
+condition on that list of each seed from --first-seed, and applies the rule to
+each (twelfth amendment: list 0 of background seeds 10 to 19).
+
     python scripts/e10_distinctness.py --names full n2 --out results/logs/e10_distinct_1.json
     python scripts/e10_distinctness.py --merge results/logs/e10_distinct_*.json
+    python scripts/e10_distinctness.py --names pp0 --first-seed 10 --all-lists --out f.json
 """
 
 import argparse
@@ -92,28 +97,52 @@ def check(name, cfg, lists, gains, batch=5, max_gb=sc.MAX_GB):
     return rows
 
 
-def first_lists(lists):
-    """The first list (index 0) of each seed."""
-    return [l for l in lists if l["seed"] % 1000 == 0]
+def first_lists(lists, index=0):
+    """The list of that index of each seed (the first by default)."""
+    return [l for l in lists if l["seed"] % 1000 == index]
+
+
+def seed_range(args):
+    return range(args.first_seed, args.first_seed + args.seeds)
+
+
+def lists_for(seeds, index, cfg):
+    """The study input of one list of each seed, built as the storage check
+    builds every list."""
+    n_ca3, n_dg = cfg["ca3_units"], cfg["dg_units"]
+    lists, t0 = [], time.time()
+    for seed, i, study in fd.gain_drawings(seeds=seeds):
+        if i != index:
+            continue
+        ls = seed * 1000 + i
+        dg = rc.StreamDG(study.shape[1], n_dg, cfg["dg_k"], cfg["dg_gamma"], cfg["dg_knockout"],
+                         seed=ls)
+        lists.append({"seed": ls, "drive": dg.drive(study),
+                      "act": study.detach().float().cpu() > 0,
+                      "idx": fd.perforant_inputs_of(rc.wire_perforant(n_ca3, study.shape[1], ls))})
+    print("lists ready ({:.0f} s)".format(time.time() - t0), flush=True)
+    return lists
+
+
+MEAN_KEYS = ("ratio", "first", "last", "top6", "cells_mean", "cells_sd", "thorny_share",
+             "potentiated_recurrent_share", "potentiated_perforant_share")
 
 
 def run(args):
     torch.set_num_threads(args.threads)
     cfg = rc.scaled_model(rc.DENOMINATOR)
     gains = json.loads(Path(args.gains).read_text())
-    lists = first_lists(sc.lists_of(args.seeds, cfg))
-    out = {"conditions": {}}
+    lists = lists_for(seed_range(args), args.list_index, cfg)
+    out = {"conditions": {}, "first_seed": args.first_seed, "seeds": args.seeds,
+           "list_index": args.list_index, "all_lists": args.all_lists}
     for name in args.names:
         t0 = time.time()
-        use = lists if name == "full" else lists[:1]
+        use = lists if name == "full" or args.all_lists else lists[:1]
         rows = check(name, cfg, use, gains, args.batch)
-        means = {key: mean_of(rows, key) for key in ("ratio", "first", "last", "top6",
-                                                      "cells_mean", "cells_sd", "thorny_share",
-                                                      "potentiated_recurrent_share",
-                                                      "potentiated_perforant_share")}
+        means = {key: mean_of(rows, key) for key in MEAN_KEYS}
         entry = {"lists": rows, "mean": means, "gain": gains["ca3"][fd.gain_name(name)]["gain"],
                  "seconds": time.time() - t0}
-        if name == "full":
+        if name == "full" or args.all_lists:
             entry["verdict"] = verdict(means["ratio"], means["first"], means["last"])
         out["conditions"][name] = entry
         print(name, json.dumps({"mean": means, "verdict": entry.get("verdict")}), flush=True)
@@ -125,6 +154,9 @@ def merge(args):
     out = {"conditions": {}, "peak_rss_gb": 0.0}
     for f in args.merge:
         d = json.loads(Path(f).read_text())
+        for key in ("first_seed", "seeds", "list_index", "all_lists"):
+            if key in d:
+                out[key] = d[key]
         out["conditions"].update(d["conditions"])
         out["peak_rss_gb"] = max(out["peak_rss_gb"], d["peak_rss_gb"])
     Path(args.out_json).write_text(json.dumps(out, indent=1))
@@ -139,7 +171,9 @@ def merge(args):
                                                m["top6"], m["thorny_share"],
                                                m["potentiated_recurrent_share"],
                                                m["potentiated_perforant_share"]))
-    text = ["# E10 distinctness check", "",
+    if out.get("first_seed") is not None and (out.get("first_seed") or out.get("all_lists")):
+        return write_labelled(out, rows, args)
+    text = ["# " + args.title, "",
             "Stored CA3 patterns, study only (`docs/e10_protocol.md`, eleventh amendment, change "
             "24): `full` on the first list of each background seed 0 to 9, the other conditions on "
             "the probe list. The overlap ratio is the mean number of cells two drawings share over "
@@ -156,10 +190,37 @@ def merge(args):
     Path(args.out_md).write_text("\n".join(text))
 
 
-def main(argv=None):
+def write_labelled(out, rows, args):
+    """The same table on other lists, with the rule's result for each condition."""
+    a, n = out["first_seed"], out["seeds"]
+    text = ["# " + args.title, "",
+            "Stored CA3 patterns, study only, on list {} of background seeds {} to {} "
+            "(`docs/e10_protocol.md`, change 24 as declared and the twelfth amendment). The "
+            "overlap ratio is the mean number of cells two drawings share over every pair, "
+            "divided by the mean of k_i k_j / N. Values are means over a condition's lists.".format(
+                out["list_index"], a, a + n - 1), "", *rows, "",
+            "Rule (change 24, unchanged): the ratio is at most {} and the last 32 drawings' ratio "
+            "is at most {} times the first 32's. Both parts must hold.".format(RATIO_BAR,
+                                                                              TREND_BAR), ""]
+    for name, e in out["conditions"].items():
+        v = e.get("verdict")
+        if v:
+            text.append("- `{}`: {} (ratio {}, trend {}).".format(
+                name, "pass" if v["pass"] else "fail", "met" if v["ratio_ok"] else "not met",
+                "met" if v["trend_ok"] else "not met"))
+    text.append("")
+    Path(args.out_md).write_text("\n".join(text))
+
+
+def parser():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--names", nargs="+", default=["full"], choices=list(fd.SETTINGS))
+    p.add_argument("--first-seed", type=int, default=0)
     p.add_argument("--seeds", type=int, default=10)
+    p.add_argument("--list-index", type=int, default=0, help="which list of each seed")
+    p.add_argument("--all-lists", action="store_true",
+                   help="every named condition on every list, with the rule's result for each")
+    p.add_argument("--title", default="E10 distinctness check")
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--batch", type=int, default=5)
     p.add_argument("--gains", default=str(REPO / "results" / "e10_gains.json"))
@@ -167,7 +228,11 @@ def main(argv=None):
     p.add_argument("--out-json", default=str(OUT_JSON))
     p.add_argument("--out-md", default=str(OUT_MD))
     p.add_argument("--merge", nargs="+", default=None)
-    args = p.parse_args(argv)
+    return p
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
     return merge(args) if args.merge else run(args)
 
 

@@ -2,7 +2,7 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under fifty-eight conditions, one result file
+# Every run recalls each list under sixty conditions, one result file
 # per condition: E9's EC-on control and E9's model at 1.9 units
 # (reproduction); the full model with every fix on (the main condition);
 # six knockouts, the full model with one fix removed (DG record restored,
@@ -65,30 +65,30 @@ run_one() {
     fi
 }
 
-# The fifty-eight conditions in six groups, one process each.
+# The sixty conditions in six groups, one process each.
 GROUP1="e9_ec e9_dg1.9 full ko_ec_ca1 ach_recall ko_adapt adapt_tau50 adapt_athorny0.63 inh0.86"
-GROUP2="ko_record ko_inhibition ko_mossy ko_naive ko_celltypes ko_ach ach_burst0 target14 ko_graded ko_rearm"
+GROUP2="ko_record ko_inhibition ko_mossy ko_naive ko_celltypes ko_ach ach_burst0 target14 ko_graded ko_rearm pp0"
 GROUP3="localffi mossy0.86 mossy1.59 mossy3.02 target5 ach_rec0.524 ach_rec0.94 ach_burst1 n2 n14"
 GROUP4="theta7.3 athorny12 athorny34 ltp_low ltp_high ach_rec0.52 ach_mossy1 adapt_study n27 eta0.82"
 GROUP5="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high ach_ffi0.293 ach_pp1.12 eta2.13 express_ca1 ach_mossy1.7"
-GROUP6="spread_watson spread0 noburst apool_half apool_double ach_pp1 ach_fbi0.86 rearm130 rearm260"
+GROUP6="spread_watson spread0 noburst apool_half apool_double ach_pp1 ach_fbi0.86 rearm130 rearm260 pp_f1"
 # The studies phase G sets (one name per study key), in six parts run at
 # once (each part holds every background list), balanced by the time each
 # study took before.
 GAINS1="noburst ko_naive ko_record athorny_theta0.345 ach_rec0.524 ach_rec0.94 ko_graded n2"
 GAINS2="ko_celltypes athorny34 target5 theta7.3 ach_rec0.52 ach_pp1.12 adapt_study ko_rearm n14"
 GAINS3="spread_watson mossy3.02 ltp_low athorny_theta0.60 ko_inhibition ach_mossy1 ach_fbi0.86 n27 eta0.82"
-GAINS4="spread0 mossy1.59 apool_half mossy0.86 ltp_high ach_ffi0.293 eta2.13 express_ca1"
+GAINS4="spread0 mossy1.59 apool_half mossy0.86 ltp_high ach_ffi0.293 eta2.13 express_ca1 pp_f1"
 GAINS5="target14 athorny_theta1 full localffi facil_high ach_burst0 ach_mossy1.7 rearm130"
-GAINS6="athorny12 ko_mossy apool_double rates_watson ko_ach ach_pp1 ach_burst1 rearm260"
+GAINS6="athorny12 ko_mossy apool_double rates_watson ko_ach ach_pp1 ach_burst1 rearm260 pp0"
 # The recall circuits (ninth and tenth amendments): each condition's circuit
 # without the encoding state, with adaptation, in six parts.
 RGAINS1="full ko_record ko_mossy ko_naive ko_celltypes ko_graded n2"
 RGAINS2="mossy0.86 mossy1.59 mossy3.02 target5 target14 ko_rearm n14"
 RGAINS3="theta7.3 athorny12 athorny34 ltp_low ltp_high n27 eta0.82"
-RGAINS4="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high eta2.13"
+RGAINS4="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high eta2.13 pp_f1"
 RGAINS5="spread_watson spread0 noburst apool_half express_ca1 rearm130"
-RGAINS6="apool_double ko_adapt adapt_tau50 adapt_athorny0.63 localffi rearm260"
+RGAINS6="apool_double ko_adapt adapt_tau50 adapt_athorny0.63 localffi rearm260 pp0"
 
 # Six runs at once, one per group.
 run_six() {

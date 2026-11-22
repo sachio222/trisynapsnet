@@ -17,4 +17,4 @@ Each of the 10240 background study drawings (seeds 0 to 9) was stored twice unde
 
 Rule: the run goes ahead unchanged if the full model's DG effect (0.291) is at least half of the one-type model's (0.455). Decision: **acetylcholine's encoding effects are researched before launch**.
 
-The intact studies reproduce phase G's stored patterns (mean cells equal to `results/e10_gains.json`). Two processes ran at once; peak resident memory 6.22 GB (`full`) and 6.58 GB (`ko_celltypes`), above the 6 GB set for the runs, which this check did not enforce.
+The intact studies give phase G's mean pattern sizes (mean cells equal to `results/e10_gains.json`; only the means were compared). Two processes ran at once; peak resident memory 6.22 GB (`full`) and 6.58 GB (`ko_celltypes`), above the 6 GB set for the runs, which this check did not enforce.

@@ -1,0 +1,337 @@
+{
+ "conditions": {
+  "full": {
+   "lists": [
+    {
+     "ratio": 5.054050677242244,
+     "first": 3.261627726032547,
+     "last": 9.472932642587809,
+     "top6": 0.4496612385593724,
+     "cells_mean": 65.7265625,
+     "cells_sd": 11.588560104370117,
+     "empty": 0,
+     "seed": 0,
+     "thorny_share": 0.996671817425413,
+     "potentiated_recurrent_share": 0.003959526324958274,
+     "potentiated_perforant_share": 0.010934962717481359
+    },
+    {
+     "ratio": 4.320489553391569,
+     "first": 2.7391379241807896,
+     "last": 7.8778421928770905,
+     "top6": 0.41365083107391254,
+     "cells_mean": 66.2734375,
+     "cells_sd": 9.68131160736084,
+     "empty": 0,
+     "seed": 1000,
+     "thorny_share": 0.9974065778616056,
+     "potentiated_recurrent_share": 0.004099331606282223,
+     "potentiated_perforant_share": 0.011275890637945318
+    },
+    {
+     "ratio": 4.887464923540526,
+     "first": 2.845344111815802,
+     "last": 9.712885126502915,
+     "top6": 0.4468384074941452,
+     "cells_mean": 66.71875,
+     "cells_sd": 10.819883346557617,
+     "empty": 0,
+     "seed": 2000,
+     "thorny_share": 0.9976580796252927,
+     "potentiated_recurrent_share": 0.004101567030570908,
+     "potentiated_perforant_share": 0.01124440762220381
+    },
+    {
+     "ratio": 5.735756415171031,
+     "first": 3.3737300613163,
+     "last": 10.778153587723878,
+     "top6": 0.4716800383187642,
+     "cells_mean": 65.2421875,
+     "cells_sd": 10.134330749511719,
+     "empty": 0,
+     "seed": 3000,
+     "thorny_share": 0.9829960483774398,
+     "potentiated_recurrent_share": 0.0038758873353972427,
+     "potentiated_perforant_share": 0.010663628831814416
+    },
+    {
+     "ratio": 8.244484169710697,
+     "first": 3.4541375195961943,
+     "last": 19.47929878887985,
+     "top6": 0.6020822488287351,
+     "cells_mean": 75.0390625,
+     "cells_sd": 19.67027473449707,
+     "empty": 0,
+     "seed": 4000,
+     "thorny_share": 0.9962519521082769,
+     "potentiated_recurrent_share": 0.0044678466981409645,
+     "potentiated_perforant_share": 0.01141880695940348
+    },
+    {
+     "ratio": 8.722713972546428,
+     "first": 3.533923451670227,
+     "last": 19.81234963913392,
+     "top6": 0.5944809744529481,
+     "cells_mean": 72.4765625,
+     "cells_sd": 16.37165069580078,
+     "empty": 0,
+     "seed": 5000,
+     "thorny_share": 0.9599008300097014,
+     "potentiated_recurrent_share": 0.004163817955918035,
+     "potentiated_perforant_share": 0.011218724109362055
+    },
+    {
+     "ratio": 6.76572430813654,
+     "first": 3.2000959304775543,
+     "last": 15.36887587681826,
+     "top6": 0.5091159270725835,
+     "cells_mean": 68.1328125,
+     "cells_sd": 12.354584693908691,
+     "empty": 0,
+     "seed": 6000,
+     "thorny_share": 0.9441577800710927,
+     "potentiated_recurrent_share": 0.004020588674472327,
+     "potentiated_perforant_share": 0.010817315658657829
+    },
+    {
+     "ratio": 8.117632223025788,
+     "first": 3.319070596567924,
+     "last": 17.687293340161148,
+     "top6": 0.5524781341107872,
+     "cells_mean": 69.671875,
+     "cells_sd": 13.250529289245605,
+     "empty": 0,
+     "seed": 7000,
+     "thorny_share": 0.9508858488450325,
+     "potentiated_recurrent_share": 0.004079330268651681,
+     "potentiated_perforant_share": 0.010945733222866611
+    },
+    {
+     "ratio": 5.557290545999428,
+     "first": 3.318973066478866,
+     "last": 11.271047224596163,
+     "top6": 0.4800457404230989,
+     "cells_mean": 68.3203125,
+     "cells_sd": 12.735302925109863,
+     "empty": 0,
+     "seed": 8000,
+     "thorny_share": 0.9902801600914809,
+     "potentiated_recurrent_share": 0.0042515230161636886,
+     "potentiated_perforant_share": 0.011248964374482187
+    },
+    {
+     "ratio": 7.9353069650470145,
+     "first": 3.684886696553318,
+     "last": 19.42592481363579,
+     "top6": 0.5920633288783798,
+     "cells_mean": 75.9921875,
+     "cells_sd": 20.203100204467773,
+     "empty": 0,
+     "seed": 9000,
+     "thorny_share": 0.9998971933792536,
+     "potentiated_recurrent_share": 0.004633102839611968,
+     "potentiated_perforant_share": 0.01101367025683513
+    }
+   ],
+   "mean": {
+    "ratio": 6.534091375381126,
+    "first": 3.273092708468952,
+    "last": 14.088660323291682,
+    "top6": 0.5112096869212727,
+    "cells_mean": 69.359375,
+    "cells_sd": 13.680952835083009,
+    "thorny_share": 0.9816106287794589,
+    "potentiated_recurrent_share": 0.0041652521750167315,
+    "potentiated_perforant_share": 0.011078210439105219
+   },
+   "gain": 0.603515625,
+   "seconds": 20.72799587249756,
+   "verdict": {
+    "ratio_ok": false,
+    "trend_ok": false,
+    "pass": false
+   }
+  },
+  "ko_ach": {
+   "lists": [
+    {
+     "ratio": 52.65038726308092,
+     "first": 50.970139951272024,
+     "last": 53.12500000000001,
+     "top6": 1.0,
+     "cells_mean": 62.421875,
+     "cells_sd": 2.7281253337860107,
+     "empty": 0,
+     "seed": 0,
+     "thorny_share": 0.0,
+     "potentiated_recurrent_share": 0.000572144266053757,
+     "potentiated_perforant_share": 0.003970588235294117
+    }
+   ],
+   "mean": {
+    "ratio": 52.65038726308092,
+    "first": 50.970139951272024,
+    "last": 53.12500000000001,
+    "top6": 1.0,
+    "cells_mean": 62.421875,
+    "cells_sd": 2.7281253337860107,
+    "thorny_share": 0.0,
+    "potentiated_recurrent_share": 0.000572144266053757,
+    "potentiated_perforant_share": 0.003970588235294117
+   },
+   "gain": 1.26171875,
+   "seconds": 3.7552199363708496
+  },
+  "ko_graded": {
+   "lists": [
+    {
+     "ratio": 25.992274266608646,
+     "first": 25.670315033588142,
+     "last": 25.896816252130918,
+     "top6": 0.9780156537753223,
+     "cells_mean": 67.875,
+     "cells_sd": 20.314069747924805,
+     "empty": 0,
+     "seed": 0,
+     "thorny_share": 1.0,
+     "potentiated_recurrent_share": 0.0038509980387639157,
+     "potentiated_perforant_share": 0.018282932891466444
+    }
+   ],
+   "mean": {
+    "ratio": 25.992274266608646,
+    "first": 25.670315033588142,
+    "last": 25.896816252130918,
+    "top6": 0.9780156537753223,
+    "cells_mean": 67.875,
+    "cells_sd": 20.314069747924805,
+    "thorny_share": 1.0,
+    "potentiated_recurrent_share": 0.0038509980387639157,
+    "potentiated_perforant_share": 0.018282932891466444
+   },
+   "gain": 0.8203125,
+   "seconds": 3.2802460193634033
+  },
+  "n2": {
+   "lists": [
+    {
+     "ratio": 2.992113830320278,
+     "first": 2.819880428311003,
+     "last": 4.059053424208403,
+     "top6": 0.33291457286432163,
+     "cells_mean": 68.40625,
+     "cells_sd": 8.918209075927734,
+     "empty": 0,
+     "seed": 0,
+     "thorny_share": 0.9552306989492919,
+     "potentiated_recurrent_share": 0.001499903062113302,
+     "potentiated_perforant_share": 0.00440016570008285
+    }
+   ],
+   "mean": {
+    "ratio": 2.992113830320278,
+    "first": 2.819880428311003,
+    "last": 4.059053424208403,
+    "top6": 0.33291457286432163,
+    "cells_mean": 68.40625,
+    "cells_sd": 8.918209075927734,
+    "thorny_share": 0.9552306989492919,
+    "potentiated_recurrent_share": 0.001499903062113302,
+    "potentiated_perforant_share": 0.00440016570008285
+   },
+   "gain": 0.5703125,
+   "seconds": 3.273599147796631
+  },
+  "n14": {
+   "lists": [
+    {
+     "ratio": 15.03808878263004,
+     "first": 4.348559476418595,
+     "last": 27.40042012097459,
+     "top6": 0.7778030216971487,
+     "cells_mean": 68.7734375,
+     "cells_sd": 28.12856101989746,
+     "empty": 0,
+     "seed": 0,
+     "thorny_share": 1.0,
+     "potentiated_recurrent_share": 0.004443864534220479,
+     "potentiated_perforant_share": 0.015492129246064624
+    }
+   ],
+   "mean": {
+    "ratio": 15.03808878263004,
+    "first": 4.348559476418595,
+    "last": 27.40042012097459,
+    "top6": 0.7778030216971487,
+    "cells_mean": 68.7734375,
+    "cells_sd": 28.12856101989746,
+    "thorny_share": 1.0,
+    "potentiated_recurrent_share": 0.004443864534220479,
+    "potentiated_perforant_share": 0.015492129246064624
+   },
+   "gain": 0.681640625,
+   "seconds": 3.450742721557617
+  },
+  "n27": {
+   "lists": [
+    {
+     "ratio": 22.588282933087108,
+     "first": 7.672199903519416,
+     "last": 28.472508864793127,
+     "top6": 0.9043093922651934,
+     "cells_mean": 70.703125,
+     "cells_sd": 28.503171920776367,
+     "empty": 0,
+     "seed": 0,
+     "thorny_share": 1.0,
+     "potentiated_recurrent_share": 0.0038889302552978663,
+     "potentiated_perforant_share": 0.01643661971830986
+    }
+   ],
+   "mean": {
+    "ratio": 22.588282933087108,
+    "first": 7.672199903519416,
+    "last": 28.472508864793127,
+    "top6": 0.9043093922651934,
+    "cells_mean": 70.703125,
+    "cells_sd": 28.503171920776367,
+    "thorny_share": 1.0,
+    "potentiated_recurrent_share": 0.0038889302552978663,
+    "potentiated_perforant_share": 0.01643661971830986
+   },
+   "gain": 0.748046875,
+   "seconds": 3.2909698486328125
+  },
+  "inh0.86": {
+   "lists": [
+    {
+     "ratio": 5.054050677242244,
+     "first": 3.261627726032547,
+     "last": 9.472932642587809,
+     "top6": 0.4496612385593724,
+     "cells_mean": 65.7265625,
+     "cells_sd": 11.588560104370117,
+     "empty": 0,
+     "seed": 0,
+     "thorny_share": 0.996671817425413,
+     "potentiated_recurrent_share": 0.003959526324958274,
+     "potentiated_perforant_share": 0.010934962717481359
+    }
+   ],
+   "mean": {
+    "ratio": 5.054050677242244,
+    "first": 3.261627726032547,
+    "last": 9.472932642587809,
+    "top6": 0.4496612385593724,
+    "cells_mean": 65.7265625,
+    "cells_sd": 11.588560104370117,
+    "thorny_share": 0.996671817425413,
+    "potentiated_recurrent_share": 0.003959526324958274,
+    "potentiated_perforant_share": 0.010934962717481359
+   },
+   "gain": 0.603515625,
+   "seconds": 3.498425245285034
+  }
+ },
+ "peak_rss_gb": 3.73858304
+}

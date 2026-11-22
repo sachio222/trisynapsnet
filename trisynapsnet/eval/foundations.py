@@ -556,10 +556,13 @@ def recall_gain(condition, gains):
 
 def recall_fire(condition, study):
     """The firing rule at recall for one condition of a study: the recall
-    gain (change 19), the recall cells."""
+    gain (change 19) and the condition's own recall cells (conditions that
+    share a study can differ at recall: the onset burst under ach_recall,
+    the adaptation and the rate rule under the tenth amendment)."""
     s = SETTINGS[condition]
+    cells = make_cells(s, study.theta, study.thorny, phase="recall")
     return make_fire(s, phase_gain(s, recall_gain(condition, study.gains), "recall"), study.k,
-                     study.cells)
+                     cells)
 
 
 def phase_gain(s, gain, phase):

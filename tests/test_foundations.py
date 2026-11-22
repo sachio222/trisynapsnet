@@ -1669,3 +1669,27 @@ def test_the_single_cell_table_has_the_refit_rule():
                 "with_adaptation_refit_hz"} <= set(row)
         assert abs(row["with_adaptation_refit_hz"] - row["curve_hz"]) < \
             abs(row["with_adaptation_hz"] - row["curve_hz"])
+
+
+def test_each_condition_recalls_with_its_own_cells_even_when_studies_are_shared():
+    # ach_recall, ko_adapt and the adaptation ranges share full's study but
+    # not its recall cells: the onset bursts, the adaptation and the rate rule
+    # at recall are each condition's own
+    codes, lst, close, study_codes = small_list()
+    cfg = rc.scaled_model(8000)
+    gains = small_gains(cfg, study_codes, 3)
+    test = codes.dense([codes.index(c, d) for c, d in lst["test"].tolist()])
+    shared = fd.Shared(study_codes, test, 3, cfg, torch.zeros(600))
+    st = fd.Study(shared, "full", cfg, gains)
+    for c in ("full", "ach_recall", "ko_adapt", "adapt_tau50", "adapt_athorny0.63"):
+        own = fd.make_cells(fd.SETTINGS[c], st.theta, st.thorny, phase="recall")
+        cells = fd.recall_fire(c, st).cells
+        assert torch.equal(cells.burst_hz, own.burst_hz)
+        assert (cells.beta is None) == (own.beta is None)
+        if own.beta is not None:
+            assert torch.equal(cells.beta, own.beta) and cells.adapt_keep == own.adapt_keep
+        assert torch.equal(torch.as_tensor(cells.fi_gain), torch.as_tensor(own.fi_gain))
+    # adaptation is off at recall under ach_recall and in ko_adapt
+    assert fd.recall_fire("ach_recall", st).cells.beta is None
+    assert fd.recall_fire("ko_adapt", st).cells.beta is None
+    assert fd.recall_fire("full", st).cells.beta is not None

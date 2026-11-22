@@ -1,0 +1,12 @@
+k 1263 units 20449 pool 1500
+as built (positive units)      active 1263 | ratio 6.64 | never 13178 over half 644 over 90% 54 | shared units with the same character drawn again 742, with another character 521
+top k by raw value             active 1263 | ratio 6.35 | never 12939 over half 564 over 90% 35 | shared units with the same character drawn again 748, with another character 498
+raw, top 1263                  active 1137 | ratio 7.20 | never 13531 over half 553 over 90% 35 | shared units with the same character drawn again 658, with another character 457
+mean subtracted, top 1263      active 1137 | ratio 5.89 | never 13178 over half 370 over 90% 0 | shared units with the same character drawn again 599, with another character 374
+divided by sd, top 1263        active 1137 | ratio 5.96 | never 13178 over half 389 over 90% 0 | shared units with the same character drawn again 602, with another character 378
+raw, top 600                   active 598 | ratio 10.36 | never 15033 over half 214 over 90% 0 | shared units with the same character drawn again 307, with another character 183
+mean subtracted, top 600       active 598 | ratio 6.36 | never 14227 over half 0 over 90% 0 | shared units with the same character drawn again 250, with another character 110
+divided by sd, top 600         active 598 | ratio 5.73 | never 13624 over half 0 over 90% 0 | shared units with the same character drawn again 241, with another character 100
+raw, top 300                   active 300 | ratio 14.05 | never 16298 over half 31 over 90% 0 | shared units with the same character drawn again 131, with another character 63
+mean subtracted, top 300       active 300 | ratio 8.65 | never 15687 over half 0 over 90% 0 | shared units with the same character drawn again 109, with another character 39
+divided by sd, top 300         active 300 | ratio 5.34 | never 14300 over half 0 over 90% 0 | shared units with the same character drawn again 89, with another character 24

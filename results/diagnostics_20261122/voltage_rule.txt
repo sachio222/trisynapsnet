@@ -1,0 +1,28 @@
+fit to the slice: distance from -70 mV = 21.0 mV, sd 9.7
+independent: Linaro and colleagues 2022 thorny first-spike threshold -44 mV (quartiles -48, -39), distance from -70 = 26, sd = 6.7
+
+uncertainty of the fit: p = 0.12 +- 0.08 and 0.82 +- 0.09
+  p1 0.04 p3 0.73: mu 24.7, sd 8.6
+  p1 0.12 p3 0.82: mu 21.0, sd 9.7
+  p1 0.20 p3 0.91: mu 17.4, sd 9.3
+
+rest -57 (Zucca in vivo rest, whole cell): distance 8.0 mV
+  EPSP 0.18 mV: predicted 21.0%  (Zucca 0.05 Hz, 1.7%; chance about 5.2%)
+  EPSP 0.48 mV: predicted 21.9%  (Zucca 1 Hz, 3.6%; chance about 5.2%)
+  EPSP 0.89 mV: predicted 23.1%  (Zucca 3 Hz, 5.7%; chance about 5.2%)
+  EPSP 1.69 mV: predicted 25.7%  (Zucca 10 Hz, 18.1%; chance about 5.2%)
+  EPSP 9.6 mV: 56.4%   30 mV: 98.8%
+
+rest -65 (typical in vivo, for range): distance 16.0 mV
+  EPSP 0.18 mV: predicted 5.2%  (Zucca 0.05 Hz, 1.7%; chance about 5.2%)
+  EPSP 0.48 mV: predicted 5.5%  (Zucca 1 Hz, 3.6%; chance about 5.2%)
+  EPSP 0.89 mV: predicted 6.0%  (Zucca 3 Hz, 5.7%; chance about 5.2%)
+  EPSP 1.69 mV: predicted 7.0%  (Zucca 10 Hz, 18.1%; chance about 5.2%)
+  EPSP 9.6 mV: 25.4%   30 mV: 92.4%
+
+rest -70 (Vyleta rest): distance 21.0 mV
+  EPSP 0.18 mV: predicted 1.6%  (Zucca 0.05 Hz, 1.7%; chance about 5.2%)
+  EPSP 0.48 mV: predicted 1.7%  (Zucca 1 Hz, 3.6%; chance about 5.2%)
+  EPSP 0.89 mV: predicted 1.9%  (Zucca 3 Hz, 5.7%; chance about 5.2%)
+  EPSP 1.69 mV: predicted 2.3%  (Zucca 10 Hz, 18.1%; chance about 5.2%)
+  EPSP 9.6 mV: 12.0%   30 mV: 82.1%

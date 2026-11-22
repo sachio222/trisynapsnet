@@ -1,0 +1,10 @@
+lists ready (48 s)
+full, threshold 3.3 (in use)               ratio   5.45 first  3.11 last  11.19 top6 0.47 | gain 0.598 cells  68.5 ok True thorny 0.99 | fail | 178s
+full, threshold 9.0                        ratio  46.44 first 40.82 last  48.51 top6 0.99 | gain 0.547 cells  67.5 ok True thorny 0.02 | fail | 248s
+full, threshold 19.9                       ratio  48.24 first 48.61 last  48.27 top6 1.00 | gain 0.527 cells  67.0 ok True thorny 0.01 | fail | 232s
+sweep form 1.28 mV, threshold 3.3          ratio  34.78 first 14.54 last  42.83 top6 0.95 | gain 0.688 cells  67.7 ok True thorny 1.00 | fail | 196s
+sweep form 1.28 mV, threshold 9.0          ratio  42.43 first 33.14 last  45.08 top6 0.99 | gain 0.672 cells  67.0 ok True thorny 1.00 | fail | 146s
+sweep form 4.29 mV, threshold 3.3          ratio   3.74 first  2.89 last   5.17 top6 0.38 | gain 0.820 cells  67.8 ok True thorny 1.00 | PASS | 143s
+sweep form 4.29 mV, threshold 9.0          ratio   9.44 first  5.03 last  18.84 top6 0.61 | gain 0.828 cells  67.9 ok True thorny 1.00 | fail | 129s
+sweep form 9.60 mV, threshold 3.3          ratio   2.32 first  2.28 last   2.35 top6 0.28 | gain 1.195 cells  68.0 ok True thorny 1.00 | PASS | 150s
+sweep form 9.60 mV, threshold 9.0          ratio   2.93 first  2.89 last   3.00 top6 0.33 | gain 1.211 cells  67.7 ok True thorny 1.00 | PASS | 128s

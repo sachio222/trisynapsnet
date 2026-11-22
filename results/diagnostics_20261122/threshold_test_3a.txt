@@ -1,0 +1,2 @@
+lists ready (63 s)
+9.6 mV, burst ratios 1 2.57 3.12, threshold 8 mV (in vivo rest) ratio   2.32 first  2.33 last   2.34 top6 0.28 | gain 2.297 cells  67.9 ok True thorny 1.00 | PASS | 258s

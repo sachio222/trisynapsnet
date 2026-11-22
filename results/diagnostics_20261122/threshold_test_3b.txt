@@ -1,0 +1,2 @@
+lists ready (63 s)
+9.6 mV, burst ratios 1 2.57 3.12, threshold 21 mV (slice fit) ratio   3.28 first  3.21 last   3.34 top6 0.35 | gain 2.125 cells  68.0 ok True thorny 1.00 | PASS | 277s

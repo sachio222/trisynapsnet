@@ -424,6 +424,8 @@ Written on 2026-11-22, after the twelfth amendment's result and before any run o
 
 *Bearing on the quantities.* Distinctness at f 0.0785 and the code in use passes at 6.42 and 9.6 mV and fails at 4.29 mV on these lists (it passed there on the lists used before, 3.74 against a trend limit it only just met). At 9.6 mV and f 0.737 the entorhinal similarity score of the point with half of the code kept (0.09) is inside the range read for cells that project to CA3 (0.07 and 0.19) and above the human values, and that of the point with a quarter kept (0.02) is below every recorded value. The gain search missed the 68-cell target by more than one cell at eight points, by at most 2.9 cells (largest: 4.29 mV, f 0.353, a quarter kept, recall 70.9).
 
+**Correction, 2026-11-22, to the result above.** The range of the best match at f 0.0785 is 1% to 12% (1.25% at 1.28 mV with a quarter of the code kept, 11.9% at 4.29 mV with a quarter kept), in place of 2% to 12%. Reading (iii) is met at the four 1.28 mV points, as stated.
+
 ## Terms
 
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).

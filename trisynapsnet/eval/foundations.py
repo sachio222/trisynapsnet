@@ -319,6 +319,26 @@ ATHORNY_INHIBITION_RANGE = {"apool_half": ATHORNY_INHIBITION / 2,
 # recurrent EPSC 6.27% smaller, perforant EPSC 12.19% larger, perisomatic
 # IPSC 13.98% smaller (feedback inhibition).
 THORNY_ACH_BURST_HZ = 5.7 * 175 / 10
+
+
+def adex_rheobase(gL, a, vt, vrest, dT):
+    """Rheobase (pA) of an adaptive exponential integrate-and-fire cell: the
+    constant current at which its two fixed points merge, (gL + a)(vt - vrest
+    - dT + dT ln((gL + a) / gL)); nS and mV."""
+    return (gL + a) * (vt - vrest - dT + dT * math.log((gL + a) / gL))
+
+
+# Tenth amendment, change 20: spike-frequency adaptation. AdEx fit to mouse
+# CA3 pyramidal cells (Ecker and colleagues 2022, Table 2): tau_w 84.93 ms,
+# b 206.84 pA, a -0.27 nS, gL 4.31 nS, threshold -24.42 mV, rest -75.19 mV,
+# Delta_T 4.23 mV. w is kept in units of the cell's rheobase, so a spike adds
+# b / rheobase. Athorny cells: scaled by the AHP medians, -1.2 against -6.2
+# mV (Linaro, Levy and Hunt 2022, S1 Table). Range: tau_w 50 ms (CA1 medium
+# AHP, Storm 1989); athorny x 85 / 150 (Sammons and colleagues 2025, model).
+ADAPT_TAU_MS = 84.93
+ADAPT_BETA_THORNY = 206.84 / adex_rheobase(4.31, -0.27, -24.42, -75.19, 4.23)
+ADAPT_BETA_ATHORNY = ADAPT_BETA_THORNY * 1.2 / 6.2
+ADAPT = (ADAPT_TAU_MS, ADAPT_BETA_THORNY, ADAPT_BETA_ATHORNY)
 ACH_PARTS = ("rec", "mossy", "pp", "ffi", "fbi", "athorny_burst", "thorny_burst")
 ACH = (0.424, 0.756, 0.645, 1.0, 1.0, 0.5, THORNY_ACH_BURST_HZ)
 ACH_OFF = (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
@@ -358,13 +378,15 @@ def zucca_at(hz):
 def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TARGET,
             plateau_gain=None, athorny=None, naive=False, rec_ltp=None, pp_ltp=None,
             rates=None, athorny_theta=None, record=False, facilitation=None,
-            theta_spread=None, burst=True, athorny_inhibition=None, ach=None, ach_recall=False):
+            theta_spread=None, burst=True, athorny_inhibition=None, ach=None, ach_recall=False,
+            adapt=None, adapt_study=False):
     return {"inhibition": inhibition, "mossy": mossy, "ffi": ffi, "spread": spread,
             "theta": theta, "target": target, "plateau_gain": plateau_gain,
             "athorny": athorny, "naive": naive, "rec_ltp": rec_ltp, "pp_ltp": pp_ltp,
             "rates": rates, "athorny_theta": athorny_theta, "record": record,
             "facilitation": facilitation, "theta_spread": theta_spread, "burst": burst,
-            "athorny_inhibition": athorny_inhibition, "ach": ach, "ach_recall": ach_recall}
+            "athorny_inhibition": athorny_inhibition, "ach": ach, "ach_recall": ach_recall,
+            "adapt": adapt, "adapt_study": adapt_study}
 
 
 def _main(**changes):
@@ -375,7 +397,8 @@ def _main(**changes):
                    THETA_IN_VIVO, plateau_gain=PLATEAU_GAIN, athorny=ATHORNY_SHARE,
                    naive=True, rec_ltp=REC_LTP, pp_ltp=PP_LTP, rates=SAMMONS_RATES,
                    athorny_theta=ATHORNY_THETA, facilitation=FACILITATION,
-                   theta_spread=THETA_SPREAD, athorny_inhibition=ATHORNY_INHIBITION, ach=ACH)
+                   theta_spread=THETA_SPREAD, athorny_inhibition=ATHORNY_INHIBITION, ach=ACH,
+                   adapt=ADAPT)
     base.update(changes)
     return base
 
@@ -397,6 +420,7 @@ SETTINGS = {
     "ko_celltypes": _main(athorny=None, rates=None, athorny_theta=None,
                           athorny_inhibition=None),
     "ko_ach": _main(ach=None),
+    "ko_adapt": _main(adapt=None),
     # ranges, each on the full model
     "mossy0.86": _main(**_mossy(1)),
     "mossy1.59": _main(**_mossy(3)),
@@ -417,6 +441,10 @@ SETTINGS = {
     **{name: _main(athorny_inhibition=f) for name, f in ATHORNY_INHIBITION_RANGE.items()},
     **{name: _main(ach=a) for name, a in ACH_RANGE.items()},
     "ach_recall": _main(ach_recall=True),
+    "adapt_tau50": _main(adapt=(50.0, ADAPT_BETA_THORNY, ADAPT_BETA_ATHORNY)),
+    "adapt_athorny0.63": _main(adapt=(ADAPT_TAU_MS, ADAPT_BETA_THORNY,
+                                      ADAPT_BETA_THORNY * 85 / 150)),
+    "adapt_study": _main(adapt_study=True),
     # the spread check
     "localffi": _main(spread="local"),
 }
@@ -424,7 +452,7 @@ REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
 CONDITIONS = tuple(REPRO) + tuple(SETTINGS)
 MAIN = "full"
 KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes",
-             "ko_ach")
+             "ko_ach", "ko_adapt")
 RANGES = tuple(c for c in SETTINGS if c != MAIN and c not in KNOCKOUTS and c != "localffi")
 INHIBITION_CONDITIONS = tuple(c for c, s in SETTINGS.items() if s["inhibition"])
 
@@ -444,7 +472,25 @@ def study_key(condition):
     synapses earlier drawings potentiated are present while each drawing's
     pattern forms)."""
     s = SETTINGS[condition]
-    return tuple(v for k, v in sorted(s.items()) if k not in ("plateau_gain", "ach_recall"))
+    drop = {"plateau_gain", "ach_recall"}
+    if adapt_at(s, "study") is None:
+        # adaptation does not act at study here: conditions that differ only
+        # in it share the study (tenth amendment)
+        drop |= {"adapt", "adapt_study"}
+    return tuple(v for k, v in sorted(s.items()) if k not in drop)
+
+
+def adapt_at(s, phase):
+    """Spike-frequency adaptation (tau_w, thorny beta, athorny beta) in force
+    in a phase, or None (change 20): off wherever the encoding state is on
+    (at study, and at recall under ach_recall), unless adapt_study keeps it
+    at study."""
+    if s["adapt"] is None:
+        return None
+    encoding = s["ach"] is not None and (phase == "study" or s["ach_recall"])
+    if encoding and not (phase == "study" and s["adapt_study"]):
+        return None
+    return s["adapt"]
 
 
 def ach_at(s, phase):
@@ -458,7 +504,7 @@ def ach_at(s, phase):
 
 def _circuit_key(s):
     return tuple(v for k, v in sorted(s.items())
-                 if k not in ("plateau_gain", "ach_recall", "ach"))
+                 if k not in ("plateau_gain", "ach_recall", "ach", "adapt_study"))
 
 
 def recall_settings(condition):
@@ -478,6 +524,13 @@ def recall_name(condition):
         return None
     key = _circuit_key(s)
     return next(c for c in SETTINGS if _circuit_key(SETTINGS[c]) == key)
+
+
+def recall_names():
+    """The recall circuits that need a gain of their own: one name per
+    distinct circuit without the encoding state, under feedback inhibition."""
+    return list(dict.fromkeys(recall_name(c) for c in SETTINGS
+                              if SETTINGS[c]["inhibition"] and recall_name(c) is not None))
 
 
 def recall_gain(condition, gains):
@@ -804,12 +857,19 @@ class Cells():
     the pooled feedback inhibition a thorny cell receives (fifth amendment,
     change 17); inh_scale holds each cell's factor."""
 
-    def __init__(self, theta, thorny, types=True, athorny_inhibition=None):
+    def __init__(self, theta, thorny, types=True, athorny_inhibition=None, adapt=None):
         self.thorny = thorny if types else torch.ones_like(thorny)
         self.theta = theta
         t = self.thorny
         f = athorny_inhibition if (types and athorny_inhibition) else 1.0
         self.inh_scale = torch.where(t, torch.tensor(1.0), torch.tensor(float(f)))
+        # spike-frequency adaptation (change 20): w in units of the cell's
+        # rheobase decays by adapt_keep per step and gains beta per spike
+        self.beta, self.adapt_keep = None, 1.0
+        if adapt is not None:
+            tau, b_t, b_a = adapt
+            self.adapt_keep = math.exp(-DT_MS / tau)
+            self.beta = torch.where(t, torch.tensor(float(b_t)), torch.tensor(float(b_a)))
 
         def by_type(pair):
             return torch.where(t, torch.tensor(float(pair[0])), torch.tensor(float(pair[1])))
@@ -820,10 +880,14 @@ class Cells():
         self.out = OUTPUT_WINDOW_MS / 1000.0
         self.burst_steps = steps_of(BURST_MS)
 
-    def rate(self, net):
-        """Sustained firing rate (Hz) for the net input in units."""
+    def rate(self, net, w=None):
+        """Sustained firing rate (Hz) for the net input in units, less the
+        cell's adaptation w (in units of its rheobase)."""
         theta = self.theta.float() if torch.is_tensor(self.theta) else float(self.theta)
-        ratio = (net / theta).clamp(min=1.0)
+        ratio = net / theta
+        if w is not None:
+            ratio = ratio - w
+        ratio = ratio.clamp(min=1.0)
         return (FI_GAIN_HZ * torch.log(ratio)).clamp(max=self.rmax)
 
     def firing(self, rates, age):
@@ -851,13 +915,13 @@ class Fire():
     def __init__(self, gain=None, cells=None, k=None):
         self.gain, self.cells, self.k = gain, cells, k
 
-    def rates(self, V):
-        """Sustained rates for membrane input V (units)."""
+    def rates(self, V, w=None):
+        """Sustained rates for membrane input V (units), less adaptation w."""
         c = self.cells
         if self.k is not None:
             on = (modules.kwta(V, self.k) > 0).float()
-            return c.rate(V) * on
-        return c.rate(V)
+            return c.rate(V, w) * on
+        return c.rate(V, w)
 
     def start(self, E, iters=60):
         """The starting state: the rates the perforant input alone gives at
@@ -887,8 +951,10 @@ class State():
     cell's share, Cells.inh_scale times it for each cell) and the
     excitatory synaptic current (rows, n)."""
 
-    def __init__(self, V, age=None, inh=None, exc=None):
+    def __init__(self, V, age=None, inh=None, exc=None, w=None):
         self.V = V
+        # spike-frequency adaptation, in units of each cell's rheobase
+        self.w = torch.zeros_like(V) if w is None else w
         self.age = torch.zeros_like(V, dtype=torch.long) if age is None else age
         self.inh = torch.zeros(V.shape[0], 1) if inh is None else inh
         # the excitatory synaptic current (units); at rest none
@@ -958,7 +1024,8 @@ def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
     """
     c = fire.cells
     V, age, inh, syn = state.V.clone(), state.age.clone(), state.inh.clone(), state.exc.clone()
-    r = fire.rates(V)
+    w = state.w.clone()
+    r = fire.rates(V, w)
     out = c.output(r, age)
     used = out.clone()
     R = rec.full(used)
@@ -983,11 +1050,14 @@ def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
         if fire.k is None:
             inh = keep * inh + (1.0 - keep) * fire.gain * out.sum(dim=1, keepdim=True)
         V = c.decay * V + (1.0 - c.decay) * (syn - inh * c.inh_scale)
-        new = fire.rates(V)
+        new = fire.rates(V, w)
         age = torch.where(new > 0, torch.where(r > 0, age + 1, torch.zeros_like(age)),
                           torch.zeros_like(age))
         rate_now = c.firing(new, age)
         out = rate_now * c.out
+        if c.beta is not None:
+            # adaptation: decays with tau_w, gains beta per spike (change 20)
+            w = w * c.adapt_keep + c.beta * rate_now * per_step
         diff = out - used
         move = (diff.abs() > OUT_TOL) | ((out > 0) != (used > 0))
         if move.any():
@@ -1001,11 +1071,36 @@ def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
         r = new
     E = excitation(step0 + n_steps)
     if fire.k is None:
-        target = c.rate(E - fire.gain * out.sum(dim=1, keepdim=True) * c.inh_scale)
+        target = c.rate(E - fire.gain * out.sum(dim=1, keepdim=True) * c.inh_scale, w)
     else:
-        target = fire.rates(E)
+        target = fire.rates(E, w)
     fixed = ((target - r).abs() <= RATE_TOL_HZ).all(dim=1)
-    return State(V, age, inh, syn), last, fixed, spikes >= SPIKES_TO_JOIN
+    final = State(V, age, inh, syn, w)
+    final.spikes = spikes
+    return final, last, fixed, spikes >= SPIKES_TO_JOIN
+
+
+def single_cell_check(multiples=(1.5, 2.0, 3.0, 5.0, 10.0), seconds=1.0, adapt=ADAPT):
+    """The tenth amendment's double-counting check, reported only: one thorny
+    model cell under a current step of each multiple of its rheobase, for the
+    given seconds (the 1 s pulses of Kowalski and colleagues 2016), its mean
+    rate with and without adaptation, beside the in-vivo curve
+    10 Hz x ln(multiple) the rate rule comes from."""
+    steps = steps_of(seconds * 1000.0)
+    theta = torch.tensor([THETA_IN_VIVO])
+    thorny = torch.tensor([True])
+    zero = DenseRecurrent(torch.zeros(1, 1))
+    out = []
+    for x in multiples:
+        E = torch.tensor([[x * THETA_IN_VIVO]])
+        row = {"multiple": x, "curve_hz": FI_GAIN_HZ * math.log(x)}
+        for label, a in (("with_adaptation_hz", adapt), ("without_adaptation_hz", None)):
+            fire = Fire(0.0, Cells(theta, thorny, adapt=a))
+            st, _, _, _ = step_dynamics(State(torch.zeros(1, 1), exc=E.clone()), E, zero, fire,
+                                        steps)
+            row[label] = st.spikes.item() / seconds
+        out.append(row)
+    return out
 
 
 def steps_of(ms):
@@ -1142,7 +1237,7 @@ def make_cells(s, theta, thorny, phase="recall"):
     and thorny cells gain an onset burst (revision of change 18); noburst
     removes the athorny burst. Thresholds are not changed."""
     cells = Cells(theta, thorny, types=bool(s["athorny"]),
-                  athorny_inhibition=s["athorny_inhibition"])
+                  athorny_inhibition=s["athorny_inhibition"], adapt=adapt_at(s, phase))
     f = ach_at(s, phase)
     athorny_hz = BURST_HZ[1] * f["athorny_burst"] * (1.0 if s["burst"] else 0.0)
     cells.burst_hz = torch.where(cells.thorny, torch.tensor(float(f["thorny_burst"])),
@@ -1774,7 +1869,8 @@ def recall(mem, codes, condition, study, arm, W, block=128):
             facilitation=study.facilitation, ffi=ffi, ffi_from=steps_of(FFI_DELAY_MS),
             mossy_single=single)
         # the final state: the cells that spike within the recall window
-        part = {"start": start, "final": fired.float(), "rounds": last, "fixed": fixed}
+        part = {"start": start, "final": fired.float(), "rounds": last, "fixed": fixed,
+                "w_end": (st.w * fired).sum(dim=1) / fired.sum(dim=1).clamp_min(1)}
         if s["inhibition"]:
             # Withdrawal: the item's inputs stop; the feedforward inhibition
             # the granule cells recruited lasts its measured duration.
@@ -1789,7 +1885,7 @@ def recall(mem, codes, condition, study, arm, W, block=128):
         del st0, st
     cat = {k: torch.cat([p[k] for p in parts]) for k in parts[0]}
     dyn = {"rounds": cat["rounds"], "fixed": cat["fixed"],
-           "cycle": torch.zeros_like(cat["fixed"])}
+           "cycle": torch.zeros_like(cat["fixed"]), "w_end": cat["w_end"]}
     if not s["inhibition"]:
         # under the k-winners rule at most k cells fire in a step, so
         # self-sustained activity is not defined
@@ -1820,6 +1916,9 @@ def describe(start, final, after, dyn, mem, study, paired, arm):
     d["rounds"] = dyn["rounds"].tolist()
     d["fixed"] = dyn["fixed"].int().tolist()
     d["cycle"] = dyn["cycle"].int().tolist()
+    # logged only: mean adaptation of the final state's cells at the end of
+    # the recall window (tenth amendment)
+    d["w_final_mean"] = dyn["w_end"].tolist()
     if after is not None:
         cells = (after > 0).sum(dim=1).float()
         d["sustained_cells"] = cells.int().tolist()
@@ -2100,6 +2199,21 @@ def cmd_gains(args):
     --names only those studies are set (and written to --out), so the work
     can be split between processes and merged with --merge."""
     torch.set_num_threads(args.threads)
+    if args.merge and args.update:
+        # update an existing gains file with the entries of the parts
+        path = Path(args.out) if args.out else GAINS
+        out = json.loads(path.read_text())
+        for part in args.merge:
+            d = json.loads(Path(part).read_text())
+            if d["dg"]["gain"] != out["dg"]["gain"]:
+                raise SystemExit("the parts disagree on DG's gain")
+            for key in ("ca3", "ca3_recall"):
+                out.setdefault(key, {}).update(d.get(key, {}))
+            out["seconds"] = max(out.get("seconds", 0.0), d["seconds"])
+            out["peak_rss_gb"] = max(out.get("peak_rss_gb", 0.0), d["peak_rss_gb"])
+        path.write_text(json.dumps(out, indent=1))
+        print("Updated {}".format(omniglot.portable(path)))
+        return out
     if args.merge:
         out = None
         for part in args.merge:
@@ -2110,15 +2224,18 @@ def cmd_gains(args):
                 if d["dg"]["gain"] != out["dg"]["gain"]:
                     raise SystemExit("the parts disagree on DG's gain")
                 out["ca3"].update(d["ca3"])
+                out.setdefault("ca3_recall", {}).update(d.get("ca3_recall", {}))
                 out["seconds"] = max(out["seconds"], d["seconds"])
                 out["peak_rss_gb"] = max(out["peak_rss_gb"], d["peak_rss_gb"])
                 for k in ("dg_record",):
                     if k in d:
                         out[k] = d[k]
         missing = [n for n in study_names() if n not in out["ca3"]]
+        missing += ["recall " + n for n in recall_names() if n not in out.get("ca3_recall", {})]
         if missing:
             raise SystemExit("studies not set: {}".format(" ".join(missing)))
         out["ca3"] = {n: out["ca3"][n] for n in study_names()}
+        out["ca3_recall"] = {n: out["ca3_recall"][n] for n in recall_names()}
         path = Path(args.out) if args.out else GAINS
         path.write_text(json.dumps(out, indent=1))
         print("Wrote {}".format(omniglot.portable(path)))
@@ -2163,6 +2280,16 @@ def cmd_gains(args):
                             "gamma": cfg["dg_gamma"], "seconds": time.time() - t0}
         gains["dg_record"] = {"gain": g_r}
         print("dg_record", json.dumps(out["dg_record"]), flush=True)
+    if args.recall:
+        # recall circuits: the condition without the encoding state, with
+        # adaptation (ninth and tenth amendments), set on the same drawings
+        out["ca3_recall"] = {}
+        for name in (args.names or recall_names()):
+            out["ca3_recall"][name] = ca3_gain(name, cfg, lists, gains, args.batch,
+                                               settings=recall_settings(name))
+            print("recall", name, json.dumps(out["ca3_recall"][name]), flush=True)
+            release_memory()
+        names = []
     for name in names:
         out["ca3"][name] = ca3_gain(name, cfg, lists, gains, args.batch)
         print(name, json.dumps(out["ca3"][name]), flush=True)
@@ -2400,6 +2527,10 @@ def build_parser():
     g.add_argument("--batch", type=int, default=10, help="lists studied at once")
     g.add_argument("--merge", nargs="+", default=None,
                    help="merge part files written with --names into --out")
+    g.add_argument("--update", action="store_true",
+                   help="with --merge: update the entries of the existing --out file")
+    g.add_argument("--recall", action="store_true",
+                   help="set recall-circuit gains (ca3_recall) for --names or every one")
     g.set_defaults(func=cmd_gains)
     return p
 

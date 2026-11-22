@@ -97,7 +97,7 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                "ko_mossy": {"mossy", "ffi", "spread", "facilitation"},
                "ko_ec_ca1": {"plateau_gain"}, "ko_naive": {"naive", "rec_ltp", "pp_ltp"},
                "ko_celltypes": {"athorny", "rates", "athorny_theta", "athorny_inhibition"},
-               "ko_ach": {"ach"}}
+               "ko_ach": {"ach"}, "ko_adapt": {"adapt"}}
     assert tuple(removed) == fd.KNOCKOUTS
     for c, keys in removed.items():
         d = {k for k in s[c] if s[c][k] != full[k]}
@@ -120,7 +120,8 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                        ("ach_rec0.94", {"ach"}), ("ach_mossy1", {"ach"}),
                        ("ach_ffi0.293", {"ach"}), ("ach_pp1", {"ach"}), ("ach_pp1.12", {"ach"}),
                        ("ach_fbi0.86", {"ach"}), ("ach_burst0", {"ach"}), ("ach_burst1", {"ach"}),
-                       ("ach_recall", {"ach_recall"})):
+                       ("ach_recall", {"ach_recall"}), ("adapt_tau50", {"adapt"}),
+                       ("adapt_athorny0.63", {"adapt"}), ("adapt_study", {"adapt_study"})):
         d = {k for k in s[c] if s[c][k] != full[k]}
         assert d == changed
     assert (s["ltp_low"]["rec_ltp"], s["ltp_low"]["pp_ltp"]) == (1.55, 1.321)
@@ -139,7 +140,14 @@ def test_only_the_ca1_plateau_gain_leaves_the_study_unchanged():
     assert fd.study_key("ach_recall") == fd.study_key("full")
     for c in ("ltp_low", "ltp_high", "localffi"):
         assert fd.study_key(c) != fd.study_key("full")
-    assert len(fd.study_names()) == len(fd.SETTINGS) - 2
+    # ach_recall and ko_ec_ca1 differ only at recall; ko_adapt, adapt_tau50 and
+    # adapt_athorny0.63 only where adaptation is on, which at study under the
+    # encoding state it is not
+    for c in ("ko_adapt", "adapt_tau50", "adapt_athorny0.63"):
+        assert fd.study_key(c) == fd.study_key("full")
+    for c in ("ko_ach", "adapt_study"):
+        assert fd.study_key(c) != fd.study_key("full")
+    assert len(fd.study_names()) == len(fd.SETTINGS) - 5
 
 
 # ------------------------------------------------------------ fix 1: no DG record
@@ -794,7 +802,8 @@ def slow_steps(state, ext, W, fire, n_steps, mossy=None, facilitation=None, ffi=
     V, age, inh, syn = state.V.clone(), state.age.clone(), state.inh.clone(), state.exc.clone()
     keep = math.exp(-fd.DT_MS / fd.IPSC_DECAY_MS)
     keep_e = math.exp(-fd.DT_MS / fd.EPSC_DECAY_MS)
-    r = fire.rates(V)
+    w = state.w.clone()
+    r = fire.rates(V, w)
     out = c.output(r, age)
     spikes = torch.zeros_like(V)
     for k in range(n_steps):
@@ -808,19 +817,21 @@ def slow_steps(state, ext, W, fire, n_steps, mossy=None, facilitation=None, ffi=
         syn = keep_e * syn + (1 - keep_e) * E
         inh = keep * inh + (1 - keep) * fire.gain * out.sum(dim=1, keepdim=True)
         V = c.decay * V + (1 - c.decay) * (syn - inh * c.inh_scale)
-        new = fire.rates(V)
+        new = fire.rates(V, w)
         age = torch.where(new > 0, torch.where(r > 0, age + 1, torch.zeros_like(age)),
                           torch.zeros_like(age))
         out = c.output(new, age)
         spikes = spikes + c.firing(new, age) * (fd.DT_MS / 1000.0)
+        if c.beta is not None:
+            w = w * c.adapt_keep + c.beta * c.firing(new, age) * (fd.DT_MS / 1000.0)
         r = new
-    return V, age, inh, spikes >= 1.0
+    return V, age, inh, spikes >= 1.0, w
 
 
 def test_time_steps_update_the_input_from_what_changed():
     n = 60
     c, thorny, th = toy_cells(n)
-    c = fd.Cells(th, thorny, athorny_inhibition=fd.ATHORNY_INHIBITION)
+    c = fd.Cells(th, thorny, athorny_inhibition=fd.ATHORNY_INHIBITION, adapt=fd.ADAPT)
     g = torch.Generator().manual_seed(2)
     W = (torch.rand(n, n, generator=g) < 0.2).float() * 1.5
     W.fill_diagonal_(0)
@@ -833,7 +844,7 @@ def test_time_steps_update_the_input_from_what_changed():
     st, last, fixed, fired = fd.step_dynamics(st0, ext, fd.DenseRecurrent(W, chunk=7), fire, 40,
                                               mossy=mossy, facilitation=fd.FACILITATION,
                                               ffi=ffi, ffi_from=2, mossy_single=single)
-    V2, age2, inh2, fired2 = slow_steps(st0, ext, W, fire, 40, mossy=mossy,
+    V2, age2, inh2, fired2, w2 = slow_steps(st0, ext, W, fire, 40, mossy=mossy,
                                         facilitation=fd.FACILITATION, ffi=ffi, ffi_from=2,
                                         mossy_single=single)
     # outputs below OUT_TOL wait to be passed on, so each partner's input
@@ -853,6 +864,7 @@ def test_time_steps_update_the_input_from_what_changed():
     assert torch.allclose(st.V, V2, atol=1e-4) and torch.equal(st.age, age2)
     assert torch.allclose(st.inh, inh2, atol=1e-4)
     assert torch.equal(fired, fired2) and fired.any() and not fired.all()
+    assert torch.allclose(st.w, w2, atol=1e-5) and st.w.max() > 0
 
 
 def test_the_starting_state_is_the_fixed_point_of_pooled_inhibition():
@@ -1097,8 +1109,8 @@ def test_fifth_amendment_values_are_the_measured_ones():
     assert torch.allclose(p, torch.tensor([[1.875 / 2.875, 0.5 / 1.5], [1.375 / 2.375, 0.5]]))
     assert torch.allclose(w, torch.tensor([[2.875, 1.5], [2.375, 2.0]]))
     assert [round(x, 3) for x in p.flatten().tolist()] == [0.652, 0.333, 0.579, 0.5]
-    # forty-two conditions since the revision of the eighth amendment
-    assert len(fd.CONDITIONS) == 42
+    # forty-six conditions since the tenth amendment
+    assert len(fd.CONDITIONS) == 46
     assert fd.RANGES[18:20] == ("apool_half", "apool_double")
 
 
@@ -1482,3 +1494,107 @@ def test_study_uses_the_study_gain_and_recall_the_recall_gain():
     # the study runs at the study gain, whatever the recall gain
     other = dict(gains, ca3_recall={k: {"gain": 99.0} for k in gains["ca3_recall"]})
     assert torch.equal(st.stored, fd.Study(shared, "full", cfg, other).stored)
+
+
+# ------------------------------------------------------------ tenth amendment: adaptation
+
+def test_tenth_amendment_values_are_the_measured_ones():
+    # Ecker and colleagues 2022, Table 2: CA3 pyramidal AdEx fit
+    assert fd.ADAPT_TAU_MS == 84.93
+    rh = fd.adex_rheobase(4.31, -0.27, -24.42, -75.19, 4.23)
+    assert rh == pytest.approx(4.04 * (-24.42 + 75.19 - 4.23 + 4.23 * math.log(4.04 / 4.31)))
+    assert round(rh, 1) == 186.9
+    assert fd.ADAPT_BETA_THORNY == pytest.approx(206.84 / rh)
+    assert round(fd.ADAPT_BETA_THORNY, 3) == 1.107
+    # AHP medians -6.2 and -1.2 mV (Linaro, Levy and Hunt 2022, S1 Table)
+    assert fd.ADAPT_BETA_ATHORNY == pytest.approx(fd.ADAPT_BETA_THORNY * 1.2 / 6.2)
+    assert fd.ADAPT == (84.93, fd.ADAPT_BETA_THORNY, fd.ADAPT_BETA_ATHORNY)
+    s = fd.SETTINGS
+    assert s["full"]["adapt"] == fd.ADAPT and not s["full"]["adapt_study"]
+    assert s["ko_adapt"]["adapt"] is None
+    assert s["adapt_tau50"]["adapt"] == (50.0, fd.ADAPT_BETA_THORNY, fd.ADAPT_BETA_ATHORNY)
+    assert s["adapt_athorny0.63"]["adapt"] == pytest.approx(
+        (84.93, fd.ADAPT_BETA_THORNY, fd.ADAPT_BETA_THORNY * 85 / 150))
+    assert s["adapt_study"]["adapt_study"] and s["adapt_study"]["adapt"] == fd.ADAPT
+
+
+def test_adaptation_is_off_wherever_the_encoding_state_is_on():
+    s = fd.SETTINGS
+    assert fd.adapt_at(s["full"], "study") is None
+    assert fd.adapt_at(s["full"], "recall") == fd.ADAPT
+    assert fd.adapt_at(s["ko_ach"], "study") == fd.ADAPT
+    assert fd.adapt_at(s["adapt_study"], "study") == fd.ADAPT
+    assert fd.adapt_at(s["ach_recall"], "recall") is None
+    assert fd.adapt_at(s["ko_adapt"], "study") is None and fd.adapt_at(s["ko_adapt"], "recall") is None
+    th = torch.tensor([3.3, 1.32])
+    thorny = torch.tensor([True, False])
+    assert fd.make_cells(s["full"], th, thorny, phase="study").beta is None
+    c = fd.make_cells(s["full"], th, thorny, phase="recall")
+    assert torch.allclose(c.beta, torch.tensor([fd.ADAPT_BETA_THORNY, fd.ADAPT_BETA_ATHORNY]))
+    assert c.adapt_keep == pytest.approx(math.exp(-2.0 / 84.93))
+    # one cell type: every cell has the thorny increment
+    one = fd.make_cells(s["ko_celltypes"], th, thorny, phase="recall")
+    assert torch.allclose(one.beta, torch.full((2,), fd.ADAPT_BETA_THORNY))
+
+
+def test_adaptation_rises_with_spikes_decays_and_lowers_the_rate():
+    thorny = torch.tensor([True])
+    c = fd.Cells(torch.tensor([3.3]), thorny, adapt=fd.ADAPT)
+    c.decay = torch.zeros(1)                 # membranes follow their input at once
+    fire = fd.Fire(0.0, c)
+    E = torch.tensor([[3.3 * 3.0]])
+    zero = fd.DenseRecurrent(torch.zeros(1, 1))
+    st, _, _, _ = fd.step_dynamics(fd.State(E.clone(), exc=E.clone()), E, zero, fire, 30)
+    # written out: rate from the input less w, then w decays and gains beta x spikes
+    w, keep, dt = 0.0, math.exp(-2.0 / 84.93), 0.002
+    for _ in range(30):
+        r = 10.0 * math.log(max(3.0 - w, 1.0))
+        w = w * keep + fd.ADAPT_BETA_THORNY * r * dt
+    assert st.w.item() == pytest.approx(w, rel=1e-4)
+    assert fd.Cells(torch.tensor([3.3]), thorny).rate(E, st.w).item() < c.rate(E).item()
+    # with no input and no current left, the cell is silent and w decays with tau_w
+    quiet = fd.State(torch.zeros(1, 1), w=st.w.clone())
+    st2, _, _, _ = fd.step_dynamics(quiet, torch.zeros(1, 1), zero, fire, 10)
+    assert st2.w.item() == pytest.approx(st.w.item() * keep ** 10, rel=1e-4)
+    # no adaptation: w stays 0
+    plain = fd.Cells(torch.tensor([3.3]), thorny)
+    st3, _, _, _ = fd.step_dynamics(fd.State(E.clone(), exc=E.clone()), E, zero,
+                                    fd.Fire(0.0, plain), 30)
+    assert st3.w.item() == 0.0
+
+
+def test_recall_names_follow_the_circuit_with_adaptation():
+    assert fd.recall_name("ko_adapt") == "ko_adapt"
+    assert fd.recall_name("adapt_tau50") == "adapt_tau50"
+    assert fd.recall_name("adapt_athorny0.63") == "adapt_athorny0.63"
+    for c in ("full", "ko_ach", "ach_rec0.94", "adapt_study"):
+        assert fd.recall_name(c) == "full"
+    assert fd.recall_name("ach_recall") is None
+    names = fd.recall_names()
+    assert "ko_inhibition" not in names and "ko_adapt" in names and "full" in names
+    assert fd.recall_settings("full")["ach"] is None
+    assert fd.adapt_at(fd.recall_settings("full"), "study") == fd.ADAPT
+
+
+def test_the_single_cell_check_compares_a_1_s_step_with_the_f_i_curve():
+    out = fd.single_cell_check((1.5, 3.0, 10.0))
+    for row in out:
+        assert row["curve_hz"] == pytest.approx(10 * math.log(row["multiple"]))
+        assert row["with_adaptation_hz"] < row["without_adaptation_hz"] <= row["curve_hz"] + 1e-6
+    assert out[-1]["without_adaptation_hz"] > 0.9 * out[-1]["curve_hz"]
+
+
+def test_gains_merge_can_update_an_existing_file(tmp_path):
+    import json
+    base = {"dg": {"gain": 1.0}, "ca3": {"full": {"gain": 0.8}, "ko_ach": {"gain": 1.2}},
+            "ca3_recall": {"full": {"gain": 1.2}}, "seconds": 1.0, "peak_rss_gb": 1.0}
+    part = {"dg": {"gain": 1.0}, "ca3": {"ko_ach": {"gain": 0.9}},
+            "ca3_recall": {"full": {"gain": 1.5}, "mossy0.86": {"gain": 1.4}},
+            "seconds": 2.0, "peak_rss_gb": 2.0}
+    f, q = tmp_path / "g.json", tmp_path / "p.json"
+    f.write_text(json.dumps(base))
+    q.write_text(json.dumps(part))
+    fd.main(["gains", "--merge", str(q), "--update", "--out", str(f)])
+    g = json.loads(f.read_text())
+    assert g["ca3"] == {"full": {"gain": 0.8}, "ko_ach": {"gain": 0.9}}
+    assert g["ca3_recall"] == {"full": {"gain": 1.5}, "mossy0.86": {"gain": 1.4}}

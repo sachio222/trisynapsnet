@@ -2,7 +2,7 @@
 # E10: the hippocampal model's foundations rebuilt from measured physiology
 # (docs/e10_protocol.md).
 #
-# Every run recalls each list under forty-two conditions, one result file
+# Every run recalls each list under forty-six conditions, one result file
 # per condition: E9's EC-on control and E9's model at 1.9 units
 # (reproduction); the full model with every fix on (the main condition);
 # six knockouts, the full model with one fix removed (DG record restored,
@@ -19,7 +19,9 @@
 # Phase G: sets each region's inhibition gain once, on the study drawings
 #          of the background lists (seeds 0 to 9), so that mean activity
 #          equals its target; six processes, each setting about a sixth of
-#          the studies, then merged into results/e10_gains.json.
+#          the studies, then six setting the recall circuits' gains (each
+#          condition without the encoding state, with adaptation), all merged
+#          into results/e10_gains.json.
 # Phase K: a check that the code runs: one background list, one seed, every
 #          arm and condition, written under results/logs/ and scored by
 #          nothing; reports time, memory and the reproduction conditions'
@@ -63,22 +65,30 @@ run_one() {
     fi
 }
 
-# The forty-two conditions in six groups, one process each.
-GROUP1="e9_ec e9_dg1.9 full ko_ec_ca1 ach_recall target14 ach_burst1"
-GROUP2="ko_record ko_inhibition ko_mossy ko_naive ko_celltypes ko_ach ach_burst0"
-GROUP3="localffi mossy0.86 mossy1.59 mossy3.02 target5 ach_rec0.524 ach_rec0.94"
-GROUP4="theta7.3 athorny12 athorny34 ltp_low ltp_high ach_rec0.52 ach_mossy1"
+# The forty-six conditions in six groups, one process each.
+GROUP1="e9_ec e9_dg1.9 full ko_ec_ca1 ach_recall ko_adapt adapt_tau50 adapt_athorny0.63"
+GROUP2="ko_record ko_inhibition ko_mossy ko_naive ko_celltypes ko_ach ach_burst0 target14"
+GROUP3="localffi mossy0.86 mossy1.59 mossy3.02 target5 ach_rec0.524 ach_rec0.94 ach_burst1"
+GROUP4="theta7.3 athorny12 athorny34 ltp_low ltp_high ach_rec0.52 ach_mossy1 adapt_study"
 GROUP5="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high ach_ffi0.293 ach_pp1.12"
 GROUP6="spread_watson spread0 noburst apool_half apool_double ach_pp1 ach_fbi0.86"
 # The studies phase G sets (one name per study key), in six parts run at
 # once (each part holds every background list), balanced by the time each
 # study took before.
 GAINS1="noburst ko_naive ko_record athorny_theta0.345 ach_rec0.524 ach_rec0.94"
-GAINS2="ko_celltypes athorny34 target5 theta7.3 ach_rec0.52 ach_pp1.12"
+GAINS2="ko_celltypes athorny34 target5 theta7.3 ach_rec0.52 ach_pp1.12 adapt_study"
 GAINS3="spread_watson mossy3.02 ltp_low athorny_theta0.60 ko_inhibition ach_mossy1 ach_fbi0.86"
 GAINS4="spread0 mossy1.59 apool_half mossy0.86 ltp_high ach_ffi0.293"
 GAINS5="target14 athorny_theta1 full localffi facil_high ach_burst0"
 GAINS6="athorny12 ko_mossy apool_double rates_watson ko_ach ach_pp1 ach_burst1"
+# The recall circuits (ninth and tenth amendments): each condition's circuit
+# without the encoding state, with adaptation, in six parts.
+RGAINS1="full ko_record ko_mossy ko_naive ko_celltypes"
+RGAINS2="mossy0.86 mossy1.59 mossy3.02 target5 target14"
+RGAINS3="theta7.3 athorny12 athorny34 ltp_low ltp_high"
+RGAINS4="rates_watson athorny_theta1 athorny_theta0.60 athorny_theta0.345 facil_high"
+RGAINS5="spread_watson spread0 noburst apool_half"
+RGAINS6="apool_double ko_adapt adapt_tau50 adapt_athorny0.63 localffi"
 
 # Six runs at once, one per group.
 run_six() {
@@ -113,7 +123,18 @@ G)
     ok=0
     for p in $pids; do wait "$p" || ok=1; done
     if [ $ok -ne 0 ]; then exit 1; fi
+    pids=""
+    for i in 1 2 3 4 5 6; do
+        names_var="RGAINS$i"
+        run_one "e10_rgains_$i" gains --recall --names ${!names_var} \
+            --out "results/logs/e10_rgains_$i.json" &
+        pids="$pids $!"
+    done
+    ok=0
+    for p in $pids; do wait "$p" || ok=1; done
+    if [ $ok -ne 0 ]; then exit 1; fi
     "$PY" -m trisynapsnet.eval.foundations gains --merge results/logs/e10_gains_[1-6].json \
+        results/logs/e10_rgains_[1-6].json \
         --out results/e10_gains.json
     ;;
 K)

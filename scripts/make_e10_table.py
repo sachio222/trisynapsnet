@@ -7,7 +7,7 @@
                                                    in the calibration passed
     python scripts/make_e10_table.py               scores and tables
 
-E10 (docs/e10_protocol.md) recalls each list under forty-two conditions,
+E10 (docs/e10_protocol.md) recalls each list under forty-six conditions,
 one result file each, results/e10_<split>_n128_d1_<condition>.json: two
 reproduction conditions on E9's model (e9_ec, e9_dg1.9); the full model
 with every fix on (full, the main condition; fix 4 is the readout); six
@@ -85,13 +85,13 @@ GAINS = RESULTS / "e10_gains.json"
 E9_CALIBRATION = RESULTS / "e9_calibration.json"
 REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
 KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes",
-             "ko_ach")
+             "ko_ach", "ko_adapt")
 RANGES = ("mossy0.86", "mossy1.59", "mossy3.02", "target5", "target14", "theta7.3", "athorny12",
           "athorny34", "ltp_low", "ltp_high", "rates_watson", "athorny_theta1",
           "athorny_theta0.60", "athorny_theta0.345", "facil_high", "spread_watson", "spread0",
           "noburst", "apool_half", "apool_double", "ach_rec0.524", "ach_rec0.52", "ach_rec0.94",
           "ach_mossy1", "ach_ffi0.293", "ach_pp1", "ach_pp1.12", "ach_fbi0.86", "ach_burst0",
-          "ach_burst1", "ach_recall")
+          "ach_burst1", "ach_recall", "adapt_tau50", "adapt_athorny0.63", "adapt_study")
 CONDITIONS = tuple(REPRO) + ("full",) + KNOCKOUTS + RANGES + ("localffi",)
 NEW = tuple(c for c in CONDITIONS if c not in REPRO)
 INHIBITION = tuple(c for c in NEW if c != "ko_inhibition")
@@ -109,6 +109,7 @@ CONDITION_NAMES = {
     "ko_naive": "full model, synapses silent before learning (knockout of fix 6)",
     "ko_celltypes": "full model, one CA3 cell type (knockout of fix 7)",
     "ko_ach": "full model, no cholinergic encoding state at study (knockout of change 18)",
+    "ko_adapt": "full model, no spike-frequency adaptation (knockout of change 20)",
     "mossy0.86": "full at the 1 Hz mossy values (0.86 units, -5.93; the earlier main)",
     "mossy1.59": "full at the 3 Hz mossy values (1.59 units, -6.91)",
     "mossy3.02": "full at the 10 Hz mossy values (3.02 units, -3.91)",
@@ -139,6 +140,9 @@ CONDITION_NAMES = {
     "ach_fbi0.86": "full, feedback inhibition x 0.86 in the encoding state (Humphries 2023)",
     "ach_burst0": "full, no athorny onset burst at study",
     "ach_burst1": "full, athorny onset burst unchanged at study",
+    "adapt_tau50": "full, adaptation time constant 50 ms (CA1 medium AHP)",
+    "adapt_athorny0.63": "full, athorny adaptation 0.627 per spike (model ratio)",
+    "adapt_study": "full, adaptation also at study under the encoding state",
     "ach_recall": "full, the cholinergic encoding state at study and at recall",
     "localffi": "full, feedforward inhibition to contacted thorny cells only (check)"}
 # What each knockout's effect is read on: the difference from the full

@@ -229,6 +229,68 @@
     "n27"
    ],
    "seconds": 1162.3484799861908
+  },
+  "pp0": {
+   "target_cells": 68,
+   "theta": 3.3,
+   "mossy": 2.2913265306122446,
+   "athorny": 0.24,
+   "naive": true,
+   "rates": [
+    0.15,
+    0.11,
+    0.08,
+    0.04
+   ],
+   "athorny_theta": 0.4,
+   "record": false,
+   "inhibition": true,
+   "gain": 0.552734375,
+   "reached": true,
+   "mean_cells": 67.9273452758789,
+   "cells_sd": 9.224145889282227,
+   "cells_min": 37.0,
+   "cells_max": 138.0,
+   "empty": 0,
+   "stored_athorny_share": 0.5535311741635709,
+   "study_last_change_mean": 24.866992950439453,
+   "study_without_fixed_point": 10240,
+   "study_alternating": 0,
+   "used_by": [
+    "pp0"
+   ],
+   "seconds": 1142.5758368968964
+  },
+  "pp_f1": {
+   "target_cells": 68,
+   "theta": 3.3,
+   "mossy": 2.2913265306122446,
+   "athorny": 0.24,
+   "naive": true,
+   "rates": [
+    0.15,
+    0.11,
+    0.08,
+    0.04
+   ],
+   "athorny_theta": 0.4,
+   "record": false,
+   "inhibition": true,
+   "gain": 0.669921875,
+   "reached": true,
+   "mean_cells": 67.5206069946289,
+   "cells_sd": 19.253725051879883,
+   "cells_min": 25.0,
+   "cells_max": 127.0,
+   "empty": 0,
+   "stored_athorny_share": 0.0022808430875412744,
+   "study_last_change_mean": 27.887109756469727,
+   "study_without_fixed_point": 10240,
+   "study_alternating": 0,
+   "used_by": [
+    "pp_f1"
+   ],
+   "seconds": 1142.9856970310211
   }
  },
  "drawings": 10240,
@@ -725,6 +787,68 @@
     "n27"
    ],
    "seconds": 1051.1798958778381
+  },
+  "pp0": {
+   "target_cells": 68,
+   "theta": 3.3,
+   "mossy": 2.2913265306122446,
+   "athorny": 0.24,
+   "naive": true,
+   "rates": [
+    0.15,
+    0.11,
+    0.08,
+    0.04
+   ],
+   "athorny_theta": 0.4,
+   "record": false,
+   "inhibition": true,
+   "gain": 1.26953125,
+   "reached": true,
+   "mean_cells": 68.57958984375,
+   "cells_sd": 6.884372234344482,
+   "cells_min": 17.0,
+   "cells_max": 83.0,
+   "empty": 0,
+   "stored_athorny_share": 0.9999829121900164,
+   "study_last_change_mean": 13.746386528015137,
+   "study_without_fixed_point": 9611,
+   "study_alternating": 0,
+   "used_by": [
+    "pp0"
+   ],
+   "seconds": 1140.9954776763916
+  },
+  "pp_f1": {
+   "target_cells": 68,
+   "theta": 3.3,
+   "mossy": 2.2913265306122446,
+   "athorny": 0.24,
+   "naive": true,
+   "rates": [
+    0.15,
+    0.11,
+    0.08,
+    0.04
+   ],
+   "athorny_theta": 0.4,
+   "record": false,
+   "inhibition": true,
+   "gain": 1.2578125,
+   "reached": true,
+   "mean_cells": 68.7533187866211,
+   "cells_sd": 4.3913774490356445,
+   "cells_min": 25.0,
+   "cells_max": 77.0,
+   "empty": 0,
+   "stored_athorny_share": 0.9999900572983691,
+   "study_last_change_mean": 10.9404296875,
+   "study_without_fixed_point": 9426,
+   "study_alternating": 0,
+   "used_by": [
+    "pp_f1"
+   ],
+   "seconds": 971.3291580677032
   }
  },
  "source": "stage 1 of the eleventh amendment: CA3 study gains and recall gains set on the background study drawings under changes 21 to 23; ko_celltypes' study gain only; the earlier gains are in this file at commit 0165503; DG's gain is unchanged"

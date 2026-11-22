@@ -1598,3 +1598,74 @@ def test_gains_merge_can_update_an_existing_file(tmp_path):
     g = json.loads(f.read_text())
     assert g["ca3"] == {"full": {"gain": 0.8}, "ko_ach": {"gain": 0.9}}
     assert g["ca3_recall"] == {"full": {"gain": 1.5}, "mossy0.86": {"gain": 1.4}}
+
+
+# ------------------------------------------------------------ revision of change 20: refit rate rule
+
+def test_the_refit_rule_reproduces_the_curve_over_a_1_s_step():
+    # the steps the in-vivo curve was built from: 1 s pulses, 20 pA steps
+    # above an 18 pA current threshold (Kowalski and colleagues 2016)
+    assert fd.FI_FIT_MULTIPLES == pytest.approx(tuple(i / 18 for i in range(20, 201, 20)))
+    fit = fd.adapted_rule(fd.ADAPT)
+    for kind in ("thorny", "athorny"):
+        K, c = fit[kind]["K"], fit[kind]["c"]
+        means = fd.one_second_means(fd.FI_FIT_MULTIPLES, K, c, fd.ADAPT, thorny=(kind == "thorny"))
+        curve = [10 * math.log(x) for x in fd.FI_FIT_MULTIPLES]
+        res = [m - k for m, k in zip(means, curve)]
+        # the reported residuals are the fitted rule's own
+        assert res == pytest.approx(fit[kind]["residuals_hz"], abs=1e-4)
+        # least squares: no nearby rule fits the ten steps better
+        loss = sum(r * r for r in res)
+        for dK, dc in ((0.2, 0), (-0.2, 0), (0, 0.02), (0, -0.02)):
+            m2 = fd.one_second_means(fd.FI_FIT_MULTIPLES, K + dK, c + dc, fd.ADAPT,
+                                     thorny=(kind == "thorny"))
+            assert loss <= sum((a - b) ** 2 for a, b in zip(m2, curve)) + 1e-6
+        # better than the unrefit rule with adaptation
+        old = fd.one_second_means(fd.FI_FIT_MULTIPLES, 10.0, 1.0, fd.ADAPT,
+                                  thorny=(kind == "thorny"))
+        assert loss < sum((o - k) ** 2 for o, k in zip(old, curve))
+    # thorny cells, which carry sustained activity, follow the curve closely;
+    # athorny residuals near threshold are a recorded limit (repeated bursts)
+    assert max(abs(r) for r in fit["thorny"]["residuals_hz"]) < 2.5
+    assert fit["athorny"]["residuals_hz"][0] > 20
+
+
+def test_the_rule_is_refit_only_where_adaptation_is_on():
+    th = torch.tensor([3.3, 1.32])
+    thorny = torch.tensor([True, False])
+    s = fd.SETTINGS
+    study = fd.make_cells(s["full"], th, thorny, phase="study")
+    assert study.fi_gain == 10.0 and study.fi_c == 1.0
+    fit = fd.adapted_rule(fd.ADAPT)
+    rec = fd.make_cells(s["full"], th, thorny, phase="recall")
+    assert torch.allclose(rec.fi_gain, torch.tensor([fit["thorny"]["K"], fit["athorny"]["K"]]))
+    assert torch.allclose(rec.fi_c, torch.tensor([fit["thorny"]["c"], fit["athorny"]["c"]]))
+    # ko_ach: adaptation on at study, so the refit rule at study too
+    ach = fd.make_cells(s["ko_ach"], th, thorny, phase="study")
+    assert torch.allclose(ach.fi_gain, rec.fi_gain)
+    # ranges refit with their own values
+    for name in ("adapt_tau50", "adapt_athorny0.63"):
+        f = fd.adapted_rule(s[name]["adapt"])
+        c = fd.make_cells(s[name], th, thorny, phase="recall")
+        assert torch.allclose(c.fi_gain, torch.tensor([f["thorny"]["K"], f["athorny"]["K"]]))
+    assert fd.adapted_rule(s["adapt_tau50"]["adapt"])["thorny"] != fit["thorny"]
+    st = fd.make_cells(s["adapt_study"], th, thorny, phase="study")
+    assert torch.allclose(st.fi_gain, rec.fi_gain)
+    # ko_adapt: the unrefit rule everywhere
+    for phase in ("study", "recall"):
+        c = fd.make_cells(s["ko_adapt"], th, thorny, phase=phase)
+        assert c.fi_gain == 10.0 and c.fi_c == 1.0
+    # the rule itself: K ln((I / rheobase - w) / c)
+    c1 = fd.Cells(torch.tensor([2.0]), torch.tensor([True]))
+    c1.fi_gain, c1.fi_c = 12.0, 0.8
+    r = c1.rate(torch.tensor([[6.0]]), torch.tensor([[0.5]]))
+    assert r.item() == pytest.approx(12.0 * math.log((3.0 - 0.5) / 0.8))
+
+
+def test_the_single_cell_table_has_the_refit_rule():
+    out = fd.single_cell_check((1.5, 3.0))
+    for row in out:
+        assert {"curve_hz", "without_adaptation_hz", "with_adaptation_hz",
+                "with_adaptation_refit_hz"} <= set(row)
+        assert abs(row["with_adaptation_refit_hz"] - row["curve_hz"]) < \
+            abs(row["with_adaptation_hz"] - row["curve_hz"])

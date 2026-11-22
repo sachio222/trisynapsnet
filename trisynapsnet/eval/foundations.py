@@ -339,6 +339,11 @@ ADAPT_TAU_MS = 84.93
 ADAPT_BETA_THORNY = 206.84 / adex_rheobase(4.31, -0.27, -24.42, -75.19, 4.23)
 ADAPT_BETA_ATHORNY = ADAPT_BETA_THORNY * 1.2 / 6.2
 ADAPT = (ADAPT_TAU_MS, ADAPT_BETA_THORNY, ADAPT_BETA_ATHORNY)
+# Revision of change 20: the steps the in-vivo f-I curve was built from, 1 s
+# pulses in 20 pA steps above the 18 pA current threshold (Kowalski and
+# colleagues 2016), as multiples of rheobase.
+FI_THRESHOLD_PA = 18.0
+FI_FIT_MULTIPLES = tuple(i / FI_THRESHOLD_PA for i in range(20, 201, 20))
 ACH_PARTS = ("rec", "mossy", "pp", "ffi", "fbi", "athorny_burst", "thorny_burst")
 ACH = (0.424, 0.756, 0.645, 1.0, 1.0, 0.5, THORNY_ACH_BURST_HZ)
 ACH_OFF = (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
@@ -863,6 +868,9 @@ class Cells():
         t = self.thorny
         f = athorny_inhibition if (types and athorny_inhibition) else 1.0
         self.inh_scale = torch.where(t, torch.tensor(1.0), torch.tensor(float(f)))
+        # the rate rule's scale and threshold factor, K ln((I / rheobase - w)
+        # / c); refit where adaptation is on (revision of change 20)
+        self.fi_gain, self.fi_c = FI_GAIN_HZ, 1.0
         # spike-frequency adaptation (change 20): w in units of the cell's
         # rheobase decays by adapt_keep per step and gains beta per spike
         self.beta, self.adapt_keep = None, 1.0
@@ -887,8 +895,8 @@ class Cells():
         ratio = net / theta
         if w is not None:
             ratio = ratio - w
-        ratio = ratio.clamp(min=1.0)
-        return (FI_GAIN_HZ * torch.log(ratio)).clamp(max=self.rmax)
+        ratio = (ratio / self.fi_c).clamp(min=1.0)
+        return (self.fi_gain * torch.log(ratio)).clamp(max=self.rmax)
 
     def firing(self, rates, age):
         """The rate (Hz) a cell fires at: its sustained rate, or the burst
@@ -1080,6 +1088,62 @@ def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
     return final, last, fixed, spikes >= SPIKES_TO_JOIN
 
 
+def one_second_means(multiples, K, c, adapt, thorny=True, seconds=1.0):
+    """Mean rate (Hz) of one model cell over a current step of each multiple
+    of its rheobase, with the rule K ln((I / rheobase - w) / c) and
+    adaptation adapt (None for none), its onset burst as at recall. K and c
+    may be tensors of candidates; returns a list (one value per multiple) or
+    a (candidates, multiples) tensor."""
+    Kt = torch.as_tensor(K, dtype=torch.float32).flatten()
+    ct = torch.as_tensor(c, dtype=torch.float32).flatten()
+    m, k = len(Kt), len(multiples)
+    rows = m * k
+    cells = Cells(torch.ones(rows, 1), torch.full((rows, 1), bool(thorny)), adapt=adapt)
+    cells.fi_gain = Kt.repeat_interleave(k)[:, None]
+    cells.fi_c = ct.repeat_interleave(k)[:, None]
+    E = torch.tensor(multiples, dtype=torch.float32).repeat(m)[:, None]
+    st, _, _, _ = step_dynamics(State(torch.zeros(rows, 1), exc=E.clone()), E,
+                                DenseRecurrent(torch.zeros(1, 1)), Fire(0.0, cells),
+                                steps_of(seconds * 1000.0))
+    out = (st.spikes[:, 0] / seconds).view(m, k)
+    return out[0].tolist() if not torch.is_tensor(K) and m == 1 else out
+
+
+_ADAPTED_RULES = {}
+
+
+def adapted_rule(adapt):
+    """The refit rate rule for adaptation adapt (revision of change 20): for
+    thorny and athorny cells, the scale K and threshold factor c whose 1 s
+    mean rates, with w at that adaptation and the onset burst as at recall,
+    come closest in least squares to the in-vivo curve 10 Hz x ln(x) at
+    FI_FIT_MULTIPLES. Fit to the single-cell f-I measurement only. Returns
+    {"thorny": {"K", "c", "residuals_hz"}, "athorny": {...}}."""
+    key = tuple(float(v) for v in adapt)
+    if key in _ADAPTED_RULES:
+        return _ADAPTED_RULES[key]
+    xs = FI_FIT_MULTIPLES
+    curve = torch.tensor([FI_GAIN_HZ * math.log(x) for x in xs])
+    out = {}
+    for kind in ("thorny", "athorny"):
+        Ks, cs = torch.linspace(5.0, 40.0, 71), torch.linspace(0.3, 1.5, 61)
+        for _ in range(4):
+            KK, CC = torch.meshgrid(Ks, cs, indexing="ij")
+            means = one_second_means(xs, KK.flatten(), CC.flatten(), adapt,
+                                     thorny=(kind == "thorny"))
+            loss = ((means - curve[None]) ** 2).sum(dim=1)
+            best = int(loss.argmin())
+            Kb, cb = float(KK.flatten()[best]), float(CC.flatten()[best])
+            dK, dc = float(Ks[1] - Ks[0]), float(cs[1] - cs[0])
+            Ks = torch.linspace(Kb - 2 * dK, Kb + 2 * dK, 21)
+            cs = torch.linspace(max(cb - 2 * dc, 0.05), cb + 2 * dc, 21)
+        res = (one_second_means(xs, Kb, cb, adapt, thorny=(kind == "thorny")))
+        out[kind] = {"K": Kb, "c": cb,
+                     "residuals_hz": [r - k for r, k in zip(res, curve.tolist())]}
+    _ADAPTED_RULES[key] = out
+    return out
+
+
 def single_cell_check(multiples=(1.5, 2.0, 3.0, 5.0, 10.0), seconds=1.0, adapt=ADAPT):
     """The tenth amendment's double-counting check, reported only: one thorny
     model cell under a current step of each multiple of its rheobase, for the
@@ -1094,10 +1158,15 @@ def single_cell_check(multiples=(1.5, 2.0, 3.0, 5.0, 10.0), seconds=1.0, adapt=A
     for x in multiples:
         E = torch.tensor([[x * THETA_IN_VIVO]])
         row = {"multiple": x, "curve_hz": FI_GAIN_HZ * math.log(x)}
-        for label, a in (("with_adaptation_hz", adapt), ("without_adaptation_hz", None)):
-            fire = Fire(0.0, Cells(theta, thorny, adapt=a))
-            st, _, _, _ = step_dynamics(State(torch.zeros(1, 1), exc=E.clone()), E, zero, fire,
-                                        steps)
+        fit = adapted_rule(adapt)["thorny"]
+        for label, a, refit in (("with_adaptation_hz", adapt, False),
+                                ("without_adaptation_hz", None, False),
+                                ("with_adaptation_refit_hz", adapt, True)):
+            cells = Cells(theta, thorny, adapt=a)
+            if refit:
+                cells.fi_gain, cells.fi_c = fit["K"], fit["c"]
+            st, _, _, _ = step_dynamics(State(torch.zeros(1, 1), exc=E.clone()), E, zero,
+                                        Fire(0.0, cells), steps)
             row[label] = st.spikes.item() / seconds
         out.append(row)
     return out
@@ -1236,8 +1305,17 @@ def make_cells(s, theta, thorny, phase="recall"):
     at recall. In the encoding state the athorny burst frequency is scaled
     and thorny cells gain an onset burst (revision of change 18); noburst
     removes the athorny burst. Thresholds are not changed."""
+    adapt = adapt_at(s, phase)
     cells = Cells(theta, thorny, types=bool(s["athorny"]),
-                  athorny_inhibition=s["athorny_inhibition"], adapt=adapt_at(s, phase))
+                  athorny_inhibition=s["athorny_inhibition"], adapt=adapt)
+    if adapt is not None:
+        # the refit rate rule wherever adaptation is on (revision of change 20)
+        fit = adapted_rule(adapt)
+        t_ = cells.thorny
+        cells.fi_gain = torch.where(t_, torch.tensor(fit["thorny"]["K"]),
+                                    torch.tensor(fit["athorny"]["K"]))
+        cells.fi_c = torch.where(t_, torch.tensor(fit["thorny"]["c"]),
+                                 torch.tensor(fit["athorny"]["c"]))
     f = ach_at(s, phase)
     athorny_hz = BURST_HZ[1] * f["athorny_burst"] * (1.0 if s["burst"] else 0.0)
     cells.burst_hz = torch.where(cells.thorny, torch.tensor(float(f["thorny_burst"])),

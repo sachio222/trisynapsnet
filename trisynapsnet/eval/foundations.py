@@ -344,6 +344,36 @@ ADAPT = (ADAPT_TAU_MS, ADAPT_BETA_THORNY, ADAPT_BETA_ATHORNY)
 # colleagues 2016), as multiples of rheobase.
 FI_THRESHOLD_PA = 18.0
 FI_FIT_MULTIPLES = tuple(i / FI_THRESHOLD_PA for i in range(20, 201, 20))
+# Potentiation per event (eleventh amendment, change 21): a synapse switches
+# to its full potentiated strength with probability min(1, eta n / full gain),
+# eta percent per postsynaptic spike (Kobayashi and Poo 2004; 0.82 and 2.13 at
+# its ends), n spikes per 2 s picture (Ison and colleagues 2011), full gain
+# 78% (the recurrent full size 1.78)
+POT_ETA, POT_SPIKES, POT_FULL = 1.02, 6, 78.0
+# Expression of potentiation in CA1 (Gustafsson and colleagues 1989, abstract;
+# 30 C), used by express_ca1: none until 3 s, linear to full at 22.5 s;
+# drawings are 2.5 s apart
+EXPRESS_ONSET_S, EXPRESS_FULL_S, DRAWING_SPACING_S = 3.0, 22.5, 2.5
+# Time an athorny cell needs since its last whole spike before it can burst
+# again (change 23, revised): no burst repeated within 500 ms in the traces
+# read (Linaro, Levy and Hunt 2022; Hunt and colleagues 2018). The knockout is
+# the earlier rule (a burst at every onset of firing).
+REARM_MS, REARM_KNOCKOUT_MS = 500.0, 2.0
+
+
+def event_fraction(n, eta=POT_ETA):
+    """Probability that one event potentiates a synapse: eta percent per
+    postsynaptic spike x n spikes over the full 78% gain, at most 1."""
+    return min(1.0, eta * n / POT_FULL)
+
+
+def expression(drawings_since):
+    """The expressed share of potentiation drawings_since drawings after its
+    event (2.5 s each): 0 until 3 s, linear to 1 at 22.5 s (express_ca1)."""
+    s = drawings_since * DRAWING_SPACING_S
+    return min(1.0, max(0.0, (s - EXPRESS_ONSET_S) / (EXPRESS_FULL_S - EXPRESS_ONSET_S)))
+
+
 ACH_PARTS = ("rec", "mossy", "pp", "ffi", "fbi", "athorny_burst", "thorny_burst")
 ACH = (0.424, 0.756, 0.645, 1.0, 1.0, 0.5, THORNY_ACH_BURST_HZ)
 ACH_OFF = (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0)
@@ -384,14 +414,17 @@ def setting(inhibition, mossy, ffi=None, spread=None, theta=None, target=CA3_TAR
             plateau_gain=None, athorny=None, naive=False, rec_ltp=None, pp_ltp=None,
             rates=None, athorny_theta=None, record=False, facilitation=None,
             theta_spread=None, burst=True, athorny_inhibition=None, ach=None, ach_recall=False,
-            adapt=None, adapt_study=False):
+            adapt=None, adapt_study=False, event_f=None, express=False, rearm=REARM_MS,
+            recall_ratio=None):
     return {"inhibition": inhibition, "mossy": mossy, "ffi": ffi, "spread": spread,
             "theta": theta, "target": target, "plateau_gain": plateau_gain,
             "athorny": athorny, "naive": naive, "rec_ltp": rec_ltp, "pp_ltp": pp_ltp,
             "rates": rates, "athorny_theta": athorny_theta, "record": record,
             "facilitation": facilitation, "theta_spread": theta_spread, "burst": burst,
             "athorny_inhibition": athorny_inhibition, "ach": ach, "ach_recall": ach_recall,
-            "adapt": adapt, "adapt_study": adapt_study}
+            "adapt": adapt, "adapt_study": adapt_study,
+            "event_f": event_fraction(POT_SPIKES) if event_f is None else event_f,
+            "express": express, "rearm": rearm, "recall_ratio": recall_ratio}
 
 
 def _main(**changes):
@@ -426,6 +459,8 @@ SETTINGS = {
                           athorny_inhibition=None),
     "ko_ach": _main(ach=None),
     "ko_adapt": _main(adapt=None),
+    "ko_graded": _main(event_f=1.0),
+    "ko_rearm": _main(rearm=REARM_KNOCKOUT_MS),
     # ranges, each on the full model
     "mossy0.86": _main(**_mossy(1)),
     "mossy1.59": _main(**_mossy(3)),
@@ -450,6 +485,18 @@ SETTINGS = {
     "adapt_athorny0.63": _main(adapt=(ADAPT_TAU_MS, ADAPT_BETA_THORNY,
                                       ADAPT_BETA_THORNY * 85 / 150)),
     "adapt_study": _main(adapt_study=True),
+    # eleventh amendment: spikes per picture, slope per spike, expression
+    # time course, endogenous mossy tone, re-arm interval, recall gain
+    "n2": _main(event_f=event_fraction(2)),
+    "n14": _main(event_f=event_fraction(14)),
+    "n27": _main(event_f=event_fraction(27)),
+    "eta0.82": _main(event_f=event_fraction(POT_SPIKES, 0.82)),
+    "eta2.13": _main(event_f=event_fraction(POT_SPIKES, 2.13)),
+    "express_ca1": _main(express=True),
+    "ach_mossy1.7": _main(ach=_ach(mossy=1.7)),
+    "rearm130": _main(rearm=130.0),
+    "rearm260": _main(rearm=260.0),
+    "inh0.86": _main(recall_ratio=0.86),
     # the spread check
     "localffi": _main(spread="local"),
 }
@@ -457,7 +504,7 @@ REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
 CONDITIONS = tuple(REPRO) + tuple(SETTINGS)
 MAIN = "full"
 KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes",
-             "ko_ach", "ko_adapt")
+             "ko_ach", "ko_adapt", "ko_graded", "ko_rearm")
 RANGES = tuple(c for c in SETTINGS if c != MAIN and c not in KNOCKOUTS and c != "localffi")
 INHIBITION_CONDITIONS = tuple(c for c, s in SETTINGS.items() if s["inhibition"])
 
@@ -477,7 +524,7 @@ def study_key(condition):
     synapses earlier drawings potentiated are present while each drawing's
     pattern forms)."""
     s = SETTINGS[condition]
-    drop = {"plateau_gain", "ach_recall"}
+    drop = {"plateau_gain", "ach_recall", "recall_ratio"}
     if adapt_at(s, "study") is None:
         # adaptation does not act at study here: conditions that differ only
         # in it share the study (tenth amendment)
@@ -509,7 +556,8 @@ def ach_at(s, phase):
 
 def _circuit_key(s):
     return tuple(v for k, v in sorted(s.items())
-                 if k not in ("plateau_gain", "ach_recall", "ach", "adapt_study"))
+                 if k not in ("plateau_gain", "ach_recall", "ach", "adapt_study",
+                              "recall_ratio"))
 
 
 def recall_settings(condition):
@@ -542,9 +590,12 @@ def recall_gain(condition, gains):
     """CA3's gain at recall (change 19): the gain set for the condition's
     circuit without the encoding state (gains["ca3_recall"], the sixth
     amendment's phase G), or the study gain where the encoding state is on at
-    recall; None under the k-winners rule."""
+    recall; under recall_ratio, the study gain over the measured ratio
+    (inh0.86); None under the k-winners rule."""
     if not SETTINGS[condition]["inhibition"]:
         return None
+    if SETTINGS[condition]["recall_ratio"]:
+        return gains["ca3"][gain_name(condition)]["gain"] / SETTINGS[condition]["recall_ratio"]
     name = recall_name(condition)
     if name is None:
         return gains["ca3"][gain_name(condition)]["gain"]
@@ -865,7 +916,8 @@ class Cells():
     the pooled feedback inhibition a thorny cell receives (fifth amendment,
     change 17); inh_scale holds each cell's factor."""
 
-    def __init__(self, theta, thorny, types=True, athorny_inhibition=None, adapt=None):
+    def __init__(self, theta, thorny, types=True, athorny_inhibition=None, adapt=None,
+                 rearm=None):
         self.thorny = thorny if types else torch.ones_like(thorny)
         self.theta = theta
         t = self.thorny
@@ -890,6 +942,13 @@ class Cells():
         self.burst_hz = by_type(BURST_HZ)
         self.out = OUTPUT_WINDOW_MS / 1000.0
         self.burst_steps = steps_of(BURST_MS)
+        # athorny cells burst by the rule of change 23 (revised); thorny cells,
+        # and every cell where rearm is None or the knockout's, by the earlier
+        # rule (a burst whenever the cell starts to fire)
+        ruled = rearm is not None and rearm > REARM_KNOCKOUT_MS
+        self.rule_d = (~t) if ruled else torch.zeros_like(t)
+        self.has_rule_d = bool(ruled) and not bool(t.all())
+        self.rearm_steps = steps_of(rearm) if ruled else 1
 
     def rate(self, net, w=None):
         """Sustained firing rate (Hz) for the net input in units, less the
@@ -901,17 +960,22 @@ class Cells():
         ratio = (ratio / self.fi_c).clamp(min=1.0)
         return (self.fi_gain * torch.log(ratio)).clamp(max=self.rmax)
 
-    def firing(self, rates, age):
+    def firing(self, rates, age, window=None):
         """The rate (Hz) a cell fires at: its sustained rate, or the burst
-        frequency for a bursting cell in the first BURST_MS of firing (age
-        counts the steps since it started)."""
+        frequency for a bursting cell. A thorny cell (and any cell under the
+        earlier rule) bursts in the first BURST_MS of firing, age counting the
+        steps since it started; an athorny cell under change 23 bursts where
+        window is true (in its burst window, with its net input above its
+        rheobase, adaptation left out)."""
         bursting = (rates > 0) & (age < self.burst_steps)
+        if window is not None:
+            bursting = torch.where(self.rule_d, window, bursting)
         return torch.where(bursting, torch.maximum(rates, self.burst_hz), rates)
 
-    def output(self, rates, age):
+    def output(self, rates, age, window=None):
         """Output onto other cells, in units: the firing rate times the
         output window."""
-        return self.firing(rates, age) * self.out
+        return self.firing(rates, age, window) * self.out
 
 
 class Fire():
@@ -933,6 +997,14 @@ class Fire():
             on = (modules.kwta(V, self.k) > 0).float()
             return c.rate(V, w) * on
         return c.rate(V, w)
+
+    def above(self, V):
+        """Which cells' net input is above their rheobase with adaptation left
+        out (and, under the k-winners rule, among the winners)."""
+        on = V > self.cells.theta
+        if self.k is not None:
+            on = on & (modules.kwta(V, self.k) > 0)
+        return on
 
     def start(self, E, iters=60):
         """The starting state: the rates the perforant input alone gives at
@@ -962,8 +1034,20 @@ class State():
     cell's share, Cells.inh_scale times it for each cell) and the
     excitatory synaptic current (rows, n)."""
 
-    def __init__(self, V, age=None, inh=None, exc=None, w=None):
+    # a cell that has not fired a whole spike counts as this many steps past one
+    LONG = 1_000_000
+
+    def __init__(self, V, age=None, inh=None, exc=None, w=None, since=None, left=None,
+                 acc=None):
         self.V = V
+        # change 23: steps since the last whole spike, steps left in the burst
+        # window and the part of a spike accumulated so far; a state made here
+        # is a fresh event (its clock satisfied)
+        self.fresh = since is None
+        self.since = (torch.full_like(V, State.LONG, dtype=torch.long) if since is None
+                      else since)
+        self.left = torch.zeros_like(V, dtype=torch.long) if left is None else left
+        self.acc = torch.zeros_like(V) if acc is None else acc
         # spike-frequency adaptation, in units of each cell's rheobase
         self.w = torch.zeros_like(V) if w is None else w
         self.age = torch.zeros_like(V, dtype=torch.long) if age is None else age
@@ -1036,8 +1120,16 @@ def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
     c = fire.cells
     V, age, inh, syn = state.V.clone(), state.age.clone(), state.inh.clone(), state.exc.clone()
     w = state.w.clone()
+    ruled = c.has_rule_d
+    since, left, acc = state.since.clone(), state.left.clone(), state.acc.clone()
     r = fire.rates(V, w)
-    out = c.output(r, age)
+    window = None
+    if ruled:
+        if state.fresh:
+            # cells already firing in a fresh state are at an onset (change 23)
+            left = torch.where(c.rule_d & (r > 0), torch.full_like(left, c.burst_steps - 1), left)
+        window = c.rule_d & (r > 0) & (left > 0)
+    out = c.output(r, age, window)
     used = out.clone()
     R = rec.full(used)
     last = torch.zeros(V.shape[0], dtype=torch.long)
@@ -1064,7 +1156,22 @@ def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
         new = fire.rates(V, w)
         age = torch.where(new > 0, torch.where(r > 0, age + 1, torch.zeros_like(age)),
                           torch.zeros_like(age))
-        rate_now = c.firing(new, age)
+        if ruled:
+            # change 23, revised: at an onset of firing an athorny cell may
+            # start a burst if enough time has passed since its last whole
+            # spike; in its window it bursts while its net input is above its
+            # rheobase with adaptation left out
+            since = since + 1
+            start = c.rule_d & (new > 0) & ~(r > 0) & (left == 0) & (since >= c.rearm_steps)
+            left = torch.where(start, torch.full_like(left, c.burst_steps), left)
+            window = c.rule_d & (left > 0) & fire.above(V)
+        rate_now = c.firing(new, age, window)
+        if ruled:
+            acc = acc + rate_now * per_step
+            whole = torch.floor(acc + 1e-6)
+            acc = acc - whole
+            since = torch.where(whole >= 1, torch.zeros_like(since), since)
+            left = (left - 1).clamp_min(0)
         out = rate_now * c.out
         if c.beta is not None:
             # adaptation: decays with tau_w, gains beta per spike (change 20)
@@ -1086,22 +1193,24 @@ def step_dynamics(state, ext, rec, fire, n_steps, mossy=None, facilitation=None,
     else:
         target = fire.rates(E, w)
     fixed = ((target - r).abs() <= RATE_TOL_HZ).all(dim=1)
-    final = State(V, age, inh, syn, w)
+    final = State(V, age, inh, syn, w, since, left, acc)
     final.spikes = spikes
     return final, last, fixed, spikes >= SPIKES_TO_JOIN
 
 
-def one_second_means(multiples, K, c, adapt, thorny=True, seconds=1.0):
+def one_second_means(multiples, K, c, adapt, thorny=True, seconds=1.0, rearm=REARM_MS):
     """Mean rate (Hz) of one model cell over a current step of each multiple
     of its rheobase, with the rule K ln((I / rheobase - w) / c) and
-    adaptation adapt (None for none), its onset burst as at recall. K and c
+    adaptation adapt (None for none), its onset burst as at recall (re-armed
+    after rearm ms of silence). K and c
     may be tensors of candidates; returns a list (one value per multiple) or
     a (candidates, multiples) tensor."""
     Kt = torch.as_tensor(K, dtype=torch.float32).flatten()
     ct = torch.as_tensor(c, dtype=torch.float32).flatten()
     m, k = len(Kt), len(multiples)
     rows = m * k
-    cells = Cells(torch.ones(rows, 1), torch.full((rows, 1), bool(thorny)), adapt=adapt)
+    cells = Cells(torch.ones(rows, 1), torch.full((rows, 1), bool(thorny)), adapt=adapt,
+                  rearm=rearm)
     cells.fi_gain = Kt.repeat_interleave(k)[:, None]
     cells.fi_c = ct.repeat_interleave(k)[:, None]
     E = torch.tensor(multiples, dtype=torch.float32).repeat(m)[:, None]
@@ -1113,36 +1222,35 @@ def one_second_means(multiples, K, c, adapt, thorny=True, seconds=1.0):
 
 
 _ADAPTED_RULES = {}
+# the scales tried: 1 to 60 at step 0.05 (change 22)
+FI_K_GRID = (1.0, 60.0, 1181)
 
 
-def adapted_rule(adapt):
-    """The refit rate rule for adaptation adapt (revision of change 20): for
-    thorny and athorny cells, the scale K and threshold factor c whose 1 s
-    mean rates, with w at that adaptation and the onset burst as at recall,
-    come closest in least squares to the in-vivo curve 10 Hz x ln(x) at
-    FI_FIT_MULTIPLES. Fit to the single-cell f-I measurement only. Returns
-    {"thorny": {"K", "c", "residuals_hz"}, "athorny": {...}}."""
-    key = tuple(float(v) for v in adapt)
+def adapted_rule(adapt, rearm=REARM_MS):
+    """The rate rule where adaptation is on (change 22): for thorny and athorny
+    cells, the scale K whose 1 s mean rates, with the threshold factor c held
+    at 1 (a cell starts firing at its own rheobase by definition), w at that
+    adaptation and the onset burst as at recall, re-armed after rearm ms of
+    silence, come closest in least squares to the in-vivo curve
+    10 Hz x ln(x) at FI_FIT_MULTIPLES; K over FI_K_GRID. Fit to the
+    single-cell f-I measurement only. Returns {"thorny": {"K", "c",
+    "residuals_hz", "loss"}, "athorny": {...}}."""
+    key = tuple(float(v) for v in adapt) + (float(rearm),)
     if key in _ADAPTED_RULES:
         return _ADAPTED_RULES[key]
     xs = FI_FIT_MULTIPLES
     curve = torch.tensor([FI_GAIN_HZ * math.log(x) for x in xs])
     out = {}
     for kind in ("thorny", "athorny"):
-        Ks, cs = torch.linspace(5.0, 40.0, 71), torch.linspace(0.3, 1.5, 61)
-        for _ in range(4):
-            KK, CC = torch.meshgrid(Ks, cs, indexing="ij")
-            means = one_second_means(xs, KK.flatten(), CC.flatten(), adapt,
-                                     thorny=(kind == "thorny"))
-            loss = ((means - curve[None]) ** 2).sum(dim=1)
-            best = int(loss.argmin())
-            Kb, cb = float(KK.flatten()[best]), float(CC.flatten()[best])
-            dK, dc = float(Ks[1] - Ks[0]), float(cs[1] - cs[0])
-            Ks = torch.linspace(Kb - 2 * dK, Kb + 2 * dK, 21)
-            cs = torch.linspace(max(cb - 2 * dc, 0.05), cb + 2 * dc, 21)
-        res = (one_second_means(xs, Kb, cb, adapt, thorny=(kind == "thorny")))
-        out[kind] = {"K": Kb, "c": cb,
-                     "residuals_hz": [r - k for r, k in zip(res, curve.tolist())]}
+        Ks = torch.linspace(*FI_K_GRID)
+        means = one_second_means(xs, Ks, torch.ones_like(Ks), adapt,
+                                 thorny=(kind == "thorny"), rearm=rearm)
+        loss = ((means - curve[None]) ** 2).sum(dim=1)
+        Kb = round(float(Ks[int(loss.argmin())]), 2)
+        res = one_second_means(xs, Kb, 1.0, adapt, thorny=(kind == "thorny"), rearm=rearm)
+        residuals = [r - k for r, k in zip(res, curve.tolist())]
+        out[kind] = {"K": Kb, "c": 1.0, "residuals_hz": residuals,
+                     "loss": sum(r * r for r in residuals)}
     _ADAPTED_RULES[key] = out
     return out
 
@@ -1179,12 +1287,21 @@ def steps_of(ms):
     return int(round(ms / DT_MS))
 
 
+def event_draws(seed, drawing, population, shape):
+    """The uniform draws that decide which synapses one drawing potentiates,
+    seeded by the list, the drawing and the synapse population ("recurrent"
+    or "perforant") so that a study repeats (change 21)."""
+    g = ca3space.generator("e10 potentiation", seed, drawing, population)
+    return torch.rand(*shape, generator=g)
+
+
 class StudyRecurrent():
     """Recurrent weights during study for B lists, (B, n, n), W[b, i, j] from
     i onto j: on each connected pair (C, fifth amendment, change 15) its
     weight e + 1 times the unpotentiated strength (fix 6; none in
     ko_naive), raised to the potentiated strength for pairs earlier
-    drawings potentiated; unconnected pairs and a cell onto itself carry
+    drawings potentiated (change 21, at the expressed share under
+    express_ca1); unconnected pairs and a cell onto itself carry
     nothing. Input is updated from the cells whose output changed."""
 
     def __init__(self, thorny, s, C):
@@ -1193,19 +1310,51 @@ class StudyRecurrent():
         f = ach_at(s, "study")["rec"]
         self.base = (REC_BASE if s["naive"] else 0.0) * f
         self.potentiated = (s["rec_ltp"] * REC_BASE if s["naive"] else 1.0) * f
+        self.express = s.get("express", False)
         B, n = thorny.shape
         self.W = torch.empty(B, n, n)
         for b in range(B):
             tb = self.t[b]
             self.W[b] = C[b].float() * w2[tb[:, None], tb[None, :]] * self.base
+        # which synapses have switched (kept only where expression is delayed
+        # or the study's weights are asked for), and the events still rising
+        self.switched = torch.zeros(B, n, n, dtype=torch.bool) if self.express else None
+        self.rising = [[] for _ in range(B)]
 
-    def potentiate(self, b, on):
-        """The clipped binary rule among the cells `on` of list b, on the
-        pairs that are connected."""
+    def keep_switched(self):
+        if self.switched is None:
+            self.switched = torch.zeros_like(self.W, dtype=torch.bool)
+
+    def potentiate(self, b, on, event=0, f=1.0, seed=None):
+        """The all-or-none rule among the cells `on` of list b: each connected
+        pair that is not yet potentiated switches with probability f."""
+        rows, cols = on[:, None], on[None, :]
         t = self.t[b, on]
-        conn = self.C[b][on[:, None], on[None, :]].float()
-        self.W[b, on[:, None], on[None, :]] = conn * self.w2[t[:, None], t[None, :]] * \
-            self.potentiated
+        conn = self.C[b][rows, cols]
+        if f < 1.0:
+            conn = conn & (event_draws(seed, event, "recurrent", (len(on), len(on))) < f)
+        full = self.w2[t[:, None], t[None, :]] * self.potentiated
+        if self.switched is not None:
+            new = conn & ~self.switched[b][rows, cols]
+            self.switched[b][rows, cols] |= conn
+        if self.express:
+            ij = new.nonzero()
+            if len(ij):
+                self.rising[b].append((event, on[ij[:, 0]], on[ij[:, 1]]))
+            return
+        self.W[b, rows, cols] = torch.where(conn, full, self.W[b, rows, cols])
+
+    def advance(self, b, now):
+        """Raises list b's delayed potentiation to what it is when drawing
+        `now` is shown (express_ca1)."""
+        keep = []
+        for event, i, j in self.rising[b]:
+            share = expression(now - event)
+            scale = self.w2[self.t[b, i], self.t[b, j]]
+            self.W[b, i, j] = scale * (self.base + share * (self.potentiated - self.base))
+            if share < 1.0:
+                keep.append((event, i, j))
+        self.rising[b] = keep
 
     def full(self, out):
         if not out.any():
@@ -1221,7 +1370,45 @@ class StudyRecurrent():
         return result
 
 
-def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None):
+def potentiated_set(stored, act, conn, idx, s, seed):
+    """The synapses one list's stored patterns potentiate (change 21), one
+    drawing after another: stored (d, n) patterns, act (d, ec) bool active EC
+    units, conn (n, n) bool the connected recurrent pairs, idx (n, deg) each
+    cell's perforant inputs, s the condition's settings, seed the list's.
+    Study (study_sequence) makes the same draws. Returns a dict: "rec" (n, n)
+    and "pp" (n, deg) floats, the expressed share of each synapse's full
+    potentiation at the end of the list (under express_ca1 for a test item
+    one spacing after the last drawing, else 0 or 1), and "rec_set" and
+    "pp_set" bool, the synapses that have switched."""
+    f, d = s["event_f"], stored.shape[0]
+    n, deg = idx.shape
+    rec, pp = torch.zeros(n, n), torch.zeros(n, deg)
+    rec_set = torch.zeros(n, n, dtype=torch.bool)
+    pp_set = torch.zeros(n, deg, dtype=torch.bool)
+    conn = conn & ~torch.eye(n, dtype=torch.bool)
+    for i in range(d):
+        on = (stored[i] > 0).nonzero().flatten()
+        k = len(on)
+        if k == 0:
+            continue
+        share = expression(d - i) if s["express"] else 1.0
+        sub = conn[on[:, None], on[None, :]]
+        active = act[i][idx[on]]
+        if f < 1.0:
+            sub = sub & (event_draws(seed, i, "recurrent", (k, k)) < f)
+            active = active & (event_draws(seed, i, "perforant", (k, deg)) < f)
+        new = sub & ~rec_set[on[:, None], on[None, :]]
+        rec[on[:, None], on[None, :]] = torch.where(new, torch.tensor(share),
+                                                    rec[on[:, None], on[None, :]])
+        rec_set[on[:, None], on[None, :]] |= sub
+        newp = active & ~pp_set[on]
+        pp[on] = torch.where(newp, torch.tensor(share), pp[on])
+        pp_set[on] |= active
+    return {"rec": rec, "pp": pp, "rec_set": rec_set, "pp_set": pp_set}
+
+
+def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None, seeds=None,
+                   keep=False):
     """CA3's stored patterns for B lists at once, drawing after drawing in
     study order (third amendment, change 8; time steps since the fourth).
 
@@ -1233,31 +1420,54 @@ def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None):
     feedforward inhibition from its measured delay on, on synapses as every
     earlier drawing of the list left them: unpotentiated synapses at their
     measured strength (fix 6; silent in ko_naive) and synapses potentiated
-    by earlier drawings at the potentiated strength. Then the clipped binary
-    rule potentiates the recurrent synapses among its firing cells and the
-    perforant synapses from its active EC units onto them. Adaptation
-    starts at rest for each drawing.
+    by earlier drawings at the potentiated strength. Then each recurrent
+    synapse among its firing cells, and each perforant synapse from its
+    active EC units onto them, that is not yet potentiated switches with
+    probability s["event_f"] (change 21), seeded by the list (seeds[b]), the
+    drawing and the population. Adaptation starts at rest for each drawing.
 
     mossy (B, d, n) units from bursting granule cells and mossy_single (B,
     d, n) or None from the others; ffi (B, d, n) units or None; act (B, d,
     ec) bool, the active EC units; idx (B, n, deg) long, each CA3 cell's
     perforant inputs; thorny (B, n) bool; fire a Fire for (B, n) rows; s
     the condition's settings; C (B, n, n) bool, the connected recurrent
-    pairs. Returns (stored rates (B, d, n), step of the last change, at a
-    fixed point at the end of the window, zeros for alternation, each
-    (B, d)).
+    pairs; seeds one per list (needed where f < 1). Returns (stored rates
+    (B, d, n), step of the last change, at a fixed point at the end of the
+    window, zeros for alternation, each (B, d)), and with keep the final
+    weights {"rec": switched recurrent pairs, "pp": expressed share per
+    perforant synapse} as a fifth.
     """
     B, d, n = mossy.shape
-    naive, pp_ltp = s["naive"], s["pp_ltp"]
+    naive, pp_ltp, f = s["naive"], s["pp_ltp"], s["event_f"]
+    if f < 1.0 and seeds is None:
+        raise ValueError("a study with event_f below 1 needs the lists' seeds")
     Wpp = torch.zeros(B, n, idx.shape[2])
     rec = StudyRecurrent(thorny, s, C)
+    if keep:
+        rec.keep_switched()
+    # perforant synapses whose potentiation is still rising (express_ca1)
+    rising = [[] for _ in range(B)]
     f_pp = ach_at(s, "study")["pp"]
     n_steps = steps_of(STUDY_WINDOW_MS)
     out = torch.zeros(B, d, n)
     last = torch.zeros(B, d, dtype=torch.long)
     fixed = torch.zeros(B, d, dtype=torch.bool)
+    switched_pp = torch.zeros(B, n, idx.shape[2], dtype=torch.bool)
+
+    def express(now):
+        for b in range(B):
+            rec.advance(b, now)
+            later = []
+            for event, cell, j in rising[b]:
+                share = expression(now - event)
+                Wpp[b, cell, j] = share
+                if share < 1.0:
+                    later.append((event, cell, j))
+            rising[b] = later
 
     for i in range(d):
+        if s["express"]:
+            express(i)
         a = act[:, i].float()
         conn = torch.gather(a[:, None, :].expand(B, n, a.shape[1]), 2, idx)
         n_pot = (conn * Wpp).sum(dim=2)
@@ -1277,8 +1487,25 @@ def study_sequence(mossy, ffi, act, idx, thorny, fire, s, C, mossy_single=None):
             on = (r[b] > 0).nonzero().flatten()
             if len(on) == 0:
                 continue
-            rec.potentiate(b, on)
-            Wpp[b, on] = torch.maximum(Wpp[b, on], conn[b, on])
+            seed = None if seeds is None else seeds[b]
+            rec.potentiate(b, on, event=i, f=f, seed=seed)
+            hit = conn[b, on] > 0
+            if f < 1.0:
+                hit = hit & (event_draws(seed, i, "perforant", (len(on), idx.shape[2])) < f)
+            if s["express"]:
+                new = hit & ~switched_pp[b, on]
+                cj = new.nonzero()
+                if len(cj):
+                    rising[b].append((i, on[cj[:, 0]], cj[:, 1]))
+                switched_pp[b, on] |= hit
+            else:
+                Wpp[b, on] = torch.maximum(Wpp[b, on], hit.float())
+    if keep:
+        if s["express"]:
+            express(d)
+        pp_share = Wpp if not s["express"] else torch.where(switched_pp, Wpp.clamp_min(1e-9), Wpp)
+        return (out, last, fixed, torch.zeros_like(fixed),
+                {"rec": rec.switched.clone(), "pp": pp_share})
     return out, last, fixed, torch.zeros_like(fixed)
 
 
@@ -1310,10 +1537,10 @@ def make_cells(s, theta, thorny, phase="recall"):
     removes the athorny burst. Thresholds are not changed."""
     adapt = adapt_at(s, phase)
     cells = Cells(theta, thorny, types=bool(s["athorny"]),
-                  athorny_inhibition=s["athorny_inhibition"], adapt=adapt)
+                  athorny_inhibition=s["athorny_inhibition"], adapt=adapt, rearm=s["rearm"])
     if adapt is not None:
-        # the refit rate rule wherever adaptation is on (revision of change 20)
-        fit = adapted_rule(adapt)
+        # the rate rule wherever adaptation is on (change 22)
+        fit = adapted_rule(adapt, s["rearm"])
         t_ = cells.thorny
         cells.fi_gain = torch.where(t_, torch.tensor(fit["thorny"]["K"]),
                                     torch.tensor(fit["athorny"]["K"]))
@@ -1362,7 +1589,8 @@ def run_batches(batches, s, gain, k, name):
         fire = make_fire(s, phase_gain(s, gain, "study"), k,
                          make_cells(s, bt["theta"], thorny, phase="study"))
         out, last, fixed, cycle = study_sequence(bt["exc"], bt["ffi"], bt["act"], idx_l, thorny,
-                                                 fire, s, C, mossy_single=bt["exc_single"])
+                                                 fire, s, C, mossy_single=bt["exc_single"],
+                                                 seeds=bt["seeds"])
         res.append((out > 0, last, fixed, cycle))
         del idx_l, C
     return res
@@ -1558,6 +1786,31 @@ def feedforward_inhibition(counts, ffi_units, spread, thorny=None):
 
 
 # ---------------------------------------------------------------- attractor dynamics
+
+def overlap_ratio(P, keep=None):
+    """Change 24: the mean number of cells two patterns share, over every pair
+    of patterns, over the mean of k_i k_j / N, the number expected if every
+    cell were equally likely to join. P (d, n) bool. NaN with fewer than two
+    patterns or no expected overlap."""
+    P = (P > 0).float()
+    d, n = P.shape
+    if d < 2:
+        return float("nan")
+    k = P.sum(dim=1)
+    S = P @ P.T
+    up = torch.triu(torch.ones(d, d, dtype=torch.bool), diagonal=1)
+    expected = (k[:, None] * k[None, :])[up].double().mean().item() / n
+    return S[up].double().mean().item() / expected if expected > 0 else float("nan")
+
+
+def top_share(P, share=0.06):
+    """Change 24: the share of all memberships held by the `share` of cells
+    with the most memberships."""
+    m = (P > 0).float().sum(dim=0)
+    total = m.sum().item()
+    k = int(round(share * P.shape[1]))
+    return m.sort(descending=True).values[:k].sum().item() / total if total else float("nan")
+
 
 def symmetric_overlap(A, B):
     """|A and B| / max(|A|, |B|) for paired rows of 0/1 states; 0 when both
@@ -1782,7 +2035,7 @@ class Study():
     test, the recurrent wiring, the stored CA3 patterns (drawing after
     drawing, study_sequence), and the mossy drive at test."""
 
-    def __init__(self, shared, condition, cfg, gains):
+    def __init__(self, shared, condition, cfg, gains, keep_weights=False):
         s = SETTINGS[condition]
         n_ca3 = cfg["ca3_units"]
         self.mossy_fibres = shared.mossy
@@ -1807,8 +2060,15 @@ class Study():
                              shared.pp_idx.long()[None], self.thorny[None],
                              make_fire(s, phase_gain(s, self.g_ca3, "study"), self.k,
                                        batch_cells), s,
-                             (self.S > 0)[None], mossy_single=single[None])
+                             (self.S > 0)[None], mossy_single=single[None],
+                             seeds=[shared.seed], keep=keep_weights)
+        if keep_weights:
+            self.final_weights = {"rec": res[4]["rec"][0], "pp": res[4]["pp"][0]}
         self.stored = (res[0][0] > 0).float()
+        # the synapses the study left potentiated (change 21); recall reads them
+        self.potentiated = potentiated_set(self.stored > 0, act, self.S > 0,
+                                           shared.pp_idx.long(), s, shared.seed)
+        self.potentiated["idx"] = shared.pp_idx.long()
         self.study_log = {"study_last_change_mean": res[1].float().mean().item(),
                           "study_without_fixed_point": int((~res[2]).sum().item()),
                           "study_alternating": int(res[3].sum().item())}
@@ -1843,9 +2103,20 @@ class Study():
 
     def log(self):
         size = (self.stored > 0).sum(dim=1).float()
+        P = self.stored > 0
+        d = P.shape[0]
+        first, final = P[:min(32, d)], P[-min(32, d):]
+        conn_rec, conn_pp = (self.S > 0), self.potentiated["pp_set"]
         dg = (self.dg_study > 0).sum(dim=1).float()
         athorny = ((self.stored > 0) & ~self.thorny[None, :]).sum().item()
-        return {"stored_cells_mean": size.mean().item(), "stored_cells_min": size.min().item(),
+        return {"stored_cells_sd": size.std().item(),
+                "overlap_ratio": overlap_ratio(P), "overlap_ratio_first": overlap_ratio(first),
+                "overlap_ratio_last": overlap_ratio(final), "top6_share": top_share(P),
+                "potentiated_recurrent_share": (self.potentiated["rec_set"].sum().item()
+                                                / conn_rec.sum().item()),
+                "potentiated_perforant_share": (self.potentiated["pp_set"].sum().item()
+                                                / conn_pp.numel()),
+                "stored_cells_mean": size.mean().item(), "stored_cells_min": size.min().item(),
                 "stored_cells_max": size.max().item(), "stored_empty": int((size == 0).sum()),
                 "dg_cells_mean": dg.mean().item(), "dg_cells_min": dg.min().item(),
                 "dg_cells_max": dg.max().item(),
@@ -1860,10 +2131,13 @@ class Memory():
     """One study list stored in the scaled hippocampus: CA3's clipped binary
     recurrent synapses on the connected pairs of its wiring (scale), the
     one-shot perforant path (with the given connections) and CA1 by BTSP
-    (CA1Quiet), with an optional partial CA1."""
+    (CA1Quiet), with an optional partial CA1. potentiated (potentiated_set's
+    output with "idx") gives the synapses that switched at study (change 21),
+    as the share each is expressed; without it every eligible synapse is
+    potentiated (E9)."""
 
     def __init__(self, study_codes, stored, C, seed, baseline, cfg, shared, k, partial=False,
-                 scale=None):
+                 scale=None, potentiated=None):
         n, in_dim = cfg["ca3_units"], study_codes.shape[1]
         self.cfg, self.stored, self.S = cfg, stored, scale
         self.pp = rc.Perforant(in_dim, n, k, "willshaw", seed=seed,
@@ -1876,6 +2150,12 @@ class Memory():
             # pairs cannot potentiate (change 15; the diagonal stays zero)
             self.ca3.W = self.ca3.W * scale
         self.pp.store(study_codes, stored)
+        if potentiated is not None:
+            rec = potentiated["rec"]
+            self.ca3.W = rec if scale is None else rec * scale
+            W = torch.zeros(n, in_dim)
+            W.scatter_(1, potentiated["idx"], potentiated["pp"])
+            self.pp.W = W * self.pp.C.float()
         args = (n, in_dim, cfg["ca1_units"], cfg["ca1_plateau_share"], cfg["ca1_connect"],
                 cfg["ca1_gate"])
         self.ca1 = CA1Quiet(*args, seed=seed, ec3_baseline=baseline)
@@ -2122,7 +2402,8 @@ def run_list(codes, lst, seed, baseline, arms, cfg, gains, close=None, condition
             slot["study"] = study.log()
         if vc_arms:
             mem = Memory(study_codes, study.stored, shared.C, seed, baseline, cfg, shared,
-                         study.k, partial="ca1_partial" in vc_arms, scale=study.S)
+                         study.k, partial="ca1_partial" in vc_arms, scale=study.S,
+                         potentiated=study.potentiated)
             for c in group:
                 sig, log = recall_arms(mem, test, c, study, shared, vc_arms, paired)
                 _merge(out["conditions"][c], sig, log)
@@ -2131,7 +2412,7 @@ def run_list(codes, lst, seed, baseline, arms, cfg, gains, close=None, condition
         for arm in [a for a in arms if a.startswith("pp_keep")]:
             C = thin(shared.C, float(arm[len("pp_keep"):]), seed)
             mem = Memory(study_codes, study.stored, C, seed, baseline, cfg, shared, study.k,
-                         scale=study.S)
+                         scale=study.S, potentiated=study.potentiated)
             for c in group:
                 sig, log = recall_arms(mem, test, c, study, shared, [arm], paired)
                 _merge(out["conditions"][c], sig, log)
@@ -2148,12 +2429,18 @@ def run_list(codes, lst, seed, baseline, arms, cfg, gains, close=None, condition
         by_k = {}
         for c in new:
             s = SETTINGS[c]
-            key = (target_count(s["target"], cfg["ca3_units"]), s["athorny"], s["rates"])
+            key = (target_count(s["target"], cfg["ca3_units"]), s["athorny"], s["rates"],
+                   s["event_f"], s["express"])
             by_k.setdefault(key, []).append(c)
-        for (k, _, _), group in by_k.items():
+        for (k, *_), group in by_k.items():
             stored = pp_patterns(shared.C, study_codes, k)
+            S0 = lite[study_key(group[0])].S
+            # its patterns potentiate by the same rule (change 21)
+            pot = potentiated_set(stored, study_codes.detach().float().cpu() > 0, S0 > 0,
+                                  shared.pp_idx.long(), SETTINGS[group[0]], seed)
+            pot["idx"] = shared.pp_idx.long()
             mem = Memory(study_codes, stored, shared.C, seed, baseline, cfg, shared, k,
-                         scale=lite[study_key(group[0])].S)
+                         scale=S0, potentiated=pot)
             for c in group:
                 sig, log = recall_arms(mem, test, c, lite[study_key(c)], shared, ["no_dg"],
                                        paired)

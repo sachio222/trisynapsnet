@@ -99,3 +99,18 @@ def test_the_check_stops_when_resident_memory_passes_its_limit(small):
 def test_the_check_runs_on_the_endogenous_recurrent_range_as_well():
     assert sc.CONDITIONS == ("full", "ko_celltypes")
     assert "ach_rec0.94" in sc.CHECKED
+
+
+def test_the_overlap_ratio_is_reported_by_list_intact_and_without_dg():
+    g = torch.Generator().manual_seed(1)
+    a = fd.ca3space.random_patterns(6, 200, 10, g) > 0
+    b = a[:1].repeat(6, 1)
+    stored = torch.cat([a, b])
+    mean, per = sc.overlap_by_list(stored, 6)
+    assert len(per) == 2 and per[0] == pytest.approx(fd.overlap_ratio(a))
+    assert per[1] == pytest.approx(200 / 10, rel=1e-5)
+    assert mean == pytest.approx(sum(per) / 2)
+    # a list with no expected overlap is left out of the mean
+    empty = torch.zeros(6, 200, dtype=torch.bool)
+    mean2, per2 = sc.overlap_by_list(torch.cat([a, empty]), 6)
+    assert math.isnan(per2[1]) and mean2 == pytest.approx(per2[0])

@@ -97,7 +97,8 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                "ko_mossy": {"mossy", "ffi", "spread", "facilitation"},
                "ko_ec_ca1": {"plateau_gain"}, "ko_naive": {"naive", "rec_ltp", "pp_ltp"},
                "ko_celltypes": {"athorny", "rates", "athorny_theta", "athorny_inhibition"},
-               "ko_ach": {"ach"}, "ko_adapt": {"adapt"}}
+               "ko_ach": {"ach"}, "ko_adapt": {"adapt"}, "ko_graded": {"event_f"},
+               "ko_rearm": {"rearm"}}
     assert tuple(removed) == fd.KNOCKOUTS
     for c, keys in removed.items():
         d = {k for k in s[c] if s[c][k] != full[k]}
@@ -121,7 +122,12 @@ def test_each_knockout_removes_one_fix_from_the_full_model():
                        ("ach_ffi0.293", {"ach"}), ("ach_pp1", {"ach"}), ("ach_pp1.12", {"ach"}),
                        ("ach_fbi0.86", {"ach"}), ("ach_burst0", {"ach"}), ("ach_burst1", {"ach"}),
                        ("ach_recall", {"ach_recall"}), ("adapt_tau50", {"adapt"}),
-                       ("adapt_athorny0.63", {"adapt"}), ("adapt_study", {"adapt_study"})):
+                       ("adapt_athorny0.63", {"adapt"}), ("adapt_study", {"adapt_study"}),
+                       ("n2", {"event_f"}), ("n14", {"event_f"}), ("n27", {"event_f"}),
+                       ("eta0.82", {"event_f"}), ("eta2.13", {"event_f"}),
+                       ("express_ca1", {"express"}), ("ach_mossy1.7", {"ach"}),
+                       ("rearm130", {"rearm"}), ("rearm260", {"rearm"}),
+                       ("inh0.86", {"recall_ratio"})):
         d = {k for k in s[c] if s[c][k] != full[k]}
         assert d == changed
     assert (s["ltp_low"]["rec_ltp"], s["ltp_low"]["pp_ltp"]) == (1.55, 1.321)
@@ -147,7 +153,9 @@ def test_only_the_ca1_plateau_gain_leaves_the_study_unchanged():
         assert fd.study_key(c) == fd.study_key("full")
     for c in ("ko_ach", "adapt_study"):
         assert fd.study_key(c) != fd.study_key("full")
-    assert len(fd.study_names()) == len(fd.SETTINGS) - 5
+    # inh0.86 differs only in how its recall gain is set
+    assert fd.study_key("inh0.86") == fd.study_key("full")
+    assert len(fd.study_names()) == len(fd.SETTINGS) - 6
 
 
 # ------------------------------------------------------------ fix 1: no DG record
@@ -947,12 +955,14 @@ def test_feedforward_inhibition_arrives_after_its_delay():
     assert fd.steps_of(fd.FFI_DELAY_MS) == 1
 
 
-def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None):
+def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None, seed=3):
     """study_sequence written out with full weight matrices, one list. S is
     the sparse recurrent wiring (weight of each connected pair, 0 where
     unconnected); potentiation acts only on connected pairs."""
     d, n = mossy.shape
     P = torch.zeros(n, n)
+    f_event = s["event_f"]
+    cidx = fd.perforant_inputs_of(C).long()
     pp = rc.Perforant(codes.shape[1], n, 1, "willshaw", seed=0, connections=C)
     out = torch.zeros(d, n)
     fa = fd.ach_at(s, "study")
@@ -973,13 +983,26 @@ def slow_study(mossy, ffi, codes, C, thorny, fire, s, S, mossy_single=None):
                                           mossy_single=single)
         on = fired[0]
         out[i] = on.float()
-        P[on[:, None] & on[None, :]] = 1.0
-        P.fill_diagonal_(0)
-        pp.store(x, on.float()[None])
+        cells_on = on.nonzero().flatten()
+        k = len(cells_on)
+        if k:
+            # change 21: each connected synapse switches with probability f
+            sw = fd.event_draws(seed, i, "recurrent", (k, k)) < f_event
+            for a in range(k):
+                for b in range(k):
+                    if a != b and sw[a, b] and S[cells_on[a], cells_on[b]] > 0:
+                        P[cells_on[a], cells_on[b]] = 1.0
+            swp = fd.event_draws(seed, i, "perforant", (k, cidx.shape[1])) < f_event
+            for a in range(k):
+                for j in range(cidx.shape[1]):
+                    ec_unit = cidx[cells_on[a], j]
+                    if swp[a, j] and x[0, ec_unit] > 0:
+                        pp.W[cells_on[a], ec_unit] = 1.0
     return out
 
 
-@pytest.mark.parametrize("name", ["full", "ko_naive", "ko_celltypes", "localffi", "ko_ach"])
+@pytest.mark.parametrize("name", ["full", "ko_naive", "ko_celltypes", "localffi", "ko_ach",
+                                  "ko_graded", "n27"])
 def test_study_sequence_is_the_study_written_out(name):
     # each drawing's pattern forms under feedforward inhibition and on the
     # synapses every earlier drawing potentiated
@@ -1007,7 +1030,7 @@ def test_study_sequence_is_the_study_written_out(name):
     got, last, fixed, _ = fd.study_sequence(
         mossy[None], None if ffi is None else ffi[None], (codes > 0)[None], idx[None],
         thorny[None], fd.make_fire(s, 0.05, 6, bcells), s, (S > 0)[None],
-        mossy_single=single[None])
+        mossy_single=single[None], seeds=[3])
     assert torch.equal((got[0] > 0).float(), ref)
     assert ref.sum() > 0
 
@@ -1017,7 +1040,8 @@ def test_feedforward_inhibition_acts_at_study():
     # it after the delay: it fires for a few steps, less than one spike, and
     # stores nothing
     s = dict(fd.SETTINGS["full"], athorny=None, rates=None, athorny_theta=None,
-             facilitation=None, theta_spread=None, athorny_inhibition=None, ach=None)
+             facilitation=None, theta_spread=None, athorny_inhibition=None, ach=None,
+             event_f=1.0)
     n = 5
     mossy = torch.tensor([[[40.0, 0, 0, 0, 0]]])
     ffi = torch.tensor([[[38.0, 38, 38, 38, 38]]])
@@ -1074,7 +1098,7 @@ def test_recall_in_blocks_of_rows_gives_the_same_states():
     shared = fd.Shared(study_codes, test, 3, cfg, torch.zeros(600))
     st = fd.Study(shared, "full", cfg, gains)
     mem = fd.Memory(study_codes, st.stored, shared.C, 3, torch.zeros(600), cfg, shared, st.k,
-                    scale=st.S)
+                    scale=st.S, potentiated=st.potentiated)
     W = fd.recurrent_weights(mem.ca3.W, mem.S, True, fd.REC_LTP)
     whole = fd.recall(mem, test, "full", st, "intact", W, block=10000)
     parts = fd.recall(mem, test, "full", st, "intact", W, block=3)
@@ -1109,8 +1133,8 @@ def test_fifth_amendment_values_are_the_measured_ones():
     assert torch.allclose(p, torch.tensor([[1.875 / 2.875, 0.5 / 1.5], [1.375 / 2.375, 0.5]]))
     assert torch.allclose(w, torch.tensor([[2.875, 1.5], [2.375, 2.0]]))
     assert [round(x, 3) for x in p.flatten().tolist()] == [0.652, 0.333, 0.579, 0.5]
-    # forty-six conditions since the tenth amendment
-    assert len(fd.CONDITIONS) == 46
+    # fifty-eight conditions since the eleventh amendment
+    assert len(fd.CONDITIONS) == 58
     assert fd.RANGES[18:20] == ("apool_half", "apool_double")
 
 
@@ -1602,32 +1626,42 @@ def test_gains_merge_can_update_an_existing_file(tmp_path):
 
 # ------------------------------------------------------------ revision of change 20: refit rate rule
 
-def test_the_refit_rule_reproduces_the_curve_over_a_1_s_step():
-    # the steps the in-vivo curve was built from: 1 s pulses, 20 pA steps
-    # above an 18 pA current threshold (Kowalski and colleagues 2016)
+def test_the_rate_rule_holds_c_at_1_and_fits_k_alone():
+    # change 22: a cell starts firing at its own rheobase; K over 1 to 60 at
+    # step 0.05, the ten steps the in-vivo curve was built from (1 s pulses,
+    # 20 pA steps above an 18 pA current threshold; Kowalski and colleagues 2016)
     assert fd.FI_FIT_MULTIPLES == pytest.approx(tuple(i / 18 for i in range(20, 201, 20)))
     fit = fd.adapted_rule(fd.ADAPT)
+    curve = torch.tensor([10 * math.log(x) for x in fd.FI_FIT_MULTIPLES])
     for kind in ("thorny", "athorny"):
-        K, c = fit[kind]["K"], fit[kind]["c"]
-        means = fd.one_second_means(fd.FI_FIT_MULTIPLES, K, c, fd.ADAPT, thorny=(kind == "thorny"))
-        curve = [10 * math.log(x) for x in fd.FI_FIT_MULTIPLES]
-        res = [m - k for m, k in zip(means, curve)]
-        # the reported residuals are the fitted rule's own
-        assert res == pytest.approx(fit[kind]["residuals_hz"], abs=1e-4)
-        # least squares: no nearby rule fits the ten steps better
-        loss = sum(r * r for r in res)
-        for dK, dc in ((0.2, 0), (-0.2, 0), (0, 0.02), (0, -0.02)):
-            m2 = fd.one_second_means(fd.FI_FIT_MULTIPLES, K + dK, c + dc, fd.ADAPT,
-                                     thorny=(kind == "thorny"))
-            assert loss <= sum((a - b) ** 2 for a, b in zip(m2, curve)) + 1e-6
-        # better than the unrefit rule with adaptation
-        old = fd.one_second_means(fd.FI_FIT_MULTIPLES, 10.0, 1.0, fd.ADAPT,
-                                  thorny=(kind == "thorny"))
-        assert loss < sum((o - k) ** 2 for o, k in zip(old, curve))
-    # thorny cells, which carry sustained activity, follow the curve closely;
-    # athorny residuals near threshold are a recorded limit (repeated bursts)
-    assert max(abs(r) for r in fit["thorny"]["residuals_hz"]) < 2.5
-    assert fit["athorny"]["residuals_hz"][0] > 20
+        assert fit[kind]["c"] == 1.0
+        K = fit[kind]["K"]
+        assert 1.0 <= K <= 60.0 and abs(K / 0.05 - round(K / 0.05)) < 1e-6
+        Ks = torch.linspace(1.0, 60.0, 1181)
+        m = fd.one_second_means(fd.FI_FIT_MULTIPLES, Ks, torch.ones_like(Ks), fd.ADAPT,
+                                thorny=(kind == "thorny"))
+        loss = ((m - curve[None]) ** 2).sum(dim=1)
+        # K is the minimum of the whole grid, and the grid has one minimum
+        assert K == pytest.approx(float(Ks[int(loss.argmin())]))
+        inner = (loss[1:-1] < loss[:-2]) & (loss[1:-1] <= loss[2:])
+        edges = int(loss[0] < loss[1]) + int(loss[-1] < loss[-2])
+        assert int(inner.sum()) + edges == 1
+        res = fd.one_second_means(fd.FI_FIT_MULTIPLES, K, 1.0, fd.ADAPT, thorny=(kind == "thorny"))
+        assert [r - c for r, c in zip(res, curve.tolist())] == pytest.approx(
+            fit[kind]["residuals_hz"], abs=1e-4)
+    # the athorny rule with change 23 in force (as computed separately):
+    # a whole burst of 3.43 spikes at every step
+    assert fit["athorny"]["K"] == pytest.approx(8.85)
+    assert fit["athorny"]["loss"] == pytest.approx(11.52, abs=0.01)
+    m = fd.one_second_means(fd.FI_FIT_MULTIPLES, 8.85, 1.0, fd.ADAPT, thorny=False)
+    assert m == pytest.approx([3.95, 9.28, 12.81, 15.35, 17.35, 18.96, 20.34, 21.54, 22.58, 23.51],
+                              abs=0.01)
+    # a thorny cell does not fire below its rheobase
+    below = fd.one_second_means([0.8, 0.9], fit["thorny"]["K"], 1.0, fd.ADAPT, thorny=True)
+    assert below == [0.0, 0.0]
+    # an athorny cell is fitted with its own re-arm interval in force (change 23)
+    short = fd.adapted_rule(fd.ADAPT, rearm=fd.REARM_KNOCKOUT_MS)
+    assert short["thorny"]["K"] == fit["thorny"]["K"]
 
 
 def test_the_rule_is_refit_only_where_adaptation_is_on():
@@ -1639,13 +1673,13 @@ def test_the_rule_is_refit_only_where_adaptation_is_on():
     fit = fd.adapted_rule(fd.ADAPT)
     rec = fd.make_cells(s["full"], th, thorny, phase="recall")
     assert torch.allclose(rec.fi_gain, torch.tensor([fit["thorny"]["K"], fit["athorny"]["K"]]))
-    assert torch.allclose(rec.fi_c, torch.tensor([fit["thorny"]["c"], fit["athorny"]["c"]]))
+    assert torch.allclose(rec.fi_c, torch.ones(2))
     # ko_ach: adaptation on at study, so the refit rule at study too
     ach = fd.make_cells(s["ko_ach"], th, thorny, phase="study")
     assert torch.allclose(ach.fi_gain, rec.fi_gain)
     # ranges refit with their own values
     for name in ("adapt_tau50", "adapt_athorny0.63"):
-        f = fd.adapted_rule(s[name]["adapt"])
+        f = fd.adapted_rule(s[name]["adapt"], s[name]["rearm"])
         c = fd.make_cells(s[name], th, thorny, phase="recall")
         assert torch.allclose(c.fi_gain, torch.tensor([f["thorny"]["K"], f["athorny"]["K"]]))
     assert fd.adapted_rule(s["adapt_tau50"]["adapt"])["thorny"] != fit["thorny"]
@@ -1693,3 +1727,436 @@ def test_each_condition_recalls_with_its_own_cells_even_when_studies_are_shared(
     assert fd.recall_fire("ach_recall", st).cells.beta is None
     assert fd.recall_fire("ko_adapt", st).cells.beta is None
     assert fd.recall_fire("full", st).cells.beta is not None
+
+
+# ------------------------------------------------------------ eleventh amendment
+
+def test_the_event_fraction_is_the_measured_slope_times_spikes_over_the_full_gain():
+    # Kobayashi and Poo 2004: 1.02% per postsynaptic spike (0.82, 2.13 low and
+    # high); n = 6 spikes per picture (Ison and colleagues 2011); 78% full gain
+    assert fd.event_fraction(6) == pytest.approx(1.02 * 6 / 78)
+    assert fd.event_fraction(1000) == 1.0
+    s = fd.SETTINGS
+    assert s["full"]["event_f"] == pytest.approx(0.07846, abs=1e-5)
+    expect = {"n2": 1.02 * 2 / 78, "n14": 1.02 * 14 / 78, "n27": 1.02 * 27 / 78,
+              "eta0.82": 0.82 * 6 / 78, "eta2.13": 2.13 * 6 / 78, "ko_graded": 1.0}
+    for c, v in expect.items():
+        assert s[c]["event_f"] == pytest.approx(v)
+    assert [round(expect[c], 3) for c in ("n2", "n14", "n27", "eta0.82", "eta2.13")] == \
+        [0.026, 0.183, 0.353, 0.063, 0.164]
+    # the full sizes are unchanged
+    assert s["full"]["rec_ltp"] == 1.78 and s["full"]["pp_ltp"] == pytest.approx(1.567)
+
+
+def test_event_draws_are_seeded_by_list_drawing_and_population():
+    a = fd.event_draws(7, 3, "recurrent", (40, 40))
+    assert torch.equal(a, fd.event_draws(7, 3, "recurrent", (40, 40)))
+    for other in ((8, 3, "recurrent"), (7, 4, "recurrent"), (7, 3, "perforant")):
+        assert not torch.equal(a, fd.event_draws(*other, (40, 40)))
+
+
+def small_study_inputs(n=120, ec=300, d=12, seed=3, f=None, rearm=None):
+    g = torch.Generator().manual_seed(11)
+    s = dict(fd.SETTINGS["full"], athorny=0.25)
+    if f is not None:
+        s["event_f"] = f
+    if rearm is not None:
+        s["rearm"] = rearm
+    thorny = fd.thorny_cells(n, 0.25, seed=3)
+    counts = torch.poisson(torch.full((d, n), 3.0), generator=g) * thorny.float()
+    ffi = fd.feedforward_inhibition(counts, 0.5, s["spread"], thorny)
+    codes = (torch.rand(d, ec, generator=g) < 0.08).float()
+    codes[6:] = codes[:6]
+    C = rc.wire_perforant(n, ec, 5)
+    theta = fd.cell_thresholds(3.3, thorny, 0.4, s["theta_spread"], 3)
+    S = fd.recurrent_scale(n, thorny, s["rates"], seed=3)
+    idx = fd.perforant_inputs_of(C).long()
+
+    def run(seeds=(3,)):
+        cells = fd.make_cells(s, theta[None], thorny[None])
+        return fd.study_sequence(counts[None] * s["mossy"] * 0.65, ffi[None], (codes > 0)[None],
+                                 idx[None], thorny[None], fd.make_fire(s, 0.05, 6, cells), s,
+                                 (S > 0)[None], mossy_single=counts[None] * s["mossy"] * 0.35,
+                                 seeds=list(seeds))
+
+    return s, run, S, idx, codes
+
+
+def test_switching_is_reproducible_and_seeded_by_the_list():
+    s, run, S, idx, codes = small_study_inputs()
+    a, b, c = run()[0], run()[0], run((9,))[0]
+    assert torch.equal(a, b)
+    # another list's seed draws other synapses (the patterns may still agree)
+    stored = (a[0] > 0)
+    p3 = fd.potentiated_set(stored, codes > 0, S > 0, idx, s, 3)
+    p9 = fd.potentiated_set(stored, codes > 0, S > 0, idx, s, 9)
+    assert not torch.equal(p3["rec"], p9["rec"]) and not torch.equal(p3["pp"], p9["pp"])
+
+
+def test_the_realised_fraction_matches_f_within_sampling_error():
+    n, d, k, ec = 400, 40, 60, 500
+    g = torch.Generator().manual_seed(1)
+    stored = fd.ca3space.random_patterns(d, n, k, g)
+    act = torch.rand(d, ec, generator=g) < 0.2
+    idx = fd.perforant_inputs_of(rc.wire_perforant(n, ec, 2)).long()
+    conn = torch.rand(n, n, generator=g) < 0.5
+    conn.fill_diagonal_(False)
+    for f in (0.0785, 0.3):
+        s = dict(fd.SETTINGS["full"], event_f=f)
+        one = fd.potentiated_set(stored[:1], act[:1], conn, idx, s, 5)
+        on = stored[0] > 0
+        eligible_r = int((conn & on[:, None] & on[None, :]).sum())
+        eligible_p = int(torch.gather(act[0].expand(n, ec), 1, idx)[on].sum())
+        for key, eligible in (("rec", eligible_r), ("pp", eligible_p)):
+            hits = int((one[key] > 0).sum())
+            sd = math.sqrt(eligible * f * (1 - f))
+            assert abs(hits - eligible * f) < 4 * sd
+    # over the whole list, a synapse potentiates at the first successful draw
+    s = dict(fd.SETTINGS["full"], event_f=0.3)
+    whole = fd.potentiated_set(stored, act, conn, idx, s, 5)
+    assert whole["rec_set"].sum() >= one["rec_set"].sum()
+
+
+def test_a_synapse_stays_potentiated():
+    s, run, S, idx, codes = small_study_inputs(d=12)
+    stored = (run()[0][0] > 0)
+    before = None
+    for d in range(1, stored.shape[0] + 1):
+        now = fd.potentiated_set(stored[:d], codes[:d] > 0, S > 0, idx, s, 3)
+        if before is not None:
+            assert torch.all(now["rec_set"] >= before["rec_set"])
+            assert torch.all(now["pp_set"] >= before["pp_set"])
+        before = now
+    assert before["rec_set"].sum() > 0 and before["pp_set"].sum() > 0
+    # potentiation acts only on connected synapses
+    assert not (before["rec_set"] & ~(S > 0)).any()
+
+
+def test_f_1_is_the_earlier_rule_bit_for_bit():
+    # every connected synapse among the pattern's cells, and from its active EC
+    # units, potentiates: the clipped binary rule of the earlier amendments
+    s, run, S, idx, codes = small_study_inputs(f=1.0)
+    stored = (run()[0][0] > 0)
+    got = fd.potentiated_set(stored, codes > 0, S > 0, idx, s, 3)
+    old = torch.zeros_like(S)
+    for i in range(stored.shape[0]):
+        old[stored[i][:, None] & stored[i][None, :]] = 1.0
+    old.fill_diagonal_(0)
+    assert torch.equal(got["rec"], old * (S > 0).float())
+    pp = rc.Perforant(codes.shape[1], stored.shape[1], 6, "willshaw", seed=0,
+                      connections=rc.wire_perforant(120, 300, 5))
+    pp.store(codes, stored.float())
+    W = torch.zeros_like(pp.W)
+    W.scatter_(1, idx, got["pp"])
+    assert torch.equal(W, pp.W)
+    # and the same from an unconnected-pair reference: the study's patterns do
+    # not depend on the seed when f = 1
+    assert torch.equal(run((3,))[0], run((77,))[0])
+
+
+def test_recall_uses_the_potentiated_set_the_study_left():
+    codes, lst, close, study_codes = small_list()
+    cfg = rc.scaled_model(8000)
+    gains = small_gains(cfg, study_codes, 3)
+    test = codes.dense([codes.index(c, d) for c, d in lst["test"].tolist()])
+    shared = fd.Shared(study_codes, test, 3, cfg, torch.zeros(600))
+    for name in ("full", "ko_graded", "n27", "ko_celltypes"):
+        st = fd.Study(shared, name, cfg, gains)
+        s = fd.SETTINGS[name]
+        mem = fd.Memory(study_codes, st.stored, shared.C, 3, torch.zeros(600), cfg, shared, st.k,
+                        scale=st.S, potentiated=st.potentiated)
+        again = fd.potentiated_set(st.stored > 0, study_codes > 0, st.S > 0, shared.pp_idx.long(),
+                                   s, 3)
+        assert torch.equal(mem.ca3.W, again["rec"] * st.S)
+        W = torch.zeros_like(mem.pp.W)
+        W.scatter_(1, shared.pp_idx.long(), again["pp"])
+        assert torch.equal(mem.pp.W, W)
+        # the study's own final weights hold the same synapses
+        last = fd.Study(shared, name, cfg, gains, keep_weights=True).final_weights
+        rec_pot = last["rec"]
+        assert torch.equal(rec_pot, again["rec_set"])
+        assert torch.equal(last["pp"] > 0, again["pp_set"])
+        # a thinned perforant path keeps only its connections' potentiation
+        C = fd.thin(shared.C, 0.5, 3)
+        thin = fd.Memory(study_codes, st.stored, C, 3, torch.zeros(600), cfg, shared, st.k,
+                         scale=st.S, potentiated=st.potentiated)
+        assert torch.equal(thin.pp.W, W * C.float())
+    # the k-winners knockout and f = 1 store as the earlier rule did
+    ref = fd.Study(shared, "ko_graded", cfg, gains)
+    old = fd.Memory(study_codes, ref.stored, shared.C, 3, torch.zeros(600), cfg, shared, ref.k,
+                    scale=ref.S)
+    new = fd.Memory(study_codes, ref.stored, shared.C, 3, torch.zeros(600), cfg, shared, ref.k,
+                    scale=ref.S, potentiated=ref.potentiated)
+    assert torch.equal(old.ca3.W, new.ca3.W) and torch.equal(old.pp.W, new.pp.W)
+
+
+def test_no_dg_arm_stores_with_the_same_rule():
+    # the patterns differ (the perforant path's own), the rule and seed do not
+    n, d, ec = 150, 6, 300
+    g = torch.Generator().manual_seed(2)
+    stored = fd.ca3space.random_patterns(d, n, 12, g)
+    act = torch.rand(d, ec, generator=g) < 0.1
+    idx = fd.perforant_inputs_of(rc.wire_perforant(n, ec, 2)).long()
+    conn = torch.rand(n, n, generator=g) < 0.5
+    s = fd.SETTINGS["full"]
+    a = fd.potentiated_set(stored, act, conn, idx, s, 4)
+    b = fd.potentiated_set(stored, act, conn, idx, s, 4)
+    assert torch.equal(a["rec"], b["rec"]) and 0 < a["rec"].sum() < (conn.sum())
+
+
+def test_expression_follows_ca1s_time_course():
+    # absent until 3 s, linear to full at 22.5 s; drawings 2.5 s apart
+    assert fd.expression(1) == 0.0                       # 2.5 s
+    assert fd.expression(2) == pytest.approx((5.0 - 3.0) / 19.5)
+    assert fd.expression(8) == pytest.approx((20.0 - 3.0) / 19.5)
+    assert fd.expression(9) == 1.0 and fd.expression(200) == 1.0
+    n, d, ec = 100, 12, 200
+    g = torch.Generator().manual_seed(6)
+    stored = torch.zeros(d, n)
+    stored[0, :10] = 1                                   # only the first drawing stores
+    act = torch.zeros(d, ec, dtype=torch.bool)
+    act[0, :40] = True
+    conn = torch.ones(n, n, dtype=torch.bool)
+    conn.fill_diagonal_(False)
+    idx = fd.perforant_inputs_of(rc.wire_perforant(n, ec, 2)).long()
+    s = dict(fd.SETTINGS["express_ca1"], event_f=1.0)
+    for length, gap in ((1, 1), (2, 2), (5, 5), (10, 9), (12, 9)):
+        p = fd.potentiated_set(stored[:length], act[:length], conn, idx, s, 4)
+        inside = p["rec"][:10, :10][~torch.eye(10, dtype=torch.bool)]
+        assert torch.allclose(inside, torch.full_like(inside, fd.expression(min(gap, 9))))
+    # expression is the only difference from full
+    assert fd.SETTINGS["express_ca1"]["express"] and not fd.SETTINGS["full"]["express"]
+
+
+def test_expression_at_study_rises_with_the_drawings_since():
+    # the synapses of the drawing before are still silent when the next
+    # drawing comes; a run with immediate expression differs
+    s, run, S, idx, codes = small_study_inputs(d=12)
+    a = run()[0]
+    late = dict(s, express=True, event_f=1.0)
+    now = dict(s, express=False, event_f=1.0)
+    _, run_late, _, _, _ = small_study_inputs()
+    rec = fd.StudyRecurrent(torch.ones(1, 10, dtype=torch.bool), dict(late, athorny=None),
+                            torch.ones(1, 10, 10, dtype=torch.bool))
+    on = torch.arange(5)
+    base = rec.W[0].clone()
+    rec.potentiate(0, on, event=0, f=1.0, seed=1)
+    rec.advance(0, 1)                                     # next drawing, 2.5 s later
+    assert torch.equal(rec.W[0], base)
+    rec.advance(0, 2)                                     # 5 s later
+    assert torch.allclose(rec.W[0, 0, 1],
+                          base[0, 1] + fd.expression(2) * (fd.REC_LTP - 1) * base[0, 1])
+    rec.advance(0, 9)
+    assert torch.allclose(rec.W[0, 0, 1], base[0, 1] * fd.REC_LTP)
+    assert not a.isnan().any() and now["express"] is False
+
+
+def one_cell(rearm=500.0, burst_hz=143.0, adapt=None, theta=1.0):
+    """A single athorny cell whose membrane follows its input at once."""
+    c = fd.Cells(torch.tensor([theta]), torch.tensor([False]), rearm=rearm, adapt=adapt)
+    c.decay, c.burst_hz = torch.zeros(1), torch.tensor([float(burst_hz)])
+    return c, fd.Fire(0.0, c), fd.DenseRecurrent(torch.zeros(1, 1))
+
+
+def drive(st, x, n, fire, zero):
+    e = torch.tensor([[float(x)]])
+    st.exc = e.clone()                                     # the current follows at once
+    return fd.step_dynamics(st, e, zero, fire, n, count_from=0)[0]
+
+
+def fresh():
+    return fd.State(torch.zeros(1, 1))
+
+
+def test_a_burst_restarts_500_ms_after_the_last_whole_spike():
+    assert fd.REARM_MS == 500.0 and fd.SETTINGS["full"]["rearm"] == 500.0
+    assert fd.SETTINGS["rearm130"]["rearm"] == 130.0 and fd.SETTINGS["rearm260"]["rearm"] == 260.0
+    assert fd.SETTINGS["ko_rearm"]["rearm"] == 2.0 == fd.REARM_KNOCKOUT_MS
+
+    def second_burst_spikes(gap_steps, rearm=500.0):
+        # a first whole burst, then silence, then one window of input
+        c, fire, zero = one_cell(rearm)
+        st = drive(fresh(), 1.5, 14, fire, zero)          # 14 steps: the burst ends by itself
+        st = drive(st, 0.0, gap_steps, fire, zero)
+        return drive(st, 1.5, 12, fire, zero).spikes.item()
+
+    sustained = 12 * 0.002 * 10 * math.log(1.5)            # no burst
+    whole = 12 * 0.002 * 143
+    # the last whole spike falls in the burst's steps 10 to 11; with 258 silent
+    # steps more than 500 ms have passed
+    assert second_burst_spikes(258) == pytest.approx(whole, rel=1e-3)
+    assert second_burst_spikes(200) == pytest.approx(sustained, rel=1e-2)
+    # the knockout bursts at every onset of firing
+    assert second_burst_spikes(2, rearm=2.0) == pytest.approx(whole, rel=1e-3)
+
+
+def test_the_clock_counts_steps_since_a_whole_spike_exactly():
+    # a spike is the accumulated rate crossing an integer: 4 burst steps give
+    # 1.144 spikes, so the whole spike falls in the 4th
+    c, fire, zero = one_cell()
+    st = drive(fresh(), 1.5, 3, fire, zero)
+    assert st.acc.item() == pytest.approx(3 * 0.286, rel=1e-4) and st.since.item() > 1000
+    st = drive(fresh(), 1.5, 4, fire, zero)
+    assert st.since.item() == 0 and st.acc.item() == pytest.approx(4 * 0.286 - 1, rel=1e-3)
+    # silence of one step short of 500 ms blocks a new burst; 500 ms allows it
+    st0 = drive(fresh(), 1.5, 4, fire, zero)
+    for gap, burst in ((249, False), (250, True)):
+        # step `gap` after the whole spike, with the window over
+        st = drive(st0, 0.0, gap - 1, fire, zero)
+        st = drive(st, 1.5, 1, fire, zero)
+        assert bool(st.left.item() > 0) == burst, gap
+
+
+def test_adaptation_does_not_end_a_burst_but_loss_of_input_does():
+    # with adaptation strong enough to silence the cell after one burst step,
+    # the burst still runs its 12 steps while the input is above rheobase
+    adapt = (84.93, fd.ADAPT_BETA_THORNY, 5.0)
+    c, fire, zero = one_cell(adapt=adapt)
+    st = drive(fresh(), 1.2, 12, fire, zero)
+    assert st.spikes.item() == pytest.approx(12 * 0.286, rel=1e-3)
+    # after the window the cell is silent: the sustained rate carries the w
+    st2 = drive(st, 1.2, 20, fire, zero)
+    assert st2.spikes.item() == 0.0
+    # losing the input ends the spikes; the window's time is not paused and
+    # firing resumes in what is left of it
+    c, fire, zero = one_cell()
+    st = drive(fresh(), 1.5, 3, fire, zero)
+    st = drive(st, 0.0, 4, fire, zero)
+    assert st.spikes.item() == 0.0 and st.left.item() == 12 - 7
+    st = drive(st, 1.5, 5, fire, zero)
+    assert st.spikes.item() == pytest.approx(5 * 0.286, rel=1e-3)
+    st = drive(st, 1.5, 5, fire, zero)
+    # the window is over: the sustained rate, and no new burst (a whole spike
+    # was fired less than 500 ms ago)
+    assert st.spikes.item() == pytest.approx(5 * 0.002 * 10 * math.log(1.5), rel=1e-2)
+
+
+def test_a_burst_interrupted_before_a_whole_spike_leaves_the_clock_alone():
+    c, fire, zero = one_cell()
+    st = drive(fresh(), 1.5, 2, fire, zero)                # 0.57 of a spike
+    st = drive(st, 0.0, 30, fire, zero)                    # the window runs out, no whole spike
+    assert st.since.item() > 1000 and st.left.item() == 0
+    st = drive(st, 1.5, 12, fire, zero)                    # a new burst may start
+    assert st.spikes.item() == pytest.approx(12 * 0.286, rel=1e-3)
+
+
+def test_inhibition_can_end_a_burst_and_the_k_winners_rule_holds_it_too():
+    # a net input at or below rheobase gives no burst, whatever the window
+    c, fire, zero = one_cell()
+    st = drive(fresh(), 1.5, 2, fire, zero)
+    st = drive(st, 0.9, 2, fire, zero)
+    assert st.spikes.item() == 0.0
+    # among k winners, a loser in its window fires nothing
+    theta = torch.ones(3)
+    cells = fd.Cells(theta, torch.zeros(3, dtype=torch.bool), rearm=500.0)
+    kw = fd.Fire(cells=cells, k=1)
+    assert kw.above(torch.tensor([[2.0, 3.0, 1.5]])).tolist() == [[False, True, False]]
+    assert fd.Fire(0.0, cells).above(torch.tensor([[2.0, 1.0, 0.5]])).tolist() == \
+        [[True, False, False]]
+
+
+def test_thorny_cells_and_the_knockout_keep_the_earlier_burst():
+    s = fd.SETTINGS
+    th = torch.tensor([3.3, 1.32])
+    thorny = torch.tensor([True, False])
+    full = fd.make_cells(s["full"], th, thorny, phase="recall")
+    assert full.rule_d.tolist() == [False, True] and full.has_rule_d
+    assert full.rearm_steps == fd.steps_of(500.0)
+    ko = fd.make_cells(s["ko_rearm"], th, thorny, phase="recall")
+    assert not ko.rule_d.any() and not ko.has_rule_d
+    one = fd.make_cells(s["ko_celltypes"], th, thorny, phase="study")
+    assert not one.has_rule_d                             # no athorny cell
+    # the earlier rule: burst steps counted by age, at every onset, and a
+    # cell's own burst ends when its rate does
+    rate = torch.tensor([[5.0, 5.0]])
+    assert torch.equal(ko.firing(rate, torch.tensor([[0, 11]])),
+                       ko.firing(rate, torch.tensor([[0, 11]]), None))
+
+
+def test_the_earlier_rule_has_no_burst_state_and_rule_d_carries_its_own():
+    c, fire, zero = one_cell(rearm=2.0)
+    st = drive(fresh(), 1.5, 20, fire, zero)
+    st = drive(st, 0.0, 1, fire, zero)
+    st = drive(st, 1.5, 12, fire, zero)
+    assert st.spikes.item() == pytest.approx(12 * 0.286, rel=1e-3)
+    c, fire, zero = one_cell()
+    st = drive(fresh(), 1.5, 5, fire, zero)
+    assert st.left.item() == 12 - 5 and not st.fresh
+    assert fd.State(torch.zeros(1, 2)).fresh
+
+
+def test_cells_firing_at_the_start_of_recall_are_at_an_onset():
+    # a fresh state whose cell is already firing bursts from the first step, as
+    # since change 12
+    c, fire, zero = one_cell()
+    e = torch.tensor([[1.5]])
+    st, _, _, _ = fd.step_dynamics(fd.State(e.clone(), exc=e.clone()), e, zero, fire, 20,
+                                   count_from=0)
+    assert st.spikes.item() == pytest.approx(11 * 0.286 + 9 * 0.002 * 10 * math.log(1.5), rel=1e-2)
+
+
+def test_re_arm_intervals_above_one_event_give_one_study():
+    # within one event of 56 ms no time is long enough for a second burst, so
+    # 130, 260 and 500 ms store the same patterns
+    s, run, S, idx, codes = small_study_inputs(f=1.0)
+    ref = run()[0]
+    assert ref.sum() > 0
+    for ms in (130.0, 260.0):
+        s2, run2, _, _, _ = small_study_inputs(f=1.0, rearm=ms)
+        assert torch.equal(run2()[0], ref)
+
+
+def test_inh086_takes_its_recall_gain_from_the_study_gain():
+    gains = {"ca3": {n: {"gain": 0.5 + i / 100} for i, n in enumerate(fd.study_names())},
+             "ca3_recall": {n: {"gain": 1.0} for n in fd.recall_names()}}
+    g = gains["ca3"]["full"]["gain"]
+    assert fd.recall_gain("inh0.86", gains) == pytest.approx(g / 0.86)
+    assert fd.recall_gain("full", gains) == 1.0
+    # needs no calibration: not among the recall circuits, nor the studies
+    assert "inh0.86" not in fd.recall_names() and "inh0.86" not in fd.study_names()
+    assert fd.SETTINGS["inh0.86"]["recall_ratio"] == 0.86
+
+
+def test_the_overlap_ratio_is_shared_cells_over_equal_propensity():
+    n = 500
+    g = torch.Generator().manual_seed(3)
+    P = fd.ca3space.random_patterns(20, n, 25, g) > 0
+    # random patterns of one size: near 1
+    assert 0.6 < fd.overlap_ratio(P) < 1.4
+    # identical patterns: k / (k^2 / n) = n / k
+    same = P[:1].repeat(4, 1)
+    assert fd.overlap_ratio(same) == pytest.approx(n / 25, rel=1e-5)
+    # written out over pairs, with unequal sizes
+    Q = torch.zeros(3, 10, dtype=torch.bool)
+    Q[0, :4], Q[1, 2:8], Q[2, 5:6] = True, True, True
+    shared, expected = [], []
+    for a in range(3):
+        for b in range(a + 1, 3):
+            shared.append(int((Q[a] & Q[b]).sum()))
+            expected.append(int(Q[a].sum()) * int(Q[b].sum()) / 10)
+    assert fd.overlap_ratio(Q) == pytest.approx(sum(shared) / sum(expected))
+    assert math.isnan(fd.overlap_ratio(Q[:1]))
+
+
+def test_the_top_6_percent_share_counts_memberships():
+    P = torch.zeros(10, 100, dtype=torch.bool)
+    P[:, :6] = True                                       # 60 of 60 memberships in 6 cells
+    assert fd.top_share(P) == pytest.approx(1.0)
+    P = torch.zeros(10, 100, dtype=torch.bool)
+    P[0, :100] = True                                     # each cell once
+    assert fd.top_share(P) == pytest.approx(0.06)
+
+
+def test_the_study_log_reports_overlap_and_potentiation():
+    codes, lst, close, study_codes = small_list()
+    cfg = rc.scaled_model(8000)
+    gains = small_gains(cfg, study_codes, 3)
+    test = codes.dense([codes.index(c, d) for c, d in lst["test"].tolist()])
+    shared = fd.Shared(study_codes, test, 3, cfg, torch.zeros(600))
+    log = fd.Study(shared, "full", cfg, gains).log()
+    assert {"overlap_ratio", "overlap_ratio_first", "overlap_ratio_last", "top6_share",
+            "stored_cells_sd", "potentiated_recurrent_share",
+            "potentiated_perforant_share"} <= set(log)
+    assert 0 <= log["potentiated_recurrent_share"] <= 1
+    one = fd.Study(shared, "ko_graded", cfg, gains).log()
+    assert one["potentiated_recurrent_share"] >= log["potentiated_recurrent_share"]

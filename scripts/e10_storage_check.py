@@ -18,7 +18,9 @@ ko_celltypes', the run goes ahead unchanged; otherwise acetylcholine's
 encoding effects are researched first.
 
 Activity only: no recall state, CA1 signal or answer is read, nothing is
-fitted.
+fitted. The overlap ratio between drawings (eleventh amendment, change 24:
+mean shared cells over pairs of a list's patterns, over the mean of k_i k_j / N),
+averaged over lists, is printed beside the DG effect, intact and without DG.
 
     python scripts/e10_storage_check.py --names full --out results/logs/e10_storage_full.json
     python scripts/e10_storage_check.py --merge results/logs/e10_storage_*.json
@@ -131,6 +133,15 @@ def summarise(intact, nodg):
             "nodg_empty": int((nn == 0).sum()), "drawings_scored": int(ok.sum())}
 
 
+def overlap_by_list(stored, per_list):
+    """The overlap ratio of each list's patterns and its mean over the lists
+    (lists whose ratio is undefined left out), for stored (drawings, n) bool in
+    list order."""
+    r = [fd.overlap_ratio(stored[a:a + per_list]) for a in range(0, stored.shape[0], per_list)]
+    ok = [x for x in r if x == x]
+    return (sum(ok) / len(ok) if ok else float("nan")), r
+
+
 def decision(full_effect, one_type_effect):
     """The seventh amendment's rule."""
     return "launch" if full_effect >= 0.5 * one_type_effect else "acetylcholine"
@@ -173,6 +184,9 @@ def run(args):
         t0 = time.time()
         intact, nodg = study_both(name, cfg, lists, gains, args.batch, args.max_gb)
         summ = summarise(intact, nodg)
+        d = lists[0]["act"].shape[0]
+        summ["overlap_ratio_intact"], summ["overlap_ratio_lists_intact"] = overlap_by_list(intact, d)
+        summ["overlap_ratio_nodg"], summ["overlap_ratio_lists_nodg"] = overlap_by_list(nodg, d)
         summ["athorny_share_intact"] = athorny_shares(intact, lists, name, cfg)
         summ["athorny_share_nodg"] = athorny_shares(nodg, lists, name, cfg)
         summ["gain"] = gains["ca3"][fd.gain_name(name)]["gain"]
@@ -212,6 +226,9 @@ def merge(args):
     row("stored cells without DG, mean (sd)", "{:.1f}", "nodg_cells_mean", "nodg_cells_sd")
     row("empty patterns, intact", "{}", "intact_empty")
     row("empty patterns without DG", "{}", "nodg_empty")
+    if all("overlap_ratio_intact" in c for c in C):
+        row("overlap ratio between drawings, intact", "{:.2f}", "overlap_ratio_intact")
+        row("overlap ratio between drawings, without DG", "{:.2f}", "overlap_ratio_nodg")
     row("athorny share of stored cells, intact", "{:.3f}", "athorny_share_intact")
     row("athorny share of stored cells without DG", "{:.3f}", "athorny_share_nodg")
     row("CA3 gain (phase G)", "{:.4g}", "gain")

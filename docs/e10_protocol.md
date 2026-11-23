@@ -474,6 +474,53 @@ Written on 2026-11-23, before any run on background seeds 50 to 59. `full` is un
 
 **Correction, 2026-11-23, to the result above.** Potentiating the neighbours changes the best match by −4 to −13 points, in place of −9 to −13.
 
+## Seventeenth amendment before any run on the lists it names
+
+Written on 2026-11-23, before any run on background seeds 60 to 69. `full` is unchanged; nothing here becomes the main condition, and no background or evaluation run, behavioural score or stage 2 starts.
+
+**What was seen before this was written** (`results/diagnostics_20261122/transmission.txt` and `voltage_rule.txt`, unscored). The rate rule turns a cell's input into a sustained rate by the in-vivo f-I curve (Kowalski and colleagues 2016) and stores a cell that fires one spike in the 56 ms window, which needs about 18 Hz held through it. One mossy input of 9.6 mV fires 4.2% of model cells at the threshold in use; in slices a unitary mossy EPSP of 9.6 ± 2.4 mV fires the cell with probability 0.12 ± 0.08, and the third of three at 50 Hz with 0.82 ± 0.09 (Vyleta, Borges-Merjane and Jonas 2016). The model's inputs are counted in peak potentials (one unit is one unpotentiated recurrent unitary EPSP, 0.56 mV; Guzman and colleagues 2016), but the rate rule filters them again through an 8.7 ms synaptic decay and a 50 ms membrane, so a brief input never reaches its recorded peak.
+
+**Change 29. A spiking CA3 pyramidal cell (a spike response model).** Each cell's potential above rest, in units, is the sum of the postsynaptic potentials it receives, each with its recorded peak and time course, less inhibition and less its own afterhyperpolarizations. The cell fires a spike when that potential reaches its own threshold, unless it fired within its refractory period. The rate rule, the f-I curve and the fitted adaptation scale are not used. Every value:
+
+| Part | Value | Source; measured or declared |
+|---|---|---|
+| Rest | −57 mV (main); −70 mV (the slice end) | whole-cell in vivo, Zucca and colleagues 2017; slices, the fit below. Measured |
+| Thorny threshold above rest, main | normal, centre 13.0 mV, sd 6.67 mV | first-spike threshold −44 mV, quartiles −48 and −39 (Linaro, Levy and Hunt 2022, S1 Table, slices at 32 °C), sd = (Q3 − Q1) / 1.349, set above the in-vivo rest. Measured; that the voltage threshold is the same in vivo is declared |
+| Thorny threshold, other end | normal, centre 21.0 mV, sd 9.7 mV, above −70 mV | fit to Vyleta's 0.12 and 0.82 (`voltage_rule.txt`). Derived from measurements |
+| Athorny threshold above rest | centre 7.0 mV (main), 15.0 mV (other end), sd 4.45 mV | first-spike threshold −50 mV, quartiles −53 and −47 (same table): 6 mV below the thorny median at either end; resting potential does not differ by type (Linaro, Levy and Hunt 2022). Measured |
+| Thresholds at or below rest | redrawn (the normal is cut at rest) | a cell whose threshold lay at rest would fire with no input. Declared |
+| Recurrent PSP | peak equal to the synapse's weight in units; reaches the target one step (2 ms) after the spike; decays with 54.4 ms | unitary CA3-CA3 EPSP, latency 2.3 ms, decay 54.4 ms at 34 °C (Guzman and colleagues 2016, Table S1). Decay and latency measured; a rise within one step declared (no rise time in the notes) |
+| Mossy PSP | peak equal to the input in units; 20 to 80% rise 3.6 ms (a rising exponential of 2.6 ms); decay 134 ms | unitary mossy EPSP (Vyleta, Borges-Merjane and Jonas 2016). Measured |
+| Mossy spikes per event | a single-spike granule cell: one PSP at onset; a bursting one: PSPs at 0, 4.06, 8.12 and 12.18 ms at × 1, × 2.57, × 3.12 and 0.3 × 3.12 | burst ratios (Vyleta and colleagues 2016); 3.3 spikes per burst, so the fourth at 0.3 (Pernía-Andrade and Jonas 2014); interval 4.06 ms (Kowalski and colleagues 2016); on the 2 ms grid at steps 0, 2, 4, 6. Measured; the fourth spike as a mean is declared |
+| Perforant input | held at the sum of its unitary peaks (0.61 units per active input as now, less the cortical feedforward inhibition) from cue onset until the input is withdrawn | no time course of a perforant PSP onto CA3 and no entorhinal spike times are in the notes; macaque entorhinal neurons respond to a picture for 100 to 420 ms (Suzuki, Miller and Desimone 1997, `docs/e9_sources.md`). Declared: the model's convention kept for this input alone |
+| Feedback inhibition | pooled: approaches gain × the summed output trace of every cell, one step late, with the inhibitory current's decay, 6.9 ms; subtracted from the potential, × 1.83 onto athorny cells | IPSC_DECAY_MS (Bazelot and colleagues 2010) and the model's pooled rule; the output trace adds 1 per spike and decays with 54.4 ms, so it counts unitary peaks as the rate rule's output did. Gain set again for each condition |
+| Mossy feedforward inhibition | 5.44 units (3.04 mV) per event onto thorny cells, from 2.2 ms, approached with 6.9 ms, held while dentate input is on and 78.4 ms after | as now (one response per event, thirteenth amendment) |
+| Cortical feedforward inhibition | ρ 0.85, × 0.68 at recall | as now (fourteenth amendment) |
+| Refractory period | 4 ms (main), 2 ms (the other end) | no absolute refractory period of CA3 cells is measured; the shortest intervals recorded in vivo are 4.9 ± 0.2 ms (Kowalski and colleagues 2016), so 4 ms is the longest whole number of steps below them. Declared range |
+| Afterhyperpolarization | 6.2 mV (thorny), 1.2 mV (athorny) per spike, summed over spikes, decaying with 84.93 ms (main) or 50 ms | sizes from Linaro, Levy and Hunt 2022, S1 Table (measured); decay: no recovery time of the CA3 AHP was found, 84.93 ms is the model's adaptation time constant (an AdEx fit to CA3 cells, Ecker and colleagues 2022) and 50 ms its range (Storm 1989, CA1). Decay declared |
+| AHP in the encoding state | on at study and at recall | departure: the rate rule turned its fitted adaptation off at study; without an AHP a cell above threshold would fire at every refractory step |
+| Onset bursts | athorny 143 Hz for 24.8 ms at an onset (× 0.5 at study), re-armed after 500 ms without a spike; thorny 99.75 Hz at study only; burst spikes while the potential without the AHP stays at threshold | the model's rules (changes 18 and 23, revised), kept; the re-arming now applies to thorny cells too (within one 56 ms window every first spike is an onset) |
+| Output | each spike adds one unitary PSP of the synapse's weight to every target | replaces rate × 54.4 ms |
+| Start of each event | every potential at rest at cue onset (at recall the rate rule started from the perforant input's steady state) | study already starts at rest. Declared |
+| Pattern membership | at least one spike in the 56 ms window | as now |
+
+Everything else is the fifteenth amendment's setting: the one-shot plateau rule (`scripts/e10_plateau.py`), cortical feedforward inhibition at ρ 0.85 with × 0.68 at recall (`scripts/e10_cortical_inhibition.py`), dentate input 9.6 mV with the burst ratios, the encoding state's factors at study, inhibition gains set again for each condition so that 68 cells store (as now), stored pattern = cells with at least one spike in the window.
+
+**Single-cell checks, run before any memory test.** A population of 100,000 model cells of each type, drawn from the threshold rule, each given input from rest with no other input and no inhibition (the recorded peaks are net potentials; Vyleta's slices and Zucca's in-vivo EPSPs were each measured as they arrived). Results to `results/e10_spiking_cell.json` and `.md`. Pass lines, written before any run:
+
+1. *Vyleta, the other end (rest −70 mV, thorny 21.0 ± 9.7 mV).* One mossy input of 9.6 mV: the share of cells that spike within 50 ms lies within 0.12 ± 0.08 (0.04 to 0.20). Three at 50 Hz (9.6 mV × 1, 2.57, 3.12 at 0, 20 and 40 ms, with the mossy PSP above, the refractory period and the AHP): the share that spike in the 20 ms after the third lies within 0.82 ± 0.09 (0.73 to 0.91).
+2. *Zucca, the main cell (rest −57 mV, thorny 13.0 ± 6.67 mV).* One input of 0.18, 0.48, 0.89 and 1.69 mV: the share that spike within 50 ms. The model fires nothing without input, so each is set against the recorded probability less chance (5.2%), floored at 0: 0, 0, 0.5% and 12.9%. Pass if each lies within 5.2 points (chance) of its value.
+
+Both checks are also reported at the other threshold end, at both refractory periods and both AHP decays, without pass lines. Unit checks in `tests/test_e10_spiking.py`: one input of x units gives a peak of x units at the soma; a cell spikes at its threshold and not below; no second spike within the refractory period; the patch is removed after an error; study and recall potentiated sets agree under the plateau rule.
+
+**If the cell fails.** If the main cell fails check 2, or the other end fails check 1, no network point runs: the result is the check, reported. The cell is not tuned to pass.
+
+**Network points.** Main threshold, refractory 4 ms, AHP decay 84.93 ms: plateau share 0.09 (recorded), 0.3 and 1, by entorhinal share kept 0.5 (similarity about 0.09) and 1 (the code in use; `scripts/e10_sweep.py`'s scramble). The other threshold end at share 0.5 and plateau share 0.3. Seven points, every one reported.
+
+**Lists.** Gains on list 0 of background seeds 0 to 3; stored patterns on list 0 of seeds 60 to 69 (unused by any E10 run: a search of every `results/*.json` for these seeds, and for list seeds 60,000 to 69,999, found none); recall on seeds 60 to 64; the reading with the gain set again for dentate input off on seeds 60 and 61.
+
+**Readings.** As the fifteenth amendment: (i) distinctness, by the rule unchanged; (ii) whether the cue's own pattern is the best match, (iii) the share of the stored pattern returned from a 75% cue, against other patterns, and (iv) activity after the cue ends; with dentate input on, off at the recall gain, and off with the gain set again; the no-potentiation control at each. Script `scripts/e10_spiking.py`, tests `tests/test_e10_spiking.py`, results `results/e10_spiking.json` and a table in `results/e10_spiking.md`. Nothing is chosen.
+
 ## Terms
 
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).

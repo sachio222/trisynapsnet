@@ -568,6 +568,22 @@ def h5(fixed, readout="r1"):
                                 "{:+.3f}").format(*d.values())
 
 
+def prediction_13(scores, main=None):
+    """Prediction 13: the full model against the knockout without fix 5, under R1, intact. A run
+    without ko_ec_ca1 (the twenty-fifth amendment's candidates) reports it as not run."""
+    main = MAIN if main is None else main
+    if "ko_ec_ca1" not in scores:
+        return ("13", "not run", "no ko_ec_ca1 condition in this run")
+    a5 = scores["ko_ec_ca1"][3][("r1", "close")]["intact"]
+    b5 = scores[main][3][("r1", "close")]["intact"]
+    parts, held = [], True
+    for pair in ("repeat-foil", "repeat-lure"):
+        x, y = mean(a5, "auc " + pair), mean(b5, "auc " + pair)
+        held = held and y > x
+        parts.append("AUC({}) {:.3f} without fix 5, {:.3f} with it".format(pair, x, y))
+    return ("13", "held" if held else "failed", "R1, intact: " + "; ".join(parts))
+
+
 def predictions(records, cal, scores):
     """Each prediction, scored as docs/e10_protocol.md fixes it. H1 to H5 on
     the main condition under the CA1 comparator (primary), then the same
@@ -643,14 +659,7 @@ def predictions(records, cal, scores):
     out.append(("11", "held" if held else "failed", "without CA1, R1 calls every item new"))
     # 13: fix 5, the plateau gain on coincident CA3 and EC3 input: the full
     # model against the knockout without it
-    a5 = scores["ko_ec_ca1"][3][("r1", "close")]["intact"]
-    b5 = scores[MAIN][3][("r1", "close")]["intact"]
-    parts, held = [], True
-    for pair in ("repeat-foil", "repeat-lure"):
-        x, y = mean(a5, "auc " + pair), mean(b5, "auc " + pair)
-        held = held and y > x
-        parts.append("AUC({}) {:.3f} without fix 5, {:.3f} with it".format(pair, x, y))
-    out.append(("13", "held" if held else "failed", "R1, intact: " + "; ".join(parts)))
+    out.append(prediction_13(scores))
     # 14: fix 7, athorny cells store and fire
     held, parts = True, []
     for c in CELL_TYPES:

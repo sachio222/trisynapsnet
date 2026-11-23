@@ -40,6 +40,18 @@ def test_distance_follows_the_fit_and_is_cut_at_zero():
     assert not torch.equal(d, s2.distance_mv(torch.ones(n, dtype=torch.bool), ("t", 2)))
 
 
+def test_a_uniform_draw_of_zero_gives_a_distance_above_zero(monkeypatch):
+    real = torch.rand
+
+    def zeros(*a, **k):
+        return torch.zeros_like(real(*a, **k))
+
+    monkeypatch.setattr(torch, "rand", zeros)
+    for thorny in (True, False):
+        d = s2.distance_mv(torch.full((10,), thorny), ("t", 0))
+        assert (d > 0).all()
+
+
 def test_the_fitted_shares_come_back_for_zuccas_inputs():
     """Check 2 can only test the entry: one input of x mV fires the share P(d <= x | d > 0)."""
     n = 200_000

@@ -70,7 +70,10 @@ def distance_mv(thorny, key):
     mu = torch.where(thorny, torch.tensor(mu_t), torch.tensor(mu_t * f)).double()
     sd = torch.where(thorny, torch.tensor(sd_t), torch.tensor(sd_t * f)).double()
     g = ca3space.generator("e10 spiking2 distance", *key)
-    u = torch.rand(thorny.shape, generator=g).double()
+    # a uniform draw of exactly 0 (probability 2^-24) would give a distance of exactly 0, a cell
+    # that fires with no input; it is moved to the next representable draw (correction, twentieth
+    # amendment)
+    u = torch.rand(thorny.shape, generator=g).clamp_min(2.0 ** -24).double()
     lo = torch.special.ndtr(-mu / sd)
     return (mu + sd * torch.special.ndtri(lo + (1.0 - lo) * u)).float()
 

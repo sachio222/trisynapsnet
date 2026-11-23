@@ -1,7 +1,7 @@
 {
  "title": "Entorhinal cortex firing per theta cycle in living animals: source values",
  "built": "2026-11-23",
- "scope": "Medial EC layer II firing rates, grid-cell shares and theta; lateral EC rates, object, time and odour cells; per-cycle shares computed from them",
+ "scope": "Medial EC layer II firing rates, grid-cell shares and theta; lateral EC rates, object, time and odour cells; per-cycle shares computed from them; theta phase of layer II spikes and timing of perforant-path current sinks",
  "rules": "Every 'measured' entry was read in the full text named in read_from, except entries marked not read. 'computed_here' entries are this file's arithmetic, not the sources'. Question 0 lists sources wanted but not read.",
  "entries": [
   {
@@ -336,6 +336,178 @@
    },
    "units": "active entorhinal inputs per CA3 cell",
    "notes": "Assumes inputs are drawn at random from EC, so the active share among a cell's inputs equals the population share."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Reifenstein, Ebbesen, Tang, Brecht, Schreiber and Kempter 2016, Journal of Neuroscience ('Cell-type specific phase precession in layer II of the medial entorhinal cortex')",
+   "doi": "10.1523/JNEUROSCI.2986-15.2016",
+   "location": "Results, paragraph introducing putative pyramidal and stellate cells; Fig. 2A,B",
+   "quote": "Tang et al. (2014) and Ray et al. (2014) showed that putative pyramidal cells tended to fire spikes around the trough of the local theta oscillation; on the other hand, the spiking activity of putative stellate cells showed a weak preference for the peak of theta (Fig. 2A). ... In a total of 74 putative pyramidal cells and 40 putative stellate cells ... Although the two populations strongly differed in phase-locking strength (pPyr: 0.33 \u00b1 0.02, pSte: 0.15 \u00b1 0.01; p = 8 \u00d7 10\u221212, t test), they showed similar overall firing rates (pPyr: 2.0 spikes/s [1.5, 2.9]; pSte: 2.1 spikes/s [1.4, 2.7]; p = 0.19)",
+   "value": {
+    "locking_strength_putative_stellate": 0.15,
+    "locking_strength_putative_stellate_pm": 0.01,
+    "locking_strength_putative_pyramidal": 0.33,
+    "locking_strength_putative_pyramidal_pm": 0.02,
+    "n_putative_stellate": 40,
+    "n_putative_pyramidal": 74,
+    "median_rate_stellate_Hz": 2.1,
+    "median_rate_pyramidal_Hz": 2.0
+   },
+   "units": "phase-locking strength = mean resultant length of each cell's spike phases (0 = no locking, 1 = all spikes at one phase), averaged over cells; reference = local theta in MEC layer II",
+   "species": "rat",
+   "preparation": "extracellular recordings in MEC layer II, rats exploring a 1 m2 box (data of Tang and colleagues 2014)",
+   "read_from": "Publisher open-access page jneurosci.org/content/36/7/2283 (via treg tinyfish.web.fetch); the PubMed Central copy PMC6602039 holds the abstract only",
+   "notes": "Single-cell values. The text does not name the \u00b1 term. The definition of the strength S broke off in the fetched Methods; the companion paper on the same recordings (Ebbesen and colleagues 2016, Experimental Procedures) defines it: 'The theta locking strength and the preferred phase angle were calculated as the modulus and argument of the Rayleigh average vector of the theta phase at all spike times.' Cells were sorted into putative stellate and pyramidal classes by a classifier trained on preferred phase and locking strength, so part of the difference is built into the sort. Projection, Introduction: 'stellate cells, which project to the dentate gyrus, and pyramidal cells, which send output to CA1'. No mean phase in degrees is given in the text; 'peak' and 'trough' refer to the local layer II field, not to CA1 or EC3 theta."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Fern\u00e1ndez-Ruiz, Oliva, Nagy, Maurer, Ber\u00e9nyi and Buzs\u00e1ki 2017, Neuron ('Entorhinal\u2013CA3 dual-input control of spike timing in the hippocampus by theta-gamma coupling')",
+   "doi": "10.1016/j.neuron.2017.02.017",
+   "location": "Results, 'Gamma oscillations track dual-input control of pyramidal cell spiking'; Figs. 2B, S2, S3; STAR Methods, 'Spectral analysis, cross-frequency coupling and spike - LFP coupling'",
+   "quote": "Laminar recordings from the medial (n = 4 rats) and lateral (n = 4 rats) EC identified gamma M (94 \u00b1 3 Hz; Figure S2 ) in EC3 with maximal power near the peak (345 \u00b1 4\u00b0/325 \u00b1 6\u00b0 ME C/LEC; Figure S2 ) and gamma F maximum (148 \u00b1 4 Hz; Figure S2 ) in EC2 close to the trough (173 \u00b1 4\u00b0/159 \u00b1 4\u00b0 MEC/LEC; Figure S2 ). ... EC2 excitatory neurons (n = 184 MEC cells and 38 LEC cells) discharged preferentially around the theta trough and spikes of CA3 neurons (n = 211) clustered towards the descending phase ( Figure S3 ), although we were not able to separate stellate neurons from pyramidal cells. Of all upstream regions, medial EC2 neurons showed the strongest theta phase modulation ( Figure S3 ) ... Theta peaks correspond 0 o and 360 o and troughs at 180 o and 540 o of theta waves recorded in the CA1 pyramidal layer throughout the manuscript.",
+   "value": {
+    "EC2_fast_gamma_power_peak_phase_deg_MEC": 173,
+    "EC2_fast_gamma_power_peak_phase_deg_MEC_sem": 4,
+    "EC2_fast_gamma_power_peak_phase_deg_LEC": 159,
+    "EC2_fast_gamma_power_peak_phase_deg_LEC_sem": 4,
+    "EC3_mid_gamma_power_peak_phase_deg_MEC": 345,
+    "EC3_mid_gamma_power_peak_phase_deg_LEC": 325
+   },
+   "units": "degrees of CA1 pyramidal-layer theta (0 = peak, 180 = trough), mean \u00b1 SEM over rats",
+   "species": "rat",
+   "preparation": "256-site silicon probes in dorsal hippocampus plus probes in medial and lateral EC; sleep and several running tasks",
+   "read_from": "PubMed Central full text PMC5373668 (NCBI efetch XML)",
+   "notes": "Population values. The phase is where fast gamma power in layer II peaks, a field measure of local activity, not the spike phase. The spike phases of the 184 MEC and 38 LEC layer II cells appear only in Fig. S3 (figure only). SEM is named at the first \u00b1 in the paragraph ('46 \u00b1 1\u00b0 Hz peak power, SEM, n = 8 rats'). The same paragraph gives CA3 gamma power at 132 \u00b1 3\u00b0, on the descending phase."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Mizuseki, Sirota, Pastalkova and Buzs\u00e1ki 2009, Neuron",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "location": "Figure 1 legend; Figure 3 legend; Results, 'Theta-phase relationship of entorhinal and hippocampal neurons'",
+   "quote": "Each circle represents preferred phase (peak of theta = 0,360\u00b0, trough = 180\u00b0in all figures) and modulation depth (mean resultant length or R\u0304, 0\u20131, represented by the distance from the center of the plot) of a single neuron. ... Only neurons with significant theta modulation (with at least 50 spikes and firing rate > 0.1 Hz; Rayleigh test, p<0.01) are included in (B) and (C). Note the largest mean resultant length in EC2 ... (D) Magnitude of modulation depth by the theta cycle (mean resultant rength \u00b1 standard deviation; only significantly theta-modulated neurons are included) and the percentage of neurons significantly modulated by the theta cycle.",
+   "value": "figure only",
+   "units": "",
+   "species": "rat",
+   "preparation": "silicon probes in dorsocaudal medial EC layers II, III and V and in hippocampus; open field, linear track, T-maze, wheel running",
+   "read_from": "PubMed Central full text PMC2771122 (NCBI efetch XML)",
+   "notes": "The EC2 preferred phase, mean resultant length and share of significantly modulated cells are plotted in Fig. 3B-D and not stated as numbers in the text or legends. Reference: theta recorded in EC3, which Results describe as 'approximately in phase with theta derived from the CA1 pyramidal layer'. Fig. 3A is the phase histogram of all spikes from all principal cells, the population curve; Fig. 3B-C hold single-cell preferred phases. The supplement (NIHMS145652-supplement-01.doc) could not be downloaded: the PubMed Central file link returned a robot check, and Europe PMC does not serve it."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Mizuseki, Sirota, Pastalkova and Buzs\u00e1ki 2009, Neuron",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "location": "Results, 'Rate versus phase relationship'; Fig. 5A",
+   "quote": "In contrast, as firing rate increased, EC2 and CA1 principal neurons advanced to progressively earlier phases (>150\u00b0 phase shifts; Figure 5A curved arrows), and EC2 principal neurons also showed a decreasing magnitude of phase-locking with phase advancement.",
+   "value": {
+    "phase_advance_deg_min": 150
+   },
+   "units": "degrees of EC3 theta between the lowest and highest instantaneous rate groups (4 Hz to 40 Hz or more, counted in 250 ms windows)",
+   "species": "rat",
+   "preparation": "silicon probes, medial EC and hippocampus",
+   "read_from": "PubMed Central full text PMC2771122 (NCBI efetch XML)",
+   "notes": "Population result. Layer II spikes do not keep one phase: cells firing fast fire earlier in the cycle and lock less tightly. A single von Mises curve for all layer II spikes mixes these groups."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Mizuseki, Sirota, Pastalkova and Buzs\u00e1ki 2009, Neuron",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "location": "Results, 'Temporal relationship between entorhinal and hippocampal neurons'; Discussion, 'EC contribution to theta LFP'; Figure 8 legend",
+   "quote": "large time offsets (50 to 85 msec) were present between EC2 and CA3/dentate principal cells and between EC3 and CA1 pyramidal neurons (black arrows in Figure 4A). ... it is expected that the population output of EC neurons is followed by the respective sinks in the appropriate layers within a ~ 30\u00b0 theta phase delay. We demonstrate here that the theta phases of the sinks in stratum lacunosum-moleculare and the molecular layer (Buzs\u00e1ki et al., 1986; Brankack et al., 1993; Montgomery et al., 2009) are preceded by the maximum probability of discharge of EC3 and EC2 principal cells, respectively, with the expected delays (tilted arrows in Figure 8) ... Arrows indicate the temporal (phase) offsets between the peak of population firing in upstream layers and the theta sinks in the target layers with the expected delays (based on axonal conduction velocity; 30\u00b0 or ~ 10 msec).",
+   "value": {
+    "EC2_to_DG_CA3_spike_offset_ms": [
+     50,
+     85
+    ],
+    "EC2_peak_to_molecular_layer_sink_deg": 30,
+    "EC2_peak_to_molecular_layer_sink_ms": 10
+   },
+   "units": "ms between EC2 and dentate or CA3 principal-cell spikes (cross-correlograms); degrees and ms from the EC2 population firing peak to the dentate molecular-layer theta sink",
+   "species": "rat",
+   "preparation": "silicon probes, medial EC and hippocampus; sink traces in Fig. 8 taken from Montgomery and colleagues 2009",
+   "read_from": "PubMed Central full text PMC2771122 (NCBI efetch XML)",
+   "notes": "The 30 degree delay is the conduction delay the authors expect and draw as arrows; the text says the sinks fit it but gives no measured sink phase or sink width. The sink named is in the dentate molecular layer; no sink in CA3 stratum lacunosum-moleculare is described."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Montgomery, Betancur and Buzs\u00e1ki 2009, Journal of Neuroscience ('Behavior-dependent coordination of multiple theta dipoles in the hippocampus')",
+   "doi": "10.1523/JNEUROSCI.4339-08.2009",
+   "location": "Results, 'A consortium of multiple dipoles generates field theta oscillations'; Discussion, 'Multiple theta dipoles in the hippocampus'; Fig. 2",
+   "quote": "In contrast to LFP, CSD phase plots showed large (up to 180\u00b0) phase jumps between the CA1 str. lacunosum-moleculare and the middle molecular layer of the dentate gyrus and significant shifts between the molecular layer and the hilus/CA3 pyramidal layer. ... In most experiments, the theta sinks of lacunosum-moleculare were continuous with sinks in the outer molecular layer and counter in phase with theta currents in the middle molecular layer (Fig. 2), suggesting that layer II lateral and medial entorhinal neurons may fire on different phases of the theta cycle.",
+   "value": {
+    "max_phase_jump_lm_to_middle_molecular_deg": 180
+   },
+   "units": "degrees of theta between current-source density traces in two layers",
+   "species": "rat",
+   "preparation": "96-site silicon probes across CA1, CA3 and dentate gyrus; delayed alternation on a T-maze and control tracks; 4 rats",
+   "read_from": "Publisher open-access page jneurosci.org/content/29/5/1381 (via treg tinyfish.web.fetch); the PubMed Central copy PMC2768079 holds the abstract only",
+   "notes": "Phase differences between layers, not sink phase against a stated reference; sink phase and width appear only in Fig. 2 (figure only). The middle molecular layer receives medial EC layer II input and the outer molecular layer lateral EC input (Discussion). The dentate molecular layer had the most variable theta phase across experiments. Results: 'the obtained information about CA3 theta dipoles was confined to the CA3c pyramidal layer', so no perforant-path sink in CA3 is reported."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Ebbesen, Reifenstein, Tang, Burgalossi, Ray, Schreiber, Kempter and Brecht 2016, Cell Reports ('Cell type-specific differences in spike timing and spike shape in the rat parasubiculum and superficial medial entorhinal cortex')",
+   "doi": "10.1016/j.celrep.2016.06.057",
+   "location": "Results, 'Analysis of Rhythmicity and Theta Cycle Skipping'; Fig. 5C",
+   "quote": "Using the MLE approach, we found that parasubicular neurons and MEC L2 pyramids were overwhelmingly rhythmic (\u223c93%; PaS, 20/22; Pyr, 29/31; Figure 5 C, left). MEC L2 stellates and MEC L3 neurons were rarely rhythmic (\u223c26%; Stel, 16/68; L3, 9/32) ... Approximately 49% of the rhythmic parasubicular neurons and rhythmic MEC L2 pyramids were also theta cycle-skipping (PaS, 9/20; Pyr, 15/29; Figure 5 C, right). Of the MEC L2 stellates and MEC L3 neurons, which were classified as rhythmic using the MLE approach, only \u223c20% were also theta cycle-skipping (Stel, 4/16; L3, 1/9",
+   "value": {
+    "stellate_rhythmic": "16/68",
+    "pyramidal_rhythmic": "29/31",
+    "stellate_cycle_skipping_of_rhythmic": "4/16",
+    "pyramidal_cycle_skipping_of_rhythmic": "15/29"
+   },
+   "units": "cells whose spike-interval distribution has a significant theta rhythm (p < 0.05, likelihood fit), and of those, cells that fire on alternate cycles",
+   "species": "rat",
+   "preparation": "juxtacellular recordings in MEC layer II and III and parasubiculum of freely moving rats, cells identified by staining or assigned by theta locking",
+   "read_from": "PubMed Central full text PMC4967475 (NCBI efetch XML)",
+   "notes": "Rhythmicity is measured from the cell's own spike train, not from locking to the field, so it is not the share of phase-locked cells. Stellate sample mixes anatomically identified cells with cells assigned by the theta-locking classifier."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Quilichini, Sirota and Buzs\u00e1ki 2010, Journal of Neuroscience ('Intrinsic circuit organization and theta\u2013gamma oscillation dynamics in the entorhinal cortex of the rat')",
+   "doi": "10.1523/JNEUROSCI.1327-10.2010",
+   "location": "Results, 'Theta oscillations in EC neurons' and 'Theta phase modulation of extracellularly recorded neurons'; Figs. 6, 9",
+   "quote": "Furthermore, EC2 stellate cells fired consistently phase-locked to the trough of the EC3 LFP theta, whereas the phase preference and theta entrainment of EC3 and EC5 pyramidal cells were more variable. ... As in the waking rat (Chrobak and Buzs\u00e1ki, 1998; Hafting et al., 2008; Mizuseki et al., 2009), EC2 neurons showed strong phase-locking to the trough of EC3 LFP theta (Stewart et al., 1992) and contained the highest fraction of significantly theta-modulated neurons (Fig. 9A\u2013D). ... This situation is different from the waking animal, in which EC3 neurons fire coherently on the same phase of theta, whereas EC2 principal cells have an activity-dependent distribution on a wide range of phases (Mizuseki et al., 2009).",
+   "value": "figure only",
+   "units": "",
+   "species": "rat",
+   "preparation": "anaesthetized (urethane and ketamine/xylazine), intracellular and silicon-probe recordings in EC; theta about 2 to 6 Hz in this state",
+   "read_from": "Publisher open-access page jneurosci.org/content/30/33/11128 (via treg tinyfish.web.fetch); the PubMed Central copy PMC2937273 holds the abstract only",
+   "notes": "Reference: trough of theta recorded in EC3. Phase values and modulated shares appear only in Figs. 6 and 9. Under anaesthesia, so the slow theta and the tight layer II locking may not carry over to running animals, as the last quoted sentence says."
+  },
+  {
+   "question": 3,
+   "kind": "computed_here",
+   "what": "von Mises concentration (kappa) matching the single-cell locking strengths of layer II cells",
+   "inputs": "mean resultant length 0.15 (putative stellate) and 0.33 (putative pyramidal), Reifenstein and colleagues 2016; kappa solves I1(kappa)/I0(kappa) = R, where I0 and I1 are modified Bessel functions; circular SD = sqrt(-2 ln R)",
+   "value": {
+    "stellate_kappa": 0.303,
+    "stellate_circular_sd_deg": 111.6,
+    "pyramidal_kappa": 0.7,
+    "pyramidal_circular_sd_deg": 85.3
+   },
+   "units": "kappa (dimensionless); circular SD in degrees",
+   "notes": "Describes how one average cell's spikes spread around that cell's own preferred phase. Spikes pooled over all cells spread at least as widely, because preferred phases differ between cells; the spread of preferred phases is figure only (Mizuseki 2009 Fig. 3B). The mean phase is not given in degrees for stellate cells; the field-based value is 173 degrees of CA1 theta for MEC layer II fast gamma (Fern\u00e1ndez-Ruiz 2017)."
+  },
+  {
+   "question": 0,
+   "kind": "measured",
+   "source": "Hafting, Fyhn, Bonnevie, Moser and Moser 2008, Nature ('Hippocampus-independent phase precession in entorhinal grid cells')",
+   "doi": "10.1038/nature06957",
+   "location": "not read",
+   "quote": null,
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "",
+   "read_from": "not read",
+   "notes": "Not in PubMed Central (the ID lookup returns no PMC copy). PubMed abstract read; it gives no phase-locking numbers. Nothing recorded."
   }
  ]
 }

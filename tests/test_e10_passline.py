@@ -27,10 +27,10 @@ def test_the_control_potentiates_nothing():
 
 
 def test_pass_needs_every_list_on_both_readouts(tmp_path):
-    cand = {"per_list": [{"r1": 0.7, "r3": 0.8}, {"r1": 0.6, "r3": 0.9}]}
+    cand = {"per_list": [{"r1": 0.7, "r3": 0.8}, {"r1": 0.62, "r3": 0.9}]}
     ctl = {"per_list": [{"r1": 0.65, "r3": 0.5}, {"r1": 0.61, "r3": 0.5}]}
     assert pa.verdict(cand, ctl)["pass"]
-    ctl["per_list"][1]["r1"] = 0.6
+    ctl["per_list"][1]["r1"] = 0.62
     v = pa.verdict(cand, ctl)
     assert not v["pass"] and v["r1"]["wins"] == 1 and v["r3"]["pass"]
     f = tmp_path / "a.json"

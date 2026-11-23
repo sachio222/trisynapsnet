@@ -24,7 +24,9 @@ ci = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ci)
 sw = ci.sw
 torch.set_num_threads(2)
-out, ps = sys.argv[1], [float(x) for x in sys.argv[2:]]
+out = sys.argv[1]
+# each argument is p, or p:share (share of each entorhinal code kept in place; 1 = the code in use)
+ps = [tuple(float(v) for v in (x.split(":") + ["1.0"])[:2]) for x in sys.argv[2:]]
 P = {"p": 0.0}
 BASE_F = 0.0785
 _potentiate = fd.StudyRecurrent.potentiate
@@ -82,7 +84,7 @@ base = fd.load_gains("results/e10_gains.json")
 codes = bh.Codes(bh.encode_split("background"))
 baseline = ca1space.background_reference(str(bh.CACHE))[0]
 res = {}
-for p in ps:
+for p, share in ps:
     t0 = time.time()
     P["p"] = p
     s = ci.settings("built", BASE_F)
@@ -91,7 +93,7 @@ for p in ps:
     fd.potentiated_set = potentiated_set
     try:
         with ci.rules(s, ci.RHO_AT_REST, ci.RECALL_REDUCTION):
-            gin = sw.list_inputs([(sd, sw.study_codes(codes, sd, 1.0)) for sd in range(4)], cfg)
+            gin = sw.list_inputs([(sd, sw.study_codes(codes, sd, share)) for sd in range(4)], cfg)
             gs = sw.set_gain(s, cfg, gin, base)
             ci.STATE["phase"] = "recall"
             gr = sw.set_gain(dict(s, ach=None, ach_recall=False), cfg, gin, base)
@@ -103,21 +105,21 @@ for p in ps:
         per = []
         for sd in (0, 1):
             with ci.rules(s, ci.RHO_AT_REST, ci.RECALL_REDUCTION):
-                per.append(ci.recall_list(s, cfg, gains, sw.study_codes(codes, sd, 1.0), sd,
+                per.append(ci.recall_list(s, cfg, gains, sw.study_codes(codes, sd, share), sd,
                                           baseline, True))
     finally:
         fd.StudyRecurrent.potentiate, fd.perforant_hits = _potentiate, _hits
         fd.potentiated_set = keep_ps
     rows = {k: {m: sum(r[k][m] for r in per) / len(per) for m in per[0][k]} for k in per[0]}
-    res[str(p)] = {"p": p, "study": gs, "recall": gr, "distinct": dist, "rows": rows,
+    res["{}:{}".format(p, share)] = {"p": p, "share": share, "study": gs, "recall": gr, "distinct": dist, "rows": rows,
                    "per_list": per, "seconds": time.time() - t0}
     with open(out, "w") as fh:
         json.dump(res, fh, indent=1, default=str)
     w = rows
-    print("p {:5.3f} | ratio {:.2f} {} | DG on best 50% cue: learned {:.0%} none {:.0%} | DG off reset:"
+    print("p {:5.3f} share {} | ratio {:.2f} {} | DG on best 50% cue: learned {:.0%} none {:.0%} | DG off reset:"
           " best {:.0%} 75% {:.0%} 50% {:.0%} own {:.2f} others {:.2f} cells {:.0f} none {:.0%} | "
           "active after, DG on {:.0%} | {:.0f}s".format(
-              p, dist["ratio"], "pass" if dist["verdict"]["pass"] else "fail",
+              p, share, dist["ratio"], "pass" if dist["verdict"]["pass"] else "fail",
               w["learned|intact|0.5"]["best"], w["none|intact|0.5"]["best"],
               w["learned|no_dg_reset|1.0"]["best"], w["learned|no_dg_reset|0.75"]["best"],
               w["learned|no_dg_reset|0.5"]["best"], w["learned|no_dg_reset|1.0"]["own"],

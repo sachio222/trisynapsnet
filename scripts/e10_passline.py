@@ -67,9 +67,18 @@ def run(args):
         gains = json.loads(json.dumps(base))
         gains["ca3"][ci.NAME] = {"gain": gs["gain"]}
         gains.setdefault("ca3_recall", {})[ci.NAME] = {"gain": gr["gain"]}
-        gains["ca3_recall"][fd.recall_name(ci.NAME)] = {"gain": gr["gain"]}
-        per = []
-        for sd in LIST_SEEDS:
+        # set_gain's own sweep_rules removed the settings and the one-response inhibition on exit;
+        # install them again for the lists
+        with sw.sweep_rules(s):
+            gains["ca3_recall"][fd.recall_name(ci.NAME)] = {"gain": gr["gain"]}
+            per = lists(codes, cfg, gains, baseline)
+    return finish(args, name, p, control, gs, gr, per, t0)
+
+
+def lists(codes, cfg, gains, baseline):
+    per = []
+    for sd in LIST_SEEDS:
+        if True:
             lst = bh.build_list(codes.n_characters, rc.HUMAN_LOAD, 1,
                                 ca3space.generator("e8 list", "background", rc.HUMAN_LOAD, 1, sd, 0))
             res = fd.run_list(codes, lst, sd * 1000, baseline, ["intact"], cfg, gains,
@@ -80,6 +89,10 @@ def run(args):
                 row[r] = separation(sig[r]["intact"], res["types"])
             per.append(row)
             print(json.dumps(row), flush=True)
+    return per
+
+
+def finish(args, name, p, control, gs, gr, per, t0):
     out = {"runs": {"control" if control else "{} candidate".format(name): {
         "candidate": name, "p": p, "control": control, "study": gs, "recall": gr, "per_list": per,
         "seconds": time.time() - t0}}}

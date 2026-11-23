@@ -1,0 +1,12 @@
+Unscored cost probe, 2026-11-23, nineteenth amendment, point 0 (time to peak 10.48 ms, plateau share
+0.09, entorhinal share kept 0.36, distance per event, athorny x 0.40). Study of list 0 of background
+seed 0 only (one of the four gain lists), at four feedback inhibition gains; script
+scripts/diagnostics_20261123/gain_probe.py, commit 1de3035. Cells stored per drawing (of 3,400):
+
+gain 2: mean 2686.6 cells (first 8 drawings [2615, 2570, 2571, 2619, 2610, 2617, 2636, 2647]), 12 s
+gain 64: mean 2509.2 cells (first 8 drawings [2615, 2562, 2552, 2608, 2523, 2411, 2533, 2565]), 12 s
+gain 2048: mean 2509.2 cells (first 8 drawings [2615, 2562, 2552, 2608, 2523, 2411, 2533, 2565]), 12 s
+gain 16384: mean 2509.2 cells (first 8 drawings [2615, 2562, 2552, 2608, 2523, 2411, 2533, 2565]), 12 s
+
+The first network run of point 0 was stopped after 28 minutes (twice the seventeenth amendment's
+time per point) with no output; this probe was run to find the cost.

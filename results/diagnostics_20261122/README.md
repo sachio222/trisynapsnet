@@ -15,5 +15,6 @@ Post hoc, unscored, on lists already used (background seeds 0 to 3, list 0, unle
 | threshold_test_2a.txt, threshold_test_2b.txt | theta_test2.py with argument 0 and 1 |
 | threshold_test_3a.txt, threshold_test_3b.txt | theta_test3.py with argument 0 and 1 |
 | dg_off_gain_a.json, dg_off_gain_b.json | dg_off_gain.py |
+| plateau_test_a.json, _b.json, _c.json | plateau_test.py with p 0.076, 0.3 and 1.0 (provisional plateau rule) |
 
 transmission.py, ec_norm.py and recall_check.py are earlier versions kept for the record; their output is not saved here.

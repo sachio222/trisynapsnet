@@ -440,6 +440,12 @@ Written on 2026-11-22, before any run on background seeds 30 to 39. `full` is un
 
 **Addition, 2026-11-22, before the run.** The reading with the recall gain set again for dentate input off uses the first two recall lists (seeds 30 and 31), for time; the other readings use all five. The recall gain is set with the inhibition at its recall size (×0.68 where that applies). Script `scripts/e10_cortical_inhibition.py`, tests `tests/test_e10_cortical_inhibition.py`.
 
+**Result, 2026-11-22.** Run at commit b4bb55c, three processes, 325 to 658 s per point; all study and recall gains reached their targets. All 16 points are in `results/e10_cortical_inhibition.json` and `.md`. `full` stays the main condition and its failure stands; nothing is chosen.
+
+(i) Distinctness passes at all 16 points: ratio 2.03 to 2.18 with the threshold in use and 3.22 to 3.72 at 21 mV, each with the last 32 drawings under twice the first 32. (ii) *Identifies* holds at no point: with dentate input off at the recall gain the cue's own pattern is the best match in 1% to 3% of whole cues, and with the gain set again in 0% to 5%, against 1% to 3% for the same points with no potentiation (chance 0.8%). With dentate input on it is the best match in all cues at every point. (iii) *Completes* holds at no point: at a 75% cue with dentate input off and the gain set again, 0% to 9% of the stored pattern returns. At ρ = 2.7 no cell fires with dentate input off even at the lowest gain the search reached, at seven of the eight points (42 cells at the eighth). (iv) Activity left after the cue ends, dentate input on, is in 0% to 16% of cues (68% and 72% at the two points of the thirteenth amendment that identified), and in none with it off. The reduction to 0.68 at recall changes the best match by at most 2 points.
+
+## Terms
+
 ## Terms
 
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).

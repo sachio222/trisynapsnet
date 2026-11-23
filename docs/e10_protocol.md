@@ -438,6 +438,8 @@ Written on 2026-11-22, before any run on background seeds 30 to 39. `full` is un
 
 **Lists and readings.** Gains on list 0 of background seeds 0 to 3, as the thirteenth amendment; stored patterns on list 0 of background seeds 30 to 39 (unused by any E10 gain, check, probe, sweep or diagnostic: a search of the result files found none), recall on the first five. Readings (i) to (iv) of the thirteenth amendment, unchanged, with dentate input on and off at recall at the recall gain, and, as an added reading, the same with the recall gain set again for dentate input off so that the mean number of active cells matches the dentate-on recall (the dentate-lesion recordings above). Every number goes to `results/e10_cortical_inhibition.json` and a table in `results/e10_cortical_inhibition.md`.
 
+**Addition, 2026-11-22, before the run.** The reading with the recall gain set again for dentate input off uses the first two recall lists (seeds 30 and 31), for time; the other readings use all five. The recall gain is set with the inhibition at its recall size (×0.68 where that applies). Script `scripts/e10_cortical_inhibition.py`, tests `tests/test_e10_cortical_inhibition.py`.
+
 ## Terms
 
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).

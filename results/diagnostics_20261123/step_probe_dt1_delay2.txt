@@ -1,0 +1,6 @@
+{"gain": 2.0, "no_dg": 3400.0, "intact": 3400.0}
+{"gain": 16.0, "no_dg": 3400.0, "intact": 3400.0}
+{"gain": 128.0, "no_dg": 3400.0, "intact": 3400.0}
+{"gain": 1024.0, "no_dg": 3400.0, "intact": 3400.0}
+{"gain": 16384.0, "no_dg": 3400.0, "intact": 3400.0}
+{"dt_ms": 1.0, "inhibition_delay_ms": 2.0, "recurrent_latency_ms": 1.0, "rows": [{"gain": 2.0, "no_dg": 3400.0, "intact": 3400.0}, {"gain": 16.0, "no_dg": 3400.0, "intact": 3400.0}, {"gain": 128.0, "no_dg": 3400.0, "intact": 3400.0}, {"gain": 1024.0, "no_dg": 3400.0, "intact": 3400.0}, {"gain": 16384.0, "no_dg": 3400.0, "intact": 3400.0}], "seconds": 57.297210931777954}

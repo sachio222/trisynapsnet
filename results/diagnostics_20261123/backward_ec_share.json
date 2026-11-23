@@ -1,0 +1,122 @@
+{
+ "setting": "as backward_recall.py, rho 0.85 x 0.68, plateau share 0.09",
+ "rows": [
+  {
+   "k": 1.0,
+   "active_ec_share": 0.06402513384819031,
+   "raw_mean_mV": 15.99948787689209,
+   "raw_sd_mV": 4.2015604972839355,
+   "net_mean_mV": 6.723153114318848,
+   "net_sd_mV": 2.8923559188842773,
+   "thorny_share_fired": 0.8873196643916511,
+   "stored_share_fired": 0.9868715492153823,
+   "other_thorny_share_fired": 0.8865778253175305,
+   "separation_mV": 5.140439987182617,
+   "separation_needed_mV_50_vs_2pct": 5.981522879248036
+  },
+  {
+   "k": 0.75,
+   "active_ec_share": 0.047752946615219116,
+   "raw_mean_mV": 11.935227394104004,
+   "raw_sd_mV": 3.287607192993164,
+   "net_mean_mV": 5.015307903289795,
+   "net_sd_mV": 2.3857617378234863,
+   "thorny_share_fired": 0.7658786294126454,
+   "stored_share_fired": 0.9572917569869669,
+   "other_thorny_share_fired": 0.7646115362109565,
+   "separation_mV": 3.8133955001831055,
+   "separation_needed_mV_50_vs_2pct": 5.2150158898369945
+  },
+  {
+   "k": 0.5,
+   "active_ec_share": 0.03201868012547493,
+   "raw_mean_mV": 8.008037567138672,
+   "raw_sd_mV": 2.467641830444336,
+   "net_mean_mV": 3.3650619983673096,
+   "net_sd_mV": 1.876965880393982,
+   "thorny_share_fired": 0.544527185200904,
+   "stored_share_fired": 0.8438096885492818,
+   "other_thorny_share_fired": 0.5427742340207797,
+   "separation_mV": 2.577003240585327,
+   "separation_needed_mV_50_vs_2pct": 4.460746641651929
+  },
+  {
+   "k": 0.35,
+   "active_ec_share": 0.02251485362648964,
+   "raw_mean_mV": 5.630981922149658,
+   "raw_sd_mV": 1.9126871824264526,
+   "net_mean_mV": 2.3661975860595703,
+   "net_sd_mV": 1.5285464525222778,
+   "thorny_share_fired": 0.35815998138017463,
+   "stored_share_fired": 0.6701022959333778,
+   "other_thorny_share_fired": 0.35644609619404105,
+   "separation_mV": 1.8262007236480713,
+   "separation_needed_mV_50_vs_2pct": 3.966023560483672
+  },
+  {
+   "k": 0.25,
+   "active_ec_share": 0.016134651377797127,
+   "raw_mean_mV": 4.0344085693359375,
+   "raw_sd_mV": 1.5170553922653198,
+   "net_mean_mV": 1.6953010559082031,
+   "net_sd_mV": 1.264591097831726,
+   "thorny_share_fired": 0.2252057761216203,
+   "stored_share_fired": 0.48328835644267554,
+   "other_thorny_share_fired": 0.22383422606246572,
+   "separation_mV": 1.3141746520996094,
+   "separation_needed_mV_50_vs_2pct": 3.6161994409904556
+  },
+  {
+   "k": 0.15,
+   "active_ec_share": 0.009644419886171818,
+   "raw_mean_mV": 2.413379430770874,
+   "raw_sd_mV": 1.0808024406433105,
+   "net_mean_mV": 1.014127254486084,
+   "net_sd_mV": 0.9537220597267151,
+   "thorny_share_fired": 0.10465213514891822,
+   "stored_share_fired": 0.25021455793896186,
+   "other_thorny_share_fired": 0.10380902186339147,
+   "separation_mV": 0.7994066476821899,
+   "separation_needed_mV_50_vs_2pct": 3.2416102993195697
+  },
+  {
+   "k": 0.1,
+   "active_ec_share": 0.006458139978349209,
+   "raw_mean_mV": 1.6161489486694336,
+   "raw_sd_mV": 0.8474346399307251,
+   "net_mean_mV": 0.6791226267814636,
+   "net_sd_mV": 0.7725384831428528,
+   "thorny_share_fired": 0.05816780143686384,
+   "stored_share_fired": 0.13977547158748724,
+   "other_thorny_share_fired": 0.05770925954409871,
+   "separation_mV": 0.5467556118965149,
+   "separation_needed_mV_50_vs_2pct": 3.0514549699485785
+  },
+  {
+   "k": 0.05,
+   "active_ec_share": 0.003214552067220211,
+   "raw_mean_mV": 0.8036684393882751,
+   "raw_sd_mV": 0.5692372918128967,
+   "net_mean_mV": 0.3377099633216858,
+   "net_sd_mV": 0.5366469025611877,
+   "thorny_share_fired": 0.023068121164647407,
+   "stored_share_fired": 0.04834958734601803,
+   "other_thorny_share_fired": 0.02291803062103838,
+   "separation_mV": 0.2629556357860565,
+   "separation_needed_mV_50_vs_2pct": 2.8479740508507763
+  }
+ ],
+ "k_for_2pct_thorny": {
+  "k": 0.04383963579311967,
+  "active_ec_share": 0.002852370496839285,
+  "raw_mean_mV": 0.7130199670791626,
+  "raw_sd_mV": 0.5329309701919556,
+  "net_mean_mV": 0.2996184825897217,
+  "net_sd_mV": 0.5047871470451355,
+  "thorny_share_fired": 0.020007552922207614,
+  "stored_share_fired": 0.04130574069487124,
+  "other_thorny_share_fired": 0.019884505498093823,
+  "separation_mV": 0.2316165566444397,
+  "separation_needed_mV_50_vs_2pct": 2.825026607635847
+ }
+}

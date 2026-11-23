@@ -1,0 +1,10 @@
+E 0.01: realised {'study_inputs': 0.010548689402639866, 'study_silent': 0.3515625, 'study_lists': 1, 'test_inputs': None, 'test_silent': None, 'test_lists': 0}
+E 0.01 gain 2: mean 192.1 cells (first 8 drawings [56, 60, 67, 49, 53, 42, 82, 89]), 2 s
+E 0.01 gain 64: mean 86.4 cells (first 8 drawings [56, 54, 66, 43, 47, 31, 82, 87]), 2 s
+E 0.01 gain 2048: mean 86.4 cells (first 8 drawings [56, 54, 66, 43, 47, 31, 82, 87]), 3 s
+E 0.01 gain 16384: mean 86.4 cells (first 8 drawings [56, 54, 66, 43, 47, 31, 82, 87]), 2 s
+E 0.34: realised {'study_inputs': 0.33467674255371094, 'study_silent': 0.0, 'study_lists': 1, 'test_inputs': None, 'test_silent': None, 'test_lists': 0}
+E 0.34 gain 2: mean 1810.0 cells (first 8 drawings [618, 479, 416, 705, 453, 412, 458, 391]), 8 s
+E 0.34 gain 64: mean 484.1 cells (first 8 drawings [618, 476, 415, 694, 441, 400, 436, 374]), 2 s
+E 0.34 gain 2048: mean 484.1 cells (first 8 drawings [618, 476, 415, 694, 441, 400, 436, 374]), 2 s
+E 0.34 gain 16384: mean 484.1 cells (first 8 drawings [618, 476, 415, 694, 441, 400, 436, 374]), 2 s

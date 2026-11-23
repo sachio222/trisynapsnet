@@ -446,8 +446,6 @@ Written on 2026-11-22, before any run on background seeds 30 to 39. `full` is un
 
 ## Terms
 
-## Terms
-
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).
 - **Closer lures** (C1, most similar, to C5): the studied drawing itself, rotated, scaled, sheared and displaced at five magnitudes (E8b). **Other-drawer lures** (L1 to L5): another person's drawing of a studied character (E8). Hypotheses are scored on closer lures; other-drawer lures are reported.
 - **Pattern separation** stores similar experiences as distinct patterns; in the model DG does this, giving each drawing its own sparse CA3 pattern through the mossy fibres at study.

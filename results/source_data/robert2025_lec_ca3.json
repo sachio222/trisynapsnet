@@ -1,0 +1,17 @@
+{
+ "source": "Robert, O'Neil, Moore, Rashid, Johnson, De La Torre, Zemelman, Clopath and Basu 2025, Science 390:eadn0623, doi 10.1126/science.adn0623; author manuscript PMC13288730 (figures nihms-2181817-f0002 and f0003, numbered Fig 1 and Fig 2 in the manuscript)",
+ "preparation": "mouse acute slices, whole cell; optogenetic stimulation of lateral entorhinal glutamatergic (LEC_GLU) and GABAergic (LEC_GABA) projections; light intensity in percent of maximum",
+ "how_read": "by eye from the figure images at 1859 x 1791 and 1835 x 1408 pixels; values are approximate to about 10% of full scale",
+ "values": [
+  {"panel": "Fig 1C, right", "what": "LEC_GLU-evoked CA3 pyramidal cell currents at saturation (stimulation 40 to 100%)", "IPSC_nA_at_plus10mV": 1.2, "EPSC_nA_at_minus80mV": -0.45, "n": 39, "note": "IPSC abolished by TTX and 4-AP (disynaptic feedforward inhibition); EPSC spared. Ratio of current amplitudes about 2.7; holding potentials differ, so this is not a conductance ratio without the reversal potentials"},
+  {"panel": "Fig 1C, right", "what": "same at low intensity (about 5%)", "IPSC_nA": 0.95, "EPSC_nA": -0.38, "n": 39},
+  {"panel": "Fig 1E", "what": "share of CA3 pyramidal cells receiving LEC_GLU input", "value": "193/199", "note": "printed in the figure"},
+  {"panel": "Fig 1D", "what": "dendritic response to five LEC_GLU pulses from -50 mV", "PSP_mV_per_pulse": 2, "following_dIPSP_mV": -3, "note": "approximate, from the scale bar"},
+  {"panel": "Fig 2A, left", "what": "LEC_GLU-evoked somatic PSP amplitude at saturation from -75 mV", "PSP_mV": 4.6, "range_mV": [4.0, 5.5], "n": 38},
+  {"panel": "Fig 2A, right", "what": "LEC_GLU-evoked spike probability", "ACSF": 0.0, "with_GABA_A_and_GABA_B_blocked_peak": 0.4, "n": 11},
+  {"panel": "Fig 2D", "what": "LEC_GLU-driven feedforward IPSC with and without coincident LEC_GABA, monosynaptic intensity", "IPSC_nA_LEC_GLU": 0.22, "IPSC_nA_with_LEC_GABA": 0.15, "relative": 0.68, "n": 11, "p": 0.042},
+  {"panel": "Fig 2E and 2F", "what": "10 Hz trains of monosynaptic LEC_GLU, with or without LEC_GABA", "soma_PSP_peak_mV_from_minus75": -72, "spike_probability": 0.0, "n_soma": 23, "n_dendrite": 29, "note": "no difference with LEC_GABA (two-way ANOVA p = 0.120 and 0.318 for soma PSP and spikes)"}
+ ],
+ "not_given": "the number of entorhinal fibres activated; reversal potentials; values in rats or in vivo; the size of disinhibition of recurrent-paired responses beyond the delta spike probability in Fig 3B (not read)",
+ "read_on": "2026-11-22"
+}

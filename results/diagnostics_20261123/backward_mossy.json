@@ -1,0 +1,27 @@
+{
+ "unit_epsp_at_study_mV": 7.2576,
+ "distance_to_threshold_mV": [
+  2.870636291883506,
+  1.2856443195571234
+ ],
+ "active_inputs_per_cell_for_2pct": 0.020202707317519466,
+ "granule_share_needed_human_280": 7.215252613399809e-05,
+ "model_drive_2pct_granule_human_280": {
+  "active_inputs": 5.6000000000000005,
+  "mean_mV": 40.64256,
+  "sd_mV": 17.17461625352951,
+  "p_fire": 0.9858517704191063
+ },
+ "granule_share_needed_rat_46_unchecked": 0.00043918928951129275,
+ "model_drive_2pct_granule_rat_46_unchecked": {
+  "active_inputs": 0.92,
+  "mean_mV": 6.676992,
+  "sd_mV": 6.961245372718879,
+  "p_fire": 0.7046075912069873
+ },
+ "summed_drive_for_2pct_mV": 0.23024567113307315,
+ "zucca_population_epsp_mV": [
+  0.18,
+  1.69
+ ]
+}

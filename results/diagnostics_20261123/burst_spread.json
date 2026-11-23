@@ -1,0 +1,18 @@
+{
+ "n_cells": 200000,
+ "threshold": "slice end, 21.0 +- 9.7 mV above -70 mV (seventeenth amendment)",
+ "fixed_9.6_mV": {
+  "one": 0.1076899990439415,
+  "third": 0.9999549984931946
+ },
+ "network_weight_rule_uniform_0_to_19.2_mV": {
+  "one": 0.14323000609874725,
+  "third": 0.8193150162696838
+ },
+ "third_peak_linear_mV": 59.24651363804908,
+ "third_peak_driving_force_reversal_0mV_mV": 44.21774540676853,
+ "recorded": {
+  "one": "0.12 +- 0.08",
+  "third": "0.82 +- 0.09"
+ }
+}

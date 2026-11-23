@@ -1,4 +1,4 @@
-# Plateau potentials reach 7.6% of all CA3 cells in a session, but about 30% of CA3 place cells
+# Plateau potentials reach 7.6% of all CA3 cells in a session, and 23% to 30% of CA3 place cells
 
 When a mouse runs laps along a track, some hippocampal pyramidal cells fire at one spot on each lap; that spot is the cell's place field, and a cell with one is a place cell. A place field can appear in a single lap. Bittner and colleagues showed in region CA1 that this happens when a cell fires a dendritic plateau potential, a depolarisation of about 40 mV that lasts hundreds of milliseconds. The plateau strengthens every input that was active within a few seconds of it, so the cell starts firing where the plateau happened. This one-shot rule is behavioural-timescale synaptic plasticity (BTSP). Li and colleagues 2024 found the same kind of plasticity in region CA3, with a time window symmetric around the plateau.
 
@@ -8,7 +8,7 @@ The model that uses these values stores a pattern by giving each CA3 cell that j
 - 3 of 63 CA3 plateaus formed a new place field (Balind 2026). This is a share of plateau events, not of cells.
 - 9% of CA3 place fields in a novel environment started on the first lap (Dong 2021). This is a share of fields, and the paper detects no plateaus.
 
-Measured against cells that take part in the map, the recorded shares are higher than 15% to 19%. In Li 2024, 46 of the same 185 cells were place cells; if the 14 plateau cells are among them, 30% of CA3 place cells had a plateau in one session (computed here; the paper does not state the overlap). In CA1, about 55% of place cells showed BTSP signatures on a new belt (Vaidya 2025), and about 60% of new fields were BTSP-like on the first exposure to a novel environment, against below 40% later (Priestley 2022). Measured against all cells, 15% to 19% matches one CA1 value: 30.5% of imaged neurons were place cells each day and about 55% of those showed BTSP signatures, so about 17% of imaged CA1 neurons per day (computed here). No CA3 study gives a plateau share in a novel environment; Balind 2026 recorded only two CA3 plateaus in novel corridors, in one cell.
+Measured against cells that take part in the map, the recorded shares are higher than 15% to 19%. In Li 2024, 46 of the same 185 cells were place cells. The preprint of that paper says the 14 plateaus arose "in neurons lacking a PF or outside of an existing PF in PCs", so the group mixes cells without a field and place cells, and neither version reports the split. If all 14 are among the 46, 30% of CA3 place cells had a plateau in one session; if none are, 14 of 60 cells that hold a field by the end, or 23% (both computed here). Balind 2026 counts per event (43% of plateaus were in tuned cells) and gives no per-cell share. In CA1, about 55% of place cells showed BTSP signatures on a new belt (Vaidya 2025), and about 60% of new fields were BTSP-like on the first exposure to a novel environment, against below 40% later (Priestley 2022). Measured against all cells, 15% to 19% matches one CA1 value: 30.5% of imaged neurons were place cells each day and about 55% of those showed BTSP signatures, so about 17% of imaged CA1 neurons per day (computed here). No CA3 study gives a plateau share in a novel environment; Balind 2026 recorded only two CA3 plateaus in novel corridors, in one cell.
 
 Per lap, plateaus are rare in every condition: 0.06 to 0.08 per lap per active CA1 place cell (Vaidya 2025), and 5.3% of laps in novel against 4.8% in familiar mazes (Cohen 2017, computed from their counts). In a novel environment the share of fields formed by BTSP rises more than the per-lap plateau rate does.
 
@@ -18,7 +18,9 @@ Per lap, plateaus are rare in every condition: 0.06 to 0.08 per lap per active C
 |---|---|---|---|
 | 14 of 185 cells (7.6%) had natural plateaus that formed or moved a field | share of recorded cells, one session | familiar belt, natural | Li 2024, Results, Fig. 2A, B |
 | 46 of 185 cells (25%) were place cells | share of recorded cells | familiar | Li 2024, Results, Fig. 1B, C |
-| Computed: 14/46 = 30% of place cells, if the plateau cells are among them | share of place cells | familiar | from Li 2024 |
+| Plateau cells include cells "lacking a PF" and existing place cells; no split given | cells | familiar, natural | Li preprint 2023, Results, Fig. 1G, H |
+| Computed: 14/60 = 23% to 14/46 = 30% of place cells | share of place cells, one session | familiar | from Li 2024 |
+| 43% of plateaus were in tuned cells; 86% of those inside the field | share of plateau events | mostly familiar | Balind 2026, Results |
 | 60 of 70 cells changed after induced plateaus | per induced cell, 5.8 laps | familiar, induced | Li 2024, Results, Fig. 2F to M |
 | 3 of 63 plateaus (5%) formed a new field; 68 plateaus in 17 cells | per plateau event | familiar, natural | Balind 2026, Results, Fig. 4 |
 | 2 plateaus in 1 cell, none formed a field | events | novel corridor | Balind 2026, Results |

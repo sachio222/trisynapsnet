@@ -445,15 +445,6 @@
   {
    "question": 4,
    "kind": "computed_here",
-   "what": "Li 2024: plateau cells as a share of place cells",
-   "inputs": "14/46, assuming the 14 plateau cells are among the 46 place cells",
-   "value": 0.304,
-   "units": "share of CA3 place cells (30%)",
-   "notes": "The paper does not state that the 14 are a subset of the 46. Cells whose plateau created a field would end the session with a field, so the assumption is plausible but unverified."
-  },
-  {
-   "question": 4,
-   "kind": "computed_here",
    "what": "Balind 2026: tuned CA3 cells per imaged cell",
    "inputs": "0.283 active per imaged × 0.346 tuned per active",
    "value": 0.098,
@@ -498,6 +489,70 @@
    "value": 0.843,
    "units": "share of classified new fields (84%)",
    "notes": "Familiar corridors; excludes fields with mixed signatures."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Li, Briguglio, Romani and Magee, bioRxiv preprint 2023.05.30.542781 v1 (posted 30 May 2023), 'Mechanisms of memory storage and retrieval in hippocampal area CA3', preprint of the 2024 Cell paper",
+   "doi": "10.1101/2023.05.30.542781",
+   "location": "Results, second paragraph; Fig. 1G, H and fig. S3",
+   "quote": "Next, we observed in a small fraction of principal cells (14/185) the initiation of long-duration Ca-plateau potentials or even trains of such plateaus in neurons lacking a PF or outside of an existing PF in PCs",
+   "value": {
+    "plateau_cells": 14,
+    "recorded": 185
+   },
+   "units": "cells with natural plateaus; the group mixes cells without a field and place cells",
+   "species": "mouse",
+   "region": "CA3",
+   "preparation": "whole-cell recording, head-fixed treadmill",
+   "method": "natural",
+   "novelty": "familiar",
+   "lap": "whole session",
+   "read_from": "bioRxiv full-text PDF (17 pages, main text without supplement)",
+   "notes": "Same 14/185 as the Cell paper. States that plateau cells include both cells 'lacking a PF' and existing place cells, but gives no split between them and no statement whether the 46 place cells were counted before or after the plateaus."
+  },
+  {
+   "question": 1,
+   "kind": "not_found",
+   "source": "Li, Briguglio, Romani and Magee 2024, Cell (CC BY)",
+   "doi": "10.1016/j.cell.2024.09.041",
+   "read_from": "cell.com full text via treg web.extract; Results and STAR Methods read; figure and supplementary-figure captions were collapsed in the fetched page ('Show full caption') and the Elsevier XML returned metadata only",
+   "value": null,
+   "units": "",
+   "notes": "Searched Results, STAR Methods and the available caption titles for any count linking the 14 plateau cells to the 46 place cells: none. Results say plateaus formed 'new PFs in previously silent cells' or shifted 'PF location in existing PCs' with no split. STAR Methods classify a cell's field as spatially modulated when spatial information exceeds the 95th percentile of 500 shuffles, without saying whether laps before a plateau were included. Figure S2 and S3 captions (the individual natural place cells and plateau cells) could not be read."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Balind, Lükő, Plangár, Blazsek and colleagues 2026, Science Advances",
+   "doi": "10.1126/sciadv.aec6015",
+   "location": "Results, end of 'Slow global Ca2+ plateaus contribute to spatial tuning but rarely induce new PF formation'",
+   "quote": "Overall, 43% of all Ca 2+ plateaus were observed in cells with spatially tuned activity in the given session, and 86% of these plateaus occurred in PFs.",
+   "value": {
+    "plateaus_in_tuned_cells": 0.43,
+    "of_those_in_field": 0.86
+   },
+   "units": "share of plateau events",
+   "species": "mouse",
+   "region": "CA3",
+   "preparation": "two-photon imaging of soma and apical dendrites, sparse labelling",
+   "method": "natural",
+   "novelty": "mostly familiar",
+   "lap": "per session",
+   "read_from": "Europe PMC full-text XML, PMC13475495",
+   "notes": "Per event, not per cell: 57% of plateaus were in untuned cells. The text gives no count of tuned cells among the 17 plateau cells, and the dendrite-imaged sample was selected (6 tuned and 15 untuned cells in Fig. 2G), so no per-place-cell plateau share can be formed."
+  },
+  {
+   "question": 4,
+   "kind": "computed_here",
+   "what": "Li 2024: plateau cells as a share of place cells, bounded",
+   "inputs": "14 plateau cells, 46 place cells, 185 recorded; upper bound if all 14 are among the 46 (14/46); lower bound if none are (14/(46+14))",
+   "value": {
+    "low": 0.233,
+    "high": 0.304
+   },
+   "units": "share of CA3 place cells with a natural plateau in one session (23% to 30%)",
+   "notes": "The text read supports only these bounds; the split is not reported. Familiar belt, one session, natural plateaus. The share of all recorded cells is 7.6%."
   }
  ]
 }

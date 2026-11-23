@@ -1,0 +1,6 @@
+{"gain": 3.0, "no_dg": 0.0, "intact": 2805.875}
+{"gain": 4.0, "no_dg": 0.0, "intact": 716.265625}
+{"gain": 6.0, "no_dg": 0.0, "intact": 324.375}
+{"gain": 8.0, "no_dg": 0.0, "intact": 324.375}
+{"gain": 11.0, "no_dg": 0.0, "intact": 324.375}
+{"rho": 2.7, "recall_factor": 0.68, "E": 0.34, "rows": [{"gain": 3.0, "no_dg": 0.0, "intact": 2805.875}, {"gain": 4.0, "no_dg": 0.0, "intact": 716.265625}, {"gain": 6.0, "no_dg": 0.0, "intact": 324.375}, {"gain": 8.0, "no_dg": 0.0, "intact": 324.375}, {"gain": 11.0, "no_dg": 0.0, "intact": 324.375}], "seconds": 22.232061862945557}

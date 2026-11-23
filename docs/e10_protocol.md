@@ -709,6 +709,14 @@ Written on 2026-11-23, after the twenty-third amendment's checks and before any 
 
 Script `scripts/e10_passline.py`, tests `tests/test_e10_passline.py`, results `results/e10_passline.json` and `.md`.
 
+**Result, 2026-11-23.** Script at commit 2623761 with one fix before any list ran: the gain searches' own context removed the candidate's settings on exit, so the first three runs stopped with an error before their first list; the settings are now installed again for the lists, and those runs left no result. Three model processes (both candidates and one shared control). Neither candidate passes, so no scored run starts. `full` stays the protocol's main condition and its failure stands.
+
+*R1, the CA1 comparator.* The area under the ROC curve for repeats against foils is 0.997 for both candidates (range 0.986 to 1.000 over the eight lists) and 0.997 for the control (0.986 to 1.000). The candidate's area is larger on 3 (p 0.09) and 4 (p 0.30) of the 8 lists, by +0.001 on average, so the line fails. R1 separates repeats from foils almost perfectly with or without potentiation in CA3: CA1's own learning and DG's regenerated pattern carry it.
+
+*R3, starting-state familiarity.* The control's area is 0.500 on every list, since with nothing potentiated R3 is 0 for every item. The candidates' areas are 0.524 (p 0.09; 0.443 to 0.575) and 0.515 (p 0.30; 0.404 to 0.596), larger on 6 of 8 lists, by +0.024 and +0.015. The line asks for every list, so it fails. On two lists R3 ranks foils above repeats: the perforant starting state of a foil can hold as many potentiated pairs as a repeat's.
+
+*What this answers.* With the vision network's entorhinal code, potentiation in CA3 adds almost nothing that the readouts can see. The answering readout is at ceiling without it, and the readout that measures CA3's learned support barely departs from chance. By the rule written before this computation, neither candidate goes to the evaluation, and nothing was launched.
+
 ## Terms
 
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).

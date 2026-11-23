@@ -1,0 +1,554 @@
+{
+ "list": "background seed 0, list 0, share kept 0.36, 64 cues",
+ "E": 0.01,
+ "distance_mV": [
+  2.870636291883506,
+  1.2856443195571234
+ ],
+ "points": [
+  {
+   "rho": 0.85,
+   "plateau": 0.09,
+   "pattern_cells": 92.0,
+   "recurrent_connected_pair_share": 0.49259239435195923,
+   "recurrent_unpotentiated_units_mean": 2.085186719894409,
+   "potentiated_perforant_share": 0.03605261072516441,
+   "potentiated_recurrent_share": 0.016558466479182243,
+   "pp_ltp": 1.567,
+   "rec_ltp": 1.78,
+   "feedback_inhibition_per_spike_mV": 9175.04,
+   "cues": {
+    "1.0": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 18.21234703063965,
+       "sd": 3.7010533809661865
+      },
+      "perforant_added": {
+       "mean": 3.192394733428955,
+       "sd": 2.918597459793091
+      },
+      "recurrent_from_cued": {
+       "mean": 99.87909698486328,
+       "sd": 52.655879974365234
+      },
+      "net_before_feedback": {
+       "mean": 111.504150390625,
+       "sd": 55.55321502685547
+      },
+      "perforant_only_net": {
+       "mean": 11.625046730041504,
+       "sd": 4.353840351104736
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 15.397809028625488,
+       "sd": 3.892611265182495
+      },
+      "perforant_added": {
+       "mean": 0.46778959035873413,
+       "sd": 0.8458093404769897
+      },
+      "recurrent_from_cued": {
+       "mean": 47.76032638549805,
+       "sd": 32.71003723144531
+      },
+      "net_before_feedback": {
+       "mean": 54.38351058959961,
+       "sd": 33.72663879394531
+      },
+      "perforant_only_net": {
+       "mean": 6.623188495635986,
+       "sd": 2.7384119033813477
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 9.256948471069336,
+      "sd": 1.9585503339767456
+     },
+     "separation_mV": 57.12063980102539,
+     "perforant_only_separation_mV": 5.001858234405518,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 6.212834920479582,
+     "perforant_only_stored_share_firing": 0.9730982295421573,
+     "perforant_only_others_share_firing": 0.8925926865897118,
+     "separation_needed_mV_50_vs_2pct": 69.31470387656313,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": 2.81453800201416,
+      "perforant_added": 2.724605143070221,
+      "recurrent_from_cued": 52.118770599365234
+     }
+    },
+    "0.75": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 13.694816589355469,
+       "sd": 2.998427629470825
+      },
+      "perforant_added": {
+       "mean": 2.389843225479126,
+       "sd": 2.212522506713867
+      },
+      "recurrent_from_cued": {
+       "mean": 75.6462173461914,
+       "sd": 40.71846389770508
+      },
+      "net_before_feedback": {
+       "mean": 84.38362884521484,
+       "sd": 42.89387893676758
+      },
+      "perforant_only_net": {
+       "mean": 8.737410545349121,
+       "sd": 3.503451347351074
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 11.557120323181152,
+       "sd": 3.0932867527008057
+      },
+      "perforant_added": {
+       "mean": 0.3510974049568176,
+       "sd": 0.6477484703063965
+      },
+      "recurrent_from_cued": {
+       "mean": 36.02884292602539,
+       "sd": 25.149499893188477
+      },
+      "net_before_feedback": {
+       "mean": 40.99988555908203,
+       "sd": 25.932832717895508
+      },
+      "perforant_only_net": {
+       "mean": 4.971043586730957,
+       "sd": 2.292694330215454
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 6.948268413543701,
+      "sd": 1.4817572832107544
+     },
+     "separation_mV": 43.38374328613281,
+     "perforant_only_separation_mV": 3.766366958618164,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 5.398274037107084,
+     "perforant_only_stored_share_firing": 0.942031954761141,
+     "perforant_only_others_share_firing": 0.7878754976407374,
+     "separation_needed_mV_50_vs_2pct": 53.32366674039251,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": 2.1376962661743164,
+      "perforant_added": 2.0387458205223083,
+      "recurrent_from_cued": 39.617374420166016
+     }
+    }
+   }
+  },
+  {
+   "rho": 0.85,
+   "plateau": 0.3,
+   "pattern_cells": 117.953125,
+   "recurrent_connected_pair_share": 0.49259239435195923,
+   "recurrent_unpotentiated_units_mean": 2.085186719894409,
+   "potentiated_perforant_share": 0.08205385506153107,
+   "potentiated_recurrent_share": 0.04695463925600052,
+   "pp_ltp": 1.567,
+   "rec_ltp": 1.78,
+   "feedback_inhibition_per_spike_mV": 9175.04,
+   "cues": {
+    "1.0": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 18.188220977783203,
+       "sd": 3.610546350479126
+      },
+      "perforant_added": {
+       "mean": 6.210559844970703,
+       "sd": 3.688967227935791
+      },
+      "recurrent_from_cued": {
+       "mean": 179.26910400390625,
+       "sd": 99.26262664794922
+      },
+      "net_before_feedback": {
+       "mean": 193.47830200195312,
+       "sd": 102.27014923095703
+      },
+      "perforant_only_net": {
+       "mean": 14.209209442138672,
+       "sd": 5.051742076873779
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 15.376420021057129,
+       "sd": 3.8896613121032715
+      },
+      "perforant_added": {
+       "mean": 0.938880443572998,
+       "sd": 1.5004291534423828
+      },
+      "recurrent_from_cued": {
+       "mean": 65.00846099853516,
+       "sd": 55.761680603027344
+      },
+      "net_before_feedback": {
+       "mean": 71.75289154052734,
+       "sd": 57.15586471557617
+      },
+      "perforant_only_net": {
+       "mean": 6.744431018829346,
+       "sd": 3.027697801589966
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 9.592334747314453,
+      "sd": 2.03076171875
+     },
+     "separation_mV": 121.72541046142578,
+     "perforant_only_separation_mV": 7.464778423309326,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 6.7553418010248985,
+     "perforant_only_stored_share_firing": 0.9851906672620795,
+     "perforant_only_others_share_firing": 0.8805373463912762,
+     "separation_needed_mV_50_vs_2pct": 117.41069092216239,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": 2.811800956726074,
+      "perforant_added": 5.271679401397705,
+      "recurrent_from_cued": 114.2606430053711
+     }
+    },
+    "0.75": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 13.675755500793457,
+       "sd": 2.937042236328125
+      },
+      "perforant_added": {
+       "mean": 4.669545650482178,
+       "sd": 2.8254714012145996
+      },
+      "recurrent_from_cued": {
+       "mean": 135.4110870361328,
+       "sd": 76.55905151367188
+      },
+      "net_before_feedback": {
+       "mean": 146.10116577148438,
+       "sd": 78.84117126464844
+      },
+      "perforant_only_net": {
+       "mean": 10.690095901489258,
+       "sd": 4.092931270599365
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 11.540901184082031,
+       "sd": 3.090728282928467
+      },
+      "perforant_added": {
+       "mean": 0.7046031355857849,
+       "sd": 1.1408659219741821
+      },
+      "recurrent_from_cued": {
+       "mean": 48.937034606933594,
+       "sd": 42.49423599243164
+      },
+      "net_before_feedback": {
+       "mean": 53.99867630004883,
+       "sd": 43.55095291137695
+      },
+      "perforant_only_net": {
+       "mean": 5.061641216278076,
+       "sd": 2.5031065940856934
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 7.200214385986328,
+      "sd": 1.5364199876785278
+     },
+     "separation_mV": 92.10248947143555,
+     "perforant_only_separation_mV": 5.628454685211182,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 5.779049012840788,
+     "perforant_only_stored_share_firing": 0.965823677312092,
+     "perforant_only_others_share_firing": 0.7818973704613752,
+     "separation_needed_mV_50_vs_2pct": 89.47955535665044,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": 2.134854316711426,
+      "perforant_added": 3.964942514896393,
+      "recurrent_from_cued": 86.47405242919922
+     }
+    }
+   }
+  },
+  {
+   "rho": 2.7,
+   "plateau": 0.09,
+   "pattern_cells": 16.046875,
+   "recurrent_connected_pair_share": 0.49259239435195923,
+   "recurrent_unpotentiated_units_mean": 2.085186719894409,
+   "potentiated_perforant_share": 0.00832684338092804,
+   "potentiated_recurrent_share": 0.027201613411307335,
+   "pp_ltp": 1.567,
+   "rec_ltp": 1.78,
+   "feedback_inhibition_per_spike_mV": 2.0650000000000004,
+   "cues": {
+    "1.0": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 15.39302921295166,
+       "sd": 3.943650960922241
+      },
+      "perforant_added": {
+       "mean": 1.4573941230773926,
+       "sd": 2.3257675170898438
+      },
+      "recurrent_from_cued": {
+       "mean": 20.368852615356445,
+       "sd": 10.280939102172852
+      },
+      "net_before_feedback": {
+       "mean": 8.851909637451172,
+       "sd": 11.752857208251953
+      },
+      "perforant_only_net": {
+       "mean": -11.516942977905273,
+       "sd": 4.143595218658447
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 15.474349975585938,
+       "sd": 3.914140462875366
+      },
+      "perforant_added": {
+       "mean": 0.12687857449054718,
+       "sd": 0.28760722279548645
+      },
+      "recurrent_from_cued": {
+       "mean": 9.7730131149292,
+       "sd": 10.607300758361816
+      },
+      "net_before_feedback": {
+       "mean": -3.28180193901062,
+       "sd": 11.289772033691406
+      },
+      "perforant_only_net": {
+       "mean": -13.054815292358398,
+       "sd": 3.5206947326660156
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 28.654682159423828,
+      "sd": 6.059580326080322
+     },
+     "separation_mV": 12.133711576461792,
+     "perforant_only_separation_mV": 1.537872314453125,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 7.697450808087552,
+     "perforant_only_stored_share_firing": 0.0004561141369431385,
+     "perforant_only_others_share_firing": 1.0738640749799233e-05,
+     "separation_needed_mV_50_vs_2pct": 23.335656750564645,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": -0.08132076263427734,
+      "perforant_added": 1.3305155485868454,
+      "recurrent_from_cued": 10.595839500427246
+     }
+    },
+    "0.75": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 11.605024337768555,
+       "sd": 3.1190426349639893
+      },
+      "perforant_added": {
+       "mean": 1.0966122150421143,
+       "sd": 1.7589502334594727
+      },
+      "recurrent_from_cued": {
+       "mean": 14.850357055664062,
+       "sd": 7.7879204750061035
+      },
+      "net_before_feedback": {
+       "mean": 6.232917308807373,
+       "sd": 8.950270652770996
+      },
+      "perforant_only_net": {
+       "mean": -8.617438316345215,
+       "sd": 3.231921434402466
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 11.615009307861328,
+       "sd": 3.1101179122924805
+      },
+      "perforant_added": {
+       "mean": 0.09524216502904892,
+       "sd": 0.22619007527828217
+      },
+      "recurrent_from_cued": {
+       "mean": 7.134337902069092,
+       "sd": 7.861135482788086
+      },
+      "net_before_feedback": {
+       "mean": -2.664921760559082,
+       "sd": 8.40460205078125
+      },
+      "perforant_only_net": {
+       "mean": -9.799259185791016,
+       "sd": 2.8316915035247803
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 21.50861358642578,
+      "sd": 4.584569931030273
+     },
+     "separation_mV": 8.897839069366455,
+     "perforant_only_separation_mV": 1.1818208694458008,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 6.386762032985386,
+     "perforant_only_stored_share_firing": 0.00047856298806956153,
+     "perforant_only_others_share_firing": 2.309853535903648e-05,
+     "separation_needed_mV_50_vs_2pct": 17.461307768029666,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": -0.009984970092773438,
+      "perforant_added": 1.0013700500130653,
+      "recurrent_from_cued": 7.716019153594971
+     }
+    }
+   }
+  },
+  {
+   "rho": 2.7,
+   "plateau": 0.3,
+   "pattern_cells": 16.03125,
+   "recurrent_connected_pair_share": 0.49259239435195923,
+   "recurrent_unpotentiated_units_mean": 2.085186719894409,
+   "potentiated_perforant_share": 0.017893537878990173,
+   "potentiated_recurrent_share": 0.05181610956788063,
+   "pp_ltp": 1.567,
+   "rec_ltp": 1.78,
+   "feedback_inhibition_per_spike_mV": 2.0650000000000004,
+   "cues": {
+    "1.0": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 15.396432876586914,
+       "sd": 3.9379684925079346
+      },
+      "perforant_added": {
+       "mean": 3.159449577331543,
+       "sd": 3.7819018363952637
+      },
+      "recurrent_from_cued": {
+       "mean": 23.00767707824707,
+       "sd": 12.474173545837402
+      },
+      "net_before_feedback": {
+       "mean": 12.895014762878418,
+       "sd": 14.837944030761719
+      },
+      "perforant_only_net": {
+       "mean": -10.112662315368652,
+       "sd": 5.007735252380371
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 15.474334716796875,
+       "sd": 3.914167881011963
+      },
+      "perforant_added": {
+       "mean": 0.2689719796180725,
+       "sd": 0.4735458791255951
+      },
+      "recurrent_from_cued": {
+       "mean": 9.788040161132812,
+       "sd": 10.637310028076172
+      },
+      "net_before_feedback": {
+       "mean": -3.3989455699920654,
+       "sd": 11.320027351379395
+      },
+      "perforant_only_net": {
+       "mean": -13.186985969543457,
+       "sd": 3.5696027278900146
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 28.929058074951172,
+      "sd": 6.105300426483154
+     },
+     "separation_mV": 16.293960332870483,
+     "perforant_only_separation_mV": 3.0743236541748047,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 7.791875546993694,
+     "perforant_only_stored_share_firing": 0.006015890280763134,
+     "perforant_only_others_share_firing": 1.1565784925363908e-05,
+     "separation_needed_mV_50_vs_2pct": 23.39739414526039,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": -0.07790184020996094,
+      "perforant_added": 2.8904775977134705,
+      "recurrent_from_cued": 13.219636917114258
+     }
+    },
+    "0.75": {
+     "stored": {
+      "perforant_unpotentiated": {
+       "mean": 11.608050346374512,
+       "sd": 3.115255832672119
+      },
+      "perforant_added": {
+       "mean": 2.372734785079956,
+       "sd": 2.8511016368865967
+      },
+      "recurrent_from_cued": {
+       "mean": 16.84046745300293,
+       "sd": 9.464048385620117
+      },
+      "net_before_feedback": {
+       "mean": 9.275752067565918,
+       "sd": 11.283723831176758
+      },
+      "perforant_only_net": {
+       "mean": -7.5647149085998535,
+       "sd": 3.8718674182891846
+      }
+     },
+     "others": {
+      "perforant_unpotentiated": {
+       "mean": 11.614995002746582,
+       "sd": 3.110136032104492
+      },
+      "perforant_added": {
+       "mean": 0.20192791521549225,
+       "sd": 0.36860743165016174
+      },
+      "recurrent_from_cued": {
+       "mean": 7.161065101623535,
+       "sd": 7.904317378997803
+      },
+      "net_before_feedback": {
+       "mean": -2.7374160289764404,
+       "sd": 8.447235107421875
+      },
+      "perforant_only_net": {
+       "mean": -9.898480415344238,
+       "sd": 2.870168447494507
+      }
+     },
+     "cortical_feedforward_mV": {
+      "mean": 21.714603424072266,
+      "sd": 4.618988513946533
+     },
+     "separation_mV": 12.013168096542358,
+     "perforant_only_separation_mV": 2.3337655067443848,
+     "perforant_only_separation_needed_mV_50_vs_2pct": 6.458796134413761,
+     "perforant_only_stored_share_firing": 0.005266072862821093,
+     "perforant_only_others_share_firing": 2.4516472549559233e-05,
+     "separation_needed_mV_50_vs_2pct": 17.54786152533084,
+     "separation_parts_mV": {
+      "perforant_unpotentiated": -0.0069446563720703125,
+      "perforant_added": 2.170806869864464,
+      "recurrent_from_cued": 9.679402351379395
+     }
+    }
+   }
+  }
+ ]
+}

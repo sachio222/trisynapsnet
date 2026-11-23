@@ -78,12 +78,28 @@ def settings(th, f):
 def rules(s, rho, recall_factor):
     STATE.update(rho=float(rho), recall_factor=float(recall_factor), phase="study")
     fd.step_dynamics, fd.recall, fd.Fire.start = step, recall_in_phase, start
+    fd.adapted_rule = adapted_rule_unpatched
     try:
         with sw.sweep_rules(s):
             yield
     finally:
         fd.step_dynamics, fd.recall, fd.Fire.start = _step, _recall, _start
+        fd.adapted_rule = _adapted_rule
         STATE.update(rho=0.0, recall_factor=1.0, phase="study")
+
+
+_adapted_rule = fd.adapted_rule
+
+
+def adapted_rule_unpatched(adapt, rearm=fd.REARM_MS):
+    """The single-cell rate fit (fd.adapted_rule) made on the model's own dynamics: the pooled
+    perforant inhibition is a network input and must not act on a single-cell f-I fit."""
+    keep = fd.step_dynamics
+    fd.step_dynamics = _step
+    try:
+        return _adapted_rule(adapt, rearm)
+    finally:
+        fd.step_dynamics = keep
 
 
 def read(final, after, P, pick):

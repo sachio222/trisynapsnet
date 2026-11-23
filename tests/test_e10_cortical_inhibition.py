@@ -55,6 +55,21 @@ def test_recall_runs_in_the_recall_phase_and_returns_to_study():
     assert seen == ["recall"] and ci.STATE["phase"] == "study"
 
 
+def test_the_single_cell_rate_fit_is_not_made_under_the_network_inhibition():
+    """The rate rule's fit (adapted_rule) is a single-cell fit to the in-vivo f-I curve; the pooled
+    perforant inhibition must not act on it, even when it is first computed inside the rules."""
+    fd._ADAPTED_RULES.clear()
+    s = ci.settings("built", 0.0785)
+    with ci.rules(s, 2.7, ci.RECALL_REDUCTION):
+        ci.STATE["phase"] = "recall"
+        inside = fd.adapted_rule(s["adapt"], s["rearm"])
+        ci.STATE["phase"] = "study"
+    fd._ADAPTED_RULES.clear()
+    outside = fd.adapted_rule(s["adapt"], s["rearm"])
+    assert inside["thorny"]["K"] == outside["thorny"]["K"]
+    assert inside["athorny"]["K"] == outside["athorny"]["K"]
+
+
 def test_rho_zero_changes_nothing():
     ext = torch.rand(3, 5)
     with ci.rules(ci.settings("built", 0.0785), rho=0.0, recall_factor=0.68):

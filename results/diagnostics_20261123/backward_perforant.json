@@ -1,0 +1,44 @@
+{
+ "source": "list 0 of background seed 90, entorhinal share kept 0.36, 64 whole cues",
+ "unitary_perforant_epsp_mV": 0.34,
+ "fan_in": 710,
+ "ec_units": 20449,
+ "pp_share": 0.034722222222222224,
+ "active_ec_share_per_cue": 0.06227077171206474,
+ "active_inputs_per_cell": {
+  "mean": 44.19209671020508,
+  "sd": 11.618278503417969
+ },
+ "distance_mV": [
+  2.870636291883506,
+  1.2856443195571234
+ ],
+ "phases": {
+  "recall": {
+   "rho": 0.5797894736842105,
+   "pp_factor": 1.0,
+   "raw_mean_mV": 15.025313377380371,
+   "raw_sd_mV": 3.9502146244049072,
+   "net_mean_mV": 6.313795566558838,
+   "net_sd_mV": 2.5601468086242676,
+   "net_sd_within_cue_mV": 2.1355438232421875,
+   "thorny_share_fired_at_full_level": 0.8862282865554257,
+   "athorny_share_fired_at_full_level": 0.9835611320429479,
+   "cells_fired_at_full_level": 3092.5997762062657,
+   "mean_drive_for_2pct_thorny_with_this_sd_mV": -3.2043591737747192
+  },
+  "study": {
+   "rho": 0.8526315789473684,
+   "pp_factor": 0.645,
+   "raw_mean_mV": 9.691326141357422,
+   "raw_sd_mV": 2.5478885173797607,
+   "net_mean_mV": 1.4281953573226929,
+   "net_sd_mV": 1.4208115339279175,
+   "net_sd_within_cue_mV": 1.3774256706237793,
+   "thorny_share_fired_at_full_level": 0.21412741403072458,
+   "athorny_share_fired_at_full_level": 0.5585791409289476,
+   "cells_fired_at_full_level": 1009.1058168534134,
+   "mean_drive_for_2pct_thorny_with_this_sd_mV": -1.014721691608429
+  }
+ }
+}

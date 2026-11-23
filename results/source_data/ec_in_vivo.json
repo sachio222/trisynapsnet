@@ -1,0 +1,341 @@
+{
+ "title": "Entorhinal cortex firing per theta cycle in living animals: source values",
+ "built": "2026-11-23",
+ "scope": "Medial EC layer II firing rates, grid-cell shares and theta; lateral EC rates, object, time and odour cells; per-cycle shares computed from them",
+ "rules": "Every 'measured' entry was read in the full text named in read_from, except entries marked not read. 'computed_here' entries are this file's arithmetic, not the sources'. Question 0 lists sources wanted but not read.",
+ "entries": [
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Latuske, Toader, Allen 2015, Journal of Neuroscience ('Interspike intervals reveal functionally distinct cell populations in the medial entorhinal cortex')",
+   "doi": "10.1523/JNEUROSCI.0276-15.2015",
+   "location": "Results, opening paragraph; Fig. 1A,B",
+   "quote": "We recorded cell activity (n = 1236) and local field potentials in the superficial layers of the MEC in 22 mice as they explored a 70 \u00d7 70 cm square box (Fig. 1A,B). ... Most tetrode tips had reached layer II by the end of the experiment. A total of 37.9% of the neurons (468 of 1236) had a significant spatial information score, and 15.4% were classified as grid cells (Fig. 1B).",
+   "value": {
+    "neurons": 1236,
+    "share_spatial": 0.379,
+    "share_grid": 0.154
+   },
+   "units": "recorded superficial MEC neurons; share spatially selective; share grid cells",
+   "species": "mouse",
+   "preparation": "tetrodes, superficial MEC (mostly layer II, about 15% of tetrodes in parasubiculum), foraging in a 70 x 70 cm box",
+   "read_from": "Publisher open-access page jneurosci.org/content/35/31/10963 (via treg tinyfish.web.fetch); the PubMed Central copy PMC6605276 holds the abstract only",
+   "notes": "Denominator is cells the tetrodes picked up, so it leaves out cells that never fired. Putative interneurons were removed first (Materials and Methods: mean rate above 10 Hz, then a waveform classifier). Grid cell = grid score above the 99th percentile of shuffles (0.54)."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Latuske, Toader, Allen 2015, Journal of Neuroscience ('Interspike intervals reveal functionally distinct cell populations in the medial entorhinal cortex')",
+   "doi": "10.1523/JNEUROSCI.0276-15.2015",
+   "location": "Results, 'Spike waveforms, interspike interval adaptation, and anatomical clustering of bursty and non-bursty neurons'; Fig. 3D",
+   "quote": "There was no difference in mean firing rate between bursty and non-bursty neurons (Fig. 3D; median: bursty, 1.76 Hz; non-bursty, 1.64 Hz; Wilcoxon rank sum test, W = 81,668, p = 0.64).",
+   "value": {
+    "median_bursty_Hz": 1.76,
+    "median_nonbursty_Hz": 1.64,
+    "n_bursty": 410,
+    "n_nonbursty": 406
+   },
+   "units": "Hz, median over cells of each cell's mean firing rate in the session",
+   "species": "mouse",
+   "preparation": "tetrodes, superficial MEC, foraging",
+   "read_from": "Publisher open-access page jneurosci.org/content/35/31/10963 (via treg tinyfish.web.fetch); the PubMed Central copy PMC6605276 holds the abstract only",
+   "notes": "Medians, not means; rates across cells are skewed (Mizuseki and Buzs\u00e1ki 2013), so the mean is higher than the median. Group sizes from Results, 'Identification of bursty and non-bursty neurons': 'bursty, n = 410; non-bursty, n = 406'. Bursty cells fire spike doublets at 125 to 250 Hz (Abstract); no events-per-spike figure is given."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Latuske, Toader, Allen 2015, Journal of Neuroscience ('Interspike intervals reveal functionally distinct cell populations in the medial entorhinal cortex')",
+   "doi": "10.1523/JNEUROSCI.0276-15.2015",
+   "location": "Results, 'Different theta firing properties of bursty and non-bursty MEC neurons'; Fig. 7E",
+   "quote": "Bursty neurons had a significantly higher intrinsic theta frequency (Fig. 7E; mean \u00b1 SEM: bursty, 8.32 \u00b1 0.025 Hz; non-bursty, 8.12 \u00b1 0.027; Wilcoxon rank sum test, W = 42,464.5, p < 10\u22127)",
+   "value": {
+    "bursty_Hz": 8.32,
+    "nonbursty_Hz": 8.12
+   },
+   "units": "Hz, theta frequency of each cell's spiking",
+   "species": "mouse",
+   "preparation": "tetrodes, superficial MEC, foraging",
+   "read_from": "Publisher open-access page jneurosci.org/content/35/31/10963 (via treg tinyfish.web.fetch); the PubMed Central copy PMC6605276 holds the abstract only",
+   "notes": "Sets the theta-cycle length used below: about 8 Hz, so 125 ms."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Latuske, Toader, Allen 2015, Journal of Neuroscience ('Interspike intervals reveal functionally distinct cell populations in the medial entorhinal cortex')",
+   "doi": "10.1523/JNEUROSCI.0276-15.2015",
+   "location": "Results, 'Bursty and non-bursty neuron dichotomy in a different species'; Fig. 9B",
+   "quote": "the proportion of bursty neurons was higher in layer II than in layer III [Fig. 9B; layer II: bursty, 39.3% (141 of 359); non-bursty, 60.7% (218 of 359)",
+   "value": {
+    "layer_II_bursty_share": 0.393,
+    "layer_II_neurons": 359
+   },
+   "units": "share of rat MEC layer II neurons that are bursty",
+   "species": "rat",
+   "preparation": "silicon probes, re-analysis of the Mizuseki 2009 and 2013 recordings",
+   "read_from": "Publisher open-access page jneurosci.org/content/35/31/10963 (via treg tinyfish.web.fetch); the PubMed Central copy PMC6605276 holds the abstract only",
+   "notes": "Bears on events per spike: a burst counts as one event, so bursty cells give fewer cells per cycle than their spike rate implies. No source read gives spikes per burst for EC layer II."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Mizuseki, Sirota, Pastalkova and Buzs\u00e1ki 2009, Neuron",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "location": "Results, 'Theta-phase relationship of entorhinal and hippocampal neurons'; Figs. 3A,D,E,H",
+   "quote": "In the EC, EC2 neurons showed the strongest theta modulation as a population (Figures 3A and 3E; Figure S4) and had the highest percentage of theta modulated cells (Figures 3D and 3H).",
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "silicon probes in dorsocaudal medial EC layers II, III and V and in hippocampus; open field, linear track, T-maze, wheel running",
+   "read_from": "PubMed Central full text PMC2771122 (NCBI efetch XML)",
+   "notes": "EC2 = layer II of the entorhinal cortex in the paper's notation. Qualitative: layer II spikes cluster at one theta phase, so cells that fire in a cycle fire together."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Mizuseki, Sirota, Pastalkova and Buzs\u00e1ki 2009, Neuron",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "location": "Discussion, 'Theta oscillations support self-generated assemblies'",
+   "quote": "In our data set such neurons constituted a minority of EC2 cells, while the majority of EC2 cells fired at a relatively low rate and were strongly phase-locked to the theta cycle.",
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "silicon probes, medial EC",
+   "read_from": "PubMed Central full text PMC2771122 (NCBI efetch XML)",
+   "notes": "'such neurons' are phase-precessing layer II cells ('one dimensional grid cells'). No mean rate for layer II is stated in the text; rates appear only in figures."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Mizuseki, Sirota, Pastalkova and Buzs\u00e1ki 2009, Neuron",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "location": "Figure 8 legend",
+   "quote": "In each region and layer, most principal neurons are silent or fire at low rates, with only a minority of neurons discharging at high frequency at a given time (Figure S19).",
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "silicon probes, medial EC and hippocampus",
+   "read_from": "PubMed Central full text PMC2771122 (NCBI efetch XML)",
+   "notes": "The closest statement read to a per-cycle share; it gives no number."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Mizuseki and Buzs\u00e1ki 2013, Cell Reports ('Preconfigured, skewed distribution of firing rates in the hippocampus and entorhinal cortex')",
+   "doi": "10.1016/j.celrep.2013.07.039",
+   "location": "Results, 'Long-tail, skewed distribution of firing rates of principal cells and interneurons'; Fig. 1",
+   "quote": "Comparison of individual principal neurons revealed a three orders of magnitude range of the mean firing rates from 0.001 Hz to 10 Hz (Figure 1).",
+   "value": [
+    0.001,
+    10
+   ],
+   "units": "Hz, range of mean rates across principal cells (all regions, including 491 EC2 principal cells)",
+   "species": "rat",
+   "preparation": "silicon probes, same recordings as Mizuseki 2009; RUN, immobility, REM and slow-wave sleep",
+   "read_from": "PubMed Central full text PMC3804159 (NCBI efetch XML)",
+   "notes": "Cell count from Experimental Procedures: '491 (EC2), 576 (EC3) and 559 (EC5) principal neurons'. The text also says 'EC neurons fired maximally during REM'. Layer II means and medians appear only in Fig. 1 and Fig. S1, which were not read as numbers."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Rowland and colleagues 2018, eLife ('Functional properties of stellate cells in medial entorhinal cortex layer II')",
+   "doi": "10.7554/eLife.36664",
+   "location": "Discussion",
+   "quote": "Optogenetic tagging showed that roughly 25% of stellate cells are grid cells. ... We report approximately 30% grid cells in our layer II recordings using the 95th percentile cutoff and the Latuske study reported around 20% using the 99th percentile",
+   "value": {
+    "grid_share_of_tagged_stellate": 0.25,
+    "grid_share_layer_II": 0.3
+   },
+   "units": "share of MEC layer II cells that are grid cells",
+   "species": "mouse",
+   "preparation": "tetrodes in MEC layer II, open field 0.8 or 1 m box; stellate cells tagged by light-silencing (ArchT)",
+   "read_from": "PubMed Central full text PMC6140717 (NCBI efetch XML)",
+   "notes": "Tagging found 75 tagged cells in 578 (Results). Reviewers' report in the same file gives 23.2% of tagged stellate cells and 33.8% of untagged cells as grid cells. Projection, Results: 'the transgene-expressing cells in layer II of the MEC have stellate-like morphologies, project to the dentate gyrus and CA3 regions of the hippocampus'."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Gu and colleagues 2018, Cell ('A map-like micro-organization of grid cells in the medial entorhinal cortex')",
+   "doi": "10.1016/j.cell.2018.08.066",
+   "location": "whole text searched",
+   "quote": null,
+   "value": null,
+   "units": "",
+   "species": "mouse",
+   "preparation": "two-photon calcium imaging of MEC layer II in virtual reality",
+   "read_from": "PubMed Central full text PMC6591153 (NCBI efetch XML)",
+   "notes": "Searched for the share of imaged cells active per run or per environment and for transient rates; none stated in the text. Recorded only to show it was checked."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Deshmukh, Johnson and Knierim 2012, Hippocampus ('Perirhinal cortex represents nonspatial, but not spatial, information in rats foraging in the presence of objects: comparison with lateral entorhinal cortex')",
+   "doi": "10.1002/hipo.22046",
+   "location": "Results, 'Spatial selectivity and stability of PRC and LEC neurons in the presence of objects'; Fig. 3",
+   "quote": "PRC had lower mean firing rate than LEC (Figure 3; PRC median = 0.27 Hz, LEC median = 0.6 Hz; Wilcoxon rank sum test, p = 0.0048).",
+   "value": {
+    "LEC_median_Hz": 0.6,
+    "PRC_median_Hz": 0.27
+   },
+   "units": "Hz, median over cells of each cell's mean firing rate",
+   "species": "rat",
+   "preparation": "tetrodes in LEC (superficial and deep layers) and perirhinal cortex, foraging in a box with objects",
+   "read_from": "PubMed Central full text PMC3870144 (NCBI efetch XML)",
+   "notes": "127 LEC neurons ('not one of the LEC (127 neurons) or PRC (67 neurons) units met these criteria to be classified as a putative interneuron'). The same paragraph gives the low-rate half of LEC cells: 'LEC(low) median = 0.22 Hz'. Sample mixes layers; layer II alone is not given."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Deshmukh and Knierim 2011, Frontiers in Behavioral Neuroscience",
+   "doi": "10.3389/fnbeh.2011.00069",
+   "location": "Results, 'Responses to object novelty and translocation'; Fig. 5D; Table 1",
+   "quote": "In total, a larger proportion of LEC neurons (26/61, or 43%) showed object-related activity in at least one session (including standard as well as object-manipulation sessions) compared to MEC neurons (6/44, or 14%",
+   "value": {
+    "LEC_object_share_of_analysed": 0.43,
+    "MEC_object_share_of_analysed": 0.14,
+    "LEC_total_units": 87,
+    "MEC_total_units": 56
+   },
+   "units": "share of analysed units with object-related firing in at least one session",
+   "species": "rat",
+   "preparation": "tetrodes in superficial LEC and MEC ('the layers that project to the hippocampus'), foraging in a 1.2 x 1.5 m box with four objects",
+   "read_from": "PubMed Central full text PMC3203372 (NCBI efetch XML)",
+   "notes": "Denominators 61 and 44 are units with significant spatial information (Table 1 footnote 2). Totals 87 and 56 are summed here from Table 1, 'Total units' row (units with good isolation and at least 50 spikes in at least one session): LEC 14+14+1+8+36+10+4, MEC 5+40+11. Object-responsive neurons sat in layer II (6), layer III (13) and the II/III border (7) (Results, 'Histological locations of recording sites')."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Wang and colleagues 2024, Nature Communications ('Multiplexing of temporal and spatial information in the lateral entorhinal cortex')",
+   "doi": "10.1038/s41467-024-54932-5",
+   "location": "Results, 'Representation of trial progression by LEC neurons'; Fig. 4",
+   "quote": "For the double rotation task, 10/87 cells passed the criteria; for the circular track task, 38/135 cells passed the criteria for at least one movement direction.",
+   "value": {
+    "double_rotation": "10/87",
+    "circular_track": "38/135"
+   },
+   "units": "LEC cells classed as temporally tuned (time cells)",
+   "species": "rat",
+   "preparation": "tetrodes in LEC, 8 rats, double rotation, circular track and linear track tasks",
+   "read_from": "PubMed Central full text PMC11615229 (NCBI efetch XML)",
+   "notes": "Methods exclude cells with fewer than 20 spikes in a session ('minimally active cells') and cells above 10 Hz."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Bitzenhofer, Westeinde, Zhang and Isaacson 2022, eLife ('Rapid odor processing by layer 2 subcircuits in lateral entorhinal cortex')",
+   "doi": "10.7554/eLife.75065",
+   "location": "Results, 'Ensemble coding of odor identity in LEC'; Fig. 3c",
+   "quote": "Individual odors activated overlapping ensembles of L2 neurons with 48% of cells showing increases in firing rate to two or more odors (Figure 3c).",
+   "value": {
+    "share_responding_to_2_or_more_of_11_odours": 0.48,
+    "cells": 576
+   },
+   "units": "share of LEC layer II cells",
+   "species": "mouse",
+   "preparation": "silicon probes in LEC layer II, awake head-fixed, 11 odours, early 50 ms window after inhalation",
+   "read_from": "PubMed Central full text PMC8860446 (NCBI efetch XML)",
+   "notes": "The share activated by one odour is plotted (Fig. 1i, Fig. 3c) but not stated in the text. Same Results: 'Across all cells (n = 576), odor-evoked firing peaked in a time window 50\u2013100 ms from the start of odor inhalation'."
+  },
+  {
+   "question": 0,
+   "kind": "measured",
+   "source": "Hafting, Fyhn, Molden, Moser and Moser 2005, Nature (grid cells)",
+   "doi": "10.1038/nature03721",
+   "location": "not read",
+   "quote": null,
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "",
+   "read_from": "not read",
+   "notes": "Not in PubMed Central; no legal open copy found. PubMed abstract read (grid cell defined there as a cell activated whenever the animal is at any vertex of a grid of equilateral triangles); no numbers recorded."
+  },
+  {
+   "question": 0,
+   "kind": "measured",
+   "source": "Tsao, Moser and Moser 2013, Current Biology (object-trace cells in LEC)",
+   "doi": "10.1016/j.cub.2013.01.036",
+   "location": "not read",
+   "quote": null,
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "",
+   "read_from": "not read",
+   "notes": "Not in PubMed Central; the publisher page refused automated requests (treg tinyfish.web.fetch returned bot_blocked). PubMed abstract read; it gives no numbers."
+  },
+  {
+   "question": 1,
+   "kind": "computed_here",
+   "what": "Medial EC cells spiking per theta cycle, all recorded principal cells",
+   "inputs": "share active 1 (every recorded cell counted as active, an upper bound); median rate 1.64 to 1.76 Hz (Latuske 2015, Fig. 3D); events per spike 1 (not known); 125 ms cycle at about 8 Hz (Latuske 2015, Fig. 7E)",
+   "value": {
+    "spikes_per_cell_per_cycle": [
+     0.205,
+     0.22
+    ],
+    "poisson_share_with_one_or_more_spikes": [
+     0.185,
+     0.197
+    ]
+   },
+   "units": "share of cells per theta cycle (20.5% to 22% by spike count; 18.5% to 19.8% if spikes fell at random)",
+   "notes": "Upper estimate: recorded cells exclude silent ones, and doublets in bursty cells (39% of rat layer II cells) put two spikes in one cycle. The mean rate exceeds the median, which pushes the other way."
+  },
+  {
+   "question": 1,
+   "kind": "computed_here",
+   "what": "Medial EC grid cells spiking per theta cycle",
+   "inputs": "grid share 15.4% (Latuske 2015) or about 30% (Rowland 2018); rate 1.64 to 1.76 Hz, the median for all cells, used for grid cells (assumption: no grid-cell median was read); 125 ms cycle",
+   "value": {
+    "grid_share_0.154": [
+     0.032,
+     0.034
+    ],
+    "grid_share_0.30": [
+     0.062,
+     0.066
+    ]
+   },
+   "units": "share of all MEC cells that are grid cells firing in one cycle",
+   "notes": "Counts only grid cells, as if other layer II cells sent nothing. Grid cells may fire faster than the median cell; Latuske gives no grid-cell rate."
+  },
+  {
+   "question": 2,
+   "kind": "computed_here",
+   "what": "Lateral EC cells spiking per theta cycle",
+   "inputs": "share active 1 (recorded cells); median rate 0.6 Hz for all LEC cells and 0.22 Hz for the low-rate half (Deshmukh, Johnson and Knierim 2012); 125 ms cycle",
+   "value": {
+    "all_LEC": 0.075,
+    "low_rate_half": 0.0275
+   },
+   "units": "share of cells per theta cycle (7.5%; 2.75% for the low-rate half)",
+   "notes": "Sample mixes superficial and deep layers; only superficial cells project to the hippocampus. Rats foraged with objects present."
+  },
+  {
+   "question": 2,
+   "kind": "computed_here",
+   "what": "LEC and MEC object cells as a share of all recorded units",
+   "inputs": "26 of 87 LEC units and 6 of 56 MEC units (Deshmukh and Knierim 2011, Table 1)",
+   "value": {
+    "LEC": 0.299,
+    "MEC": 0.107
+   },
+   "units": "share of recorded units with object-related firing in at least one session",
+   "notes": "Over a whole day of sessions, not per cycle or per object visit."
+  },
+  {
+   "question": 3,
+   "kind": "computed_here",
+   "what": "Active entorhinal inputs per CA3 cell at the measured per-cycle shares",
+   "inputs": "710 entorhinal inputs per CA3 cell and 6.2% active per cue, giving 44.2 active inputs (results/diagnostics_20261123/backward_perforant.json); per-cycle shares 2.75% to 22% from the rows above",
+   "value": {
+    "model_6.2pct": 44.2,
+    "at_2.75pct": 19.5,
+    "at_7.5pct": 53.2,
+    "at_22pct": 156.2
+   },
+   "units": "active entorhinal inputs per CA3 cell",
+   "notes": "Assumes inputs are drawn at random from EC, so the active share among a cell's inputs equals the population share."
+  }
+ ]
+}

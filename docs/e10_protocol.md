@@ -551,6 +551,8 @@ Written on 2026-11-23, before any run on background seeds 70 to 79. `full` is un
 
 **The sixteenth amendment run again with the fit corrected, 2026-11-23 (`results/e10_window_fitfixed.json` and `.md`; same lists, seeds 50 to 59).** Distinctness passes at all six points, with ratios unchanged to two decimals (1.52 to 1.62). With dentate input off and the gain set again, the best match from a whole cue (earlier fit in brackets) is, at plateau share 0.09: 23% (36%) with no window, 23% (31%) with depotentiation and 19% (27%) with potentiation; at 0.3: 72% (80%), 77% (84%) and 67% (73%). Without potentiation it is 0% to 2%. The sixteenth amendment's conclusion holds: the window changes recall without dentate input by a few points, from −4 to +5 against no window.
 
+**Correction, 2026-11-23, to the paragraph above.** By the rounded values in `results/e10_window_fitfixed.md`, the change against no window is −5 to +5 points (potentiation at plateau share 0.3: 67% against 72%); unrounded it is −4.7 to +5.5.
+
 ## Nineteenth amendment before any run on the lists it names
 
 Written on 2026-11-23, before any run on background seeds 80 to 89. `full` is unchanged; nothing here becomes the main condition, and no background or evaluation run, behavioural score or stage 2 starts. It changes three parts of the seventeenth amendment's spiking cell (change 29), each from a recording, checks the cell again against the same two recordings with the same pass lines, and runs the network.

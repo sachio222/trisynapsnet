@@ -472,6 +472,8 @@ Written on 2026-11-23, before any run on background seeds 50 to 59. `full` is un
 
 **Result, 2026-11-23.** Run at commit f425937, three processes, 572 to 676 s per point; all gains reached their targets. All six points are in `results/e10_window.json` and `.md`. Distinctness passes at all six (1.52 to 1.62). Without dentate input and with the gain set again (seeds 50 and 51), the cue's own pattern is the best match in 36%, 31% and 27% of whole cues at plateau share 0.09 (window none, depotentiate, potentiate) and in 80%, 84% and 73% at 0.3; at a 75% cue 24%, 24%, 20% and 73%, 82%, 60%; at a 50% cue 16%, 16%, 11% and 56%, 59%, 45%; the no-potentiation control 0% to 2%. Depotentiating the neighbours changes the best match by −5 to +9 points, potentiating them by −9 to −13. The share of the pattern returned stays at 7% to 22%. With dentate input on, at a 50% cue, the best match is 56% to 64% against 50% to 52% with no potentiation.
 
+**Correction, 2026-11-23, to the result above.** Potentiating the neighbours changes the best match by −4 to −13 points, in place of −9 to −13.
+
 ## Terms
 
 - **Mnemonic Similarity Task (MST).** A person studies pictures once, then sees **repeats** (the same picture), **lures** (a similar picture never shown) and **foils** (new pictures), and answers old, similar or new to each (Stark and colleagues 2013). **REC**, the recognition score, = p(old | repeat) − p(old | foil). **LDI**, the lure discrimination index, = p(similar | lure) − p(similar | foil). Young adults (20 to 39): REC 0.786, LDI 0.360; p(old | lure) 0.403, p(similar | lure) 0.476, p(new | lure) 0.083; p(old | foil) 0.026 (same table).

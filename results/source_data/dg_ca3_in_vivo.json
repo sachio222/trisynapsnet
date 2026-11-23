@@ -1,0 +1,912 @@
+{
+ "title": "Dentate gyrus to CA3 transmission in living animals: source values",
+ "built": "2026-11-23",
+ "scope": "Mossy fan-in, granule-cell activity per event, transmission in vivo, Zucca 2017 statistics, mossy feedforward inhibition",
+ "rules": "Every 'measured' entry was read in the full text named in read_from, except entries marked abstract only. 'computed_here' entries are this file's arithmetic, not the sources'.",
+ "entries": [
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Zheng and colleagues 2026, Nature Neuroscience (mouse CA3 electron-microscopy reconstruction)",
+   "doi": "10.1038/s41593-026-02388-9",
+   "location": "Results, 'Mapping MF inputs to CA3 pyramidal cells'; Fig. 2e",
+   "quote": "The distribution of the MF inputs is bimodal with a heavy tail (Fig. 2e). One mode comprises a population of CA3 cells (24%) that receive no or minimal MF inputs (sparsely thorny cells). The other mode consists of CA3 cells receiving 15 or more MF inputs per cell, with most having around 50 (thorny cells). This matches with previous indirect estimates for rat31. Surprisingly, a small number of CA3 cells (2%) have over 100 MF inputs per cell, with the maximum close to 300",
+   "value": {
+    "thorny_mode": 50,
+    "thorny_min": 15,
+    "share_sparsely_thorny": 0.24,
+    "share_over_100": 0.02,
+    "max": 300
+   },
+   "units": "mossy fibre axons (presumed distinct granule cells) per CA3 pyramidal cell",
+   "species": "mouse",
+   "preparation": "serial-section electron microscopy, one animal, 636 'long apical pyramidal cells'",
+   "read_from": "PubMed Central full text PMC13533834 (NCBI efetch XML)",
+   "notes": "Reference 31 is Amaral, Ishizuka and Claiborne 1990. The count is of MF axons; the paper states each 'probably comes from a unique granule cell' (ref. 32, Claiborne, Amaral and Cowan 1986). Methods: 'A threshold of ten MF inputs ... was used to classify pyramidal cells as either thorny or sparsely thorny'. Results also report more MF inputs distally along the proximodistal axis (Fig. 3c)."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Zheng and colleagues 2026, Nature Neuroscience (mouse CA3 electron-microscopy reconstruction)",
+   "doi": "10.1038/s41593-026-02388-9",
+   "location": "Results, 'Mapping MF inputs to CA3 pyramidal cells'",
+   "quote": "each reconstructed MF axon probably comes from a unique granule cell32",
+   "value": "1 axon = 1 granule cell (assumed by the authors)",
+   "units": "",
+   "species": "mouse",
+   "preparation": "electron microscopy",
+   "read_from": "PubMed Central full text PMC13533834 (NCBI efetch XML)",
+   "notes": "Basis for reading Zheng's MF-input count as a granule-cell count."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Watson and colleagues 2024, bioRxiv preprint v1 of the 2025 Cell paper 'Human hippocampal CA3 uses specific functional connectivity rules for efficient associative memory'",
+   "doi": "10.1101/2024.05.02.592169",
+   "location": "Results, 'Pathway-specific expansion of CA3 synaptic inputs'; Fig. 6E",
+   "quote": "We calculated that a human CA3 PN receives on average ∼220 GC mossy fiber inputs, in comparison to just ∼50 for a mouse CA3 PN (see also (Amaral et al., 1990); Fig. 6E). At the level of GC-CA3 connectivity, these values correspond to 0.011% and 0.0015% of GCs connecting to each CA3 PN in mice and humans respectively",
+   "value": {
+    "human": 220,
+    "mouse": 50,
+    "share_of_GCs_mouse_pct": 0.011,
+    "share_of_GCs_human_pct": 0.0015
+   },
+   "units": "granule-cell mossy inputs per CA3 pyramidal cell",
+   "species": "human and mouse",
+   "preparation": "estimate: thorny dendrite length on reconstructed cells x mossy bouton density from expansion microscopy",
+   "read_from": "bioRxiv full text, 10.1101/2024.05.02.592169v1 (via treg tinyfish.web.fetch)",
+   "notes": "The 280 figure the model uses was not found in this preprint text; the preprint gives about 220. The journal version (Cell 188:501-514, doi 10.1016/j.cell.2024.11.022, CC-BY) could not be fetched: cell.com refused automated requests, and a proxied fetch was not attempted further. So 280 is unverified here."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Watson and colleagues 2024, bioRxiv preprint v1 of the 2025 Cell paper 'Human hippocampal CA3 uses specific functional connectivity rules for efficient associative memory'",
+   "doi": "10.1101/2024.05.02.592169",
+   "location": "Results, 'Pathway-specific expansion of CA3 synaptic inputs'",
+   "quote": "The length of thorny dendrite on reconstructed PNs increased 8.0±0.7-fold from mice to humans ... Bouton density on human PNs was reduced to 54% of densities on mouse PNs (0.42 vs 0.78 boutons per µm dendritic length in humans vs. mice; p = 0.025; Fig. 6E)",
+   "value": {
+    "thorny_length_fold_human_vs_mouse": 8.0,
+    "bouton_density_human_per_um": 0.42,
+    "bouton_density_mouse_per_um": 0.78
+   },
+   "units": "fold; boutons per µm",
+   "species": "human and mouse",
+   "preparation": "reconstructed CA3 pyramidal cells; LICONN expansion microscopy",
+   "read_from": "bioRxiv full text, 10.1101/2024.05.02.592169v1 (via treg tinyfish.web.fetch)",
+   "notes": "Inputs of the ~220 estimate."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Watson and colleagues 2024, bioRxiv preprint v1 of the 2025 Cell paper 'Human hippocampal CA3 uses specific functional connectivity rules for efficient associative memory'",
+   "doi": "10.1101/2024.05.02.592169",
+   "location": "Results, 'Pathway-specific expansion' and 'Sparse connectivity' paragraphs",
+   "quote": "GC numbers show substantial evolutionary expansion, from ∼460,000 GCs per hemisphere in mice (Amrein et al., 2004; Ihunwo and Schliebs, 2010) to ∼15 M per hemisphere in humans ... CA3 contains ∼110,000 CA3 PNs per hemisphere in mouse ... ∼300,000 CA3 PNs per hemisphere in rat ... and ∼1.8 M CA3 PNs per hemisphere in humans",
+   "value": {
+    "GC_mouse": 460000,
+    "GC_human": 15000000,
+    "CA3_mouse": 110000,
+    "CA3_rat": 300000,
+    "CA3_human": 1800000
+   },
+   "units": "cells per hemisphere",
+   "species": "mouse, rat, human",
+   "preparation": "stereology figures collected by the authors from earlier studies",
+   "read_from": "bioRxiv full text, 10.1101/2024.05.02.592169v1 (via treg tinyfish.web.fetch)",
+   "notes": "Secondhand for the cited stereology studies; used here only for the computation below."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Acsády, Kamondi, Sík, Freund and Buzsáki 1998, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.18-09-03386.1998",
+   "location": "Abstract",
+   "quote": "Single granule cells formed large, complex “mossy” synapses on 11–15 CA3 pyramidal cells and 7–12 hilar mossy cells.",
+   "value": [
+    11,
+    15
+   ],
+   "units": "CA3 pyramidal cells contacted by one granule cell (divergence)",
+   "species": "rat",
+   "preparation": "in vivo intracellular biocytin labelling of single granule cells, light and electron microscopy",
+   "read_from": "PubMed Central full text PMC6792657 (HTML, via treg tinyfish.web.fetch)",
+   "notes": "Divergence, not convergence. Convergence follows from divergence x granule cells / CA3 cells (computed below)."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Acsády, Kamondi, Sík, Freund and Buzsáki 1998, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.18-09-03386.1998",
+   "location": "Results, 'Axonal trajectory of the main mossy fiber'",
+   "quote": "The total number of mossy terminals along the main axon in the CA3 region varied from 10 to 18 (average, 12.3 ± 0.9).",
+   "value": 12.3,
+   "units": "large mossy terminals per granule cell axon in CA3 (mean ± SEM 12.3 ± 0.9, range 10-18)",
+   "species": "rat",
+   "preparation": "in vivo labelling, reconstruction",
+   "read_from": "PubMed Central full text PMC6792657 (HTML, via treg tinyfish.web.fetch)",
+   "notes": ""
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Acsády, Kamondi, Sík, Freund and Buzsáki 1998, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.18-09-03386.1998",
+   "location": "Abstract",
+   "quote": "The number of filopodial extensions and small terminals was 10 times larger than the number of mossy terminals.",
+   "value": 10,
+   "units": "ratio of interneuron-targeting terminals to large mossy terminals",
+   "species": "rat",
+   "preparation": "in vivo labelling, electron microscopy",
+   "read_from": "PubMed Central full text PMC6792657 (HTML, via treg tinyfish.web.fetch)",
+   "notes": "Bears on Q5: each granule cell contacts far more interneurons than pyramidal cells."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Amaral, Ishizuka and Claiborne 1990, Progress in Brain Research",
+   "doi": "10.1016/s0079-6123(08)61237-6",
+   "location": "not read",
+   "quote": null,
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "review of quantitative anatomy",
+   "read_from": "PubMed abstract only (PMID 2203093)",
+   "notes": "No open-access full text was found (not in PubMed Central). Only the PubMed abstract was read, which gives no numbers. Nothing is recorded from it. Zheng and colleagues 2026 and the Watson preprint cite it for the rodent estimate of about 50."
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Amaral and colleagues 2007, Progress in Brain Research (review of the dentate gyrus)",
+   "doi": "10.1016/S0079-6123(07)63001-5",
+   "location": "whole text searched",
+   "quote": null,
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "review",
+   "read_from": "PubMed Central PMC2492885 (via treg tinyfish.web.fetch)",
+   "notes": "Searched for a per-CA3-cell mossy count; none stated. Recorded only to show it was checked."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Pernía-Andrade and Jonas 2014, Neuron",
+   "doi": "10.1016/j.neuron.2013.09.046",
+   "location": "Results, 'Sparse Action Potential Generation in Hippocampal GCs In Vivo'; Fig. 2E,F",
+   "quote": "In anesthetized rats, action potentials were absent in >15 min recording periods (five out of five cells ... ). In contrast, in awake rats, GCs generated spikes in three out of eight recordings (Figure 2E).",
+   "value": {
+    "awake_firing": "3/8",
+    "anaesthetised_firing": "0/5"
+   },
+   "units": "recorded granule cells that fired",
+   "species": "rat",
+   "preparation": "whole-cell recordings, head-restrained awake and anaesthetised rats, biocytin-identified mature GCs",
+   "read_from": "PubMed Central full text PMC3909463 (NCBI efetch XML)",
+   "notes": ""
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Pernía-Andrade and Jonas 2014, Neuron",
+   "doi": "10.1016/j.neuron.2013.09.046",
+   "location": "Results; Fig. 2E,F",
+   "quote": "in the subpopulation of firing GCs the proportion of single spikes was 35%, whereas the proportion of bursts was 65% ± 22%, with on average 3.3 ± 0.9 action potentials per burst",
+   "value": {
+    "single_spike_share": 0.35,
+    "burst_share": 0.65,
+    "spikes_per_burst": 3.3
+   },
+   "units": "share of firing events; spikes per burst",
+   "species": "rat",
+   "preparation": "whole-cell, awake",
+   "read_from": "PubMed Central full text PMC3909463 (NCBI efetch XML)",
+   "notes": "Used below to turn spike rates into firing-event rates."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Diamantaki and colleagues 2016, eLife",
+   "doi": "10.7554/eLife.20252",
+   "location": "Results; Fig. 2F",
+   "quote": "Active GCs were thus very sparse and accounted for only ~14% (27 out of 190) of all neurons sampled within the GC layer (Figure 2F; we note that this is likely to represent an overestimate, since silent juxtacellular ‘hits’ were often discarded",
+   "value": 0.142,
+   "units": "share of sampled GC-layer neurons active during exploration",
+   "species": "rat",
+   "preparation": "juxtacellular recording and labelling, freely moving rats in open arenas and mazes",
+   "read_from": "PubMed Central full text PMC5077296 (NCBI efetch XML)",
+   "notes": "Methods define active as more than 1 spike in recordings over 60 s: 'this threshold ... sets the upper limit on the possible firing rate of silent cells to 0.016 Hz'. This is active over minutes of exploration, an upper bound on any per-event share."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Diamantaki and colleagues 2016, eLife",
+   "doi": "10.7554/eLife.20252",
+   "location": "Results; Fig. 3, Fig. 3 figure supplement 1",
+   "quote": "in the majority of cases firing occurred at single spatial locations (8 out of 11 recordings",
+   "value": "8/11",
+   "units": "active GC recordings with a single firing location",
+   "species": "rat",
+   "preparation": "juxtacellular, freely moving",
+   "read_from": "PubMed Central full text PMC5077296 (NCBI efetch XML)",
+   "notes": ""
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Diamantaki and colleagues 2016, eLife",
+   "doi": "10.7554/eLife.20252",
+   "location": "Results; Fig. 1B",
+   "quote": "discharged sparsely during the awake state (average firing rate=0.49 Hz; Figure 1B)",
+   "value": 0.49,
+   "units": "Hz (one identified active GC, head-fixed awake rat)",
+   "species": "rat",
+   "preparation": "juxtacellular, head-fixed",
+   "read_from": "PubMed Central full text PMC5077296 (NCBI efetch XML)",
+   "notes": "Single cell; example only."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Diamantaki and colleagues 2016, eLife",
+   "doi": "10.7554/eLife.20252",
+   "location": "Fig. 3 legend (E)",
+   "quote": "Note the prominent rhythmicity in the theta-frequency range (~8 Hz during awake behavior).",
+   "value": 8,
+   "units": "Hz, theta rhythm in an active GC's spike autocorrelogram",
+   "species": "rat",
+   "preparation": "juxtacellular, freely moving",
+   "read_from": "PubMed Central full text PMC5077296 (NCBI efetch XML)",
+   "notes": "Sets the theta-cycle length used below (125 ms)."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "GoodSmith and colleagues 2017, Neuron",
+   "doi": "10.1016/j.neuron.2016.12.026",
+   "location": "Results; Fig. 2A",
+   "quote": "The majority of cells recorded in the GCL (25/37) were silent in all four environments ... Only one cell in the GCL was active in more than one room ... Averaged over all 4 environments, only 9% of cells in the GCL were active in a given environment, compared to 88% of cells in the hilus and 29% of CA3 cells.",
+   "value": {
+    "active_per_environment": 0.09,
+    "silent_in_all_four": "25/37"
+   },
+   "units": "share of GCL cells active in one environment",
+   "species": "rat",
+   "preparation": "tetrodes, freely foraging rats, four environments, 15-20 min sessions",
+   "read_from": "PubMed Central full text PMC5300955 (NCBI efetch XML)",
+   "notes": "Denominator is cells detected on the tetrodes (they fired in sleep), so it excludes cells silent throughout; the share among all granule cells is lower. 'Active' = at least 75 spikes in the session, spatial information > 0.5 bits/spike, p < .01 (Methods, 'Cell activity and field detection')."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "GoodSmith and colleagues 2017, Neuron",
+   "doi": "10.1016/j.neuron.2016.12.026",
+   "location": "Results; Fig. 5, Fig. S6",
+   "quote": "All identified granule cells (4 in the upper blade and 4 in the lower blade of the GCL) had a single firing field in the environment tested ... The average peak rate of the granule cells was 6.44 ± 1.25 Hz",
+   "value": 6.44,
+   "units": "Hz, in-field peak rate (8 identified GCs)",
+   "species": "rat",
+   "preparation": "juxtacellular recording and labelling while foraging on a 95 x 95 cm platform",
+   "read_from": "PubMed Central full text PMC5300955 (NCBI efetch XML)",
+   "notes": "Results: 'We only attempted to label cells that were active when rats were running on the platform; thus, these data do not provide any measures of the proportion of active cells'."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "GoodSmith and colleagues 2017, Neuron",
+   "doi": "10.1016/j.neuron.2016.12.026",
+   "location": "Results; Fig. 2D",
+   "quote": "cells in the hilus had 5–7-fold higher mean firing rates during sleep sessions (0.70 ± 0.11 Hz) than cells in the GCL (0.10 ± 0.02 Hz)",
+   "value": 0.1,
+   "units": "Hz, mean rate of GCL cells in sleep",
+   "species": "rat",
+   "preparation": "tetrodes",
+   "read_from": "PubMed Central full text PMC5300955 (NCBI efetch XML)",
+   "notes": ""
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "GoodSmith and colleagues 2019, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.0940-19.2019",
+   "location": "Results (double-rotation sessions)",
+   "quote": "In active sessions, there was no significant difference between cell types in mean firing rate (mossy 1.05 ± 0.07 Hz; granule 0.96 ± 0.19 Hz; CA3 0.92 ± 0.06 Hz ... ) or peak firing rate (mossy 9.83 ± 0.72 Hz; granule 10.04 ± 2.48 Hz; CA3 9.24 ± 0.62 Hz",
+   "value": {
+    "granule_mean_Hz": 0.96,
+    "granule_peak_Hz": 10.04
+   },
+   "units": "Hz, sessions in which the cell was active",
+   "species": "rat",
+   "preparation": "tetrodes, circular track with local and global cue rotation",
+   "read_from": "PubMed Central full text PMC6880467 (HTML, via treg tinyfish.web.fetch)",
+   "notes": ""
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "GoodSmith and colleagues 2019, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.0940-19.2019",
+   "location": "Discussion",
+   "quote": "∼10% of granule cells recorded during long sleep sessions were active in a given recording environment compared with ∼80% of mossy cells (GoodSmith et al., 2017)",
+   "value": 0.1,
+   "units": "share",
+   "species": "rat",
+   "preparation": "restatement of GoodSmith 2017",
+   "read_from": "PubMed Central full text PMC6880467 (HTML, via treg tinyfish.web.fetch)",
+   "notes": "Secondhand restatement of the 2017 value above."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Senzai and Buzsáki 2017, Neuron",
+   "doi": "10.1016/j.neuron.2016.12.011",
+   "location": "Results, 'Spatial and memory properties of granule cells and mossy cells'; Fig. 5",
+   "quote": "Most granule cells had no place field or just one and only a small fraction (6.6% of recorded cells) had two or more.",
+   "value": 0.066,
+   "units": "share of recorded GCs with two or more place fields",
+   "species": "mouse",
+   "preparation": "silicon probes, circular T-maze and open field",
+   "read_from": "PubMed Central full text PMC5293146 (NCBI efetch XML)",
+   "notes": "Rates and the share with one field are given only in figures (Fig. 5B to E), not in text; not read off the figures here. Sample = units detected (n = 586 putative granule cells), so cells silent throughout are not counted."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Hainmueller and Bartos 2018, Nature",
+   "doi": "10.1038/s41586-018-0191-2",
+   "location": "Results; Fig. 1f, Extended Data Fig. 3f",
+   "quote": "there was a trend towards higher place cell numbers on the familiar track than on the novel track, particularly in the DG (n = 30.50 versus 16.42 place cells per experiment, 12 experiments",
+   "value": {
+    "familiar": 30.5,
+    "novel": 16.42
+   },
+   "units": "DG place cells per imaging experiment",
+   "species": "mouse",
+   "preparation": "two-photon calcium imaging, head-fixed mice on linear tracks",
+   "read_from": "PubMed Central author manuscript PMC7115829 (NCBI efetch XML)",
+   "notes": "Results: 'we used fast volumetric scanning to simultaneously record about 500 neurons'. Active = more than 0.05 calcium transients per s; 'About 35% of these active neurons had a clearly defined place field'. Active fractions by region are in Fig. 1f only."
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Danielson and colleagues 2016, Neuron",
+   "doi": "10.1016/j.neuron.2016.02.019",
+   "location": "Figure S2 legend (running versus non-running analysis)",
+   "quote": "mGCs: non-running: 0.06 +/− 0.01 transients/min.; running: 0.10 +/− 0.01 transients/min.; t=−5.60; p<0.001; n=11 FOV",
+   "value": {
+    "mature_GC_running": 0.1,
+    "mature_GC_non_running": 0.06,
+    "adult_born_running": 0.15
+   },
+   "units": "calcium transients per minute per imaged GC",
+   "species": "mouse",
+   "preparation": "two-photon calcium imaging (GCaMP6f), head-fixed mice on a treadmill",
+   "read_from": "PubMed Central author manuscript PMC4962695 (NCBI efetch XML)",
+   "notes": "Calcium transients may count bursts once and may miss single spikes."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Henze, Wittner and Buzsáki 2002, Nature Neuroscience 5:790-795",
+   "doi": "10.1038/nn887",
+   "location": "Abstract only",
+   "quote": "Single spikes in dentate granule cells, controlled intracellularly, generally failed to discharge either interneurons or CA3 pyramidal cells. In contrast, trains of spikes effectively discharged both CA3 cell types. Increasing the discharge rate of the granule cell increased the discharge probability of its target neuron",
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "in vivo, anaesthetised, single granule cell driven intracellularly, target cells recorded extracellularly",
+   "read_from": "PubMed abstract (PMID 12118256)",
+   "notes": "Full text not legally readable: Unpaywall lists no open-access location; the only PDF found on the web is a third-party journal-club copy, not used. No numbers recorded. Secondhand only (labelled): Zucca 2017 Discussion says 'the probability of spike transfer at mf–CA3 synapses steadily increases with frequency from 10 to 100 Hz (Henze et al., 2002)'."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Vyleta, Borges-Merjane and Jonas 2016, eLife",
+   "doi": "10.7554/eLife.17977",
+   "location": "Results; Fig. 1E-I",
+   "quote": "Single unitary EPSPs had a mean latency of 1.06 ± 0.09 ms, a peak amplitude of 9.6 ± 2.4 mV, a 20–80% rise time of 3.6 ± 0.7 ms, and a decay time constant of 134 ± 10 ms (6–8 pairs; Figure 1E–I). Furthermore, single unitary EPSPs triggered action potentials with a mean probability of only 0.12 ± 0.08.",
+   "value": {
+    "EPSP_mV": 9.6,
+    "p_spike": 0.12,
+    "rise_20_80_ms": 3.6,
+    "decay_ms": 134
+   },
+   "units": "mV; probability per presynaptic spike",
+   "species": "rat (Wistar, 21-23 days)",
+   "preparation": "acute slices, bouton-attached stimulation of one mossy bouton, whole-cell CA3 pyramidal cell, 31-34 °C",
+   "read_from": "PubMed Central full text PMC5079747 (NCBI efetch XML)",
+   "notes": "Slice value, the only unitary mossy EPSP in this set. No in-vivo or anaesthetised unitary mossy EPSP was found in any text read."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Mori, Gähwiler and Gerber 2007, PNAS",
+   "doi": "10.1073/pnas.0702164104",
+   "location": "Results",
+   "quote": "the frequency of AP induction in the granule cell was reduced to 0.1 Hz, corresponding to in vivo resting rates (15), which resulted in a synaptic failure rate of 0.98 ± 0.01 (n = 7)",
+   "value": 0.98,
+   "units": "failure probability per granule cell spike at 0.1 Hz",
+   "species": "rat",
+   "preparation": "entorhinal-hippocampal slice cultures, paired granule cell to CA3 pyramidal cell recordings",
+   "read_from": "PubMed Central PMC1863441 (HTML, via treg tinyfish.web.fetch)",
+   "notes": "After three 2.5 s bursts at 40 Hz in the granule cell, single spikes at 0.1 Hz 'now reliably evoked responses for 14.2 min'."
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Senzai and Buzsáki 2017, Neuron",
+   "doi": "10.1016/j.neuron.2016.12.011",
+   "location": "Results, 'Granule cell-mossy cell spike transmission'",
+   "quote": "The spike transmission probability between excitatory neuron pairs determined that 5.5% of the granule cells monosynaptically excited mossy cells (n = 32 pairs)",
+   "value": 0.055,
+   "units": "share of granule cells with a detectable monosynaptic effect on a recorded mossy cell",
+   "species": "mouse",
+   "preparation": "silicon probes, awake",
+   "read_from": "PubMed Central full text PMC5293146 (NCBI efetch XML)",
+   "notes": "Granule cell to mossy cell, not to CA3 pyramidal cells; no granule cell to CA3 pyramidal cell transmission probability is given in the text."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Materials and Methods, 'In vivo electrophysiology'",
+   "quote": "The EPSP and IPSP amplitudes were quantified by measuring the peak of the synaptic response obtained from the average trace of all the sweeps recorded at different frequencies.",
+   "value": "mean over sweeps",
+   "units": "",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "Amplitude is the peak of an averaged trace, so it is a mean over all pulses that includes failures, not a mean of successes."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Figure 4C legend",
+   "quote": "Representative traces of 10 consecutive responses evoked at 0.05 Hz (left) and 10 Hz (right) are shown (spikes appear truncated). Averaged traces obtained from subthreshold synaptic responses are superimposed.",
+   "value": "subthreshold sweeps averaged",
+   "units": "",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG",
+   "read_from": "PubMed Central figure page PMC6596754/figure/F4 (via treg tinyfish.web.fetch)",
+   "notes": "Sweeps with spikes are left out of the averaged trace shown; failures stay in."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Results, 'Light stimulation of GCs induces a slow hyperpolarization in CA3 PCs in vivo'; Fig. 4C,D",
+   "quote": "At low stimulation frequency (0.05 Hz), mf–CA3 synaptic responses consisted predominantly of an IPSP, and in most instances EPSPs could not be detected ... (0.05 Hz, 0.18 ± 0.07 mV; 1 Hz, 0.48 ± 0.13 mV; 3 Hz, 0.89 ± 0.29 mV; 10 Hz, 1.69 ± 0.36 mV; n = 7–10; Fig. 4 C,D)",
+   "value": {
+    "0.05Hz": [
+     0.18,
+     0.07
+    ],
+    "1Hz": [
+     0.48,
+     0.13
+    ],
+    "3Hz": [
+     0.89,
+     0.29
+    ],
+    "10Hz": [
+     1.69,
+     0.36
+    ]
+   },
+   "units": "mV, mean ± SEM over cells (n = 7-10 cells)",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG; whole-cell current clamp of CA3 pyramidal cells",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "Statistical analysis: 'Values are given as the mean ± SEM of n experiments.' Per-cell values are in the Fig. 4D scatter only, not in text. The EPSP is the excitatory peak of a biphasic response whose IPSP follows; Discussion: 'At a low frequency of GC activity (1–3 Hz), the mf–CA3 EPSP is either absent or blunted by disynaptic inhibition.' SD implied by SEM x sqrt(n): see computations."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Results, 'Activation of the local feedforward circuit controls CA3 excitability in vivo'; Fig. 6E",
+   "quote": "The spike probability response in CA3 PCs was significantly different between 0.05 and 10 Hz [0.05 Hz, 1.7± 1.7% (n = 4); 1 Hz, 3.6 ± 0.8% (n = 7); 3 Hz, 5.7 ± 2% (n = 7); 10 Hz, 18.1 ± 2.8% (n = 7); 20 Hz, 5.6 ± 3.3% (n = 5); 40 Hz, 4.5 ± 2.4% ( n = 6)",
+   "value": {
+    "0.05Hz": [
+     1.7,
+     1.7,
+     4
+    ],
+    "1Hz": [
+     3.6,
+     0.8,
+     7
+    ],
+    "3Hz": [
+     5.7,
+     2.0,
+     7
+    ],
+    "10Hz": [
+     18.1,
+     2.8,
+     7
+    ],
+    "20Hz": [
+     5.6,
+     3.3,
+     5
+    ],
+    "40Hz": [
+     4.5,
+     2.4,
+     6
+    ]
+   },
+   "units": "% per pulse, mean ± SEM over cells, n cells",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG; juxtacellular recordings of putative CA3 pyramidal cells",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "Methods: 'Spike discharge probability was measured within a 30 ms interval from the beginning of the light pulse'. These are juxtacellular recordings, a different set of cells from the whole-cell EPSP recordings, so EPSP and spike probability were not measured in the same cells. Results: 'stimulation at 10 Hz increased the probability of action potential discharge in 7 of 14 CA3 PCs' and 'A subpopulation of CA3 PCs was not affected by light stimulation (data not shown)'."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Materials and Methods, 'Immunohistochemistry and image analysis'; Results",
+   "quote": "We estimated that 4.5 ± 1.1% of the total number of DG GCs expressed ChR2-EYFP ... we estimated that for a distance ranging from 200 to 400 μm (height of the cone) from the fiber tip we could find 4 –31 cells.",
+   "value": {
+    "ChR2_share": 0.045,
+    "lit_GCs": [
+     4,
+     31
+    ]
+   },
+   "units": "share of GCs; GCs lit per pulse (estimate)",
+   "species": "mouse",
+   "preparation": "histology and light-cone geometry",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "The light-evoked input is a population of granule cells, estimated at 4-31. Discussion: 'we cannot exclude that the 100 ms time window of inhibition and the underlying GABA B receptor activation observed may be explained by the simultaneous activation of several mfs'."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Results, slice section; Fig. 1D,E",
+   "quote": "At 0.1 Hz, mf-EPSCs had an average latency of 5.3 ± 0.8 ms (n = 5), an average amplitude of 101.0 ± 13.1 pA (n = 5), and an average percentage of failures of 18.0 ± 3.3% (n = 5).",
+   "value": {
+    "EPSC_pA": 101.0,
+    "failures_pct": 18.0
+   },
+   "units": "pA; % failures",
+   "species": "mouse",
+   "preparation": "acute slices, same optogenetic stimulation",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "Authors: 'suggesting that with this viral infection rate mf-EPSCs was evoked by light stimulation rather from one or a few GCs'."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Results; Fig. 4D",
+   "quote": "the IPSP that followed mf–CA3 EPSPs were not significantly affected by changes in frequencies (0.05 Hz, −2.98 ± 0.79 mV; 1 Hz, −3.32 ± 0.64 mV; 3 Hz, −3.87 ± 1.3 mV; 10 Hz, −2.19 ± 0.39 mV; n = 7–10; Fig. 4 D). The inhibitory response was characterized by its long duration (at 1 Hz, 119.1 ± 14.6 ms; n = 10).",
+   "value": {
+    "0.05Hz": -2.98,
+    "1Hz": -3.32,
+    "3Hz": -3.87,
+    "10Hz": -2.19,
+    "duration_1Hz_ms": 119.1
+   },
+   "units": "mV; ms",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "Feedforward IPSPs, same averaging as the EPSPs."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Materials and Methods, 'In vivo electrophysiology'",
+   "quote": "This interval has been chosen by considering the latency (5.1 ± 0.7 ms) plus the duration of the EPSP (19.2 ± 5.7 ms; n = 8) measured during patch-clamp recordings.",
+   "value": {
+    "EPSP_latency_ms": 5.1,
+    "EPSP_duration_ms": 19.2
+   },
+   "units": "ms",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": ""
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Results; Fig. 3G",
+   "quote": "CA3 PCs displayed a more depolarized membrane potential compared with GCs [−57 ± 1.3 mV ( n = 20) vs −70.3 ± 1.6 mV ( n = 9), respectively]",
+   "value": -57,
+   "units": "mV, CA3 pyramidal cell membrane potential in vivo",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "No firing threshold is reported in text, so distance to threshold cannot be read from this paper directly."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Results, GABAA section; Fig. 7A,B",
+   "quote": "Local application of the specific GABAA antagonist gabazine (500 μm) significantly increased the firing probability in response to GCs stimulation at 1 Hz (control, 2.7 ± 0.7%; gabazine, 34.8 ± 4%; n = 8",
+   "value": {
+    "control_pct": 2.7,
+    "gabazine_pct": 34.8
+   },
+   "units": "% per pulse",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG; local gabazine",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "Also bears on Q5."
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Zucca, Griguoli and colleagues 2017, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.2057-16.2016",
+   "location": "Results; Fig. 6",
+   "quote": "Both populations of neurons, when firing, discharged with a fixed latency [CA3 PCs, 6.8± 1.6 ms (n = 7); CA3 INs, 7.2± 0.9 ms (n = 12)]",
+   "value": {
+    "PC_ms": 6.8,
+    "IN_ms": 7.2
+   },
+   "units": "ms after light onset",
+   "species": "mouse",
+   "preparation": "mouse (POMC-Cre, ChR2 in a subset of granule cells), in vivo, isoflurane anaesthesia (a subset ketamine/xylazine), optogenetic 5 ms light pulses over dorsal DG",
+   "read_from": "PubMed Central full text PMC6596754 (HTML, via treg tinyfish.web.fetch); Figure 4 legend from the PMC figure page",
+   "notes": "Interneurons fire at about the same latency as pyramidal cells; bears on Q5."
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Torborg and colleagues 2010, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.3099-10.2010",
+   "location": "Results; Fig. 1B-D",
+   "quote": "The monosynaptic EPSC onset was 2.2 ± 0.4 ms (n = 8 cells) before the onset of the IPSC (Fig. 1B,C) ... the onset latency variability (jitter = 2.7 ± 0.8 ms) was 5 times greater than monosynaptic EPSC onset latency variability (jitter = 0.5 ± 0.3 ms",
+   "value": {
+    "EPSC_to_IPSC_onset_ms": 2.2,
+    "IPSC_jitter_ms": 2.7
+   },
+   "units": "ms",
+   "species": "rat (P16-20)",
+   "preparation": "acute slices, granule-cell-layer stimulation, voltage clamp of CA3 pyramidal cells",
+   "read_from": "PubMed Central full text PMC3023412 (HTML, via treg tinyfish.web.fetch)",
+   "notes": ""
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Torborg and colleagues 2010, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.3099-10.2010",
+   "location": "Results; Figs. 1C, 2D",
+   "quote": "The 20–80% rise time of MF-mediated EPSCs was 0.63 ± 0.03 ms, which is significantly less than the average EPSC-IPSC onset latency difference of 2.2 ± 0.4 ms (Figs. 1C, 2D), indicating that inhibition would likely have only a modest effect on the peak of the excitatory conductance.",
+   "value": 0.63,
+   "units": "ms, EPSC 20-80% rise time",
+   "species": "rat (P16-20)",
+   "preparation": "acute slices",
+   "read_from": "PubMed Central full text PMC3023412 (HTML, via treg tinyfish.web.fetch)",
+   "notes": "Direct statement that feedforward inhibition does little to the peak of the mossy excitation."
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Torborg and colleagues 2010, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.3099-10.2010",
+   "location": "Results; Fig. 1B-E",
+   "quote": "The average excitatory charge transfer was 1.1 ± 0.3 pC (n = 8), while the average inhibitory charge transfer associated with MF stimulation was 4.6 ± 1.9 pC (n = 8) ... the average ratio of excitation to inhibition within each cell is 0.57 ± 0.25 (n = 8).",
+   "value": {
+    "E_pC": 1.1,
+    "I_pC": 4.6,
+    "E_over_I_within_cell": 0.57
+   },
+   "units": "pC; ratio",
+   "species": "rat (P16-20)",
+   "preparation": "acute slices",
+   "read_from": "PubMed Central full text PMC3023412 (HTML, via treg tinyfish.web.fetch)",
+   "notes": "Inhibition outweighs excitation in charge, but arrives later."
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Torborg and colleagues 2010, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.3099-10.2010",
+   "location": "Results; Fig. 6",
+   "quote": "MF stimulation evoked single action potentials with a short latency (4.7 ± 0.6 ms) and low jitter (0.76 ± 0.27 ms; n = 7). The probability of action potentials in response to the first stimulus in a train of stimuli was only 0.18 ± 0.1, but by the fifth stimulus in the train it more than doubled to 0.4 ± 0.1 (n = 7). On trials that did not elicit action potentials, subthreshold postsynaptic potentials consisted of a short latency EPSP that was quickly shunted by a slightly longer latency IPSP",
+   "value": {
+    "p_AP_first": 0.18,
+    "p_AP_fifth": 0.4,
+    "AP_latency_ms": 4.7
+   },
+   "units": "probability; ms",
+   "species": "rat (P16-20)",
+   "preparation": "acute slices, current clamp held near -45 to -50 mV (Results: 'action potential threshold (−45 to −50 mV)')",
+   "read_from": "PubMed Central full text PMC3023412 (HTML, via treg tinyfish.web.fetch)",
+   "notes": ""
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Torborg and colleagues 2010, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.3099-10.2010",
+   "location": "Results; Fig. 6C-E",
+   "quote": "If trials that contained plateau potentials are excluded from analysis, the elimination of IPSPs had only a minimal effect on the timing and probability of single action potentials ... SR95531 also did not alter the probability of action potentials on trials in which plateau potentials were not elicited",
+   "value": "no change in single-AP probability",
+   "units": "",
+   "species": "rat (P16-20)",
+   "preparation": "acute slices, GABAA antagonist SR95531 5 µM",
+   "read_from": "PubMed Central full text PMC3023412 (HTML, via treg tinyfish.web.fetch)",
+   "notes": "With inhibition blocked, 3 of 7 cells showed plateau potentials in 40 ± 10% of trials. Abstract: 'the temporal precision of single MF-driven action potentials is dictated primarily by the kinetics of MF EPSPs, not feedforward inhibition'."
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Torborg and colleagues 2010, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.3099-10.2010",
+   "location": "Abstract",
+   "quote": "in young adult mice this MF-driven polysynaptic inhibitory input can facilitate or depress in response to short trains of activity.",
+   "value": null,
+   "units": "",
+   "species": "mouse (P30-40)",
+   "preparation": "acute slices",
+   "read_from": "PubMed Central full text PMC3023412 (HTML, via treg tinyfish.web.fetch)",
+   "notes": ""
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Vyleta, Borges-Merjane and Jonas 2016, eLife",
+   "doi": "10.7554/eLife.17977",
+   "location": "Materials and methods, 'Brain slice preparation'",
+   "quote": "Experiments were performed in the absence of blockers except in a subset of EPSC experiments, in which gabazine (10 µM) was added to block inhibitory postsynaptic currents.",
+   "value": "no blockers for the 9.6 mV EPSPs",
+   "units": "",
+   "species": "rat (21-23 days)",
+   "preparation": "acute slices",
+   "read_from": "PubMed Central full text PMC5079747 (NCBI efetch XML)",
+   "notes": "The 9.6 mV unitary EPSP was recorded with GABAergic inhibition pharmacologically intact. Discussion caveat: 'recruitment of inhibition by cell-attached stimulation of a mossy fiber bouton may be different from that with a physiological stimulus ... First, orthodromic action potential propagation may recruit feedforward inhibition more rapidly and effectively than antidromic action potentials initiated at the mossy fiber terminal. Second, the mossy fiber axon may not be fully maintained in the slice preparation.'"
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Vyleta, Borges-Merjane and Jonas 2016, eLife",
+   "doi": "10.7554/eLife.17977",
+   "location": "Discussion",
+   "quote": "Although disynaptic inhibition appears to be too slow to affect single action potential generation (Torborg et al., 2010) or the rapid detonation that we record here during the PTP phase, inhibition likely prevents excessive depolarization and burst firing of CA3 pyramidal cells (Torborg et al., 2010).",
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "interpretation",
+   "read_from": "PubMed Central full text PMC5079747 (NCBI efetch XML)",
+   "notes": ""
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Mori, Abegg, Gähwiler and Gerber 2004, Nature 431:453-456",
+   "doi": "10.1038/nature02854",
+   "location": "Abstract only",
+   "quote": "single action potentials in a dentate granule cell evoke a net inhibitory signal in a pyramidal cell. The hyperpolarization is due to disynaptic feedforward inhibition, which overwhelms monosynaptic excitation. Interestingly, this net inhibitory synaptic response changes to an excitatory signal when the frequency of presynaptic action potentials increases.",
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "entorhinal-hippocampal slice cultures, connected granule cell to CA3 pyramidal cell pairs",
+   "read_from": "PubMed abstract (PMID 15386013)",
+   "notes": "Full text not legally available (Unpaywall: no open-access location). No numbers recorded."
+  },
+  {
+   "question": 5,
+   "kind": "measured",
+   "source": "Mori, Gähwiler and Gerber 2007, PNAS",
+   "doi": "10.1073/pnas.0702164104",
+   "location": "Results; Fig. 1A,B",
+   "quote": "Evoked unitary responses in CA3 pyramidal cells consist of a brief inward current followed by a prolonged outward current (Fig. 1 A and B).",
+   "value": null,
+   "units": "",
+   "species": "rat",
+   "preparation": "slice cultures, paired recordings",
+   "read_from": "PubMed Central PMC1863441 (HTML, via treg tinyfish.web.fetch)",
+   "notes": ""
+  },
+  {
+   "question": 1,
+   "kind": "computed_here",
+   "what": "Mouse convergence from rat divergence: GCs x mossy terminals per GC / CA3 cells",
+   "inputs": "460,000 GCs and 110,000 CA3 PNs per hemisphere (Watson preprint); 12.3 terminals per GC, range 10-18 (Acsády 1998, rat)",
+   "value": {
+    "mean": 51.4,
+    "range": [
+     41.8,
+     75.3
+    ]
+   },
+   "units": "mossy inputs per mouse CA3 pyramidal cell",
+   "notes": "Mixes a rat divergence with mouse cell counts and assumes one terminal per contacted cell. Agrees with Zheng 2026's direct mode of about 50."
+  },
+  {
+   "question": 2,
+   "kind": "computed_here",
+   "what": "Granule cells firing per theta cycle, from imaging",
+   "inputs": "0.10 calcium transients per min per mature GC while running (Danielson 2016); 125 ms cycle at 8 Hz (Diamantaki 2016)",
+   "value": 0.00021,
+   "units": "share of GCs per theta cycle (0.021%)",
+   "notes": "Lower estimate: imaged GCs include silent ones, and a transient may be a burst. Falls inside the 0.007% to 0.04% the backward calculation needs."
+  },
+  {
+   "question": 2,
+   "kind": "computed_here",
+   "what": "Granule cells starting a firing event per theta cycle, from tetrodes",
+   "inputs": "9% of detected GCL cells active per environment (GoodSmith 2017); 0.96 Hz mean rate in active sessions (GoodSmith 2019); 0.40 events per spike from 35% singles and 65% bursts of 3.3 spikes (Pernía-Andrade 2014); 125 ms cycle",
+   "value": {
+    "spikes_per_cycle": 0.0108,
+    "events_per_cycle": 0.0043
+   },
+   "units": "share of GCs per theta cycle (1.1% spikes, 0.43% events)",
+   "notes": "Upper estimate: the 9% excludes cells silent throughout. With Diamantaki's 14% (itself an overestimate) in place of 9%, events per cycle are 0.67%."
+  },
+  {
+   "question": 2,
+   "kind": "computed_here",
+   "what": "DG place cells as a share of imaged neurons",
+   "inputs": "30.50 and 16.42 place cells per experiment (Hainmueller 2018) over about 500 neurons recorded at once",
+   "value": {
+    "familiar": 0.061,
+    "novel": 0.033
+   },
+   "units": "share of imaged DG neurons with a place field",
+   "notes": "About 500 is the paper's round figure for all regions; a share over minutes of running, not per event."
+  },
+  {
+   "question": 4,
+   "kind": "computed_here",
+   "what": "Expected lit inputs per CA3 cell in Zucca's experiment",
+   "inputs": "4-31 lit GCs (Zucca); about 50 GC inputs per mouse CA3 cell out of 460,000 GCs (Watson preprint, Zheng)",
+   "value": [
+    0.00043,
+    0.0034
+   ],
+   "units": "lit mossy inputs per randomly chosen CA3 cell",
+   "notes": "4-31 GCs contact about 50-380 CA3 cells at 12.3 each. A blind-patched cell that shows a response was either selected for one, or more GCs were lit than estimated. Either way the EPSP per recorded cell is a population response of unknown size, averaged with failures, from cells chosen for responding."
+  },
+  {
+   "question": 4,
+   "kind": "computed_here",
+   "what": "Spread of Zucca's EPSPs across cells: SD = SEM x sqrt(n)",
+   "inputs": "SEMs 0.07, 0.13, 0.29, 0.36 mV; n = 7-10",
+   "value": {
+    "0.05Hz": [
+     0.19,
+     0.22
+    ],
+    "1Hz": [
+     0.34,
+     0.41
+    ],
+    "3Hz": [
+     0.77,
+     0.92
+    ],
+    "10Hz": [
+     0.95,
+     1.14
+    ]
+   },
+   "units": "mV, SD across cells for n = 7 and n = 10",
+   "notes": "Per-frequency n is not given beyond 7-10, so both ends are shown."
+  }
+ ]
+}

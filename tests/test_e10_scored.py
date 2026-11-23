@@ -54,6 +54,7 @@ def test_the_table_module_scores_these_arms_into_its_own_files():
     tab = es.table_module()
     assert tab.CONDITIONS == ("e9_ec", "e9_dg1.9") + es.NAMES and tab.MAIN == "cand_p0.09"
     assert tab.SCORES.name == "e10_candidates_scores.json" and tab.KNOCKOUTS == ()
+    assert tab.load_split.__defaults__ == (tab.CONDITIONS,)
 
 
 def test_prediction_13_without_its_knockout_is_not_run():

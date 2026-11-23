@@ -97,6 +97,8 @@ def run(args):
 def table_module():
     tab = _load("make_e10_table", "make_e10_table.py")
     tab.CONDITIONS = tuple(tab.REPRO) + NAMES
+    # load_split's default list was bound when the module loaded; give it these arms
+    tab.load_split.__defaults__ = (tab.CONDITIONS,)
     tab.NEW = NAMES
     tab.INHIBITION = NAMES
     tab.CELL_TYPES = NAMES

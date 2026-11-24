@@ -103,3 +103,8 @@ E10's hippocampus calls 0.132, 0.254, 0.418, 0.542 and 0.666 of lures "new" from
 ## Addition, 2026-11-24, before any run
 
 - **Correction to the needed values.** At the high end (r 0.13), P3 reaches the patients' 1.42 at window a at k = 2.2, not 2.9; 2.9 came from a draft end. `results/e30_arithmetic.json` (`needed_k_for_patients_repeat_z_p3`) holds the committed value. The recorded k is 0.92 to 1.42.
+
+## Addition, 2026-11-24, after the one-list probe
+
+- **Step 2 result** (evaluation seed 300 list 0, criterion from background seed 0's eight lists; `results/e30_probe_scores.json`). Model checks reproduce E29's exactly (mean count 1.490; P2 decrement 0.500; P1 at IT's decrement over 1,024 cells 1.33 and 1.34). Hippocampus-removed p(old | lure) − p(old | foil): low end, P2 0.20 to 0.88 and P3 0.95 to 1.00; high end, window a, at most 0.10 under every readout (P3 0.04 to 0.10); high end, window b, P2 0.08 to 0.29 and P3 0.81 to 1.00. The stop rule is not met, so step 3 follows at both ends.
+- **The arithmetic's P3 at the high end was wrong.** At window a it predicted hippocampus-removed repeats 0.95 to 0.96; the probe gives 0.14 to 0.84, and a direct simulation of the model's own counts and readouts with random responder sets gives 0.31 (f 0.09, s 0.051, 2,000 trials). The Gaussian arithmetic linearised P3, a ratio of two population means; at r 0.13 the other cells' mean moves by about 30% of itself on each trial, so the ratio has heavy tails and the foil sd is 0.34, not 0.13. P1 and P2 are sums and were not linearised. `scripts/e30_montecarlo.py` replaces the linearised P3 with that simulation for every end; predictions 1 to 7 stand as written and are scored as written.

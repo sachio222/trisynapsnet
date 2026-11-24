@@ -1,0 +1,1270 @@
+{
+ "title": "Source values for E14: CA3 reactivation of the same input over short and long windows, item-level variability, single-exposure encoding probability, and CA3 recall machinery",
+ "built": "2026-11-24",
+ "rules": "Every entry was read in the text named in read_from; 'abstract_only' entries could be read only as abstracts; 'secondary' entries report a study as described by the paper read; 'computed_here' entries show their arithmetic. Every DOI and PMID was checked against PubMed metadata on 2026-11-24 (title, first author, year, journal, DOI match), by the collectors and again in one batch esummary call. No Sci-Hub, pirate or archived copies. Vazdarjanova & Guzowski 2004 (CA3 A/A similarity 0.81, ~18% of CA3 active) is in e12_sources.json group ca3_completion and is not repeated here. Figure-only values are labelled; by-eye readings say 'by eye'.",
+ "groups": {
+  "ca3_repeat_short_window": "Reactivation of a CA3 (or hippocampal) map within one theta cycle, one pass through a field, or one lap, in the same environment; pass-to-pass overdispersion",
+  "item_level_reactivation": "Whole-ensemble (item-level) variability: share of theta cycles, passes or trials expressing the current map, map-switching rates, per-cycle correlation distributions; human single-unit spread across trials and items",
+  "ca3_repeat_session": "Same-environment repeat overlap or population-vector correlation in CA3 across sessions, with window and denominator",
+  "ca3_recall_machinery": "CA3-CA3 synapse short-term plasticity at theta and gamma rates, gamma and theta timing in CA3, and the nearest recorded times for pattern completion or burst build-up",
+  "item_encoding_probability": "Probability that one traversal or one exposure forms a place field or triggers a plateau, per cell and per population"
+ },
+ "entries": [
+  {
+   "source": "Dong C, Madar AD, Sheffield MEJ (2021) Nat Commun 12:2977. Distinct place cell dynamics in CA1 and CA3 encode experience in new environments.",
+   "doi": "10.1038/s41467-021-23260-3",
+   "pmid": "34016996",
+   "doi_checked": "yes: PubMed metadata (get_article_metadata PMID 34016996, 2026-11-24): title, authors Dong C, Madar AD, Sheffield MEJ, 2021 Nat Commun 12(1):2977, DOI match; PMC8137926",
+   "read_from": "full text, Europe PMC fullTextXML for PMC8137926 (open access), read as plain text",
+   "species": "mouse (C57BL/6J for CA1; Grik4-cre for CA3, GCaMP6f)",
+   "preparation": "2-photon calcium imaging, head-fixed mice on a 3 m virtual linear track; familiar environment F then novel environment N; N re-exposed on day 2",
+   "kind": "measured",
+   "group": "ca3_repeat_short_window",
+   "location": "Methods, place field detection criteria",
+   "quote": "The potential PF had to satisfy the following criteria to be defined as a significant PF: 1. The field width must be >20 cm and <150 cm. 2. The field must have at least one value bigger than 0.1 ΔF/F. 3. The mean in field ΔF/F value must be greater than three times the mean out of field ΔF/F value. 4. Significant calcium transients must be present on at least 15 laps out of all the laps that the mouse traversed.",
+   "value": {
+    "min_laps_with_in_field_transient": 15
+   },
+   "units": "laps",
+   "denominator": "per place field; window = one lap (one traversal of the 3 m track); out of all laps in the session",
+   "notes": "Inclusion rule, not a measured reliability. Any per-lap transient probability of CA3 fields is shown only as lap-by-lap raster examples (Fig. 3b); no per-lap firing probability is printed in the text. Calcium transients, not spikes."
+  },
+  {
+   "source": "Dong C, Madar AD, Sheffield MEJ (2021) Nat Commun 12:2977. Distinct place cell dynamics in CA1 and CA3 encode experience in new environments.",
+   "doi": "10.1038/s41467-021-23260-3",
+   "pmid": "34016996",
+   "doi_checked": "yes: PubMed metadata (get_article_metadata PMID 34016996, 2026-11-24): title, authors Dong C, Madar AD, Sheffield MEJ, 2021 Nat Commun 12(1):2977, DOI match; PMC8137926",
+   "read_from": "full text, Europe PMC fullTextXML for PMC8137926 (open access), read as plain text",
+   "species": "mouse (C57BL/6J for CA1; Grik4-cre for CA3, GCaMP6f)",
+   "preparation": "2-photon calcium imaging, head-fixed mice on a 3 m virtual linear track; familiar environment F then novel environment N; N re-exposed on day 2",
+   "kind": "measured",
+   "group": "ca3_repeat_short_window",
+   "location": "Methods, PF onset lap",
+   "quote": "starting from lap 1 we searched lap-by-lap for a lap with a significant calcium transient present within the boundaries of the future PF calculated from all the laps in the session. Once the lap was found, we would then search for significant calcium transients on each of the next five laps. If three of the six laps had significant calcium transients within the PF boundaries, that would be considered the PF onset lap",
+   "value": {
+    "onset_rule_laps_active": 3,
+    "onset_rule_window_laps": 6
+   },
+   "units": "laps with an in-field transient / laps",
+   "denominator": "per place field; window = 6 consecutive laps",
+   "notes": "Definition used for instant/delayed field counts below; results said to hold with 2 of 6 or 4 of 6."
+  },
+  {
+   "source": "Dong C, Madar AD, Sheffield MEJ (2021) Nat Commun 12:2977. Distinct place cell dynamics in CA1 and CA3 encode experience in new environments.",
+   "doi": "10.1038/s41467-021-23260-3",
+   "pmid": "34016996",
+   "doi_checked": "yes: PubMed metadata (get_article_metadata PMID 34016996, 2026-11-24): title, authors Dong C, Madar AD, Sheffield MEJ, 2021 Nat Commun 12(1):2977, DOI match; PMC8137926",
+   "read_from": "full text, Europe PMC fullTextXML for PMC8137926 (open access), read as plain text",
+   "species": "mouse (C57BL/6J for CA1; Grik4-cre for CA3, GCaMP6f)",
+   "preparation": "2-photon calcium imaging, head-fixed mice on a 3 m virtual linear track; familiar environment F then novel environment N; N re-exposed on day 2",
+   "kind": "measured",
+   "group": "ca3_repeat_short_window",
+   "location": "Fig. 3a legend; Fig. 2b legend",
+   "quote": "Pearson’s correlation coefficient of all neurons with place fields within N (average activity map in first 10 laps versus next 10 laps of session: CA1 n = 1238, CA3 n = 255 neurons).",
+   "value": "figure only: within-session first-10 vs next-10 lap correlation, CA3 higher than CA1 (bootstrapped difference shown); no number printed in text",
+   "units": "Pearson correlation",
+   "denominator": "neurons with place fields in N (CA3 n = 255); window = 10-lap blocks",
+   "notes": "Within-session half correlation for F (Fig. 2b: CA3 n = 320 neurons with activity in both halves) also figure only. Not read by eye here."
+  },
+  {
+   "source": "Fenton AA, Muller RU 1998. Proc Natl Acad Sci USA 95:3182-3187. Place cell discharge is extremely variable during individual passes of the rat through the firing field.",
+   "doi": "10.1073/pnas.95.6.3182",
+   "pmid": "9501237",
+   "doi_checked": "PubMed metadata PMID 9501237: title, authors, year, journal vol:pages, DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC19716/ full HTML text via treg.web.extract (call 019f838663a04b45addda92bf8fa5479)",
+   "kind": "measured",
+   "group": "ca3_repeat_short_window",
+   "location": "Results, paragraph on Z-score distribution (Fig. 3)",
+   "quote": "Z scores were calculated for 1,440 passes through the fields of the 26 cells (mean duration 5 sec), for an average of 55 passes per cell. Because the average recording duration was 30 min per cell, the rat went through the field center about 1.8 times per min. The distribution of the Z scores was compared with the unit normal distribution (Fig. 3). The mean of the Z scores is 0.18, which is reliably different from 0.0 [t = 2.8; df = 1,439; P(t ≥ 2.8) = 0.005]. More importantly, however, the distribution of Z scores is much broader that the unit normal distribution. Because the observed variance is 5.9, it is extremely unlikely that the Z scores come from a process with a unit normal distribution",
+   "value": {
+    "var_z": 5.9,
+    "mean_z": 0.18,
+    "n_passes": 1440,
+    "n_cells": 26,
+    "mean_pass_duration_s": 5,
+    "passes_per_cell_mean": 55
+   },
+   "units": "variance of per-pass Z (Poisson expectation 1)",
+   "species": "rat (male Long Evans)",
+   "preparation": "Freely moving, random foraging for scattered pellets in a 76 cm cylinder; nichrome wire bundle electrodes; sessions 16-64 min",
+   "denominator": "Place cells with field-centre rate >= 10 spikes/s and >= 15 centre passes, no Z drift (26 of 51 cells); window = one complete pass through the field (>= 1 s, through field centre, continuous tracking, only pixels visited >= 0.25 s)",
+   "notes": "Subfield not stated for the analysed sample; the only subfield named is the Fig. 1 example ('a typical place cell in the CA1 region'). Treat as CA1 or unspecified dorsal hippocampus, not CA3. Share of zero-spike passes is not reported as a number. Excess variance persisted with complex-spike components removed (F510,inf = 3.2). Z scores of simultaneously recorded cell pairs with overlapping fields were uncorrelated (9 pairs, mean slope 0.08, n.s.)."
+  },
+  {
+   "source": "Fenton AA, Muller RU 1998. Proc Natl Acad Sci USA 95:3182-3187. Place cell discharge is extremely variable during individual passes of the rat through the firing field.",
+   "doi": "10.1073/pnas.95.6.3182",
+   "pmid": "9501237",
+   "doi_checked": "PubMed metadata PMID 9501237: title, authors, year, journal vol:pages, DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC19716/ full HTML text via treg.web.extract (call 019f838663a04b45addda92bf8fa5479)",
+   "kind": "measured",
+   "group": "ca3_repeat_short_window",
+   "location": "Methods, pass definition paragraph",
+   "quote": "A pass through the firing field was defined as the time series of positions starting when the light-emitting diode (LED) entered the field and ending when the LED left the field. To enhance the reliability of firing rate estimates passes were studied only if they met several criteria: (i) Each pass had to last at least 1 sec. (ii) The head light had to be detected for every 1/60-sec sample. (iii) The pass could include only pixels visited for at least 0.25 sec during recording. (iv) The pass had to go through the field center.",
+   "value": {
+    "min_pass_duration_s": 1,
+    "min_pixel_dwell_s": 0.25,
+    "must_cross_field_centre": true
+   },
+   "units": "selection criteria",
+   "species": "rat",
+   "preparation": "as above",
+   "denominator": "passes through the field centre; cells as above",
+   "notes": "Expected count per pass comes from an inhomogeneous Poisson process set by the session-averaged rate map; Z uses a normal approximation valid for expected count N > 4."
+  },
+  {
+   "source": "Jackson J, Redish AD 2007. Hippocampus 17:1209-1229. Network dynamics of hippocampal cell-assemblies resemble multiple spatial maps within single tasks.",
+   "doi": "10.1002/hipo.20359",
+   "pmid": "17764083",
+   "doi_checked": "PubMed metadata PMID 17764083: title, authors, year, journal vol:pages, DOI match; PDF header carries the same DOI",
+   "read_from": "Author lab copy http://redishlab.neuroscience.umn.edu/papers/2007%20jackson%20redish%20overdispersion.pdf (link found by treg search call 3eb30f2bb463417aabd8b794ef809745), downloaded with curl, converted with pdftotext",
+   "kind": "measured",
+   "group": "ca3_repeat_short_window",
+   "location": "Results, 'Replication of Previous Single-Cell Variability Measurements: Overdispersion'; Figs 2, 3, 5",
+   "quote": "hippocampal place cells showed high variance in their firing rates across place field passes on the CF task (σ2 = 6.0, μ = −0.02, Npasses = 3830, nrats = 6, χ2 test, p(σ2 = 1.0) < 10−10; number of qualifying passes per place field = 10.37 ± 0.40 SEM)",
+   "value": {
+    "CF_var_z": 6.0,
+    "CF_n_passes": 3830,
+    "CG_var_z": 6.7,
+    "CG_n_passes": 4419,
+    "CG_5s_pregoal_var_z": 5.1,
+    "LT_nondirectional_var_z": 7.1,
+    "LT_n_passes": 3801,
+    "LT_A_to_B_var_z": 2.1,
+    "LT_B_to_A_var_z": 2.8
+   },
+   "units": "variance of per-pass Z (Poisson expectation 1)",
+   "species": "rat (Fischer 344, 6 rats)",
+   "preparation": "Tetrodes in dorsal CA1 pyramidal layer; cylinder foraging (CF), cylinder goal (CG), linear track (LT); high-theta/low-delta periods only, sharp waves removed",
+   "denominator": "Cells with session rate 0.04-2.0 Hz (600 of 696); passes through the field centre lasting > 1 s with continuous tracking and high theta; window = one pass",
+   "notes": "Region recorded is CA1 ('electrodes were advanced into the pyramidal layer of the CA1 region'). Symbols in the PDF text layer were rendered as r2, l, 5; σ2, μ and = are restored here from context. Other values: CG σ2 = 6.7 (Npasses 4419); 5 s pre-goal σ2 = 5.1 (896 passes); LT ignoring direction σ2 = 7.1 in text (7.0 in Fig. 5 legend); LT split by direction σ2 = 2.1 (A to B, 922 passes) and 2.8 (B to A, 1392 passes). The sharp peak at negative Z comes from passes with zero spikes; its share is not given as a number. Pairwise Z correlation for overlapping fields on CF: rho = 0.047 (966 pairs). Quote rejoined across PDF line breaks (hyphen-free line joins only)."
+  },
+  {
+   "source": "Jackson J, Redish AD 2007. Hippocampus 17:1209-1229. Network dynamics of hippocampal cell-assemblies resemble multiple spatial maps within single tasks.",
+   "doi": "10.1002/hipo.20359",
+   "pmid": "17764083",
+   "doi_checked": "PubMed metadata PMID 17764083: title, authors, year, journal vol:pages, DOI match; PDF header carries the same DOI",
+   "read_from": "Author lab copy http://redishlab.neuroscience.umn.edu/papers/2007%20jackson%20redish%20overdispersion.pdf (link found by treg search call 3eb30f2bb463417aabd8b794ef809745), downloaded with curl, converted with pdftotext",
+   "kind": "measured",
+   "group": "item_level_reactivation",
+   "location": "Results, temporal dynamics of state switching (Table 3 text); Discussion",
+   "quote": "The average switching rate λ̄switch, defined as the reciprocal of the time between any switch between maps (i.e. the in-state dwell), was approximately 3.2 Hz; the average cycle rate, defined as the reciprocal of time to get from one state back to the same state, was therefore approximately 1.6 Hz. The in-state dwell was approximately 380 ms; thus, these states often persisted through multiple theta cycles on average.",
+   "value": {
+    "switch_rate_hz": 3.2,
+    "cycle_rate_hz": 1.6,
+    "in_state_dwell_ms": 380
+   },
+   "units": "Hz; ms",
+   "species": "rat",
+   "preparation": "CA1 ensembles (30 +/- 31 neurons/session, up to 96), CF, CG and LT tasks, theta periods only",
+   "denominator": "Whole-ensemble map state from k-means clustering of population firing-rate vectors into two maps; time window = continuous high-theta running epochs within a session",
+   "notes": "CA1, not CA3. The number of maps was fixed at two by the clustering method. Discussion says the 380 ms dwell is 'on the order of about three theta cycles'. Switching rate rose after reward-related events on LT and CG but not CF. Symbol λ̄ restored from garbled PDF text. Quote rejoined across PDF line breaks (hyphen-free line joins only)."
+  },
+  {
+   "source": "Jezek K, Henriksen EJ, Treves A, Moser EI, Moser MB 2011. Nature 478:246-249. Theta-paced flickering between place-cell maps in the hippocampus.",
+   "doi": "10.1038/nature10439",
+   "pmid": "21964339",
+   "doi_checked": "PubMed metadata PMID 21964339: title, authors, year, journal vol:pages, DOI match; SI PDF header carries doi:10.1038/nature10439",
+   "read_from": "Supplementary Information PDF from publisher https://static-content.springer.com/esm/art%3A10.1038%2Fnature10439/MediaObjects/41586_2011_BFnature10439_MOESM48_ESM.pdf (link from nature.com article page read via treg.web.extract call 63511220aa2a4840a719fcac20b559b7), downloaded with curl, converted with pdftotext -layout. Main text is paywalled and was not read.",
+   "kind": "measured",
+   "group": "item_level_reactivation",
+   "location": "Supplementary Fig. 10 legend (SI page 24)",
+   "quote": "Average 5th percentile values were 0.143 ± 0.015 (mean ± S.E.M.) whereas average 95th percentile values were 0.411 ± 0.060 (for the two teleportation directions combined).",
+   "value": {
+    "same_env_5th_pct_r": 0.143,
+    "sem_5th": 0.015,
+    "cross_env_95th_pct_r": 0.411,
+    "sem_95th": 0.06
+   },
+   "units": "Pearson correlation of a single theta cycle's PV with the session-mean PV at the same position",
+   "species": "rat (Long Evans)",
+   "preparation": "CA3 (CA3b/CA3c) tetrode ensembles; two light-cue configurations of one box; 10-min reference trials in each configuration (no switch)",
+   "denominator": "Theta cycles from no-switch reference trials with >= 2 active cells; 5th percentile from the same-environment distribution (B x B), 95th from the cross-environment distribution (B x A); one value per teleportation trial, averaged",
+   "notes": "Baseline per-cycle reliability: in a no-switch reference session, 5% of theta cycles correlate with their own map below about 0.14, against a cross-map 95th percentile of about 0.41. Supplementary Fig. 9 says same-environment per-cycle correlations 'center at high values with a long tail towards the left'; the centre and sd of that distribution are not given as numbers in the SI. Thresholds > 0.8 occurred in 3 trials, two from rat 11892 (16 active cells). Quote rejoined across PDF line breaks (hyphen-free line joins only)."
+  },
+  {
+   "source": "Jezek K, Henriksen EJ, Treves A, Moser EI, Moser MB 2011. Nature 478:246-249. Theta-paced flickering between place-cell maps in the hippocampus.",
+   "doi": "10.1038/nature10439",
+   "pmid": "21964339",
+   "doi_checked": "PubMed metadata PMID 21964339: title, authors, year, journal vol:pages, DOI match; SI PDF header carries doi:10.1038/nature10439",
+   "read_from": "Supplementary Information PDF from publisher https://static-content.springer.com/esm/art%3A10.1038%2Fnature10439/MediaObjects/41586_2011_BFnature10439_MOESM48_ESM.pdf (link from nature.com article page read via treg.web.extract call 63511220aa2a4840a719fcac20b559b7), downloaded with curl, converted with pdftotext -layout. Main text is paywalled and was not read.",
+   "kind": "computed_here",
+   "group": "item_level_reactivation",
+   "location": "Supplementary Fig. 14 legend (SI page ~28): flicker and non-flicker cycle counts",
+   "quote": "None of the distributions deviated from uniformity (Rayleigh test: flickers r=0.07, n=381, Z =1.87, p=0.15; non-flickers r=0.003, n=12747, Z = 0.15, p=0.86; first non-flicker theta cycle r=0.03, n=381, Z=0.34, p=0.71).",
+   "value": {
+    "flicker_cycles": 381,
+    "non_flicker_cycles": 12747,
+    "flicker_share": 0.029
+   },
+   "units": "fraction of theta cycles",
+   "species": "rat",
+   "preparation": "CA3 ensembles, teleportation trials (light configuration switched every 40-60 s within a 10-min trial)",
+   "denominator": "Theta cycles in the teleportation analysis window (10 s before and 10 s after each switch, all trials, all rats), assumed to be the cycles meeting the >= 2 active cells criterion",
+   "notes": "Computed here: 381 / (381 + 12747) = 0.029, so about 2.9% of analysed theta cycles were flickers to the other map, pooling pre- and post-switch periods. The pre-switch (baseline) and post-switch percentages are in main-text Fig. 3, which was not read (paywall). SI Fig. 1 legend reports that teleportation increased the proportion of flicker cycles (Z = 12.1 and 20.6, P < 0.001, 10 s post-teleportation). Mean theta cycle length 120.4 +/- 0.9 ms (SI Fig. 3 legend). The exact denominator inclusion rule for these counts is inferred from the analysis description."
+  },
+  {
+   "source": "Jezek K, Henriksen EJ, Treves A, Moser EI, Moser MB 2011. Nature 478:246-249. Theta-paced flickering between place-cell maps in the hippocampus.",
+   "doi": "10.1038/nature10439",
+   "pmid": "21964339",
+   "doi_checked": "PubMed metadata PMID 21964339: title, authors, year, journal vol:pages, DOI match; SI PDF header carries doi:10.1038/nature10439",
+   "read_from": "Supplementary Information PDF from publisher https://static-content.springer.com/esm/art%3A10.1038%2Fnature10439/MediaObjects/41586_2011_BFnature10439_MOESM48_ESM.pdf (link from nature.com article page read via treg.web.extract call 63511220aa2a4840a719fcac20b559b7), downloaded with curl, converted with pdftotext -layout. Main text is paywalled and was not read.",
+   "kind": "measured",
+   "group": "item_level_reactivation",
+   "location": "Supplementary Table 1 (SI page 30)",
+   "quote": "Rat Time to first state change (s) Time to stable state (s) Flicker duration (TC) ... 12045 0.41 2.50 3.25 7.50 1 5 / 12313 0.49 1.06 2.78 20.00 1 1 / 12339 0.44 2.56 1.19 6.33 1 3 / 15792 0.40 1.58 1.27 6.22 1 1 / 15793 0.42 1.74 0.79 3.13 1 1 / 11892 3.87 5.55 4.26 9.35 NaN NaN",
+   "value": {
+    "columns": "25th pct, 75th pct",
+    "time_to_first_change_s": {
+     "12045": [
+      0.41,
+      2.5
+     ],
+     "12313": [
+      0.49,
+      1.06
+     ],
+     "12339": [
+      0.44,
+      2.56
+     ],
+     "15792": [
+      0.4,
+      1.58
+     ],
+     "15793": [
+      0.42,
+      1.74
+     ],
+     "11892": [
+      3.87,
+      5.55
+     ]
+    },
+    "time_to_stable_state_s": {
+     "12045": [
+      3.25,
+      7.5
+     ],
+     "12313": [
+      2.78,
+      20.0
+     ],
+     "12339": [
+      1.19,
+      6.33
+     ],
+     "15792": [
+      1.27,
+      6.22
+     ],
+     "15793": [
+      0.79,
+      3.13
+     ],
+     "11892": [
+      4.26,
+      9.35
+     ]
+    },
+    "flicker_duration_theta_cycles": {
+     "12045": [
+      1,
+      5
+     ],
+     "12313": [
+      1,
+      1
+     ],
+     "12339": [
+      1,
+      3
+     ],
+     "15792": [
+      1,
+      1
+     ],
+     "15793": [
+      1,
+      1
+     ],
+     "11892": null
+    }
+   },
+   "units": "s; theta cycles (TC)",
+   "species": "rat",
+   "preparation": "CA3 ensembles, teleportation trials",
+   "denominator": "Teleportation events per rat; interquartile range across events",
+   "notes": "Settling: interquartile time to a stable state ranges from about 0.8-3.1 s (rat 15793) to 2.8-20 s (rat 12313); most flickers last 1 theta cycle. Table rows quoted as laid out by pdftotext (row separators '/' added). SI Fig. 7 legend notes increased flickering during the first 5-10 s after teleportation."
+  },
+  {
+   "source": "Ison MJ, Quian Quiroga R, Fried I (2015) Neuron 87(1):220-230. Rapid Encoding of New Memories by Individual Neurons in the Human Brain.",
+   "doi": "10.1016/j.neuron.2015.06.016",
+   "pmid": "26139375",
+   "doi_checked": "PubMed metadata PMID 26139375: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC4509714, full-text XML via Europe PMC REST fullTextXML, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_level_reactivation",
+   "location": "Results, 'Firing Patterns of Single Cells during Learning' (Figure 2, hippocampal neuron)",
+   "quote": "Figure 2 shows a neuron in the hippocampus that responded strongly to the picture of a member of the patient’s family (with a mean firing rate of 13.1 spikes/s, SD = 3.9, median = 12.5) but not to the Eiffel tower (3.6 spikes/s on average, SD = 3.4, median = 3.3.",
+   "value": {
+    "preferred_mean": 13.1,
+    "preferred_sd": 3.9,
+    "nonpreferred_before_mean": 3.6,
+    "nonpreferred_before_sd": 3.4,
+    "nonpreferred_after_learning_mean": 7.6,
+    "nonpreferred_after_learning_sd": 5.1,
+    "preferred_after_learning_mean": 9.4,
+    "preferred_after_learning_sd": 4.5
+   },
+   "units": "spikes/s; SD across trials",
+   "species": "human",
+   "preparation": "microwire single-unit recording, MTL, epilepsy patients; association learning task",
+   "denominator": "One hippocampal unit; SD across repeated presentations (trials) of the same picture. Task 1 n = 6 trials per picture; post-learning comparison n1 = n2 = 27 trials.",
+   "notes": "Across-trial SD for the same item on repeat: CV about 0.3 for the preferred item (3.9/13.1, computed here) and about 0.7 for the newly associated item after learning (5.1/7.6). Single example cell; no remembered vs forgotten split (subjects learned 98.3% of pairs)."
+  },
+  {
+   "source": "Ison MJ, Quian Quiroga R, Fried I (2015) Neuron 87(1):220-230. Rapid Encoding of New Memories by Individual Neurons in the Human Brain.",
+   "doi": "10.1016/j.neuron.2015.06.016",
+   "pmid": "26139375",
+   "doi_checked": "PubMed metadata PMID 26139375: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC4509714, full-text XML via Europe PMC REST fullTextXML, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_level_reactivation",
+   "location": "Results, pair-coding neurons (Figure 5B)",
+   "quote": "Across the population of pair-coding neurons, the responses to the non-preferred stimuli showed an average increase of 281% (from 1.44 ± 0.22 to 4.06 ± 0 0.38, mean ± SEM) after learning, which was statistically significant (p < 10 −5 ; Wilcoxon rank-sum test between the mean response before versus after learning) ( Figure 5 B).",
+   "value": {
+    "before_mean": 1.44,
+    "before_sem": 0.22,
+    "after_mean": 4.06,
+    "after_sem": 0.38,
+    "n_units": 21
+   },
+   "units": "as given in text (response to NP stimulus; text gives no unit in this sentence)",
+   "species": "human",
+   "preparation": "as above",
+   "denominator": "21 pair-coding units out of 51 visually responsive MTL units (6 of 10 hippocampal responsive units were pair-coding). SEM across units.",
+   "notes": "Spread is SEM across units, not SD across items. SD across units can be derived as SEM x sqrt(21): about 1.0 before and 1.7 after (computed here). Quote reproduces the source typo '0 0.38'. All MTL regions pooled."
+  },
+  {
+   "source": "Rutishauser U, Schuman EM, Mamelak AN (2008) Proc Natl Acad Sci U S A 105(1):329-334. Activity of human hippocampal and amygdala neurons during retrieval of declarative memories.",
+   "doi": "10.1073/pnas.0706015105",
+   "pmid": "18162554",
+   "doi_checked": "PubMed metadata PMID 18162554: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "Publisher page https://www.pnas.org/doi/full/10.1073/pnas.0706015105 via treg.web.extract (call de64e0331fc1459aaeb44d2069071e4a), searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded. The extracted text is markdown; underscores around A, B and n are italic markers kept as extracted.",
+   "kind": "measured",
+   "group": "item_level_reactivation",
+   "location": "Results, 'Quantification of the Single-Trial Responses' (Fig. 3A, 3B)",
+   "quote": "This was true for a pairwise comparison for every neuron ( Fig. 3 _A_ , 68% vs. 50%, _n_ = 45 neurons from four subjects) and for a trial-by-trial comparison ( Fig. 3 _B_ , 67% vs. 45%, _P_ < 0.01, _n_ = number of trials).",
+   "value": {
+    "per_neuron_recollected": 0.68,
+    "per_neuron_not_recollected": 0.5,
+    "per_trial_recollected": 0.67,
+    "per_trial_not_recollected": 0.45,
+    "difference": 0.22,
+    "n_neurons": 45
+   },
+   "units": "response index R(i): spikes on trial minus mean spikes to new items, divided by baseline (percent of baseline)",
+   "species": "human",
+   "preparation": "microwire single units, hippocampus (n = 30 of the 45) and amygdala (n = 15), recognition memory task, 30-min delay",
+   "denominator": "45 novelty/familiarity-selective neurons from sessions with above-chance recollection (30-min R+); trials = retrieval presentations of old items split by later source recollection. Window: single retrieval trial.",
+   "notes": "This is a retrieval-phase (not encoding-phase) effect sorted by recollection, about 22 percentage points of baseline. Difference vanished in at-chance subjects (45% vs 46%) and at 24 h (59% vs 61%). Trial-level spread is shown only as a cumulative distribution (Fig. 3C); no SD is given in the text. Example neuron: 0.5 ± 0.1 vs 0.9 ± 0.3 spikes/s for recollected vs not recollected items. Mean firing of all 412 units: 1.45 ± 0.10 Hz."
+  },
+  {
+   "source": "Kamiński J, Sullivan S, Chung JM, Ross IB, Mamelak AN, Rutishauser U (2017) Nat Neurosci 20(4):590-601. Persistently active neurons in human medial frontal and medial temporal lobe support working memory.",
+   "doi": "10.1038/nn.4509",
+   "pmid": "28218914",
+   "doi_checked": "PubMed metadata PMID 28218914: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC5374017 (author manuscript), XML via NCBI E-utilities efetch db=pmc id=5374017, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_level_reactivation",
+   "location": "Results, persistent activity of concept cells and correctness (Fig. 4e)",
+   "quote": "For the subset of trials during which the preferred stimulus of a concept cell was held in memory, persistent activity of concept cells was significantly larger in correct compared to incorrect trials (permuted paired t-test, t(77)=4.92, P=0.005; see Fig. 4e , left side).",
+   "value": {
+    "t": 4.92,
+    "df": 77,
+    "P": 0.005
+   },
+   "units": "test statistic only; firing-rate values only in Fig. 4e",
+   "species": "human",
+   "preparation": "microwire single units, hippocampus and amygdala concept cells, Sternberg working-memory task",
+   "denominator": "Concept cells in hippocampus and amygdala (df 77 implies 78 cells); trials with preferred stimulus held in memory, correct vs incorrect; window: maintenance period.",
+   "notes": "Working memory, not a subsequent long-term memory effect. The rate difference is in the figure only and was not read by eye. Example probe-neuron rates are from medial frontal cortex, so they are not used here."
+  },
+  {
+   "source": "Dong C, Madar AD, Sheffield MEJ (2021) Nat Commun 12:2977. Distinct place cell dynamics in CA1 and CA3 encode experience in new environments.",
+   "doi": "10.1038/s41467-021-23260-3",
+   "pmid": "34016996",
+   "doi_checked": "yes: PubMed metadata (get_article_metadata PMID 34016996, 2026-11-24): title, authors Dong C, Madar AD, Sheffield MEJ, 2021 Nat Commun 12(1):2977, DOI match; PMC8137926",
+   "read_from": "full text, Europe PMC fullTextXML for PMC8137926 (open access), read as plain text",
+   "species": "mouse (C57BL/6J for CA1; Grik4-cre for CA3, GCaMP6f)",
+   "preparation": "2-photon calcium imaging, head-fixed mice on a 3 m virtual linear track; familiar environment F then novel environment N; N re-exposed on day 2",
+   "kind": "measured",
+   "group": "ca3_repeat_session",
+   "location": "Results, 'Day-to-day' paragraph (Fig. 4c-f)",
+   "quote": "We then quantified the spatial correlation of mean PFs identified on N day 1 with N day 2, which was on average significantly higher in CA3 (0.70 ± 0.04) than CA1 (0.49 ± 0.02) (Fig. 4c–f ). The bimodal distribution of CA3 PF spatial correlations (Fig. 4d ; bottom) helped categorize PFs as either stable ( R > 0.5) or unstable (≤0.5).",
+   "value": {
+    "CA3": 0.7,
+    "CA3_sem_or_sd": 0.04,
+    "CA1": 0.49,
+    "CA1_sem_or_sd": 0.02
+   },
+   "units": "Pearson correlation of mean ΔF/F along the track (50 bins)",
+   "denominator": "place cells with PFs on both days (Fig. 4 legend: CA1 n = 409, CA3 n = 113 neurons); window = last 10 laps of N day 1 vs first 10 laps of N day 2 (Methods)",
+   "notes": "Per-cell rate-map correlation, not a population-vector overlap; cells that lost or gained a field are excluded from the denominator. ± statistic not named in the sentence (likely SEM). CA3 distribution bimodal; share of stable (R > 0.5) fields per mouse only in Fig. 4e."
+  },
+  {
+   "source": "Mankin EA, Sparks FT, Slayyeh B, Sutherland RJ, Leutgeb S, Leutgeb JK 2012. Proc Natl Acad Sci USA 109:19462-19467. Neuronal code for extended time in the hippocampus.",
+   "doi": "10.1073/pnas.1214107109",
+   "pmid": "23132944",
+   "doi_checked": "PubMed metadata PMID 23132944: title, authors, year, journal vol:pages, DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3511087/ full HTML text via treg.web.extract (call a3e7a07721a84f2fad8ba1116a015b37)",
+   "kind": "measured",
+   "group": "ca3_repeat_session",
+   "location": "Results, paragraph on 2-day recordings (Fig. 3C, D)",
+   "quote": "The network activity in CA3 also showed a gradual decrease in similarity with time [F(4) = 50.5, P < 0.001], although to a much smaller extent than the decrease in CA1. The correlation at 30 h was 0.80 ± 0.003 in CA3 compared with 0.57 ± 0.006 in CA1 (t = −11.5, P < 0.001).",
+   "value": {
+    "CA3_PV_r_30h": 0.8,
+    "CA3_PV_r_30h_sem": 0.003,
+    "CA1_PV_r_30h": 0.57,
+    "CA1_PV_r_30h_sem": 0.006
+   },
+   "units": "Pearson PV correlation, mean +/- SEM over pairwise session comparisons",
+   "species": "rat (Long Evans, 6 rats)",
+   "preparation": "Random foraging, square and circle enclosures in the same room location, 10-min sessions, 4 sessions AM and 4 PM; tetrodes; cells tracked across 2 days (71 CA3, 50 CA1)",
+   "denominator": "PV = rates of all active cells in a 5 x 5 cm pixel, correlated pixel-by-pixel between two 10-min sessions in the same enclosure shape and averaged over pixels; cells confirmed by rest recordings across the whole series, including cells silent in some sessions",
+   "notes": "The <1 h and 6 h CA3 means are shown only in Fig. 1B/3C as dots and error bars; the text gives only test statistics for them (CA3 <1 h vs 6 h: t = -2.95, P < 0.05). Figures were not read by eye. The 0.003 is SEM across pairwise comparisons, not sd across animals."
+  },
+  {
+   "source": "Mankin EA, Sparks FT, Slayyeh B, Sutherland RJ, Leutgeb S, Leutgeb JK 2012. Proc Natl Acad Sci USA 109:19462-19467. Neuronal code for extended time in the hippocampus.",
+   "doi": "10.1073/pnas.1214107109",
+   "pmid": "23132944",
+   "doi_checked": "PubMed metadata PMID 23132944: title, authors, year, journal vol:pages, DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3511087/ full HTML text via treg.web.extract (call a3e7a07721a84f2fad8ba1116a015b37)",
+   "kind": "measured",
+   "group": "ca3_repeat_session",
+   "location": "Results, single-shape control (Fig. 5)",
+   "quote": "We found that this paradigm abolished the already small degree of decorrelation that we had observed over long time periods in CA3 [all mean population vector (PV) correlations >0.96; all post hoc comparisons between time intervals ≥0.5 h, n.s.]",
+   "value": {
+    "CA3_PV_r_lower_bound": 0.96,
+    "intervals_h": "0.5 to 30"
+   },
+   "units": "Pearson PV correlation (mean)",
+   "species": "rat",
+   "preparation": "Same as above but only one enclosure shape in all sessions over 2 days (two animals returned for this paradigm)",
+   "denominator": "Active CA3 cells per 5 x 5 cm pixel; 10-min sessions compared at intervals from 30 min to 30 h",
+   "notes": "All CA3 interval means exceed 0.96 when the second enclosure shape is never presented. CA1 still decorrelated monotonically (F(5) = 54.0)."
+  },
+  {
+   "source": "Alme CB, Miao C, Jezek K, Treves A, Moser EI, Moser MB 2014. Proc Natl Acad Sci USA 111:18428-18435. Place cells in the hippocampus: eleven maps for eleven rooms.",
+   "doi": "10.1073/pnas.1421056111",
+   "pmid": "25489089",
+   "doi_checked": "PubMed metadata PMID 25489089: title, authors, year, journal vol:pages, DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284589/ full HTML text via treg.web.extract (call ccb47f11825a47a6903774477800da8b)",
+   "kind": "measured",
+   "group": "ca3_repeat_session",
+   "location": "Results, population vector paragraph (Fig. 7, Fig. S3)",
+   "quote": "Population vectors were not much correlated across combinations of different rooms (Fig. S3; mean population vector correlation for all combinations of novel rooms: r = 0.08 ± 0.005). In contrast, on successive trials in the same room the vectors were highly correlated (all rooms; average with SEM for all rats r = 0.65 ± 0.02). High correlations were also observed between repeated trials in the same room when these trials were separated by multiple trials in other rooms (familiar room, room 1, and room 6: r = 0.49 ± 0.05, Fig. S3).",
+   "value": {
+    "same_room_successive_PV_r": 0.65,
+    "sem": 0.02,
+    "same_room_nonsuccessive_PV_r": 0.49,
+    "sem_nonsuccessive": 0.05,
+    "different_rooms_PV_r": 0.08
+   },
+   "units": "Pearson PV correlation, mean +/- SEM over rats",
+   "species": "rat (Long Evans, 7 rats)",
+   "preparation": "CA3 tetrodes (hyperdrive), random foraging in 1 x 1 m boxes in 11 rooms over 2 days; two 15-min foraging sessions per room",
+   "denominator": "PVs over 5 x 5 cm bins from all recorded CA3 cells active above 0.10 Hz in at least one room; window = 15-min session (successive = the two 15-min sessions in one room); non-successive = repeat visits separated by other rooms (familiar room across days; N1, N6)",
+   "notes": "Mean active CA3 cells per animal = 30 at 0.10 Hz (49 recorded per animal including silent cells). The share of cells active in both repeats of the same room is not reported as a number; same-room overlap is shown only as a CDF (Fig. 6)."
+  },
+  {
+   "source": "Alme CB, Miao C, Jezek K, Treves A, Moser EI, Moser MB 2014. Proc Natl Acad Sci USA 111:18428-18435. Place cells in the hippocampus: eleven maps for eleven rooms.",
+   "doi": "10.1073/pnas.1421056111",
+   "pmid": "25489089",
+   "doi_checked": "PubMed metadata PMID 25489089: title, authors, year, journal vol:pages, DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284589/ full HTML text via treg.web.extract (call ccb47f11825a47a6903774477800da8b)",
+   "kind": "measured",
+   "group": "ca3_repeat_session",
+   "location": "Results, second paragraph (cell counts, stability)",
+   "quote": "With an activity threshold Θ = 0.10 Hz (90 spikes over 15 min), the mean number of active CA3 cells per animal was 30. Among the total of 342 accepted cells, 210 were active in at least one environment. The average number of active place cells per room, summed over rats, was 46.1 ± 8.6 (mean ± SEM; average per rat: 6.62 ± 0.7). Electrodes were located across the entire proximodistal axis of the CA3 subfield (Fig. 2 A and B). Cells had stable firing fields across days as indicated by high spatial correlation between trials in the same familiar room on different days (mean ± SEM: 0.67 ± 0.08). This correlation was not significantly lower than between consecutive recordings in the same room (first vs. second half of trial: 0.73 ± 0.04; t(6) = 1.1, P = 0.30).",
+   "value": {
+    "active_cells_per_animal": 30,
+    "active_cells_per_room_per_rat": 6.62,
+    "spatial_r_familiar_across_days": 0.67,
+    "spatial_r_across_days_sem": 0.08,
+    "spatial_r_first_vs_second_half": 0.73,
+    "spatial_r_halves_sem": 0.04,
+    "session_min": 15,
+    "threshold_hz": 0.1
+   },
+   "units": "cells; single-cell spatial correlation (mean +/- SEM)",
+   "species": "rat",
+   "preparation": "as above",
+   "denominator": "Spatial correlation computed for cells above threshold in both maps compared; windows = halves of a 15-min trial, or the familiar-room trial on day 1 vs day 2",
+   "notes": "Cell-by-cell rate-map correlation, not PV. Probability of a cell being active in a given room lambda = 0.14 (section on room counts). Only about 6.6 CA3 cells per rat were active per room."
+  },
+  {
+   "source": "Jezek K, Henriksen EJ, Treves A, Moser EI, Moser MB 2011. Nature 478:246-249. Theta-paced flickering between place-cell maps in the hippocampus.",
+   "doi": "10.1038/nature10439",
+   "pmid": "21964339",
+   "doi_checked": "PubMed metadata PMID 21964339: title, authors, year, journal vol:pages, DOI match; SI PDF header carries doi:10.1038/nature10439",
+   "read_from": "Supplementary Information PDF from publisher https://static-content.springer.com/esm/art%3A10.1038%2Fnature10439/MediaObjects/41586_2011_BFnature10439_MOESM48_ESM.pdf (link from nature.com article page read via treg.web.extract call 63511220aa2a4840a719fcac20b559b7), downloaded with curl, converted with pdftotext -layout. Main text is paywalled and was not read.",
+   "kind": "measured",
+   "group": "ca3_repeat_session",
+   "location": "Supplementary Information, behavioural procedure section (SI page 10)",
+   "quote": "The subset of active CA3 cells on reference trials in the two boxes showed minimal overlap: 61.4 ± 3.8% of the cells passed a rate threshold of 0.10 Hz in Box A, 62.6 ± 2.8% in Box B, and only 30.9 ± 4.1% were active in both environments (means ± S.E.M.). The mean population vector correlation between the two reference environments, averaged across spatial bins, was 0.013 ± 0.016",
+   "value": {
+    "active_in_A_pct": 61.4,
+    "active_in_B_pct": 62.6,
+    "active_in_both_pct": 30.9,
+    "sem_both": 4.1,
+    "PV_r_A_vs_B": 0.013
+   },
+   "units": "% of recorded CA3 cells; PV correlation",
+   "species": "rat",
+   "preparation": "CA3 ensembles; 10-min reference trials in two light-cue configurations of the same box",
+   "denominator": "All recorded CA3 cells (rate threshold 0.10 Hz per 10-min trial)",
+   "notes": "This is a different-environment comparison, given as a contrast for same-environment repeats: with about 62% of cells active per 10-min trial, independent recruitment would give about 38% active in both, and 30.9% was observed. No same-environment repeat overlap percentage is reported in the SI. CA1 comparison in SI: 33 of 37 active in A, 26 in B, 22 in both; PV r between environments 0.21. Quote rejoined across PDF line breaks (hyphen-free line joins only)."
+  },
+  {
+   "source": "Mizuseki K, Royer S, Diba K, Buzsaki G 2012. Hippocampus 22:1659-1680. Activity dynamics and behavioral correlates of CA3 and CA1 hippocampal pyramidal neurons.",
+   "doi": "10.1002/hipo.22002",
+   "pmid": "22367959",
+   "doi_checked": "PubMed metadata PMID 22367959: title, authors, year, journal vol:pages, DOI match",
+   "read_from": "PMC3718552 full text via pubmed MCP get_full_text_article",
+   "kind": "measured",
+   "group": "ca3_repeat_session",
+   "location": "Results, open field (Fig. 5H) and linear track (Fig. 7G)",
+   "quote": "We also examined place field stability by calculating the correlation (r) of firing rates in each pixel between the first and second halves of the recording sessions. CA1 pyramidal neurons were significantly less stable compared to CA3 cells (Fig. 5H; CA1 = 0.82, CA3 = 0.85, P < 0.0001).",
+   "value": {
+    "CA3_open_field_half_r": 0.85,
+    "CA1_open_field_half_r": 0.82,
+    "CA3_linear_track_half_r": 0.95,
+    "CA1_linear_track_half_r": 0.9,
+    "CA3_place_field_fraction_open_field_pct": 37.9,
+    "CA3_place_field_fraction_linear_track_pct": 16.8
+   },
+   "units": "pixel-by-pixel rate correlation between session halves",
+   "species": "rat (Long Evans)",
+   "preparation": "Silicon probe / tetrode recordings in dorsal CA3 and CA1; open field and linear track",
+   "denominator": "Neurons with place fields (> 2 Hz peak and > 0.7 spatial coherence); window = first vs second half of one session",
+   "notes": "Linear track values from the same Results section: 'place field stability of CA1 pyramidal neurons was significantly less compared to CA3 cells (CA1 = 0.90, CA3 = 0.95, P < 0.0001, Fig. 7G)'. Fraction of CA3 pyramidal cells with place fields by rate and coherence criteria: 37.9% open field, 16.8% linear track. Whether the stability figures are means or medians is not stated in the sentence. No per-pass firing probability or overdispersion value is given in this paper's text."
+  },
+  {
+   "source": "Saviane C, Savtchenko LP, Raffaelli G, Voronin LL, Cherubini E (2002) J Physiol 544:469-476. Frequency-dependent shift from paired-pulse facilitation to paired-pulse depression at unitary CA3-CA3 synapses in the rat hippocampus.",
+   "doi": "10.1113/jphysiol.2002.026609",
+   "pmid": "12381819",
+   "doi_checked": "PubMed metadata PMID 12381819: title, authors, year, volume:pages and DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2290599/ (PMC HTML full text, fetched through treg.web.extract call 8f45b4acde98401fbfe92d1b35e4ea65; PMC XML gave no full text)",
+   "kind": "measured",
+   "group": "ca3_recall_machinery",
+   "species": "rat",
+   "preparation": "organotypic hippocampal slice cultures from 4- to 7-day-old rats, 10-14 days in vitro; paired whole-cell recordings CA3-CA3 at room temperature (22-24 °C)",
+   "location": "Results, first paragraph (Fig. 1)",
+   "quote": "The majority of cells (15 of 20) exhibited PPF (1.4 ± 0.1, see Fig. 1), while the remaining five exhibited PPD (0.7 ± 0.1).",
+   "value": {
+    "PPR_facilitating_pairs": 1.4,
+    "sem_fac": 0.1,
+    "n_fac": 15,
+    "PPR_depressing_pairs": 0.7,
+    "sem_dep": 0.1,
+    "n_dep": 5,
+    "interval_ms": 50,
+    "pair_rate_Hz": "0.05-0.067"
+   },
+   "units": "ratio EPSC2/EPSC1 (mean amplitudes, failures included)",
+   "denominator": "20 connected CA3-CA3 pairs; pairs of presynaptic spikes 50 ms apart (20 Hz instantaneous) delivered every 15-20 s",
+   "notes": "Room temperature culture data. The 50 ms interval is the only paired-pulse interval tested. Mean EPSC amplitude in pA is not given in the text."
+  },
+  {
+   "source": "Saviane C, Savtchenko LP, Raffaelli G, Voronin LL, Cherubini E (2002) J Physiol 544:469-476. Frequency-dependent shift from paired-pulse facilitation to paired-pulse depression at unitary CA3-CA3 synapses in the rat hippocampus.",
+   "doi": "10.1113/jphysiol.2002.026609",
+   "pmid": "12381819",
+   "doi_checked": "PubMed metadata PMID 12381819: title, authors, year, volume:pages and DOI match",
+   "read_from": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2290599/ (PMC HTML full text, fetched through treg.web.extract call 8f45b4acde98401fbfe92d1b35e4ea65; PMC XML gave no full text)",
+   "kind": "measured",
+   "group": "ca3_recall_machinery",
+   "species": "rat",
+   "preparation": "organotypic hippocampal slice cultures from 4- to 7-day-old rats, 10-14 days in vitro; paired whole-cell recordings CA3-CA3 at room temperature (22-24 °C)",
+   "location": "Methods, data analysis paragraph",
+   "quote": "A similarity and a high correlation between N0 estimated by the two methods were found (mean failure rates were 84.9 ± 4.5 and 81.5 ± 6.0 %, respectively, r = 0.95; P < 0.001).",
+   "value": {
+    "failure_rate_visual_pct": 84.9,
+    "sem1": 4.5,
+    "failure_rate_symmetry_pct": 81.5,
+    "sem2": 6.0,
+    "n": 12
+   },
+   "units": "percent of trials",
+   "denominator": "12 experiments (pairs); trials pooled over the recording, frequency condition not stated for this comparison",
+   "notes": "Failure rate in this set is high; the paper states failures rose further at 0.1-1 Hz and that 9 of 12 cells became almost silent at 1 Hz. Pooling over frequencies may inflate the value relative to the 0.05 Hz baseline."
+  },
+  {
+   "source": "Guzman SJ, Schlögl A, Frotscher M, Jonas P (2016) Science 353:1117-1123. Synaptic mechanisms of pattern completion in the hippocampal CA3 network.",
+   "doi": "10.1126/science.aaf1836",
+   "pmid": "27609885",
+   "doi_checked": "PubMed metadata PMID 27609885: title, authors, year, volume:pages and DOI match",
+   "group": "ca3_recall_machinery",
+   "species": "rat (Wistar, 15- to 31-day-old, either sex)",
+   "preparation": "acute 400 µm transverse slices, CA3b, multicell (up to octuple) whole-cell recordings; ~22 °C unless stated, some at ~34 °C",
+   "read_from": "Article PDF on the IST Austria publications page of a co-author, https://pub.ista.ac.at/~schloegl/publications/GuzmanEtAl2016.1117.full.pdf (found through treg search call 9fc28d9864894fe390d5a27242c59788), read with pdftotext",
+   "kind": "measured",
+   "location": "Results, 'Octuple recording' section, paragraph 2 (Fig. 1E-H, table S1)",
+   "quote": "Unitary excitatory postsynaptic potentials (EPSPs) had a mean latency of 2.3 ± 0.1 ms, a peak amplitude of 0.56 ± 0.01 mV, and a decay time constant of 80.1 ± 6.2 ms (40 connections; Fig. 1, E and F, and table S1). Unitary excitatory postsynaptic currents (EPSCs) had a mean latency of 2.2 ± 0.1 ms, a peak amplitude of 17.3 ± 2.0 pA, and a decay time constant of 9.5 ± 0.6 ms (39 connections; Fig. 1, G and H, and table S1).",
+   "value": {
+    "EPSP_mV": 0.56,
+    "EPSP_latency_ms": 2.3,
+    "EPSP_decay_ms": 80.1,
+    "n_EPSP": 40,
+    "EPSC_pA": 17.3,
+    "EPSC_latency_ms": 2.2,
+    "EPSC_decay_ms": 9.5,
+    "n_EPSC": 39
+   },
+   "units": "mV, pA, ms (mean ± SEM)",
+   "denominator": "40 (EPSP) and 39 (EPSC) connections at ~22 °C; 146 connections found in 15,930 tested pairs (0.92%)",
+   "notes": "Table S1 gives ~34 °C values: EPSP 0.27 ± 0.1 mV (n = 5), latency 1.2 ms, decay 54.4 ms; EPSC 14.4 ± 2.6 pA (n = 14), latency 1.1 ms. Peak amplitudes include failures in the averages."
+  },
+  {
+   "source": "Guzman SJ, Schlögl A, Frotscher M, Jonas P (2016) Science 353:1117-1123. Synaptic mechanisms of pattern completion in the hippocampal CA3 network.",
+   "doi": "10.1126/science.aaf1836",
+   "pmid": "27609885",
+   "doi_checked": "PubMed metadata PMID 27609885: title, authors, year, volume:pages and DOI match",
+   "group": "ca3_recall_machinery",
+   "species": "rat (Wistar, 15- to 31-day-old, either sex)",
+   "preparation": "acute 400 µm transverse slices, CA3b, multicell (up to octuple) whole-cell recordings; ~22 °C unless stated, some at ~34 °C",
+   "read_from": "Supplementary materials PDF on the same IST Austria page, https://pub.ista.ac.at/~schloegl/publications/GuzmanEtAl2016.1117.supplement.pdf, read with pdftotext -layout",
+   "kind": "measured",
+   "location": "Supplementary Table S1 (rows Failures, EPSC2/EPSC1, EPSC10/EPSC1) and Fig. S5 legend",
+   "quote": "Failures 40 ± 4% 43 ± 5% EPSC2 / EPSC1 0.84 ± 0.07 1.15 ± 0.22 (n = 10) (n = 9) EPSC10 / EPSC1 0.52 ± 0.07 1.25 ± 0.23 (n = 10) (n = 9)",
+   "value": {
+    "22C": {
+     "EPSC_failures_pct": 40,
+     "EPSC2_over_EPSC1": 0.84,
+     "EPSC10_over_EPSC1": 0.52,
+     "n_train": 10
+    },
+    "34C": {
+     "EPSC_failures_pct": 43,
+     "EPSC2_over_EPSC1": 1.15,
+     "EPSC10_over_EPSC1": 1.25,
+     "n_train": 9
+    },
+    "EPSP_failures_pct": {
+     "22C": 37,
+     "34C": 55
+    },
+    "train_Hz": 20
+   },
+   "units": "ratio; percent of trials",
+   "denominator": "trains of 10 presynaptic spikes at 20 Hz: 10 pairs at ~22 °C, 9 pairs at ~34 °C (Fig. S5); >20 traces averaged per pair including failures",
+   "notes": "Quote is the layout text of the table, columns ~22 °C then ~34 °C. The 20 Hz frequency comes from the Fig. S5 legend: 'Unitary EPSCs during train stimulation at 20 Hz at ~22°C' and 'Note moderate depression at ~22°C versus slight facilitation at ~34°C.' The table's EPSP2/EPSP1 and EPSP10/EPSP1 rows carry the same numbers and n as the EPSC rows, which looks like a duplicated row in the published table; treat the EPSC rows as the measured ones. Fig. S5F: offset 1.71, slope 1.21 per stimulus, release sites 3.2, release probability 0.37, refilling 1.43 vesicles per stimulus."
+  },
+  {
+   "source": "Guzman SJ, Schlögl A, Frotscher M, Jonas P (2016) Science 353:1117-1123. Synaptic mechanisms of pattern completion in the hippocampal CA3 network.",
+   "doi": "10.1126/science.aaf1836",
+   "pmid": "27609885",
+   "doi_checked": "PubMed metadata PMID 27609885: title, authors, year, volume:pages and DOI match",
+   "group": "ca3_recall_machinery",
+   "species": "rat (Wistar, 15- to 31-day-old, either sex)",
+   "preparation": "acute 400 µm transverse slices, CA3b, multicell (up to octuple) whole-cell recordings; ~22 °C unless stated, some at ~34 °C",
+   "read_from": "Article PDF on the IST Austria publications page of a co-author, https://pub.ista.ac.at/~schloegl/publications/GuzmanEtAl2016.1117.full.pdf (found through treg search call 9fc28d9864894fe390d5a27242c59788), read with pdftotext",
+   "kind": "measured",
+   "location": "Results, 'Synaptic efficacy' section, temporal summation paragraph (Fig. 4D, fig. S5)",
+   "quote": "For 20-, 50-, and 100-Hz trains of five presynaptic action potentials, the ratio of EPSPmax/EPSP1 was 1.58 ± 0.28, 2.25 ± 0.49, and 5.17 ± 2.50, respectively (3, 10, and 4 connections).",
+   "value": {
+    "20Hz": 1.58,
+    "50Hz": 2.25,
+    "100Hz": 5.17,
+    "sem": {
+     "20Hz": 0.28,
+     "50Hz": 0.49,
+     "100Hz": 2.5
+    },
+    "n": {
+     "20Hz": 3,
+     "50Hz": 10,
+     "100Hz": 4
+    }
+   },
+   "units": "ratio of maximal summed EPSP to first EPSP",
+   "denominator": "3, 10 and 4 connections; trains of 5 spikes; ~22 °C",
+   "notes": "This is summation of the voltage, not release per spike; it combines slow EPSP decay (80 ms) with little depression. Same section: 7.3 ± 1.9 coactive convergent inputs at 50 Hz were needed to reach threshold (resting -68.2 mV, threshold -36.1 mV); the authors estimate 3.3 inputs with ongoing in-vivo activity, a model estimate."
+  },
+  {
+   "source": "Miles R, Wong RKS (1986) J Physiol 373:397-418. Excitatory synaptic interactions between CA3 neurones in the guinea-pig hippocampus.",
+   "doi": "10.1113/jphysiol.1986.sp016055",
+   "pmid": "3018233",
+   "doi_checked": "PubMed metadata PMID 3018233: title, authors, year, volume:pages and DOI match",
+   "read_from": "PubMed abstract via get_article_metadata PMID 3018233; full text (PMC1182545) not read",
+   "kind": "abstract_only",
+   "group": "ca3_recall_machinery",
+   "location": "Abstract",
+   "quote": "The peak amplitude of unitary e.p.s.p.s was 1-2 mV at potentials between -64 and -70 mV. Their time to peak was 7-12 ms and the initial phase of their decay was slower than that of a somatically injected voltage pulse. [...] Considerable temporal summation of synaptic potentials occurred when recurrent synapses were activated twice at an interval of 5-10 ms, typical of the spontaneous burst firing pattern of CA3 neurones. The mean facilitation of a second e.p.s.p. at this interval was about 0.6. The efficacy of a third and subsequent e.p.s.p.s at similar interval was reduced. Presynaptic bursts of three to five action potentials evoked summed e.p.s.p.s of amplitude 2-4 mV, with time to peak 20-40 ms and decaying phase of similar duration.",
+   "value": {
+    "unitary_EPSP_mV": "1-2",
+    "time_to_peak_ms": "7-12",
+    "facilitation_2nd_EPSP_at_5-10ms": 0.6,
+    "burst_3-5_spikes_summed_EPSP_mV": "2-4"
+   },
+   "units": "mV, ms, fractional facilitation",
+   "species": "guinea pig",
+   "preparation": "acute hippocampal slices, sharp intracellular paired recordings",
+   "denominator": "not stated in abstract (unitary CA3-CA3 pairs)",
+   "notes": "Facilitation of 0.6 is read as a 60% increase of the second EPSP at 5-10 ms intervals (100-200 Hz); the abstract does not define it further. Third and later EPSPs were less effective. '[...]' marks omitted abstract sentences."
+  },
+  {
+   "source": "Debanne D, Guérineau NC, Gähwiler BH, Thompson SM (1996) J Physiol 491:163-176. Paired-pulse facilitation and depression at unitary synapses in rat hippocampus: quantal fluctuation affects subsequent release.",
+   "doi": "10.1113/jphysiol.1996.sp021204",
+   "pmid": "9011608",
+   "doi_checked": "PubMed metadata PMID 9011608: title, authors, year, volume:pages and DOI match",
+   "read_from": "PubMed abstract via get_article_metadata PMID 9011608; PMC1158767 holds only a scanned PDF, which two fetches could not retrieve",
+   "kind": "abstract_only",
+   "group": "ca3_recall_machinery",
+   "location": "Abstract, points 3 and 6",
+   "quote": "PPF was maximal at an interstimulus interval of 70 ms and recovered within 500 ms. Recovery from PPD occurred within 5 s.",
+   "value": {
+    "PPF_peak_interval_ms": 70,
+    "PPF_recovery_ms": 500,
+    "PPD_recovery_s": 5
+   },
+   "units": "ms, s",
+   "species": "rat",
+   "preparation": "organotypic hippocampal slice cultures; CA3 presynaptic cell (sharp electrode), CA1 or CA3 postsynaptic whole-cell",
+   "denominator": "not stated in abstract; pairs include CA3-CA1 and CA3-CA3",
+   "notes": "Abstract also states PPF when the first EPSC was small and PPD when it was large, and more PPD at higher release probability. CA3-CA3 and CA3-CA1 pairs are not separated in the abstract."
+  },
+  {
+   "source": "Csicsvari J, Jamieson B, Wise KD, Buzsáki G (2003) Neuron 37:311-322. Mechanisms of gamma oscillations in the hippocampus of the behaving rat.",
+   "doi": "10.1016/s0896-6273(02)01169-8",
+   "pmid": "12546825",
+   "doi_checked": "PubMed metadata PMID 12546825: title, authors, year, volume:pages and DOI match",
+   "read_from": "https://www.cell.com/neuron/fulltext/S0896-6273(02)01169-8 (publisher open-archive HTML, treg.web.extract call c30ae8bb674649a8ab8b7148421fec7f)",
+   "kind": "measured",
+   "group": "ca3_recall_machinery",
+   "location": "Results, gamma waves paragraph (Fig. 1) and unit-gamma phase paragraph (Fig. 5)",
+   "quote": "The average wavelengths of the gamma waves were similar in the two regions (CA1: 18.8 ± 0.11 ms; GC: 18.9 ± 0.21; p > 0.3; i.e., approximately 53 Hz; n = 6 rats). [...] These phase differences translate to a 3.1 ms time difference between CA3 pyramidal cells and CA3 interneurons, 3 ms between CA3 pyramidal cells and CA1 interneurons, and 5.5 ms between CA1 pyramidal cells and CA1 interneurons.",
+   "value": {
+    "gamma_period_ms": 18.8,
+    "gamma_freq_Hz": 53,
+    "CA3_pyr_gamma_phase_deg": 64,
+    "CA3_int_gamma_phase_deg": 121,
+    "CA3pyr_to_CA3int_ms": 3.1,
+    "CA3pyr_to_CA1int_ms": 3.0
+   },
+   "units": "ms, Hz, degrees of gamma cycle (CA1 pyramidal-layer gamma trough = 0°)",
+   "species": "rat (Sprague-Dawley, male)",
+   "preparation": "in vivo, silicon probes and tetrodes, waking and sleep",
+   "denominator": "gamma period: 6 rats (30-80 Hz filtered epochs >2 SD); phases: 411 CA3 pyramidal cells, 68 CA3 interneurons",
+   "notes": "Cross-correlograms: peaks at 2 ms for CA3 pyramidal-CA3 interneuron pairs (n = 1700) and 4-5 ms for CA3 pyramidal-CA1 interneuron pairs (n = 988); monosynaptic peaks in 45 of 1129 and 8 of 495 pairs. Gamma power varied with theta phase, but no count of gamma cycles per theta cycle is given. '[...]' marks omitted text."
+  },
+  {
+   "source": "Mizuseki K, Sirota A, Pastalkova E, Buzsáki G (2009) Neuron 64:267-280. Theta oscillations provide temporal windows for local circuit computation in the entorhinal-hippocampal loop.",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "pmid": "19874793",
+   "doi_checked": "PubMed metadata PMID 19874793: title, authors, year, volume:pages and DOI match",
+   "read_from": "PMC2771122 full text via get_full_text_article (author manuscript)",
+   "kind": "measured",
+   "group": "ca3_recall_machinery",
+   "location": "Results, 'Theta-phase relationship' paragraph 1 and 'Temporal relationship' paragraph 1 (Figs 3, 4)",
+   "quote": "Dentate putative principal neurons and CA3 pyramidal cells shared a similar phase space, preceding the firing of CA1 pyramidal cells by 90–120° (Buzsáki et al., 1983; Skaggs et al., 1996; Dragoi and Buzsáki 2006). [...] large time offsets (50 to 85 msec) were present between EC2 and CA3/dentate principal cells and between EC3 and CA1 pyramidal neurons (black arrows in Figure 4A).",
+   "value": {
+    "CA3_leads_CA1_theta_deg": "90-120",
+    "EC2_to_CA3_offset_ms": "50-85"
+   },
+   "units": "degrees of theta; ms",
+   "species": "rat (Long-Evans)",
+   "preparation": "in vivo, silicon probes in dorsal hippocampus and medial EC, open field, linear track, T maze, wheel",
+   "denominator": "5 rats; CA3 pyramidal population spike phases referenced to EC3 theta; cell counts in their Table S1 (not read)",
+   "notes": "The exact preferred theta phase of CA3 in degrees is in Fig. 3, not in the text; not read by eye here. Firing rate shifted CA3 preferred phase by <90°. Spikes per theta cycle are not reported in the text. Authors interpret the half-cycle delay as time for local computation."
+  },
+  {
+   "source": "Bragin A, Jandó G, Nádasdy Z, Hetke J, Wise K, Buzsáki G (1995) J Neurosci 15:47-60. Gamma (40-100 Hz) oscillation in the hippocampus of the behaving rat.",
+   "doi": "10.1523/JNEUROSCI.15-01-00047.1995",
+   "pmid": "7823151",
+   "doi_checked": "PubMed metadata PMID 7823151: title, authors, year, volume:pages and DOI match",
+   "read_from": "PubMed abstract via get_article_metadata PMID 7823151 and the same abstract on https://www.jneurosci.org/content/15/1/47 (treg call 96c08ad28f674c939042889c0ffceb8e); full text PDF refused (403), PMC XML empty",
+   "kind": "abstract_only",
+   "group": "ca3_recall_machinery",
+   "location": "Abstract",
+   "quote": "The frequency changes of gamma and theta waves positively correlated (40–100 Hz and 5–10 Hz, respectively). [...] Following bilateral lesion of the entorhinal cortex the power and frequency of hilar gamma activity significantly decreased or disappeared. Instead, a large amplitude but slower gamma pattern (25–50 Hz) emerged in the CA3-CA1 network.",
+   "value": {
+    "gamma_Hz": "40-100",
+    "theta_Hz": "5-10",
+    "CA3_CA1_gamma_after_EC_lesion_Hz": "25-50"
+   },
+   "units": "Hz",
+   "species": "rat",
+   "preparation": "in vivo, awake; silicon probes and wire arrays; bilateral entorhinal lesion group",
+   "denominator": "not stated in abstract",
+   "notes": "Lesion result, reported separately. Gamma waves per theta cycle are in the full text, which was not read."
+  },
+  {
+   "source": "Colgin LL, Denninger T, Fyhn M, Hafting T, Bonnevie T, Jensen O, Moser MB, Moser EI (2009) Nature 462:353-357. Frequency of gamma oscillations routes flow of information in the hippocampus.",
+   "doi": "10.1038/nature08573",
+   "pmid": "19924214",
+   "doi_checked": "PubMed metadata PMID 19924214: title, authors, year, volume:pages and DOI match",
+   "read_from": "PubMed abstract via get_article_metadata PMID 19924214; nature.com page (treg call c71e66e27fd647a09d119e99232c69cf) showed abstract only (paywall)",
+   "kind": "abstract_only",
+   "group": "ca3_recall_machinery",
+   "location": "Abstract",
+   "quote": "Fast gamma oscillations in CA1 were synchronized with fast gamma in medial entorhinal cortex, and slow gamma oscillations in CA1 were coherent with slow gamma in CA3. Significant proportions of cells in medial entorhinal cortex and CA3 were phase-locked to fast and slow CA1 gamma waves, respectively. The two types of gamma occurred at different phases of the CA1 theta rhythm and mostly on different theta cycles.",
+   "value": {
+    "slow_gamma_source": "CA3",
+    "slow_vs_fast_on_same_theta_cycle": "mostly different cycles"
+   },
+   "units": "qualitative",
+   "species": "rat (Long-Evans)",
+   "preparation": "in vivo, tetrodes in CA1, CA3, MEC",
+   "denominator": "not stated in abstract",
+   "notes": "Abstract gives the gamma range as '∼25 to almost 150 Hz' overall but no slow gamma band, theta phase or share of cycles; those numbers are in the full text, which was not read."
+  },
+  {
+   "source": "Csicsvari J, Hirase H, Mamiya A, Buzsáki G (2000) Neuron 28:585-594. Ensemble patterns of hippocampal CA3-CA1 neurons during sharp wave-associated population events.",
+   "doi": "10.1016/s0896-6273(00)00135-5",
+   "pmid": "11144366",
+   "doi_checked": "PubMed metadata PMID 11144366: title, authors, year, volume:pages and DOI match",
+   "read_from": "https://www.cell.com/neuron/fulltext/S0896-6273(00)00135-5 (publisher open-archive HTML, treg.web.extract call 8b3f5b33b6fc4d5786c05600a38c7527)",
+   "kind": "measured",
+   "group": "ca3_recall_machinery",
+   "location": "Results, 'CA3-CA1 Projection Topography' paragraph (Fig. 3A); Abstract",
+   "quote": "In addition to the peak differences, the rising phases of the amplitude-normalized CA3 histograms shifted earlier (6–20 ms), as reflected by the significantly larger values at –30 ms from the ripple peak (p < 0.02 for CA3a, b, and c versus CA1).",
+   "value": {
+    "CA3_rise_lead_over_CA1_ms": "6-20",
+    "CA3_fraction_needed_in_100ms": ">10%"
+   },
+   "units": "ms",
+   "species": "rat (Sprague-Dawley)",
+   "preparation": "in vivo, tetrodes, sharp-wave ripple state",
+   "denominator": "CA3 pyramidal population firing histograms relative to CA1 ripple peaks; cell numbers in Fig. 3 (not read)",
+   "notes": "Abstract: 'Synchronous discharge of >10% of the CA3 within a 100 ms window was required to exert a detectable influence on CA1 pyramidal cells.' Bursts start in CA3a-b and spread to CA3c then CA1. Sharp-wave state, not theta."
+  },
+  {
+   "source": "de la Prida LM, Huberfeld G, Cohen I, Miles R (2006) Neuron 49:131-142. Threshold behavior in the initiation of hippocampal population bursts.",
+   "doi": "10.1016/j.neuron.2005.10.034",
+   "pmid": "16387645",
+   "doi_checked": "PubMed metadata PMID 16387645: title, authors, year, volume:pages and DOI match",
+   "read_from": "https://www.cell.com/neuron/fulltext/S0896-6273(05)00957-8 (publisher open-archive HTML, treg.web.extract call 7c2a30ec24e14662a51bbdf8a4dc1780)",
+   "kind": "measured",
+   "group": "ca3_recall_machinery",
+   "location": "Results, 'Cellular and Field Mechanisms Underlying Driver and Follower Dynamics', paragraphs 1 and 3 (Fig. 1B, 1E)",
+   "quote": "An increase in firing began 50–150 ms before synchronous bursts at driver but not at follower sites ( Figure 1 B). [...] EPSPs occurring during the buildup period summed into a slow depolarization with similar time course to the extracellular deflection (intracellular: 20 ± 11 ms; field: 23 ± 8 ms; n = 12; not significantly different, p = 0.587; Figure 1 E).",
+   "value": {
+    "firing_buildup_ms": "50-150",
+    "EPSP_buildup_depolarization_ms": 20,
+    "sd_or_sem": 11,
+    "field_deflection_ms": 23,
+    "n_cells": 12,
+    "EPSC_freq_buildup_Hz": 246,
+    "threshold_firing_Hz_visual": 1179
+   },
+   "units": "ms; Hz",
+   "species": "guinea pig",
+   "preparation": "CA3 minislices in picrotoxin 100 µM (GABA-A blocked) and 4 mM K+",
+   "denominator": "buildup time: driver-site multiunit records; depolarization: 12 driver cells; EPSC frequency 246 ± 113 Hz from whole-cell cells; threshold 1179 ± 246 Hz from 22 minislices (10 ms before onset, visual count)",
+   "notes": "Disinhibited slice, so the buildup is CA3 recurrent excitation without fast inhibition; it is an epileptiform-style population burst, not a theta-cycle recall. Raising K+ 4-8 mM shortened intervals but did not change buildup duration."
+  },
+  {
+   "source": "Jezek K, Henriksen EJ, Treves A, Moser EI, Moser MB (2011) Nature 478:246-249. Theta-paced flickering between place-cell maps in the hippocampus.",
+   "doi": "10.1038/nature10439",
+   "pmid": "21964339",
+   "doi_checked": "PubMed metadata PMID 21964339: title, authors, year, volume:pages and DOI match",
+   "read_from": "PubMed abstract via get_article_metadata PMID 21964339; full text not fetched (paywalled Nature, no PMC copy)",
+   "kind": "abstract_only",
+   "group": "ca3_recall_machinery",
+   "location": "Abstract",
+   "quote": "Network flickers are extremely fast, often with complete replacement of the active ensemble from one theta cycle to the next. Within individual cycles, segregation is stronger towards the end, when firing starts to decline, pointing to the theta cycle as a temporal unit for expression of attractor states in the hippocampus.",
+   "value": {
+    "switch_timescale": "one theta cycle",
+    "within_cycle": "segregation stronger late in cycle"
+   },
+   "units": "qualitative",
+   "species": "rat (Long-Evans)",
+   "preparation": "in vivo CA3 ensembles, teleportation between two light-cued environments",
+   "denominator": "not stated in abstract",
+   "notes": "Gives no number for time to complete a pattern; it places settling within a single theta cycle (about 100-200 ms at 5-10 Hz), with the clearest map separation in the late part of the cycle."
+  },
+  {
+   "source": "Dong C, Madar AD, Sheffield MEJ (2021) Nat Commun 12:2977. Distinct place cell dynamics in CA1 and CA3 encode experience in new environments.",
+   "doi": "10.1038/s41467-021-23260-3",
+   "pmid": "34016996",
+   "doi_checked": "yes: PubMed metadata (get_article_metadata PMID 34016996, 2026-11-24): title, authors Dong C, Madar AD, Sheffield MEJ, 2021 Nat Commun 12(1):2977, DOI match; PMC8137926",
+   "read_from": "full text, Europe PMC fullTextXML for PMC8137926 (open access), read as plain text",
+   "species": "mouse (C57BL/6J for CA1; Grik4-cre for CA3, GCaMP6f)",
+   "preparation": "2-photon calcium imaging, head-fixed mice on a 3 m virtual linear track; familiar environment F then novel environment N; N re-exposed on day 2",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Results, 'Place field emergence', paragraph 2 (Fig. 2d, e)",
+   "quote": "Similar to previous observations, many CA1 PFs formed rapidly 14 , 15 , 23 , with a high proportion of instant PFs (30%; Fig. 2d, e ). Unexpectedly, only 9% of CA3 PFs were instant and the distribution of PF onset lap number was more uniform, indicating CA3 PFs form more gradually than CA1 PFs",
+   "value": {
+    "CA1_instant_share": 0.3,
+    "CA3_instant_share": 0.09
+   },
+   "units": "share of place fields whose onset lap is lap 1",
+   "denominator": "place fields in the novel environment N on day 1 (Fig. 2d legend: CA1 n = 1712 PFs, CA3 n = 532 PFs); window = first lap of first exposure",
+   "notes": "Denominator is fields that met the session criteria (>=15 active laps), not all imaged cells. Fig. 2d compares only the first 25 laps."
+  },
+  {
+   "source": "Bittner KC, Milstein AD, Grienberger C, Romani S, Magee JC (2017) Science 357:1033-1036. Behavioral time scale synaptic plasticity underlies CA1 place fields.",
+   "doi": "10.1126/science.aan3846",
+   "pmid": "28883072",
+   "doi_checked": "PubMed metadata PMID 28883072: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC7289271 (author manuscript), full text via PubMed MCP get_full_text_article; supplement not readable",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Main text, paragraph 3 (in vivo intracellular recordings, Fig. 1)",
+   "quote": "The average number of trials containing plateau potentials during the induction phase was 1.4 ± 0.22 for naturally occurring and 5.1 ± 0.32 for experimentally induced place fields.",
+   "value": {
+    "naturally_occurring_mean": 1.4,
+    "naturally_occurring_sem_or_sd": 0.22,
+    "n_natural": 7,
+    "experimentally_induced_mean": 5.1,
+    "induced_err": 0.32,
+    "n_induced": 20
+   },
+   "units": "laps (trials) containing plateau potentials during induction",
+   "species": "mouse",
+   "preparation": "in vivo whole-cell recording, CA1 pyramidal neurons, head-fixed linear treadmill",
+   "denominator": "Initially silent CA1 cells that formed a place field: n = 7 natural, n = 20 induced (same paragraph). Window: induction phase, counted in laps.",
+   "notes": "Shows a natural field can form after about one plateau lap. The text does not give a per-lap plateau probability or the share of silent cells that ever plateau. Error type is not stated in this sentence."
+  },
+  {
+   "source": "Priestley JB, Bowler JC, Rolotti SV, Fusi S, Losonczy A (2022) Neuron 110(12):1978-1992.e6. Signatures of rapid plasticity in hippocampal CA1 representations during novel experiences.",
+   "doi": "10.1016/j.neuron.2022.03.026",
+   "pmid": "35447088",
+   "doi_checked": "PubMed metadata PMID 35447088: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC9233041 (author manuscript), XML via NCBI E-utilities efetch db=pmc id=9233041, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Results, 'Novel CA1 representations develop rapidly in virtual reality', paragraph on Fig 1E/F",
+   "quote": "Gross place field accumulation in the familiar context was two-fold greater in the initial trials and decayed faster compared to the novel context ( τ = 3.9 in Familiar and τ = 6.4 in Novel for exponential decay fit to Fig 1E ).",
+   "value": {
+    "tau_familiar": 3.9,
+    "tau_novel": 6.4
+   },
+   "units": "trials (laps) of exponential decay of new-field accumulation",
+   "species": "mouse",
+   "preparation": "two-photon Ca2+ imaging (GCaMP6f), CA1, head-fixed VR, 3 m track",
+   "denominator": "Place fields detected per context block; dataset averages 391 ± 39 CA1 neurons per session, 35 sessions from 6 mice. Window: trials within a context block.",
+   "notes": "Field accumulation per trial decays roughly exponentially; most new fields appear in the first ~10 trials of a novel context."
+  },
+  {
+   "source": "Priestley JB, Bowler JC, Rolotti SV, Fusi S, Losonczy A (2022) Neuron 110(12):1978-1992.e6. Signatures of rapid plasticity in hippocampal CA1 representations during novel experiences.",
+   "doi": "10.1016/j.neuron.2022.03.026",
+   "pmid": "35447088",
+   "doi_checked": "PubMed metadata PMID 35447088: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC9233041 (author manuscript), XML via NCBI E-utilities efetch db=pmc id=9233041, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "computed_here",
+   "group": "item_encoding_probability",
+   "location": "STAR Methods, 'Simulations of place field accumulation'",
+   "quote": "Fields accumulated over 30 trials according to a geometric process with mean 6, which is approximately the observed average first trial for place fields during the first exposure to the novel context during Day 1 of the experiment.",
+   "value": {
+    "observed_mean_first_trial": 6,
+    "implied_per_trial_formation_probability": 0.167
+   },
+   "units": "trials; probability per trial",
+   "species": "mouse",
+   "preparation": "as above",
+   "denominator": "Place fields formed during first exposure to the novel context, Day 1. Per-trial probability is conditional on the cell eventually forming a field in that block.",
+   "notes": "The per-trial value 1/6 = 0.167 is computed here from the stated geometric mean of 6 (p = 1/mean). The authors give the mean, not the probability. The same paper reports BTSP-like fields rising to nearly 60% of all fields on first novel exposure versus below 40% otherwise (Results, Fig 5E)."
+  },
+  {
+   "source": "Grienberger C, Magee JC (2022) Nature 611(7936):554-562. Entorhinal cortex directs learning-related changes in CA1 representations.",
+   "doi": "10.1038/s41586-022-05378-6",
+   "pmid": "36323779",
+   "doi_checked": "PubMed metadata PMID 36323779: title, authors, year, journal, volume/pages and DOI match (author correction PMID 36380038, DOI 10.1038/s41586-022-05552-w, also exists)",
+   "read_from": "PMC9668747, full-text XML via Europe PMC REST fullTextXML, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Results, 'Role of BTSP', paragraph 1 (Fig. 2b)",
+   "quote": "Consistent with the involvement of this new type of synaptic plasticity, we observed that previously silent neurons acquired place fields abruptly in a single lap (mean laps before onset: 22.6 ± 0.7; mean laps with activity before onset at field location: 1.2 ± 0.07; Fig. 2b ), with a substantial fraction of new place fields added during the learning session (Fig. 2c,d and Extended Data Fig. 1 ).",
+   "value": {
+    "mean_laps_before_onset": 22.6,
+    "err": 0.7,
+    "mean_laps_with_activity_before_onset": 1.2,
+    "err2": 0.07
+   },
+   "units": "laps",
+   "species": "mouse",
+   "preparation": "two-photon Ca2+ imaging, CA1, head-fixed linear treadmill, reward-learning session (day 1)",
+   "denominator": "CA1 place cells that were silent before onset; onset = first lap with significant activity in the eventual field plus activity on 2 of the next 5 laps (Methods). Window: lap. Data are mean ± s.e.m. per figure legends.",
+   "notes": "Silent cells wait about 22.6 laps on average, then acquire a field in one lap."
+  },
+  {
+   "source": "Grienberger C, Magee JC (2022) Nature 611(7936):554-562. Entorhinal cortex directs learning-related changes in CA1 representations.",
+   "doi": "10.1038/s41586-022-05378-6",
+   "pmid": "36323779",
+   "doi_checked": "PubMed metadata PMID 36323779: title, authors, year, journal, volume/pages and DOI match (author correction PMID 36380038, DOI 10.1038/s41586-022-05552-w, also exists)",
+   "read_from": "PMC9668747, full-text XML via Europe PMC REST fullTextXML, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Methods, Markov chain model of EC3 input, threshold setting",
+   "quote": "Finally, a threshold was set on the basis of the observed fraction of the total CA1 population to generate new place fields during a session (20–25%).",
+   "value": {
+    "low": 0.2,
+    "high": 0.25
+   },
+   "units": "fraction of all CA1 neurons forming a new place field per session",
+   "species": "mouse",
+   "preparation": "as above",
+   "denominator": "Total CA1 population imaged; window: one session (session divided into four sections of 14-35 laps, i.e. roughly 56-140 laps).",
+   "notes": "Stated in Methods as the observed value used to set a model threshold. Spread evenly over a session of ~56-140 laps this is about 0.2-0.4% of all CA1 cells per lap (computed here; formation is front-loaded, so early laps are higher). Lap count range is from the Fig. 2d legend."
+  },
+  {
+   "source": "Milstein AD, Li Y, Bittner KC, Grienberger C, Soltesz I, Magee JC, Romani S (2021) eLife 10:e73046. Bidirectional synaptic plasticity rapidly modifies hippocampal representations.",
+   "doi": "10.7554/eLife.73046",
+   "pmid": "34882093",
+   "doi_checked": "PubMed metadata PMID 34882093: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC8776257, full-text XML via Europe PMC REST fullTextXML, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "secondary",
+   "group": "item_encoding_probability",
+   "location": "Materials and methods, network model, Equation 20 and surrounding text",
+   "quote": "where α b a s a l defined a target normalized population activity (set to 0.5) and β b a s a l defined the slope of a descending sigmoid function with a maximum value of 0.0075 ( Figure 7B ).",
+   "value": {
+    "max_plateau_probability_basal": 0.0075,
+    "max_plateau_probability_goal": 0.035,
+    "time_step_ms": 10
+   },
+   "units": "probability per cell per 10 ms model time step",
+   "species": "mouse (model)",
+   "preparation": "network model fitted to CA1 BTSP data; not a recording",
+   "denominator": "Per model CA1 neuron per 10 ms time step ('During each 10 ms time step, this instantaneous probability p k t was used to weight biased coin flips'). Goal-region maximum 0.035 for 500 ms.",
+   "notes": "Model parameter, not a measurement. The text read gives no measured spontaneous per-lap plateau rate."
+  },
+  {
+   "source": "Sheffield MEJ, Adoff MD, Dombeck DA (2017) Neuron 96(2):490-504.e5. Increased Prevalence of Calcium Transients across the Dendritic Arbor during Place Field Formation.",
+   "doi": "10.1016/j.neuron.2017.09.029",
+   "pmid": "29024668",
+   "doi_checked": "PubMed metadata PMID 29024668: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC5642299 (author manuscript), XML via NCBI E-utilities efetch db=pmc id=5642299, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Results, place field onset in novel environment (Figure 1F1)",
+   "quote": "Pooling the place fields from all mice (n = 4 mice, n = 8 sessions in N), we found that 116/279 place fields appeared on the first lap in N, 35/279 had a place field onset lap of 2; and 128/279 had a place field onset lap greater than lap 2 ( Figure 1F1 ; a different distribution compared to the same measurements in F, see Figure 1F2, F3 ).",
+   "value": {
+    "lap1": 116,
+    "lap2": 35,
+    "later": 128,
+    "total": 279,
+    "lap1_fraction": 0.416
+   },
+   "units": "count of place fields; fraction",
+   "species": "mouse",
+   "preparation": "two-photon Ca2+ imaging, CA1, head-fixed VR, novel environment N",
+   "denominator": "279 CA1 place fields in N (4 mice, 8 sessions). Onset lap = first lap with a transient in the field and 4 of 6 laps active (Methods). Window: lap; first lap is the first traversal ever of N.",
+   "notes": "lap1_fraction 116/279 = 0.416 computed here. This is a share of place fields, not of all imaged cells. Differs from Dong 2021 (30% instant) partly by the onset criterion (4 of 6 laps here, 3 of 6 in Dong)."
+  },
+  {
+   "source": "Sheffield MEJ, Adoff MD, Dombeck DA (2017) Neuron 96(2):490-504.e5. Increased Prevalence of Calcium Transients across the Dendritic Arbor during Place Field Formation.",
+   "doi": "10.1016/j.neuron.2017.09.029",
+   "pmid": "29024668",
+   "doi_checked": "PubMed metadata PMID 29024668: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "PMC5642299 (author manuscript), XML via NCBI E-utilities efetch db=pmc id=5642299, searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Results, NR1 knockdown section (Figure 5A-C) and following paragraph",
+   "quote": "fraction of place fields that formed from the active cell population in N: 0.24 ± 0.04 SEM in WT controls versus 0.11 ± 0.05 SEM in NR1 knock down, Chi Squared proportionality test, p < 0.05",
+   "value": {
+    "wt_fraction_of_active_cells_with_field_in_N": 0.24,
+    "sem": 0.04,
+    "nr1_kd": 0.11,
+    "nr1_sem": 0.05,
+    "active_fraction_of_fov_wt": 0.46,
+    "computed_share_of_all_cells_with_field_wt": 0.11
+   },
+   "units": "fraction",
+   "species": "mouse",
+   "preparation": "two-photon Ca2+ imaging, CA1, VR novel environment; WT vs CA1 NR1 knockdown",
+   "denominator": "Active cells in the field of view in N (WT n = 1882 neurons from 4 mice); a later sentence gives 'estimated fraction of active cells in the field of view in WT = 0.46 ± 0.02 SEM'. Window: whole novel session.",
+   "notes": "Share of all cells in the field of view that form a field in N, 0.24 x 0.46 = 0.11, is computed here and mixes two reported fractions. Multiplying further by the lap-1 share (0.416, different 279-field dataset) gives about 0.046 of all cells with a field on lap 1; computed here, rough."
+  },
+  {
+   "source": "Li Y, Briguglio JJ, Romani S, Magee JC (2024) Cell 187(24):6804-6819.e21. Mechanisms of memory-supporting neuronal dynamics in hippocampal area CA3.",
+   "doi": "10.1016/j.cell.2024.09.041",
+   "pmid": "39454575",
+   "doi_checked": "PubMed metadata PMID 39454575: title, authors, year, journal, volume/pages and DOI match",
+   "read_from": "Publisher page https://www.cell.com/cell/fulltext/S0092-8674(24)01141-3 via treg.web.extract (call 342c450c454a4214858a9fb3f3e03943), full text searched with a local script. Quote copied from the XML/HTML text after stripping tags and collapsing whitespace; HTML entities decoded.",
+   "kind": "measured",
+   "group": "item_encoding_probability",
+   "location": "Results, 'Synaptic mechanisms of CA3 PF formation', paragraph 1 (Figures 2A, 2B, S3C)",
+   "quote": "In a group of CA3 neurons, we observed the occurrence of distinctive, long-duration, dendritic plateau potentials during locomotion that were associated with the rapid formation of new PFs in previously silent cells or the shifting of PF location in existing PCs ( Figures 2 A and 2B; 14/185 cells; for individual spontaneous plateaus, see Figure S3 C).",
+   "value": {
+    "cells_with_spontaneous_plateaus": 14,
+    "cells_recorded": 185,
+    "fraction": 0.076,
+    "place_cells": 46
+   },
+   "units": "count of cells; fraction",
+   "species": "mouse",
+   "preparation": "in vivo whole-cell Vm recording, CA3 pyramidal neurons, head-fixed linear treadmill (~180 cm track)",
+   "denominator": "185 recorded CA3 pyramidal neurons; window: each cell's recording session (number of laps per recording not stated in the text read; the example plateau was on lap 19 of ~50). Same paper: 'Approximately one-quarter of the pyramidal neurons (46/185) fired action potentials (APs) in spatially specific patterns during running periods'.",
+   "notes": "CA3-specific. 14/185 = 0.076 computed here. Counts both new-field formation in silent cells and shifts of existing fields; the split is not given in the text read. No per-lap probability is reported; induced plateaus produced a Vm change in 60 of 70 neurons."
+  }
+ ],
+ "treg_spend": {
+  "cap_usd": 0.5,
+  "calls_by_collection": {
+   "lead (search)": {
+    "calls": 2,
+    "usd": 0.00198,
+    "call_ids": [
+     "8c2dbf46f048475f8aa117930703e0c6",
+     "a9d0a07a63314730bc4d8931589cba18"
+    ],
+    "endpoint": "tinyfish.web.search.publications"
+   },
+   "short_window_and_session": {
+    "calls": 5,
+    "usd": 0.00199,
+    "call_ids_prefix": [
+     "ccb47f11",
+     "a3e7a077",
+     "019f8386",
+     "63511220",
+     "3eb30f2b"
+    ],
+    "endpoints": "4 x treg.web.extract at 0.00025, 1 x tinyfish.web.search.publications at 0.00099"
+   },
+   "recall_machinery": {
+    "calls": 11,
+    "usd": 0.00723,
+    "call_ids_prefix": [
+     "8f45b4ac",
+     "30e6a736",
+     "c71e66e2",
+     "c30ae8bb",
+     "8b3f5b33",
+     "9fc28d98",
+     "19a1b410",
+     "91880345",
+     "96c08ad2",
+     "8f26c106",
+     "7c2a30ec"
+    ],
+    "note": "8f26c106 ($0.001) fetched a wrong publisher page"
+   },
+   "encoding_probability": {
+    "calls": 4,
+    "usd_known": 0.00299,
+    "call_ids": [
+     "ec27088900be409d8f025e063039a2fd",
+     "de64e0331fc1459aaeb44d2069071e4a",
+     "342c450c454a4214858a9fb3f3e03943"
+    ],
+    "note": "one treg.web.extract call timed out with no call_id or cost returned; at most about $0.01 if billed"
+   }
+  },
+  "itemised_total_usd": 0.01419,
+  "balance_before_usd": 20.23922,
+  "balance_after_usd": 19.21184,
+  "note": "The team balance is shared; the drop of 1.03 USD is far above this task's itemised 0.014 USD and comes from other sessions' use in the same window. Either way this task is under the 0.50 cap."
+ },
+ "not_found": {
+  "ca3_repeat_short_window / item_level_reactivation / ca3_repeat_session": [
+   {
+    "item": "Measured share of CA3 cells active on a first visit that fire again within one theta cycle, one pass, one lap or one trial of an exact repeat",
+    "searched": "Jezek 2011 (main text and supplement), Fenton & Muller 1998, Jackson & Redish 2007, Dong 2021, Mizuseki 2012, Hainmueller & Bartos 2018 (PMC7115829 main text: no CA3 per-lap numbers); no source prints this share. Pass-level overdispersion values are CA1 or unnamed subfield."
+   },
+   {
+    "item": "Jezek 2011: share of theta cycles expressing current vs old map before the switch (baseline) and after, per-cycle correlation means and sd",
+    "searched": "Nature article page (paywalled; only figure titles visible); Supplementary Information PDF read in full; no PMC or Europe PMC author manuscript (Europe PMC fullTextXML not available). Main-text Fig. 3 numbers not read."
+   },
+   {
+    "item": "Fenton & Muller 1998: share of passes with zero spikes",
+    "searched": "PMC19716 full text read; not reported as a number (only the Fig. 1 example of 18 vs 0 spikes and a peak near zero in Fig. 3)."
+   },
+   {
+    "item": "Jackson & Redish 2007: share of zero-spike passes",
+    "searched": "Author PDF read; described as the negative-Z peak in Figs 2, 3, 5, no number given."
+   },
+   {
+    "item": "Mankin 2012: CA3 PV correlation for <1 h and 6 h intervals with sd",
+    "searched": "PMC3511087 full text; values are in Fig. 1B/3C only (dots with mean +/- SEM); SI PDF not opened."
+   },
+   {
+    "item": "Alme 2014: share of CA3 cells active in both repeats of the same room",
+    "searched": "PMC4284589 full text; only the overlap CDF (Fig. 6) and PV/spatial correlations are given; SI not opened."
+   },
+   {
+    "item": "Dong 2021: per-lap CA3 calcium transient probability in field (PF transient occupancy)",
+    "searched": "PMC8137926 full text, Supplementary Information PDF (Supp. Fig. 2c-d gives histograms of 'percentage of laps with PF activity' for CA3 F 333 PFs, N 532 PFs, no mean), and Source Data xlsx (only test statistics, no occupancy means)."
+   },
+   {
+    "item": "CA3-specific probability of firing on a given pass, or CA3 pass-to-pass overdispersion",
+    "searched": "Mizuseki 2012 (PMC3718552) full text: none. Lee, Rao, Knierim 2004 and Leutgeb 2004 Science supplement not attempted (time)."
+   },
+   {
+    "item": "Per-theta-cycle reactivation share in a no-switch same-environment session for CA3",
+    "searched": "Jezek 2011 SI: only percentile thresholds (0.143 / 0.411) of the per-cycle correlation distribution; no share or sd."
+   }
+  ],
+  "ca3_recall_machinery": [
+   {
+    "item": "Debanne et al 1996 J Physiol 491:163-176 full text (PPR by interval, unitary EPSC amplitudes, CA3-CA3 vs CA3-CA1 split)",
+    "searched": "PMC1158767 via get_full_text_article (no XML); PMC HTML page via treg.web.extract (scanned PDF only); PDF via Europe PMC curl (403) and via treg.web.extract (download interstitial). Stopped after two failed PDF fetches; abstract used."
+   },
+   {
+    "item": "Bragin et al 1995 gamma waves per theta cycle and CA3 gamma numbers beyond the abstract",
+    "searched": "PMC6578273 via get_full_text_article (no XML); jneurosci.org article page via treg.web.extract (abstract only); jneurosci.org full PDF via curl (403). Abstract used."
+   },
+   {
+    "item": "Colgin et al 2009 slow gamma frequency band, theta phase of slow vs fast gamma, share of theta cycles with each",
+    "searched": "PubMed (no PMC copy); treg publication search (found only an academia.edu upload of uncertain provenance, not used); nature.com page via treg.web.extract (paywall, abstract only). Abstract used."
+   },
+   {
+    "item": "Number of gamma cycles per theta cycle (direct count)",
+    "searched": "Csicsvari 2003 full text (gives gamma period 18.8 ms, about 53 Hz, and theta modulation of gamma power, no per-cycle count); Bragin 1995 and Colgin 2009 abstracts. Not found in what was read."
+   },
+   {
+    "item": "CA3 pyramidal preferred theta phase in degrees and spikes per theta cycle",
+    "searched": "Mizuseki 2009 full text (PMC2771122): text gives only CA3 leading CA1 by 90-120 degrees; exact phase is in Fig. 3, not read by eye; spikes per cycle not in text."
+   },
+   {
+    "item": "Guzman et al 2016 paired-pulse ratio at intervals other than 50 ms (20 Hz), and train data at 5-10 Hz or 40 Hz",
+    "searched": "Main article and supplement PDFs on the IST Austria page; only 20 Hz EPSC trains (Fig. S5, Table S1) and 20/50/100 Hz EPSP summation ratios reported."
+   },
+   {
+    "item": "Mori and colleagues, CA3 recurrent short-term plasticity",
+    "searched": "Not searched separately within fetch limits; no entry."
+   },
+   {
+    "item": "Measured time to complete a pattern in CA3 within a theta cycle",
+    "searched": "Jezek 2011 abstract (qualitative: settling within one theta cycle, stronger late), Csicsvari 2000 and de la Prida 2006 full text (sharp-wave and disinhibited-slice buildup times only). No direct measurement found."
+   },
+   {
+    "item": "Jezek 2011 full text (within-cycle segregation time course)",
+    "searched": "PubMed metadata only; no PMC copy; not fetched. Abstract used."
+   },
+   {
+    "item": "In-vivo CA3-CA3 recurrent train short-term plasticity at theta or gamma frequencies",
+    "searched": "No in-vivo source found among the papers read; all train data are from slices or cultures."
+   }
+  ],
+  "item_encoding_probability / item_level_reactivation (human)": [
+   {
+    "item": "Bittner et al. 2017 Science supplement (per-lap plateau probability, share of CA1 cells forming fields after one plateau)",
+    "searched": "PMC7289271 supplement NIHMS1586646-supplement-Supplement.pdf via pmc.ncbi.nlm.nih.gov and ncbi.nlm.nih.gov/pmc (both returned a reCAPTCHA page); main text gives only 1.4 ± 0.22 plateau laps for natural fields"
+   },
+   {
+    "item": "Rutishauser, Mamelak, Schuman 2006 Neuron 49:805-813 (PMID 16543129, DOI 10.1016/j.neuron.2006.02.015) item-level spread of novelty/familiarity responses",
+    "searched": "No PMC copy; cell.com fulltext via WebFetch (HTTP 403) and via treg.web.extract (timed out); abstract has no numbers"
+   },
+   {
+    "item": "Rutishauser, Ross, Mamelak, Schuman 2010 Nature 464:903-907 (PMID 20336071, DOI 10.1038/nature08860) remembered vs forgotten firing or spike-field coherence values",
+    "searched": "PubMed metadata only; no PMC copy; abstract has no numbers; not fetched further"
+   },
+   {
+    "item": "Measured per-lap (per-traversal) spontaneous plateau probability in CA1 or CA3",
+    "searched": "Bittner 2017, Milstein 2021 (only a model parameter), Grienberger 2022, Li 2024 Cell, Priestley 2022: none states a measured per-lap plateau probability in the text read"
+   },
+   {
+    "item": "Hippocampal subsequent-memory effect (encoding-phase, remembered vs forgotten) with SD across items or trials, human or monkey single units",
+    "searched": "Ison 2015, Rutishauser 2008, Kaminski 2017 full texts; Rutishauser 2006 and 2010 not readable. Only Ison gives across-trial SD for single example units; Rutishauser 2008 gives a retrieval-phase recollected vs not-recollected difference without SD"
+   },
+   {
+    "item": "Dong, Madar, Sheffield 2021 per-lap CA3 onset distribution beyond 9% instant",
+    "searched": "PMC8137926 full text: CA3 onset laps shown only as histograms (Fig. 2d, n = 532 CA3 PFs in N); no per-lap numbers in text, not read by eye"
+   }
+  ]
+ }
+}

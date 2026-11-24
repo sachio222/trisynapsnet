@@ -80,3 +80,9 @@ E10's hippocampus on the evaluation lists calls 0.403 of closer lures "new", 0.5
 - Perirhinal single-trial noise and noise correlations; the arithmetic shows P3's answer rests on independent noise across about 1,000 to 3,000 decremental cells.
 - Whether the downstream reader can single out decremental cells (P2, P3), which no source measures.
 - Perirhinal lure decrements.
+
+## Addition, 2026-11-24, after the one-list probe
+
+- **Check 5, first pass.** The P2 decrement check read 0.044 because the check script compared the stage's wiring mask with the run's decremental mask; scoring already used the run's mask. The check was corrected (`model_checks` now sets the run's mask) and rerun: decrement 0.500 at both response shares.
+- **Check 5, ρ.** The per-cell median ρ is 8.2 at s = 0.051 and 4.9 at s = 0.24, against 4.4. The pooled ρ (summed noise over summed image-signal variance) is 4.9 and 5.2, inside a factor of 1.5. The cause of the high median at s = 0.051: random wiring gives cells unequal response shares over the 512 test pictures, so cells that respond rarely have little image-signal variance. The readouts are sums over cells, which depend on the pooled value, so scoring continues. Mean count 1.490 and P1 at IT's d over 1,024 cells 1.33 and 1.34 (E26 1.13) pass.
+- **Step 2 result** (evaluation seed 300 list 0, criterion from background seed 0's eight lists; `results/e29_probe_scores.json`). p(old | lure): P1 0.031 to 0.075, P2 0.225 to 0.412, P3 0.419 at every end. The stop rule (below 0.10 at every end under every readout) is not met, so step 3 follows at all four ends.

@@ -1,0 +1,147 @@
+{
+ "experiment": "E28",
+ "purpose": "Perirhinal and entorhinal familiarity or novelty signals after one exposure, beside recorded IT (E26, E27), as inputs to E26's separation arithmetic",
+ "read_in_full_text": [
+  {
+   "id": "Fahy1993",
+   "citation": "Fahy FL, Riches IP, Brown MW (1993). Neuronal activity related to visual recognition memory: long-term memory and the encoding of recency and familiarity information in the primate anterior and medial inferior temporal and rhinal cortex. Exp Brain Res 96:457-472.",
+   "doi": "10.1007/BF00234113",
+   "pmid": "8299747",
+   "species": "rhesus monkey, 3 animals",
+   "sections_read": "Methods (data analysis), Results, Table 1, Table 2, Figs. 2, 3, 5, 7 legends, Discussion",
+   "values": [
+    {"measure": "recorded / visually responsive", "value": "2,705 recorded; 1,236 (45.7%) visually responsive", "where": "Results"},
+    {"measure": "counting window", "value": "spikes counted for 1 s after onset in the serial recognition task and 2 s when objects were shown; first against second presentation by paired t test, p < 0.05", "where": "Methods, Data analysis"},
+    {"measure": "share with a significant decrement on the first repeat, perirhinal", "value": "51 of 552 visually responsive (9%); 51 of 1,016 recorded (5%)", "where": "Table 1"},
+    {"measure": "same, lateral entorhinal", "value": "8 of 58 (14%); medial and caudal entorhinal 0 of 12 and 0 of 16", "where": "Table 1"},
+    {"measure": "same, TE1 / TE2 / TE3 / TEm and TEa", "value": "23 of 161 (14%) / 9 of 54 (17%) / 5 of 47 (11%) / 1 of 26 (4%)", "where": "Table 1"},
+    {"measure": "same, all areas", "value": "120 of 1,236 (9.7%); no neuron responded significantly more to a repeat", "where": "Results, Table 1"},
+    {"measure": "unfamiliar greater than highly familiar, perirhinal", "value": "18 of tested (17%)", "where": "Table 1"},
+    {"measure": "decrement size", "value": "\"a large (typically 50%) decrement in response for the first repetition of a stimulus even if its second appearance does not occur until after many presentations of other items\"; refers to neurons selected for a significant decrement", "where": "Discussion"},
+    {"measure": "persistence across intervening items", "value": "lateral entorhinal plus perirhinal plus TG: spans under 5 intervening stimuli 10 of 72 (14%), under 20 15 of 72 (21%); TE plus fundus STS 14 of 34 (41%) each; regression on log intervening stimuli significant for only 6 of 28 neurons", "where": "Results, Length of memory; Table 2"},
+    {"measure": "persistence in time", "value": "familiarity difference over 5 min in all neurons tested, over 20 min in at least 12; at least 24 h in all 6 tested (3 perirhinal, 1 lateral entorhinal, 1 TG; 1 TG at least 72 h)", "where": "Results"},
+    {"measure": "latency, perirhinal example (9:23.8)", "value": "response latency and differential latency both 140 ms", "where": "Fig. 2 legend"},
+    {"measure": "latency, lateral entorhinal example (14:51.9)", "value": "visual response about 150 ms, differential latency about 260 ms; difference significant by 400 ms; span over 40 intervening stimuli", "where": "Fig. 3 legend"},
+    {"measure": "trial variability", "value": "not reported"}
+   ]
+  },
+  {
+   "id": "Li1993",
+   "citation": "Li L, Miller EK, Desimone R (1993). The representation of stimulus familiarity in anterior inferior temporal cortex. J Neurophysiol 69:1918-1929.",
+   "doi": "10.1152/jn.1993.69.6.1918",
+   "pmid": "8350131",
+   "species": "rhesus monkey, 2 animals",
+   "region_note": "anterior-ventral IT lateral to the rhinal sulcus; the authors could not separate area 36 (perirhinal) from TE and state the region spans both",
+   "sections_read": "Summary, Methods, Results, Discussion",
+   "values": [
+    {"measure": "neurons", "value": "72 visually responsive, each tested with 20 initially novel stimuli in an hour-long session", "where": "Results"},
+    {"measure": "share with significant decrement over the session", "value": "25 of 72 (35%); 13 of 72 (18%) increased with baseline changes", "where": "Results"},
+    {"measure": "share with significant decrement after 3 intervening trials", "value": "13 of 72 (18%), all decrements", "where": "Results"},
+    {"measure": "plateau", "value": "about 40% of peak after 6 to 8 repetitions", "where": "Summary"},
+    {"measure": "first repeat", "value": "in the 25 decrementing cells, first and second presentations (3 intervening trials) have similar magnitudes and time courses until relatively late in the response", "where": "Results, time course"},
+    {"measure": "persistence", "value": "decrement bridged more than 150 intervening stimulus presentations (35 trials, about 5 min); larger after 3 than after 35 intervening trials", "where": "Results"},
+    {"measure": "latency", "value": "response from about 70 ms; first against second difference more than 100 ms after response onset; 3rd vs 4th at 100-110 ms and 5th vs 6th at 110-120 ms after onset", "where": "Results, Discussion"},
+    {"measure": "matching effect", "value": "match response 67% of sample in the 25 cells, 94% in the rest", "where": "Results"}
+   ]
+  },
+  {
+   "id": "Holscher2003",
+   "citation": "Hölscher C, Rolls ET, Xiang J (2003). Perirhinal cortex neuronal activity related to long-term familiarity memory in the macaque. Eur J Neurosci 18:2037-2046.",
+   "doi": "10.1046/j.1460-9568.2003.02903.x",
+   "pmid": "14622237",
+   "species": "rhesus monkey, 3 animals; 221 perirhinal neurons in two monkeys analysed for selectivity",
+   "sections_read": "Abstract, Methods, Results, Table 1, Discussion",
+   "values": [
+    {"measure": "counting window", "value": "1.3 s presentation, measured from 100 ms after onset", "where": "Methods"},
+    {"measure": "long-term familiarity, opposite sign", "value": "responses to a novel set 46.5% of those to a familiar set (5.3 against 11.4 spikes/s); about 400 presentations of 1.3 s over 7-13 days to equalise", "where": "Results"},
+    {"measure": "rates", "value": "peak rates typically around 10 spikes/s on average", "where": "Discussion"}
+   ]
+  },
+  {
+   "id": "Thome2012",
+   "citation": "Thome A, Erickson CA, Lipa P, Barnes CA (2012). Differential effects of experience on tuning properties of macaque MTL neurons in a passive viewing task. Hippocampus 22:2000-2011.",
+   "doi": "10.1002/hipo.22070",
+   "pmid": "22987678",
+   "pmcid": "PMC3537226",
+   "species": "rhesus monkey, 3 animals, passive viewing",
+   "sections_read": "Methods, Results, Table 1, Discussion",
+   "values": [
+    {"measure": "neurons", "value": "428 (CA3 252, perirhinal 101, TF 75); visually responsive perirhinal 67", "where": "Results"},
+    {"measure": "window", "value": "75 to 450 ms after onset; first against second presentation of 40 images, paired t test", "where": "Results"},
+    {"measure": "share with significant first-to-second change, perirhinal", "value": "decrementing 2 of 67 (3%), incrementing 1 of 67 (2%)", "where": "Table 1"},
+    {"measure": "reliability", "value": "no neuron changed in the same direction for more than 75% of stimuli; perirhinal mean 61% (incrementing) and 45% (decrementing)", "where": "Results"}
+   ]
+  },
+  {
+   "id": "vonLinstowRoloff2016",
+   "citation": "von Linstow Roloff E, Muller RU, Brown MW (2016). Finding and not finding rat perirhinal neuronal responses to novelty. Hippocampus 26:1021-1032.",
+   "doi": "10.1002/hipo.22584",
+   "pmid": "26972751",
+   "pmcid": "PMC4973686",
+   "species": "rat",
+   "sections_read": "Methods, Results, Discussion",
+   "values": [
+    {"measure": "share, pictures on a monitor", "value": "30 of 120 visually responsive (25%); 19 of these 30 (63%) differed between novel and familiar, 16% of all recorded", "where": "Abstract, Results, Discussion"},
+    {"measure": "share, object exploration", "value": "8 of 15 had object fields; 0 of 8 differed with familiarity", "where": "Results"},
+    {"measure": "decrement size, persistence, latency, variability", "value": "not reported as numbers"}
+   ]
+  },
+  {
+   "id": "Baruchin2018",
+   "citation": "Baruchin LJ, Ranson A, Good M, Crunelli V (2018). Absence of neuronal response modulation with familiarity in perirhinal cortex. Neuroscience 394:23-29.",
+   "doi": "10.1016/j.neuroscience.2018.10.020",
+   "pmid": "30342199",
+   "pmcid": "PMC6280024",
+   "species": "mouse, head-restrained, passive viewing of gratings and natural images",
+   "sections_read": "Methods, Results, Discussion",
+   "values": [
+    {"measure": "units", "value": "218 perirhinal units on a 32-site silicon probe", "where": "Results"},
+    {"measure": "familiarity modulation", "value": "none under any condition or retention delay tested; V1 showed novelty responses under some conditions", "where": "Results, Discussion"}
+   ]
+  },
+  {
+   "id": "Rutishauser2006",
+   "citation": "Rutishauser U, Mamelak AN, Schuman EM (2006). Single-trial learning of novel stimuli by individual neurons of the human hippocampus-amygdala complex. Neuron 49:805-813.",
+   "doi": "10.1016/j.neuron.2006.02.015",
+   "pmid": "16543129",
+   "full_text_read": "the same study as chapter 3 of the first author's 2008 Caltech thesis (thesis.caltech.edu/2256/05/03_chapter3.pdf)",
+   "species": "human, hippocampus and amygdala (not perirhinal or entorhinal)",
+   "values": [
+    {"measure": "share", "value": "40 of 244 neurons signalled novelty (23) or familiarity (17) after one viewing; 19.7% of hippocampal and 8.3% of amygdala neurons per session"},
+    {"measure": "persistence", "value": "test 30 min after one viewing; responses did not differ at 24 h"},
+    {"measure": "single-trial", "value": "single-neuron ROC area 0.72 on spikes 0 to 6 s (selected neurons); population decoder 67% correct with 1 neuron, 93% with 6 simultaneously recorded neurons (leave-one-out, selected neurons); patients 88.5% correct"}
+   ]
+  },
+  {
+   "id": "Rutishauser2015",
+   "citation": "Rutishauser U, Ye S, Koroma M, Tudusciuc O, Ross IB, Chung JM, Mamelak AN (2015). Representation of retrieval confidence by single neurons in the human medial temporal lobe. Nat Neurosci 18:1041-1050.",
+   "doi": "10.1038/nn.4041",
+   "pmid": "26053402",
+   "pmcid": "PMC4482779",
+   "species": "human, hippocampus and amygdala, 1,065 neurons",
+   "values": [
+    {"measure": "share", "value": "memory-selective neurons 81 (45 novelty, 36 familiarity); 65 of 664 (9.8%) in the patients who separated confidence levels"},
+    {"measure": "window and latency", "value": "ROC on spikes 200 to 1,700 ms; differential latency 461 ms for memory-selective, 272 ms for visually selective neurons"},
+    {"measure": "single-trial", "value": "single-neuron ROC area 0.64 +/- 0.04 on correct trials (selected neurons); behaviour ROC area 0.75 +/- 0.08"}
+   ]
+  }
+ ],
+ "abstract_only_not_used_for_values": [
+  {"id": "XiangBrown1998", "citation": "Xiang JZ, Brown MW (1998). Differential neuronal encoding of novelty, familiarity and recency in regions of the anterior temporal lobe. Neuropharmacology 37:657-676.", "doi": "10.1016/s0028-3908(98)00030-6", "pmid": "9705004", "note": "full text not open; abstract reports 454 of 1,162 visually responsive TE, perirhinal and entorhinal neurons (38%) differential, 98% by decreases, differential latency about 75 ms shorter in TE, familiarity decrements taking 4 to 8 min"},
+  {"id": "Zhu1995", "citation": "Zhu XO, Brown MW, Aggleton JP (1995). Neuronal signalling of information important to visual recognition memory in rat rhinal and neighbouring cortices. Eur J Neurosci 7:753-765.", "doi": "10.1111/j.1460-9568.1995.tb00679.x", "pmid": "7620624", "note": "full text not open"},
+  {"id": "Riches1991", "citation": "Riches IP, Wilson FAW, Brown MW (1991). The effects of visual stimulation and memory on neurons of the hippocampal formation and the neighboring parahippocampal gyrus and inferior temporal cortex of the primate. J Neurosci 11:1763-1779.", "doi": "10.1523/JNEUROSCI.11-06-01763.1991", "pmid": "2045886", "note": "scanned full text could not be retrieved by script; abstract reports 12% of 239 TE plus rhinal neurons with decrements"},
+  {"id": "Derner2020", "citation": "Derner M and colleagues (2020). Patterns of single-neuron activity during associative recognition memory in the human medial temporal lobe. NeuroImage 221:117214.", "doi": "10.1016/j.neuroimage.2020.117214", "pmid": "32755669", "note": "human entorhinal and parahippocampal neurons; full text not open"}
+ ],
+ "it_comparison_from_earlier_results": {
+  "source": "Jannuzi and colleagues 2026, doi 10.1523/JNEUROSCI.0833-25.2025, data doi 10.6084/m9.figshare.30813176 (CC BY 4.0), as computed in E26 and E27",
+  "d_vivo_300_500ms": {"monkey1": 0.116, "monkey2": 0.059, "pooled": 0.086},
+  "units_with_d_above_0": {"monkey1": 0.88, "monkey2": 0.72},
+  "rho_median": {"monkey1": 4.9, "monkey2": 4.1, "pooled": 4.4},
+  "noise_fano_median": {"monkey1": 1.09, "monkey2": 1.02},
+  "unit_dprime_mean": {"monkey1": 0.122, "monkey2": 0.054, "pooled": 0.083},
+  "equal_weight_z_300_500ms": {"pooled": [1.07, 0.59, 1.13], "within_session": [0.36, 0.16, 0.25]},
+  "time_course": "absent before 150-200 ms; peak 450-550 ms (monkey 1, 0.150) and 550-650 ms (monkey 2, 0.091); zero after 700 ms in monkey 2",
+  "lag": "7-10 and 23-26 intervening images, no lag trend"
+ },
+ "searches": "treg parallel.web.search (four calls, $0.004 total) to locate open full texts; PubMed and Europe PMC for identifiers and full text"
+}

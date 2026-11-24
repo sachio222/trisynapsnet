@@ -104,7 +104,7 @@ class _E19Results(type(RESULTS)):
 
 
 def cmd_score(args):
-    E18.ENDS = [(dv, d) for dv in DVS for d in DS]
+    E18.ENDS = [(dv, d) for dv in (args.dv or DVS) for d in DS]
     E18.setting = lambda end: name(*end)
     E18.RESULTS = _E19Results(RESULTS)
     E18.cmd_score(args)
@@ -125,6 +125,7 @@ def main(argv=None):
     q.set_defaults(func=cmd_fam)
     s = sub.add_parser("score")
     s.add_argument("--tag", required=True)
+    s.add_argument("--dv", type=float, nargs="+", choices=DVS, default=None)
     s.set_defaults(func=cmd_score)
     args = p.parse_args(argv)
     return args.func(args)

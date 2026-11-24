@@ -78,3 +78,7 @@ Step 3 measures, per monkey file (FR, VE), on all lure pairs and on the most sim
 - **Extra, labelled:** the same measures on the HC files (CA3 and dentate gyrus together), set beside the model's normalised lure-source overlap for closer lures C1 (E13: vision input 0.49, DG 0.73, CA3 completion 0.56; E12: entorhinal layer II transfer (0.297 − 0.155)/(1 − 0.155) = 0.17). Model lures are Omniglot drawings and recorded lures are MST-style photograph pairs, so the comparison is direct in measure, not in stimulus.
 
 Prediction: IT normalised lure similarity N lies inside 0.19 to 0.49 for the most similar third and below it over all pairs; binary T is lower than N; HC N is below IT N (pattern separation), and below the model's CA3 0.56.
+
+## Addition, 2026-11-24 (correction after step 3 ran)
+
+The addition above gives monkey 1's HC file as 433 units; the file holds 422 (monkey 2's HC file holds 325). The IT counts above are as read. No measure or prediction changes.

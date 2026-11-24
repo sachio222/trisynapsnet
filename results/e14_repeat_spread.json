@@ -53,6 +53,13 @@
   "corr": 0.4648565351963043,
   "resid_sd": 0.029753852635622025
  },
+ "quantiles_for_people_rates": {
+  "r1_repeat_q188": 0.9053678512573242,
+  "r1_lure_q597": 0.6882694363594055,
+  "comp_repeat_q188": 0.49696627259254456,
+  "comp_lure_q597": 0.17968937754631042,
+  "comp_repeat_min_share_below_lure_q597": 0.0
+ },
  "needed_repeat_completion_sd": 0.3864018404411116,
  "needed_over_current": 6.724621695326412
 }

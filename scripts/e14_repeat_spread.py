@@ -29,6 +29,10 @@ def main():
     arms = rec["arms"]
     per = {a: {"ratio": [], "rep_sd": [], "lure_sd": []} for a in arms}
     comp = {"rep_sd": [], "lure_sd": [], "slope": [], "corr": [], "resid_sd": []}
+    # people's two rates as quantiles: the old threshold is the 18.8th
+    # percentile of repeats and the 59.7th percentile of closer lures
+    quant = {"r1_repeat_q188": [], "r1_lure_q597": [], "comp_repeat_q188": [],
+             "comp_lure_q597": [], "comp_repeat_min_share_below_lure_q597": []}
     for seed, it in sorted(rec["per_seed"].items()):
         t = torch.tensor(it["types"])
         for a in arms:
@@ -47,9 +51,17 @@ def main():
         comp["rep_sd"].append(c.std().item())
         comp["lure_sd"].append(cl.std().item())
         comp["resid_sd"].append((r - slope * c).std().item())
+        rl = f(it["signal"]["r1"]["intact"])[t == 3]
+        quant["r1_repeat_q188"].append(torch.quantile(r, 0.188).item())
+        quant["r1_lure_q597"].append(torch.quantile(rl, 0.597).item())
+        quant["comp_repeat_q188"].append(torch.quantile(c, 0.188).item())
+        quant["comp_lure_q597"].append(torch.quantile(cl, 0.597).item())
+        quant["comp_repeat_min_share_below_lure_q597"].append(
+            (c <= torch.quantile(cl, 0.597)).double().mean().item())
     mean = lambda v: torch.tensor(v).mean().item()  # noqa: E731
     out = {"r1_by_arm": {a: {k: mean(v) for k, v in d.items()} for a, d in per.items()},
-           "intact_completion": {k: mean(v) for k, v in comp.items()}}
+           "intact_completion": {k: mean(v) for k, v in comp.items()},
+           "quantiles_for_people_rates": {k: mean(v) for k, v in quant.items()}}
     ic = out["intact_completion"]
     lure_sd = out["r1_by_arm"]["intact"]["lure_sd"]
     # repeat R1 variance = slope^2 var(c) + residual variance; solve var(c)

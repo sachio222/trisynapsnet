@@ -1,0 +1,2456 @@
+{
+ "title": "Source values for E12: a perirhinal stage and a lateral entorhinal layer II stage between the vision code and the hippocampus",
+ "built": "2026-11-24",
+ "rules": "Every entry was read in the text named in read_from; 'abstract_only' entries could be read only as abstracts; 'secondary' entries report a study as described by the paper read; 'computed_here' entries show their arithmetic. DOIs and PMIDs checked against PubMed metadata by the collectors; eight load-bearing PMIDs (30249791, 28713251, 22871522, 8126576, 15069098, 31618631, 28682237, 22987680) checked again against PubMed on 2026-11-24 (title, authors, year, DOI match). No Sci-Hub, pirate or archived copies. de Villers-Sidani and colleagues 2004 was read in the open thesis reprint by one of its authors (Tahvildari 2007), not the paywalled journal version.",
+ "groups": {
+  "lec_cells_inhibition": "LEC layer II cell numbers, cell types, local inhibition and fan-cell intrinsic properties",
+  "prh_te_to_lec": "Inputs to LEC layer II from perirhinal cortex and TE, and TE to perirhinal",
+  "lec_prh_active_share": "Share of LEC and perirhinal cells active per stimulus, and overlap between stimuli"
+ },
+ "entries": [
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Materials and Methods: Acute slice preparation; Multicell current-clamp recordings; Animals",
+   "quote": "All recordings were performed at 35°C ... Long–Evans rats (postnatal age 23–25 d, n = 2; postnatal age 28–80 d, n = 47) and C57BL/6N mice (postnatal age 42–47 d, n = 4) were used for whole-cell current-clamp recordings.",
+   "value": {
+    "temperature_C": 35
+   },
+   "units": "degrees C",
+   "species": "rat (Long-Evans), mouse (C57BL/6N)",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47",
+   "denominator": "n/a",
+   "notes": "Preparation record applying to all paired-recording entries from this paper. Chloride reversal -47.0 mV (biocytin internal) or -69.1 mV (AlexaFluor internal); so FS-evoked IPSPs were depolarizing in biocytin recordings. Liquid junction potential (15.8 mV) not corrected.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Results: 'Polysynaptic connectivity between fan cells in layer II of LEC', paragraph 2; Fig. 1",
+   "quote": "A single fan cell pair (n = 1 of 215 or 0.5%) was presumably monosynaptically connected through a short-latency depolarizing connection (latency < 3 ms), but depolarizing postsynaptic potentials of longer latencies were observed more frequently (n = 4 of 215, or 1.9%; Fig. 1C,D). We also encountered hyperpolarizing potentials (n = 7 of 215, or 3.3%) of variable latencies in fan cells when activating another nearby fan cell at high frequencies (40–70 Hz; Fig. 1E,F)",
+   "value": {
+    "fan_to_fan_monosynaptic": {
+     "found": 1,
+     "tested": 215,
+     "p": 0.005
+    },
+    "fan_to_fan_long_latency_depolarizing": {
+     "found": 4,
+     "tested": 215,
+     "p": 0.019
+    },
+    "fan_to_fan_disynaptic_hyperpolarizing": {
+     "found": 7,
+     "tested": 215,
+     "p": 0.033
+    }
+   },
+   "units": "connections found / directed pairs tested",
+   "species": "rat and mouse pooled (551 principal-principal tests: 517 rat, 34 mouse)",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47",
+   "denominator": "directed fan-to-fan pairs tested; intersomatic distance median 42.95 um (IQR 29.23-61.04 um)",
+   "notes": "Monosynaptic defined as latency <3 ms. Long-latency hyperpolarizing events interpreted by the authors as disynaptic IPSPs through interneurons.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Results: 'Polysynaptic connectivity between fan cells', paragraph 2; Fig. 1G",
+   "quote": "Amplitudes of fan to fan postsynaptic potentials were invariably <1 mV following 10 Hz or 70 Hz presynaptic stimulation (Fig. 1G).",
+   "value": {
+    "fan_to_fan_PSP_amplitude_max_mV": 1.0,
+    "bound": "upper, all observed < 1 mV"
+   },
+   "units": "mV",
+   "species": "rat/mouse",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47",
+   "denominator": "all fan-fan connections found (mono + polysynaptic, n=12 including unclassifiable)",
+   "notes": "Upper bound only; individual values in Fig. 1G not transcribed.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Results: 'Fan cells receive extensive intralaminar inputs from FS and nFS inhibitory cells'; Fig. 5H",
+   "quote": "The most prevalent connectivity was from FS cells to fan cells (n = 17 of 28, or 60.7%, Fig. 5A–C,H), and connections from fan cells to FS cells were also common (n = 5 of 26, or 19.2%; Fig. 5G,H). Fan cells were frequently targeted by nFS cells (n = 6 of 21, or 28.6%; Fig. 5D–F,H), but connectivity in the opposite direction was sparse (n = 1 of 18, or 5.6%; Fig. 5H). We found one reciprocal connection in LTS and fan cell pairs (LTS to fan, n = 1 of 11, or 9.1%; fan to LTS, n = 1 of 7, or 14.3%; Fig. 5H).",
+   "value": {
+    "FS_to_fan": {
+     "found": 17,
+     "tested": 28,
+     "p": 0.607
+    },
+    "fan_to_FS": {
+     "found": 5,
+     "tested": 26,
+     "p": 0.192
+    },
+    "nFS_to_fan": {
+     "found": 6,
+     "tested": 21,
+     "p": 0.286
+    },
+    "fan_to_nFS": {
+     "found": 1,
+     "tested": 18,
+     "p": 0.056
+    },
+    "LTS_to_fan": {
+     "found": 1,
+     "tested": 11,
+     "p": 0.091
+    },
+    "fan_to_LTS": {
+     "found": 1,
+     "tested": 7,
+     "p": 0.143
+    }
+   },
+   "units": "connections found / directed pairs tested",
+   "species": "rat/mouse (current-clamp dataset)",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47",
+   "denominator": "directed pairs tested, neighbouring cells within the recorded cluster",
+   "notes": "Interneuron classes from k-means on electrophysiology: FS (fast spiking), nFS (non-fast spiking), LTS (low-threshold spiking). Short-range (tens of um) probabilities; no fan-out or fan-in counts given.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Results: 'Three main groups of interneurons in layer II of LEC'",
+   "quote": "FS cells were the most frequently encountered interneuron type in our data (n = 29 of 61; Fig. 3A,B). ... A selection of FS cells were tested immunohistochemically, and a subset of these (n = 7 of 17, or 41.2%) stained positive for the calcium-binding protein PV (Fig. 4) ... LTS cells (n = 13 of 61) could be separated from nFS cells (n = 19 of 61)",
+   "value": {
+    "FS": 29,
+    "nFS": 19,
+    "LTS": 13,
+    "total_interneurons_recorded": 61,
+    "FS_PV_positive": {
+     "positive": 7,
+     "tested": 17
+    }
+   },
+   "units": "cells recorded",
+   "species": "rat/mouse",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47",
+   "denominator": "recorded interneurons (sampling counts, not tissue density)",
+   "notes": "Sampling shares reflect which cells were patched, not the share of interneuron types in tissue.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Results: 'Fan cells receive different types of inhibition from FS and nFS cells'; Fig. 7",
+   "quote": "Driving FS cells usually induced short-latency (median, 2.10 ms; 25th–75th percentiles, 1.55–2.60 ms) IPSPs in fan cells at all stimulation frequencies (n = 14 of 17 connections; Fig. 7A) ... larger IPSP amplitudes were observed in postsynaptic fan cells following FS stimulation than after nFS stimulation (70 Hz stimulation; FS, median, 2.0 mV; 25th-75th percentiles, 0.63–3.75 mV and nFS, median, 0.44 mV; 25th-75th percentiles, 0.36–0.82 mV",
+   "value": {
+    "FS_to_fan_latency_ms": {
+     "median": 2.1,
+     "q25": 1.55,
+     "q75": 2.6
+    },
+    "FS_to_fan_IPSP_70Hz_train_mV": {
+     "median": 2.0,
+     "q25": 0.63,
+     "q75": 3.75
+    },
+    "nFS_to_fan_IPSP_70Hz_train_mV": {
+     "median": 0.44,
+     "q25": 0.36,
+     "q75": 0.82
+    },
+    "latency_to_peak_ms_70Hz": {
+     "FS_median": 136.0,
+     "nFS_median": 394.25
+    },
+    "half_width_ms_70Hz": {
+     "FS_median": 241.9,
+     "nFS_median": 470.7
+    }
+   },
+   "units": "ms, mV (absolute amplitude, peak response to 70 Hz presynaptic train)",
+   "species": "rat/mouse",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47; biocytin internal, Cl- reversal -47 mV, so FS IPSPs were depolarizing",
+   "denominator": "FS-fan connections (n=17); nFS-fan connections (n=6)",
+   "notes": "Amplitudes are responses to a 70 Hz train, not single unitary IPSPs; with a physiological chloride gradient sign and size would differ. FS IPSPs blocked by bicuculline (n=5).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Results: 'Fan cells receive different types of inhibition from FS and nFS cells'",
+   "quote": "the resting membrane potential of the fan cells (−70.3 mV, −72.6 to −68.0 mV in FS cell recordings and −70.0 mV, −71.5 to −66.5 mV in nFS cell recordings; median, 25th-75th percentiles)",
+   "value": {
+    "fan_Vrest_mV_FS_pairs": {
+     "median": -70.3,
+     "q25": -72.6,
+     "q75": -68.0
+    },
+    "fan_Vrest_mV_nFS_pairs": {
+     "median": -70.0,
+     "q25": -71.5,
+     "q75": -66.5
+    }
+   },
+   "units": "mV, not corrected for 15.8 mV liquid junction potential",
+   "species": "rat/mouse",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47",
+   "denominator": "fan cells in FS-fan and nFS-fan pair recordings",
+   "question_note": "also answers question 3",
+   "notes": "Also question 3 (fan cell resting potential). All recorded cells: 'native resting potentials (median, −70.25 mV; 25th-75th percentiles, −73.38 to −67.0 mV)' (Methods, Data acquisition) - that figure is for all screened cells, not fan cells only.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 2,
+   "location": "Results: 'The network of layer II RE-immunoreactive cells is dominated by disynaptic inhibition'; Fig. 10",
+   "quote": "Inhibitory events were detected in more than half (n = 19 of 32, or 59%) of all recorded fan cells (Fig. 10C). We did not record fan cells that exclusively got excitatory inputs, but fan cells (n = 6 of 24, or 25%) that solely displayed inhibitory currents in response to photostimulation were present ... inward current, 8.45 ms, 7.84–9.23 ms; outward current, 9.32 ms, 8.28–10.19 ms; median, 25th–75th percentiles",
+   "value": {
+    "fan_cells_with_disynaptic_inhibition": {
+     "n": 19,
+     "of": 32,
+     "p": 0.59
+    },
+    "fan_cells_inhibition_only": {
+     "n": 6,
+     "of": 24,
+     "p": 0.25
+    },
+    "EPSC_latency_ms_median": 8.45,
+    "IPSC_latency_ms_median": 9.32
+   },
+   "units": "fraction of recorded fan cells; ms",
+   "species": "mouse (MEC13-53A transgenic, P84-112)",
+   "preparation": "acute LEC slices, voltage clamp (~0 mV for IPSC, ~-49 mV for EPSC), laser scanning photostimulation of oChIEF in reelin+ DG/CA3-projecting LII cells",
+   "denominator": "recorded oChIEF-negative fan cells",
+   "notes": "Feedback (recurrent, disynaptic) inhibition: outward currents blocked by bicuculline (n=11) and by DNQX/APV (n=10), so they need local excitation of interneurons by LII principal cells. Authors: 'the RE+ principal cell circuit in LEC LII is dominated by local recurrent inhibition.'",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 1,
+   "location": "Results: 'All classes of layer II principal cells project to the dentate gyrus and CA3'; Fig. 8",
+   "quote": "Post hoc morphological recovery of the recorded cells revealed that DG/CA3-projecting cells encompass fan (n = 10 of 20), multiform (n = 6 of 20), pyramidal (n = 2 of 20), and oblique pyramidal cells (n = 2 of 20) (Fig. 8B,C).",
+   "value": {
+    "fan": 10,
+    "multiform": 6,
+    "pyramidal": 2,
+    "oblique_pyramidal": 2,
+    "total": 20
+   },
+   "units": "retrogradely labelled DG/CA3-projecting cells recorded",
+   "species": "mouse (MEC13-53A)",
+   "preparation": "retrograde AAV (tTA-dependent oChIEF) injected in dorsal DG/CA3; recorded labelled LEC LII cells, morphology recovered",
+   "denominator": "labelled DG/CA3-projecting cells recorded (sample, not stereology)",
+   "notes": "Shows DG/CA3 projection is mostly but not only from fan cells. Labelled population is the reelin+ subset carried by the transgenic line.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Nilssen ES, Jacobsen B, Fjeld G, Nair RR, Blankvoort S, Kentros C, Witter MP 2018 J Neurosci 38(45):9712-9727",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 30249791): title 'Inhibitory Connectivity Dominates the Fan Cell Network in Layer II of Lateral Entorhinal Cortex.', authors Nilssen ES ... Witter MP, 2018 J Neurosci 38(45):9712-9727, DOI matches. Note: first author is Nilssen; Doan is not an author.",
+   "read_from": "PMC6595991 (pmc.ncbi.nlm.nih.gov/articles/PMC6595991, full text read in a browser; Table 1 is an image and was not readable)",
+   "kind": "measured",
+   "question": 1,
+   "location": "Results: 'Polysynaptic connectivity between fan cells', paragraph 2",
+   "quote": "Most recorded principal cells (n = 189 of 307) had morphologies typical of fan cells (Fig. 1A).",
+   "value": {
+    "fan": 189,
+    "principal_total": 307
+   },
+   "units": "recorded principal cells",
+   "species": "rat/mouse",
+   "preparation": "acute 400 um semicoronal slices, dorsolateral LEC, whole-cell current clamp, up to 4 cells simultaneously, recordings at 35 C; Long-Evans rats P23-80 (most P28-80) and C57BL/6N mice P42-47",
+   "denominator": "recorded LII principal cells with recovered morphology (sampling, biased toward reelin+ cells)",
+   "notes": "Not a tissue proportion; authors state 'we recorded mainly from RE+ neurons'.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Bitzenhofer SH, Westeinde EA, Zhang HB, Isaacson JS 2022 eLife 11:e75065",
+   "doi": "10.7554/eLife.75065",
+   "pmid": "35129439",
+   "doi_checked": "PubMed metadata PMID 35129439: 'Rapid odor processing by layer 2 subcircuits in lateral entorhinal cortex.' Bitzenhofer SH ... Isaacson JS, eLife 2022; DOI matches.",
+   "read_from": "PMC8860446 (full text read in browser)",
+   "question": 3,
+   "kind": "measured",
+   "location": "Results, paragraph beginning 'How do the two types of L2 principal neurons contribute'; Figure 5a-d; Methods 'Brain slice experiments'",
+   "quote": "current injection revealed differences in membrane excitability including resting potential (fan: −64 ± 1.1 mV [n = 15], pyramidal: −69.4 ± 1.7 mV [n = 10], p = 0.016, t-test), input resistance (fan: 147.6 ± 10.4 mOhm, pyramidal: 102.1 ± 12.8 mOhm, p = 0.012), and sag (fan: 3.7 ± 0.4 mV, pyramidal: 1.1 ± 0.4 mV, p = 0.0003). ... All experiments were conducted at 28–30°C.",
+   "value": {
+    "fan": {
+     "Vrest_mV": -64.0,
+     "Vrest_sem": 1.1,
+     "Rin_MOhm": 147.6,
+     "Rin_sem": 10.4,
+     "sag_mV": 3.7,
+     "sag_sem": 0.4,
+     "n": 15
+    },
+    "pyramidal_calbindin_L2b": {
+     "Vrest_mV": -69.4,
+     "Vrest_sem": 1.7,
+     "Rin_MOhm": 102.1,
+     "Rin_sem": 12.8,
+     "sag_mV": 1.1,
+     "sag_sem": 0.4,
+     "n": 10
+    }
+   },
+   "units": "mV, MOhm (paper prints 'mOhm', which must mean megaohm), mean ± SEM",
+   "species": "mouse",
+   "preparation": "mouse coronal LEC slices 300-400 um, whole-cell, recordings at 28-30 C; fan cells identified by retrobeads injected in DG (L2a), pyramidal by OB retrobeads (L2b)",
+   "denominator": "DG-projecting fan cells n=15; OB-projecting pyramidal n=10",
+   "notes": "No spike threshold or rheobase given in main text. Junction potential correction not stated.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Bitzenhofer SH, Westeinde EA, Zhang HB, Isaacson JS 2022 eLife 11:e75065",
+   "doi": "10.7554/eLife.75065",
+   "pmid": "35129439",
+   "doi_checked": "PubMed metadata PMID 35129439: 'Rapid odor processing by layer 2 subcircuits in lateral entorhinal cortex.' Bitzenhofer SH ... Isaacson JS, eLife 2022; DOI matches.",
+   "read_from": "PMC8860446 (full text read in browser)",
+   "question": 2,
+   "kind": "measured",
+   "location": "Results, paragraph beginning 'In addition to olfactory excitatory input'; Figure 5i-n",
+   "quote": "We addressed this by studying the impact of two major classes of inhibitory interneurons: soma-targeting, parvalbumin (PV) cells and dendrite-targeting somatostatin (SOM) cells ... these experiments revealed that fan cells received substantially less inhibition from PV cells than pyramidal cells (Figure 5i–k) while both cell types received the same relative amount of SOM cell-mediated inhibition (Figure 5l–n).",
+   "value": {
+    "PV_inhibition_fan_vs_pyramidal": "fan < pyramidal (slope of LED duration vs inhibitory charge)",
+    "SOM_inhibition_fan_vs_pyramidal": "equal"
+   },
+   "units": "relative (paired comparison)",
+   "species": "mouse (Pvalb-cre or Sst-cre x Ai32)",
+   "preparation": "mouse coronal LEC slices 300-400 um, whole-cell, recordings at 28-30 C; fan cells identified by retrobeads injected in DG (L2a), pyramidal by OB retrobeads (L2b); IPSCs at 0 mV, optogenetic drive of PV or SOM cells",
+   "denominator": "simultaneously recorded fan-pyramidal pairs",
+   "notes": "Qualitative/relative only; numeric slopes are in Figure 5k,n and were not transcribed.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Bitzenhofer SH, Westeinde EA, Zhang HB, Isaacson JS 2022 eLife 11:e75065",
+   "doi": "10.7554/eLife.75065",
+   "pmid": "35129439",
+   "doi_checked": "PubMed metadata PMID 35129439: 'Rapid odor processing by layer 2 subcircuits in lateral entorhinal cortex.' Bitzenhofer SH ... Isaacson JS, eLife 2022; DOI matches.",
+   "read_from": "PMC8860446 (full text read in browser)",
+   "question": 2,
+   "kind": "measured",
+   "location": "Results, paragraph beginning 'We next used an optogenetic approach to examine'; Figure 5e-h; Figure 5-figure supplement 1",
+   "quote": "Excitatory postsynaptic currents (EPSCs) evoked from ChR2-expressing LOT fibers (473 nm, 4-ms flash) were significantly larger in fan vs. pyramidal cells (Figure 5f, 136.7 ± 3 and 22.3 ± 5.5 pA, respectively, n = 7 pairs ... the amplitude of single fiber EPSCs recorded in fan (n = 8) and pyramidal (n = 7) cells using minimal LOT stimulation were also virtually identical (Figure 5—figure supplement 1, 9.7 ± 1.7 and 7.9 ± 1.1 pA, respectively ... Simultaneous recordings revealed larger ChR2-evoked EPSCs in fan vs. pyramidal cells (Figure 5g, h, 331 ± 41.4 and 174 ± 22.6 pA, respectively, n = 15 pairs",
+   "value": {
+    "LOT_EPSC_pA": {
+     "fan": 136.7,
+     "pyramidal": 22.3,
+     "n_pairs": 7
+    },
+    "single_fiber_LOT_EPSC_pA": {
+     "fan": 9.7,
+     "fan_sem": 1.7,
+     "fan_n": 8,
+     "pyramidal": 7.9,
+     "pyramidal_sem": 1.1,
+     "pyramidal_n": 7
+    },
+    "PCx_EPSC_pA": {
+     "fan": 331,
+     "pyramidal": 174,
+     "n_pairs": 15
+    },
+    "LOT_paired_pulse_ratio": {
+     "fan": 1.9,
+     "pyramidal": 1.8
+    }
+   },
+   "units": "pA at -70 mV, mean ± SEM",
+   "species": "mouse (Tbx21-cre x Ai32 for OB mitral cells; AAV-ChR2 in anterior PCx)",
+   "preparation": "mouse coronal LEC slices 300-400 um, whole-cell, recordings at 28-30 C; fan cells identified by retrobeads injected in DG (L2a), pyramidal by OB retrobeads (L2b)",
+   "denominator": "cells/pairs as given",
+   "notes": "Afferent drive (question 4 in-degree context): authors infer fan cells 'receive inputs from more OB mitral cells than pyramidal cells' from equal single-fibre EPSCs but larger compound EPSCs. Ratio 136.7/9.7 is not a fibre count because LED recruitment is incomplete.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Vandrey B, Garden DLF, Ambrozova V, McClure C, Nolan MF, Ainge JA 2020 Curr Biol 30(1):169-175.e5",
+   "doi": "10.1016/j.cub.2019.11.027",
+   "pmid": "31839450",
+   "doi_checked": "PubMed metadata PMID 31839450: 'Fan Cells in Layer 2 of the Lateral Entorhinal Cortex Are Critical for Episodic-like Memory.' Vandrey B ... Ainge JA, Curr Biol 2020; DOI matches.",
+   "read_from": "PMC6947484 (full text read in browser; Table S1 supplement not read)",
+   "question": 3,
+   "kind": "measured",
+   "location": "Results, paragraph beginning 'L2 of LEC contains several morphologically'; Figure 2A; STAR Methods 'Slice preparation'",
+   "quote": "The electrophysiological properties of the labeled cells were consistent with those previously described for fan cells (Figure 2A; Table S1), including a relatively depolarized resting membrane potential (−68.5 ± 1.4 mV), high input resistance (130.5 ± 11.9 mΩ), slow time constant (24.2 ± 1.7 ms), and a “sag” membrane potential response to injection of hyperpolarizing current (0.85 ± 0.1) ... maintained in standard ACSF at 35-37°C.",
+   "value": {
+    "Vrest_mV": -68.5,
+    "Vrest_sem": 1.4,
+    "Rin_MOhm": 130.5,
+    "Rin_sem": 11.9,
+    "tau_ms": 24.2,
+    "tau_sem": 1.7,
+    "sag_ratio": 0.85,
+    "sag_sem": 0.1,
+    "n": 15
+   },
+   "units": "mV, MOhm (paper prints 'mΩ'), ms, ratio; mean ± SEM",
+   "species": "mouse (Sim1:Cre, 5-11 weeks)",
+   "preparation": "horizontal LEC slices 300-400 um, whole-cell current clamp at 35-37 C, Sim1:Cre-labelled L2a cells (n=15)",
+   "denominator": "labelled L2a fan cells recorded",
+   "notes": "Threshold and rheobase are in Table S1 (supplement), not read here.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Vandrey B, Garden DLF, Ambrozova V, McClure C, Nolan MF, Ainge JA 2020 Curr Biol 30(1):169-175.e5",
+   "doi": "10.1016/j.cub.2019.11.027",
+   "pmid": "31839450",
+   "doi_checked": "PubMed metadata PMID 31839450: 'Fan Cells in Layer 2 of the Lateral Entorhinal Cortex Are Critical for Episodic-like Memory.' Vandrey B ... Ainge JA, Curr Biol 2020; DOI matches.",
+   "read_from": "PMC6947484 (full text read in browser; Table S1 supplement not read)",
+   "question": 1,
+   "kind": "measured",
+   "location": "Figure 1 legend panels B, C, F",
+   "quote": "(B) Percentage of neurons that expressed the reporter gene that were in L2a (left, n = 4 mice; 87.4% ± 1.6%; 1,282/1,490 cells; 14 sections) and L2b (right, 12.6% ± 1.6%; 207/1,490 cells) ... (C) Examples of AAV-FLEX-GFP-labeled cells that are positive for reelin (red, L2a: 98.3% ± 0.4%, 1,260/1,282 cells; L2b: 52.0% ± 5.7%, 97/207 cells), but not calbindin (purple, L2a: 0.1% ± 0.1%, 1/1,282 cells; L2b: 7.1% ± 2.8%, 17/207 cells) ... (F) Proportion of neurons expressing the reporter gene (GFP) that were back labeled by the injection of retrograde tracer into the dentate gyrus (74.3% ± 4.4%; 331/441 cells; 8 sections).",
+   "value": {
+    "Sim1_cells_in_L2a": {
+     "n": 1282,
+     "of": 1490
+    },
+    "L2a_Sim1_reelin_pos": {
+     "n": 1260,
+     "of": 1282
+    },
+    "L2a_Sim1_calbindin_pos": {
+     "n": 1,
+     "of": 1282
+    },
+    "Sim1_cells_backlabelled_from_DG": {
+     "n": 331,
+     "of": 441,
+     "pct": 74.3
+    }
+   },
+   "units": "cells / cells",
+   "species": "mouse (Sim1:Cre)",
+   "preparation": "AAV-FLEX-GFP in superficial LEC; reelin and calbindin immunostaining; Fast Blue in dorsal DG",
+   "denominator": "Sim1:Cre GFP+ cells (not all LII neurons)",
+   "notes": "Shows reelin and calbindin populations barely overlap in L2a, and 74% of labelled fan cells are back-labelled from one dorsal DG injection (a lower bound on the share projecting to DG, since one tracer site does not fill the whole DG).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Vandrey B, Armstrong J, Brown CM, Garden DLF, Nolan MF 2022 eLife 11:e83008",
+   "doi": "10.7554/eLife.83008",
+   "pmid": "36562467",
+   "doi_checked": "PubMed metadata PMID 36562467 (DOI->PMID via NCBI ID converter): 'Fan cells in lateral entorhinal cortex directly influence medial entorhinal cortex through synaptic connections in layer 1.' Vandrey B, Armstrong J, Brown CM, Garden DLF, Nolan MF, eLife 2022; DOI matches.",
+   "read_from": "PMC9822265 (full text read in browser)",
+   "question": 1,
+   "kind": "measured",
+   "location": "Results, first section; Figure 1A",
+   "quote": "Labelled neurons in the LEC were primarily localised to the most superficial sublayer of layer 2 (L2a, 21.6 ± 1.6% of neurons in L2a), with sparse labelling of neurons in layer 5a, suggesting that the majority of axonal projections from LEC to MEC arise from fan cells in L2a.",
+   "value": {
+    "L2a_neurons_retrolabelled_from_MEC_pct": 21.6,
+    "sem": 1.6
+   },
+   "units": "% of L2a neurons",
+   "species": "mouse (wild type, n=3)",
+   "preparation": "AAV-Retro-mCherry injected in MEC",
+   "denominator": "neurons in LEC L2a",
+   "notes": "Fan cells send collaterals to MEC layer 1 as well as DG; the same fan cells project to both (retro-Cre from DG labels axons in both).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Arellano JI, Rakic P 2026 Hippocampus 36(1):e70070",
+   "doi": "10.1002/hipo.70070",
+   "pmid": "41549060",
+   "doi_checked": "PubMed metadata PMID 41549060: 'Updated Neuronal Numbers of the Rat Hippocampal Formation: Redesigning the Hippocampal Model.' Arellano JI, Rakic P, Hippocampus 2026; DOI matches.",
+   "read_from": "PMC12812505 (full text read in browser; Tables 9-12 images not read; supplementary Tables S11-S14 not read)",
+   "question": 1,
+   "kind": "secondary",
+   "location": "Summary/overview section, paragraph beginning 'The average number of neurons in the GCL'; section 3.9",
+   "quote": "In the EC, males exhibited 116,000 neurons in layer II, 290,000 in layer III and 363,000 in layer V/VI, while females had 102,000, 247,000 and 313,000 respectively ... MEC layer II shows about 60,000 neurons, layer III has about 140,000 and layer V/VI about 180,000. LEC layer II has 40,000 neurons, while layer III shows 110,000 and layer V/VI about 130,000",
+   "value": {
+    "EC_layerII_male": 116000,
+    "EC_layerII_female": 102000,
+    "EC_layerII_both_sexes": 108000,
+    "MEC_layerII": 60000,
+    "LEC_layerII": 40000,
+    "LEC_layerIII": 110000,
+    "LEC_layerV_VI": 130000
+   },
+   "units": "neurons per hemisphere (unilateral stereological estimates)",
+   "species": "rat",
+   "preparation": "meta-analysis of design-based stereology studies (15 EC studies, 43 estimates)",
+   "denominator": "all neurons in the layer (Nissl/NeuN counts, principal + interneurons as counted in source studies)",
+   "notes": "LEC/MEC layer data come almost entirely from two studies in females; authors flag male MEC/LEC layer data as low reliability. Abstract: 'Entorhinal cortex (EC) averages for both sexes showed 108,000 neurons in layer II'. Unilateral vs bilateral: source studies report one hemisphere; confirm in Table S11 before use.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Mulders WH, West MJ, Slomianka L 1997 J Comp Neurol 385(1):83-94",
+   "doi": "10.1002/(SICI)1096-9861(19970818)385:1<83::AID-CNE5>3.0.CO;2-8",
+   "pmid": "9268118",
+   "doi_checked": "PubMed metadata PMID 9268118: 'Neuron numbers in the presubiculum, parasubiculum, and entorhinal area of the rat.' Mulders WH, West MJ, Slomianka L, J Comp Neurol 1997 385(1):83-94; DOI taken from PubMed PII field (Wiley SICI form).",
+   "read_from": "PubMed abstract only (full text paywalled)",
+   "question": 1,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "we used the optical fractionator to estimate the number of neurons in the rat retrohippocampal region. The following estimates were obtained: ... 6.6 x 10(4) in medial entorhinal area (MEA) layer II ... 4.6 x 10(4) in lateral entorhinal area (LEA) layer II, 1.2 x 10(5) in LEA layer III, and 1.4 x 10(5) in LEA layers V and VI.",
+   "value": {
+    "LEA_layerII": 46000,
+    "MEA_layerII": 66000,
+    "LEA_layerIII": 120000,
+    "LEA_layerV_VI": 140000
+   },
+   "units": "neurons (optical fractionator; per hemisphere assumed, not confirmed from abstract)",
+   "species": "rat (Wistar, female per MeSH)",
+   "preparation": "optical fractionator stereology",
+   "denominator": "all neurons in the layer",
+   "notes": "Primary LEC layer II count. Hemisphere and sex not confirmed from full text.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Gatome CW, Slomianka L, Lipp HP, Amrein I 2010 Neuroscience 170(1):156-165",
+   "doi": "10.1016/j.neuroscience.2010.06.048",
+   "pmid": "20600643",
+   "doi_checked": "PubMed metadata PMID 20600643: 'Number estimates of neuronal phenotypes in layer II of the medial entorhinal cortex of rat and mouse.' Gatome CW ... Amrein I, Neuroscience 2010; DOI matches.",
+   "read_from": "PubMed abstract only",
+   "question": 1,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "We estimated layer II of the MEA to contain approximately 58,000 neurons in the rat and approximately 24,000 neurons in the mouse. ... In the rat, layer II of the MEA is comprised of 38% ovoid stellate cells, 29% polygonal stellate cells and 17% pyramidal cells. ... In the mouse, MEA layer II is comprised of 52% ovoid stellate cells, 22% polygonal stellate cells and 14% pyramidal cells.",
+   "value": {
+    "MEC_layerII_rat": 58000,
+    "MEC_layerII_mouse": 24000,
+    "rat_shares_pct": {
+     "ovoid_stellate": 38,
+     "polygonal_stellate": 29,
+     "pyramidal": 17
+    },
+    "mouse_shares_pct": {
+     "ovoid_stellate": 52,
+     "polygonal_stellate": 22,
+     "pyramidal": 14
+    }
+   },
+   "units": "neurons; % of layer II neurons",
+   "species": "rat, mouse",
+   "preparation": "design-based stereology, morphological classification",
+   "denominator": "all MEA layer II neurons",
+   "notes": "MEC comparison only; no LEC equivalent found for mouse. No mouse LEC layer II stereological count found.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Gómez-Isla T, Price JL, McKeel DW, Morris JC, Growdon JH, Hyman BT 1996 J Neurosci 16(14):4491-4500",
+   "doi": "10.1523/JNEUROSCI.16-14-04491.1996",
+   "pmid": "8699259",
+   "doi_checked": "PubMed metadata PMID 8699259: 'Profound loss of layer II entorhinal cortex neurons occurs in very mild Alzheimer's disease.' Gómez-Isla T ... Hyman BT, J Neurosci 1996; DOI matches.",
+   "read_from": "PMC6578866 (abstract and Methods read in browser; Tables 1-2 not read)",
+   "question": 1,
+   "kind": "measured",
+   "location": "Abstract; Materials and Methods (stereology)",
+   "quote": "In the cognitively normal (CDR = 0) individuals, there were ∼650,000 neurons in layer II, 1 million neurons in layer IV, and 7 million neurons in the entire EC. The number of neurons remained constant between 60 and 90 years of age.",
+   "value": {
+    "EC_layerII_neurons": 650000,
+    "EC_total_neurons": 7000000
+   },
+   "units": "neurons (whole EC, one hemisphere per case)",
+   "species": "human (60-90 years, CDR 0, n=10)",
+   "preparation": "Nissl sections, Cavalieri volume x optical disector density, ~1500 disectors per case, CE<0.06",
+   "denominator": "all layer II neurons of whole EC (no LEC/MEC subdivision: 'No attempt to identify EC subdivisions was made')",
+   "notes": "Human has no LEC-specific count in this source. Hemisphere count per case not quoted here.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Long JM, Perez EJ, Roberts JA, Roberts MT, Rapp PR 2020 Neurobiol Aging 87:132-137",
+   "doi": "10.1016/j.neurobiolaging.2019.12.010",
+   "pmid": "31952867",
+   "doi_checked": "PubMed metadata PMID 31952867: 'Reelin in the Years: decline in the number of reelin immunoreactive neurons in layer II of the entorhinal cortex in aged monkeys with memory impairment.' Long JM ... Rapp PR, Neurobiol Aging 2020; DOI matches.",
+   "read_from": "PMC7064418 (full text read in browser)",
+   "question": 1,
+   "kind": "measured",
+   "location": "Results, paragraph beginning 'Independent of age, across all monkeys'",
+   "quote": "Independent of age, across all monkeys, the estimated total unilateral number of reelin-IR neurons in layer II of the intermediate and caudal EC averaged 205,590±8,881. This value is comparable to previous stereological estimates from non-selective Nissl stained material (Gazzaley et al., 1997), consistent with the conclusion that the vast majority of layer II neurons in the rhesus monkey EC express reelin. ... (mean ± SE; young = 221,714±12,608; aged = 197,528±11,417)",
+   "value": {
+    "reelin_IR_layerII_all": 205590,
+    "sem": 8881,
+    "young": 221714,
+    "aged": 197528
+   },
+   "units": "neurons, unilateral, mean ± SE",
+   "species": "rhesus monkey (Macaca mulatta), young 8-10 y n=7, aged 27-38 y n=14",
+   "preparation": "reelin immunohistochemistry, optical fractionator",
+   "denominator": "reelin+ neurons in layer II of intermediate and caudal EC only (rostral EC excluded); lateral and medial EC divisions both included",
+   "notes": "Primate LEC/MEC homologues do not map one-to-one onto rodent LEC/MEC. Implies nearly all monkey EC layer II neurons are reelin+ (authors' comparison with Gazzaley 1997 Nissl counts).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Gazzaley AH, Thakker MM, Hof PR, Morrison JH 1997 Neurobiol Aging 18(5):549-553",
+   "doi": "10.1016/s0197-4580(97)00112-7",
+   "pmid": "9390783",
+   "doi_checked": "PubMed metadata PMID 9390783: 'Preserved number of entorhinal cortex layer II neurons in aged macaque monkeys.' Gazzaley AH ... Morrison JH, Neurobiol Aging 1997; DOI matches.",
+   "read_from": "PubMed abstract only",
+   "question": 1,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "we used the optical fractionator, a stereological method, to determine if a loss of layer II neurons occurred ... Our results revealed no significant differences in the number of layer II neurons between juvenile, young adult, and aged macaque monkeys.",
+   "value": {},
+   "units": "n/a",
+   "species": "macaque",
+   "preparation": "optical fractionator, Nissl",
+   "denominator": "EC layer II neurons",
+   "notes": "The abstract gives no number. Long et al. 2020 say their reelin+ count (~206,000 unilateral) is 'comparable' to Gazzaley's Nissl estimate.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Leitner FC, Melzer S, Lütcke H, Pinna R, Seeburg PH, Helmchen F, Monyer H 2016 Nat Neurosci 19(7):935-944",
+   "doi": "10.1038/nn.4303",
+   "pmid": "27182817",
+   "doi_checked": "PubMed metadata PMID 27182817: 'Spatially segregated feedforward and feedback neurons support differential odor processing in the lateral entorhinal cortex.' Leitner FC ... Monyer H, Nat Neurosci 2016; DOI matches.",
+   "read_from": "PubMed abstract only (no PMC copy)",
+   "question": 1,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "We report that, in layer II (LII), reelin- and calbindin-positive (RE(+) and CB(+)) neurons constitute two major excitatory cell types that are electrophysiologically distinct and differentially connected. RE(+) neurons convey information to the hippocampus, while CB(+) neurons project to the olfactory cortex and the olfactory bulb.",
+   "value": {},
+   "units": "n/a",
+   "species": "mouse",
+   "preparation": "tracing, slice electrophysiology, in vivo calcium imaging",
+   "denominator": "n/a",
+   "notes": "Source for the reelin=hippocampal-projecting / calbindin=olfactory-feedback split in LEC. Share of RE+ vs CB+ cells in LEC LII not available from abstract; full text paywalled.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Tahvildari B, Alonso A 2005 J Comp Neurol 491(2):123-140",
+   "doi": "10.1002/cne.20706",
+   "pmid": "16127693",
+   "doi_checked": "PubMed metadata PMID 16127693: 'Morphological and electrophysiological properties of lateral entorhinal cortex layers II and III principal neurons.' Tahvildari B, Alonso A, J Comp Neurol 2005; DOI matches.",
+   "read_from": "PubMed abstract only (paywalled)",
+   "question": 3,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "Morphologically, we distinguished three groups of layer II principal neurons. The most numerous group included cells with multiple radiating dendrites that spread over layers II and I in a fan-like fashion. ... the fan cells lacked the persistent rhythmic subthreshold oscillations and the very pronounced time-dependent inward rectification typical of the stellate cells. The second group consisted of pyramidal cells that manifested regular spike firing and had a more negative resting potential and a longer spike duration than the fan cells.",
+   "value": {},
+   "units": "n/a",
+   "species": "rat (Long-Evans)",
+   "preparation": "slice, sharp intracellular recording, biocytin",
+   "denominator": "recorded cells",
+   "notes": "Fan cells are the most numerous recorded LEC LII type; no numbers in abstract.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Fuchs EC, Neitz A, Pinna R, Melzer S, Caputi A, Monyer H 2016 Neuron 89(1):194-208",
+   "doi": "10.1016/j.neuron.2015.11.029",
+   "pmid": "26711115",
+   "doi_checked": "PubMed metadata PMID 26711115: 'Local and Distant Input Controlling Excitation in Layer II of the Medial Entorhinal Cortex.' Fuchs EC ... Monyer H, Neuron 2016; DOI matches.",
+   "read_from": "PMC4712190 (full text read in browser)",
+   "kind": "measured",
+   "species": "mouse (6-12 weeks)",
+   "preparation": "300 um sagittal slices of dorsal MEC, whole-cell paired recordings at 30-32 C, somata <40 um apart; trains of 10 APs at 40 Hz",
+   "question": 2,
+   "location": "Results: 'The four cell types exhibit specific local excitatory and inhibitory connectivity'; Figure 2; Figure S3",
+   "quote": "We concur with previous observations (Couey et al., 2013) that stellate cells (classified based on electrophysiological parameters) are not connected (0 of 100 pairs tested in both directions). ... Direct connections between pairs of pyramidal cells or between pyramidal cells and stellate cells were extremely rare (1 of 56 pyramidal-pyramidal pairs, and 0 of 38 pyramidal-stellate pairs",
+   "value": {
+    "stellate_to_stellate": {
+     "found": 0,
+     "tested": 100
+    },
+    "pyramidal_to_pyramidal": {
+     "found": 1,
+     "tested": 56
+    },
+    "pyramidal_to_stellate": {
+     "found": 0,
+     "tested": 38
+    },
+    "intermediate_stellate_to_stellate": {
+     "found": 3,
+     "tested": 46
+    },
+    "stellate_to_intermediate_stellate": {
+     "found": 2,
+     "tested": 47
+    }
+   },
+   "units": "connections / pairs tested",
+   "denominator": "pairs (stellate-stellate counted 'in both directions')",
+   "notes": "MEC comparison for fan-to-fan sparsity.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Fuchs EC, Neitz A, Pinna R, Melzer S, Caputi A, Monyer H 2016 Neuron 89(1):194-208",
+   "doi": "10.1016/j.neuron.2015.11.029",
+   "pmid": "26711115",
+   "doi_checked": "PubMed metadata PMID 26711115: 'Local and Distant Input Controlling Excitation in Layer II of the Medial Entorhinal Cortex.' Fuchs EC ... Monyer H, Neuron 2016; DOI matches.",
+   "read_from": "PMC4712190 (full text read in browser)",
+   "kind": "measured",
+   "species": "mouse (6-12 weeks)",
+   "preparation": "300 um sagittal slices of dorsal MEC, whole-cell paired recordings at 30-32 C, somata <40 um apart; trains of 10 APs at 40 Hz",
+   "question": 2,
+   "location": "Results: 'Local Connectivity between Distinct Excitatory and Inhibitory LII Neurons'; Figure 3C,F,I; Figure S5",
+   "quote": "connectivity from FS interneurons onto stellate cells was 35.7% (10 of 28 pairs), and 25.9% in the opposite direction (7 of 27 pairs; Figure 3C; Figure S5A). There was no connectivity in either direction between FS interneurons and pyramidal cells (0 of 29 pairs for each direction). ... we detected inhibitory input onto stellate cells and intermediate pyramidal cells (5 of 37 tested SOM+-stellate cell pairs ... Excitation onto SOM+ cells was provided by stellate cells (5 of 35 pairs) ... 5-HT3AEGFP+ interneurons received excitation from all four cell types, that is, stellate cells (1 of 44 pairs)",
+   "value": {
+    "FS_to_stellate": {
+     "found": 10,
+     "tested": 28
+    },
+    "stellate_to_FS": {
+     "found": 7,
+     "tested": 27
+    },
+    "FS_to_pyramidal": {
+     "found": 0,
+     "tested": 29
+    },
+    "pyramidal_to_FS": {
+     "found": 0,
+     "tested": 29
+    },
+    "SOM_to_stellate": {
+     "found": 5,
+     "tested": 37
+    },
+    "stellate_to_SOM": {
+     "found": 5,
+     "tested": 35
+    },
+    "stellate_to_5HT3A": {
+     "found": 1,
+     "tested": 44
+    },
+    "5HT3A_to_pyramidal": {
+     "found": 10,
+     "tested": 38
+    }
+   },
+   "units": "connections / directed pairs tested; uIPSCs at -50 mV, uEPSCs at -70 mV",
+   "denominator": "directed pairs <40 um apart",
+   "notes": "MEC comparison. Three non-overlapping interneuron classes in MEC LII: PV/FS, SOM (low-threshold, sag), 5-HT3A. Nothing equivalent with SOM/5-HT3A pair counts found for LEC.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Pastoll H, Solanka L, van Rossum MCW, Nolan MF 2013 Neuron 77(1):141-154",
+   "doi": "10.1016/j.neuron.2012.11.032",
+   "pmid": "23312522",
+   "doi_checked": "PubMed metadata PMID 23312522: 'Feedback inhibition enables θ-nested γ oscillations and grid firing fields.' Pastoll H, Solanka L, van Rossum MC, Nolan MF, Neuron 2013; DOI matches.",
+   "read_from": "cell.com/neuron/fulltext/S0896-6273(12)01119-1 (Cell Press Open Archive, read in browser)",
+   "kind": "measured",
+   "species": "mouse",
+   "preparation": "MEC slices, optogenetic theta drive of layer II, whole-cell recordings",
+   "question": 2,
+   "location": "Results: 'Temporally Coordinated Feedback Inhibition Mediates Nested Gamma Oscillations'; Figure 4; Figure S4",
+   "quote": "Consideration of the numbers of SCs activated in these experiments indicates that the probability of connection between any two stellate cells is therefore likely to be considerably less than 1 in 500 (Figure S4 and Supplemental Experimental Procedures). ... the timing of gamma frequency synaptic currents was strongly correlated between SCs and FS interneurons, with excitatory input to interneurons preceding inhibitory input to SCs by 2.81 ± 0.59 ms (n = 8)",
+   "value": {
+    "stellate_to_stellate_p_upper": 0.002,
+    "E_to_I_lead_ms": 2.81,
+    "E_to_I_lead_sem": 0.59
+   },
+   "units": "probability (upper bound); ms",
+   "denominator": "stellate pairs (population estimate)",
+   "notes": "MEC comparison: SCs communicate through feedback (recurrent, disynaptic) inhibition by FS interneurons, not recurrent excitation. SCs fired 1.5 ± 0.2 APs per theta epoch, FS interneurons 13.4 ± 3.1 (Results, Figure S1).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Couey JJ, Witoelar A, Zhang SJ, Zheng K, Ye J, Dunn B, Czajkowski R, Moser MB, Moser EI, Roudi Y, Witter MP 2013 Nat Neurosci 16(3):318-324",
+   "doi": "10.1038/nn.3310",
+   "pmid": "23334580",
+   "doi_checked": "PubMed metadata PMID 23334580: 'Recurrent inhibitory circuitry as a mechanism for grid formation.' Couey JJ ... Witter MP, Nat Neurosci 2013; DOI matches.",
+   "read_from": "PubMed abstract only (no PMC copy)",
+   "question": 2,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "Here we report recordings from more than 600 neuron pairs in rat entorhinal slices, demonstrating that stellate cells, the principal cell type in the layer II grid network, are mainly interconnected via inhibitory interneurons.",
+   "value": {
+    "pairs_recorded_min": 600
+   },
+   "units": "pairs",
+   "species": "rat",
+   "preparation": "MEC slices, multicell recordings",
+   "denominator": "pairs",
+   "notes": "MEC comparison; pair-type probabilities not in abstract. Nilssen 2018 used the same connectivity protocol.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Witter MP, Doan TP, Jacobsen B, Nilssen ES, Ohara S 2017 Front Syst Neurosci 11:46",
+   "doi": "10.3389/fnsys.2017.00046",
+   "pmid": "28701931",
+   "doi_checked": "PMID 28701931 -> PMC5488372 and DOI 10.3389/fnsys.2017.00046 via NCBI ID converter; title on PMC page 'Architecture of the Entorhinal Cortex A Review of Entorhinal Anatomy in Rodents with Some Comparative Notes'. Author list taken from the PMC page, not from PubMed metadata.",
+   "read_from": "PMC5488372 (full text read in browser)",
+   "kind": "secondary",
+   "species": "rodent (rat, mouse) review",
+   "question": 1,
+   "location": "Section on layer II principal cells (paragraphs beginning 'Principal cells in both subdivisions of EC come in two chemical types' and 'In LEC layer II, there are also at least four subgroups')",
+   "quote": "in LEC the two cell types are more or less confined to two separate sublayers, reelin cells in layer IIa and calbindin cells in layer IIb. ... Reelin-positive cells in both entorhinal areas project to the dentate gyrus and CA3, whereas calbindin-positive neurons project to several other targets including the CA1 and the contralateral EC, the olfactory bulb and piriform cortex ... Fan cells ... Most are reelin-positive, though some may express calbindin. PCs make up the other large group of principal cells in LEC ... They are largely calbindin-positive, but some may be reelin-positive.",
+   "value": {},
+   "units": "n/a",
+   "preparation": "review",
+   "denominator": "n/a",
+   "notes": "Qualitative; no LEC share of reelin vs calbindin cells given.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Witter MP, Doan TP, Jacobsen B, Nilssen ES, Ohara S 2017 Front Syst Neurosci 11:46",
+   "doi": "10.3389/fnsys.2017.00046",
+   "pmid": "28701931",
+   "doi_checked": "PMID 28701931 -> PMC5488372 and DOI 10.3389/fnsys.2017.00046 via NCBI ID converter; title on PMC page 'Architecture of the Entorhinal Cortex A Review of Entorhinal Anatomy in Rodents with Some Comparative Notes'. Author list taken from the PMC page, not from PubMed metadata.",
+   "read_from": "PMC5488372 (full text read in browser)",
+   "kind": "secondary",
+   "species": "rodent (rat, mouse) review",
+   "question": 2,
+   "location": "Section on interneurons (paragraph beginning 'Similar to what has been reported for neocortical areas')",
+   "quote": "PV-positive interneurons constitute approximately half of the interneuron population across EC, making them the largest subgroup of interneurons in the area (Wouterlood et al., 1995; Miettinen et al., 1996). Layer II of MEC has a large number of PV expressing somata and heavy neuropil staining. Layer II of LEC has comparatively weak PV staining, with few somata and light neuropil staining. Particularly layer IIa appears to lack PV-positive cells",
+   "value": {
+    "PV_share_of_EC_interneurons": "approximately half"
+   },
+   "units": "fraction of interneurons (all EC, all layers)",
+   "preparation": "review of immunohistochemistry",
+   "denominator": "all EC interneurons",
+   "notes": "Primary counts (Wouterlood 1995, Miettinen 1996) not read. Implies fan cells in LEC IIa have few local PV somata; Nilssen's FS cells were only 41% PV+ (7/17).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "Canto CB, Witter MP 2012 Hippocampus 22(6):1256-1276",
+   "doi": "10.1002/hipo.20997",
+   "pmid": "22162008",
+   "doi_checked": "PubMed metadata PMID 22162008: 'Cellular properties of principal neurons in the rat entorhinal cortex. I. The lateral entorhinal cortex.' Canto CB, Witter MP, Hippocampus 2012; DOI matches.",
+   "read_from": "PubMed abstract only (paywalled)",
+   "question": 3,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "Physiologically, input resistances and time constants of LII neurons are lower and shorter, respectively, than those observed in LV neurons. Fifty-four percent of LII neurons have sag potentials, resonance properties, and rebounds at the offset of hyperpolarizing current injection",
+   "value": {
+    "LII_neurons_with_sag_pct": 54
+   },
+   "units": "% of recorded LII principal neurons",
+   "species": "rat (Sprague-Dawley, postnatal)",
+   "preparation": "slice, whole-cell, up to 4 cells, morphology post hoc",
+   "denominator": "recorded LEC LII principal neurons",
+   "notes": "Young (pre/post-weaning) animals.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "computed from Nilssen et al. 2018 J Neurosci (counts in entries above)",
+   "doi": "10.1523/JNEUROSCI.1290-18.2018",
+   "pmid": "30249791",
+   "doi_checked": "see Nilssen entries",
+   "read_from": "PMC6595991",
+   "question": 2,
+   "kind": "computed_here",
+   "location": "computed from Results counts (Fig. 1, Fig. 5H)",
+   "quote": "n/a (computed)",
+   "value": {
+    "fan_to_fan_monosynaptic": {
+     "k": 1,
+     "n": 215,
+     "p": 0.0047,
+     "wilson95": [
+      0.0008,
+      0.0259
+     ]
+    },
+    "fan_to_fan_disynaptic_IPSP": {
+     "k": 7,
+     "n": 215,
+     "p": 0.0326,
+     "wilson95": [
+      0.0159,
+      0.0657
+     ]
+    },
+    "FS_to_fan": {
+     "k": 17,
+     "n": 28,
+     "p": 0.6071,
+     "wilson95": [
+      0.4241,
+      0.7643
+     ]
+    },
+    "fan_to_FS": {
+     "k": 5,
+     "n": 26,
+     "p": 0.1923,
+     "wilson95": [
+      0.0851,
+      0.3788
+     ]
+    },
+    "nFS_to_fan": {
+     "k": 6,
+     "n": 21,
+     "p": 0.2857,
+     "wilson95": [
+      0.1381,
+      0.4996
+     ]
+    },
+    "fan_to_nFS": {
+     "k": 1,
+     "n": 18,
+     "p": 0.0556,
+     "wilson95": [
+      0.0099,
+      0.2576
+     ]
+    }
+   },
+   "units": "probability with Wilson 95% interval",
+   "species": "rat/mouse",
+   "preparation": "as Nilssen entries",
+   "denominator": "directed pairs tested",
+   "notes": "Arithmetic: p=k/n; Wilson interval with z=1.96: centre=(p+z^2/2n)/(1+z^2/n), half-width=z*sqrt(p(1-p)/n+z^2/4n^2)/(1+z^2/n). Shows how wide the small-sample interneuron probabilities are (e.g. nFS->fan 6/21).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "computed from Mulders, West, Slomianka 1997 (abstract) and Arellano & Rakic 2026",
+   "doi": null,
+   "pmid": "9268118; 41549060",
+   "doi_checked": "see source entries",
+   "read_from": "see source entries",
+   "question": 1,
+   "kind": "computed_here",
+   "location": "computed",
+   "quote": "n/a (computed)",
+   "value": {
+    "LEC_share_of_EC_layerII_Mulders1997": 0.411,
+    "LEC_share_of_EC_layerII_Arellano2026": 0.4,
+    "LEC_layerII_over_LEC_all_layers_Arellano2026": 0.143
+   },
+   "units": "fraction",
+   "species": "rat",
+   "preparation": "stereology",
+   "denominator": "EC layer II neurons (LEC+MEC); LEC neurons all layers",
+   "notes": "Arithmetic: 46,000/(46,000+66,000)=0.411; 40,000/(40,000+60,000)=0.400; 40,000/(40,000+110,000+130,000)=0.143.",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "source": "computed from Vandrey et al. 2020 Curr Biol (Figure 1 legend counts)",
+   "doi": "10.1016/j.cub.2019.11.027",
+   "pmid": "31839450",
+   "doi_checked": "see Vandrey 2020 entries",
+   "read_from": "PMC6947484",
+   "question": 1,
+   "kind": "computed_here",
+   "location": "computed from Figure 1B,C,F legend counts",
+   "quote": "n/a (computed)",
+   "value": {
+    "L2a_Sim1_reelin_frac": 0.9828,
+    "L2a_Sim1_calbindin_frac": 0.00078,
+    "Sim1_DG_backlabel_frac": 0.7506
+   },
+   "units": "fraction",
+   "species": "mouse",
+   "preparation": "as source",
+   "denominator": "Sim1:Cre GFP+ cells",
+   "notes": "1260/1282=0.983; 1/1282=0.0008; 331/441=0.751 (paper's per-section mean is 74.3%).",
+   "group": "lec_cells_inhibition"
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Doan TP, Lagartos-Donate MJ, Nilssen ES, Ohara S, Witter MP (2019) Convergent projections from perirhinal and postrhinal cortices suggest a multisensory nature of lateral, but not medial, entorhinal cortex. Cell Rep 29:617-627",
+   "doi": "10.1016/j.celrep.2019.09.005",
+   "pmid": "31618631",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 31618631): title, authors Doan, Lagartos-Donate, Nilssen, Ohara, Witter, Cell Rep Oct 2019 match",
+   "location": "Results, PER and POR convergence (text accompanying Figure 2H)",
+   "quote": "Most of the synaptic potentials recorded in principal cells and putative interneurons following stimulation of PER were presumed monosynaptic (74%; n = 54/73 cells), evident by minimal jitter (<700 μs) in the observed onset latencies.",
+   "value": {
+    "presumed_monosynaptic": 54,
+    "cells_with_PER_evoked_potentials": 73,
+    "fraction": 0.74,
+    "jitter_criterion_us": 700
+   },
+   "units": "cells",
+   "species": "rat (Long Evans, P31-P45)",
+   "preparation": "acute semicoronal slices 400 um cut about 20 deg to coronal to keep PER-LEC connection; whole-cell current clamp at 35 C; bipolar tungsten electrical stimulation in superficial PER next to LEC border, 100 us, 0.3-3 mA, 20-50 repeats",
+   "denominator": "73 LEC layer II cells (principal cells plus putative interneurons) that showed PER-evoked postsynaptic potentials; 54 of them presumed monosynaptic by onset jitter",
+   "read_from": "full text (cell.com open-access page, retrieved through treg web.extract)",
+   "notes": "CORRECTION to the brief: the source does not say 54 of 73 cells responded. It says 54 of 73 PER-evoked responses were presumed monosynaptic. Response rate among tested principal cells is the 58/80 entry. Electrical stimulation, so number of PER axons activated is unknown; not a unitary connection. Slices with no response in any recorded cell were excluded, which inflates response rates.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Doan et al. 2019 Cell Rep 29:617-627",
+   "doi": "10.1016/j.celrep.2019.09.005",
+   "pmid": "31618631",
+   "doi_checked": "PubMed metadata PMID 31618631",
+   "location": "Results, text accompanying Figures 2H-2J",
+   "quote": "The majority of principal cells (73%; n = 58/80) that were tested for both inputs responded to POR optogenetic stimulation as well as extracellular electrical stimulation of PER ( Figures 2 H–2J).",
+   "value": {
+    "principal_cells_responding_to_both_PER_and_POR": 58,
+    "principal_cells_tested_for_both": 80,
+    "fraction": 0.73
+   },
+   "units": "cells",
+   "species": "rat (Long Evans, P31-P45)",
+   "preparation": "acute slices, 35 C; ChR2 in POR axons (473 nm, 1 ms, 1.5-5.0 mW, 4x5 grid) plus electrical PER stimulation",
+   "denominator": "LEC layer II principal cells tested for both inputs, in slices where at least one recorded cell responded to PER",
+   "read_from": "full text",
+   "notes": "Convergence of PER and POR on single LEC layer II principal cells. Fan cells are a subset; per-type counts are only in Figure 2H (bar chart, not read numerically). Excluding non-responsive slices biases this upward.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Doan et al. 2019 Cell Rep 29:617-627",
+   "doi": "10.1016/j.celrep.2019.09.005",
+   "pmid": "31618631",
+   "doi_checked": "PubMed metadata PMID 31618631",
+   "location": "Results, text accompanying Figures 2B-2F",
+   "quote": "Optogenetic stimulation of ChR2-labeled POR fibers elicited responses across all main classes of layer II principal cells in LEC (74% or n = 70/94 cells), in addition to a small number of recorded putative inhibitory interneurons (n = 5; Figures 2 C–2E). Recorded potentials were in most cases excitatory (97% or n = 68/70 cells), though inhibitory postsynaptic potentials were detected in one fan and one pyramidal cell.",
+   "value": {
+    "POR_responding_principal_cells": 70,
+    "principal_cells_tested": 94,
+    "fraction": 0.74,
+    "excitatory_responses": 68,
+    "fan_cells_recorded": 23,
+    "fan_cells_in_layer_IIa": 17
+   },
+   "units": "cells",
+   "species": "rat",
+   "preparation": "acute slices, 35 C, optogenetic POR axon stimulation",
+   "denominator": "94 LEC layer II principal cells recorded (28 in IIa, 66 in IIb)",
+   "read_from": "full text",
+   "notes": "Postrhinal, not perirhinal, input; included as the comparison input to LEC layer II. Same paragraph: 'most recorded cells displaying a fan cell morphology were located in layer IIa (n = 17/23)'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "secondary",
+   "source": "Doan et al. 2019 Cell Rep 29:617-627, citing Burwell and Amaral 1998b",
+   "doi": "10.1016/j.celrep.2019.09.005",
+   "pmid": "31618631",
+   "doi_checked": "PubMed metadata PMID 31618631",
+   "location": "STAR Methods, Extracellular stimulation of PER",
+   "quote": "A tungsten bipolar electrode (tip separation: 150-300 μm) was placed in the superficial layers of PER, directly adjacent to the border to LEC, in agreement with a previous report describing that the main projection to dorsolateral LEC originates from layers II and III of PER ( Burwell and Amaral, 1998b ).",
+   "value": {
+    "PER_layers_of_origin_of_main_projection_to_dorsolateral_LEC": "II and III"
+   },
+   "units": "layers",
+   "species": "rat",
+   "preparation": "statement citing a retrograde tracing paper",
+   "denominator": "n/a",
+   "read_from": "full text",
+   "notes": "Primary source is Burwell and Amaral 1998b (J Comp Neurol 391:293-321, 'Perirhinal and postrhinal cortices of the rat: interconnectivity and connections with the entorhinal cortex'), not read here. Results add that PER neurons giving input to LEC lie 'within a ventral portion of PER adjacent to LEC' (cited to a 2016 conference abstract).",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Doan et al. 2019 Cell Rep 29:617-627",
+   "doi": "10.1016/j.celrep.2019.09.005",
+   "pmid": "31618631",
+   "doi_checked": "PubMed metadata PMID 31618631",
+   "location": "Results, POR projection section (Figure S2B)",
+   "quote": "In POR, the majority of retrogradely labeled cells were located in LII/III (78.4% or n = 3,044/3,885 cells; σ = 9.4; n = 5; Figure S2 B).",
+   "value": {
+    "labeled_in_LII_III": 3044,
+    "labeled_total": 3885,
+    "fraction": 0.784,
+    "sd_percent": 9.4,
+    "n_rats": 5
+   },
+   "units": "retrogradely labelled POR cells",
+   "species": "rat (adult)",
+   "preparation": "CTB or Fluorogold injections into dorsolateral LEC",
+   "denominator": "retrogradely labelled cells in POR, summed over 5 animals",
+   "read_from": "full text",
+   "notes": "Postrhinal laminar origin of the LEC projection. Perirhinal laminar counts were not reported; authors note possible tracer leak into PER along the vertical pipette track.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 1,
+   "kind": "secondary",
+   "source": "Doan et al. 2019 Cell Rep 29:617-627 (re-analysis of Burwell and Amaral 1998b)",
+   "doi": "10.1016/j.celrep.2019.09.005",
+   "pmid": "31618631",
+   "doi_checked": "PubMed metadata PMID 31618631",
+   "location": "Discussion, first paragraph; Figures S5A-S5C",
+   "quote": "Their data factually show that POR projections preferentially terminate dorsolaterally in LEC (64.5%; σ = 13.1; n = 3), along its rostrocaudal extent. In contrast, the projections to MEC are less strong (35.5%; σ = 13.1; n = 3) and largely restricted to ventral MEC",
+   "value": {
+    "POR_output_to_LEC_fraction": 0.645,
+    "POR_output_to_MEC_fraction": 0.355,
+    "sd_percent": 13.1,
+    "n": 3
+   },
+   "units": "share of POR entorhinal projection",
+   "species": "rat",
+   "preparation": "re-analysis of published tracing data",
+   "denominator": "POR projection to entorhinal cortex (LEC plus MEC)",
+   "read_from": "full text",
+   "notes": "Share of POR output going to LEC, not share of LEC input. Same paragraph states LEC layer II neurons integrate PER input with piriform, MEC and contralateral LEC inputs (conference abstract), with no numbers.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Pelletier JG, Apergis J, Paré D (2004) Low-probability transmission of neocortical and entorhinal impulses through the perirhinal cortex. J Neurophysiol 91:2079-2089",
+   "doi": "10.1152/jn.01197.2003",
+   "pmid": "15069098",
+   "doi_checked": "PubMed metadata PMID 15069098: title, authors Pelletier, Apergis, Paré, J Neurophysiol May 2004 match; citation line on journal page gives 91:2079-2089",
+   "location": "Results, Acute experiments, 'Responsiveness of peri- and entorhinal neurons to neocortical stimuli' (Fig. 2B, Fig. 3)",
+   "quote": "The effect of neocortical stimuli was tested in 584 perirhinal and 586 entorhinal neurons. ... Indeed, 39% of perirhinal cells (or 228 cells) could be synaptically activated from one or more neocortical stimulation sites (average latency of 12.9 ± 0.87 ms, Fig. 2B), compared with only 1.4% (or 8 cells) in the entorhinal cortex (average latency of 29.3 ± 4.4 ms).",
+   "value": {
+    "perirhinal_tested": 584,
+    "perirhinal_orthodromically_activated": 228,
+    "perirhinal_fraction": 0.39,
+    "perirhinal_latency_ms": 12.9,
+    "perirhinal_latency_sem_ms": 0.87,
+    "entorhinal_tested": 586,
+    "entorhinal_activated": 8,
+    "entorhinal_fraction": 0.014,
+    "entorhinal_latency_ms": 29.3,
+    "entorhinal_latency_sem_ms": 4.4
+   },
+   "units": "single units (extracellular), fraction showing orthodromic spikes",
+   "species": "cat (adult, 2.5-3.5 kg)",
+   "preparation": "in vivo, isoflurane anaesthesia, body temperature 37 C; electrical stimulation of temporal neocortex, multisite extracellular unit recording",
+   "denominator": "units tested with neocortical stimuli in each region",
+   "read_from": "full text (journals.physiology.org, via treg web.extract)",
+   "notes": "Transmission probability neocortex -> perirhinal (39%) and neocortex -> entorhinal (1.4%) per recorded unit, across stimulation intensities 0.1-1.5 mA and frequencies 0.01-300 Hz. Cat, not rat or monkey. Fraction of units that responded at all, not per-stimulus spike probability.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Pelletier, Apergis, Paré 2004 J Neurophysiol 91:2079-2089",
+   "doi": "10.1152/jn.01197.2003",
+   "pmid": "15069098",
+   "doi_checked": "PubMed metadata PMID 15069098",
+   "location": "Results, Acute experiments, laminar analysis paragraph",
+   "quote": "In the perirhinal cortex, the proportion of responsive cells was similar in deep (39%, n = 309) and superficial layers (40%, n = 275, χ2 = 0.043, P > 0.05). Similarly, no difference in the laminar distribution of cells responsive to neocortical stimuli was found in the entorhinal cortex (deep, 4 of 321; superficial, 4 of 265; χ2 = 0.073, P > 0.05).",
+   "value": {
+    "perirhinal_deep_fraction": 0.39,
+    "perirhinal_deep_n": 309,
+    "perirhinal_superficial_fraction": 0.4,
+    "perirhinal_superficial_n": 275,
+    "entorhinal_deep_responsive": 4,
+    "entorhinal_deep_n": 321,
+    "entorhinal_superficial_responsive": 4,
+    "entorhinal_superficial_n": 265
+   },
+   "units": "units",
+   "species": "cat",
+   "preparation": "in vivo anaesthetised, electrical neocortical stimulation",
+   "denominator": "units per layer group (perirhinal II-III vs IV-VI; entorhinal superficial vs deep to lamina dissecans)",
+   "read_from": "full text",
+   "notes": "Superficial entorhinal (layers II-III, the layer that feeds dentate gyrus) responded to neocortical stimulation in 4/265 = 1.5% of units.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "computed_here",
+   "source": "Pelletier, Apergis, Paré 2004 J Neurophysiol 91:2079-2089",
+   "doi": "10.1152/jn.01197.2003",
+   "pmid": "15069098",
+   "doi_checked": "PubMed metadata PMID 15069098",
+   "location": "computed from the laminar paragraph above",
+   "quote": "superficial, 4 of 265",
+   "value": {
+    "superficial_entorhinal_response_fraction": 0.0151
+   },
+   "units": "fraction of units",
+   "species": "cat",
+   "preparation": "in vivo",
+   "denominator": "265 superficial entorhinal units",
+   "read_from": "full text",
+   "notes": "4 / 265 = 0.0151.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Pelletier, Apergis, Paré 2004 J Neurophysiol 91:2079-2089",
+   "doi": "10.1152/jn.01197.2003",
+   "pmid": "15069098",
+   "doi_checked": "PubMed metadata PMID 15069098",
+   "location": "Results, Acute experiments, inhibition paragraph (Fig. 2D)",
+   "quote": "In the perirhinal cortex, neocortical stimuli produced such inhibitions in all spontaneously active cells. ... Using stimuli of intermediate intensities (100 μs; 0.3 mA), the inhibition lasted 373 ± 21 ms and, at its peak, could transiently silence all cells (peak firing rate reduction of 100%). When neocortical stimuli evoked short-latency excitations (71% or 15 of 21 spontaneously firing cells), the inhibition developed immediately after the short-latency response (Fig. 2D). Neocortical stimuli also evoked an inhibition in the entorhinal cortex, albeit in a lower proportion of cells (59% or 19 of 32 spontaneously active cells). Otherwise, no differences in the duration (328 ± 18 ms) or magnitude (98 ± 1% decrease in instantaneous firing rate) of the inhibition was observed",
+   "value": {
+    "perirhinal_inhibition_duration_ms": 373,
+    "perirhinal_inhibition_sem_ms": 21,
+    "perirhinal_spont_cells_inhibited": 21,
+    "perirhinal_spont_cells": 21,
+    "perirhinal_short_latency_excitation": 15,
+    "entorhinal_spont_cells_inhibited": 19,
+    "entorhinal_spont_cells": 32,
+    "entorhinal_inhibition_duration_ms": 328,
+    "entorhinal_inhibition_sem_ms": 18,
+    "entorhinal_rate_decrease_percent": 98
+   },
+   "units": "ms; cells",
+   "species": "cat",
+   "preparation": "in vivo anaesthetised; neocortical stimulus 100 us, 0.3 mA",
+   "denominator": "spontaneously active units",
+   "read_from": "full text",
+   "notes": "Long-lasting feedforward-type suppression after neocortical input, in perirhinal and entorhinal units.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Pelletier, Apergis, Paré 2004 J Neurophysiol 91:2079-2089",
+   "doi": "10.1152/jn.01197.2003",
+   "pmid": "15069098",
+   "doi_checked": "PubMed metadata PMID 15069098",
+   "location": "Results, Acute experiments, 'Responsiveness of entorhinal and perirhinal neurons to entorhinal stimuli' (Fig. 3C)",
+   "quote": "Indeed, no orthodromic activations were seen in as many as 271 tested perirhinal neurons compared with 19% of cells in the entorhinal cortex (n = 201; χ2 = 55.72, P < 0.05; average latency of 15.5 ± 1.1 ms; Fig. 3C).",
+   "value": {
+    "perirhinal_activated_by_entorhinal_stim": 0,
+    "perirhinal_tested": 271,
+    "entorhinal_fraction": 0.19,
+    "entorhinal_tested": 201,
+    "entorhinal_latency_ms": 15.5
+   },
+   "units": "units",
+   "species": "cat",
+   "preparation": "in vivo anaesthetised; electrical entorhinal stimulation",
+   "denominator": "units tested",
+   "read_from": "full text",
+   "notes": "Reverse direction (entorhinal -> perirhinal) transmission: 0/271.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "secondary",
+   "source": "Pelletier, Apergis, Paré 2004 J Neurophysiol 91:2079-2089",
+   "doi": "10.1152/jn.01197.2003",
+   "pmid": "15069098",
+   "doi_checked": "PubMed metadata PMID 15069098",
+   "location": "Discussion, 'Factors limiting impulse traffic across the perirhinal cortex'",
+   "quote": "the progression of impulses through discrete steps (neocortex to area 36 to area 35 to entorhinal cortex and conversely) is not perfect because some deep neocortical neurons project beyond area 36 into area 35 and the lateral EC (Burwell and Amaral 1998a,b; Insausti et al. 1987; McIntyre et al. 1996; Saleem and Tanaka 1996; Suzuki and Amaral 1994; VanHoesen and Pandya 1975).",
+   "value": {
+    "direct_neocortex_to_lateral_EC": "present, minor, from deep layers"
+   },
+   "units": "qualitative",
+   "species": "review statement across rat, cat, monkey",
+   "preparation": "literature statement",
+   "denominator": "n/a",
+   "read_from": "full text",
+   "notes": "Supports that some temporal neocortex (including monkey TE via Saleem and Tanaka 1996; Suzuki and Amaral 1994) projects directly to lateral EC, from deep layers, as a minor route.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Pinto A, Fuentes C, Paré D (2006) Feedforward inhibition regulates perirhinal transmission of neocortical inputs to the entorhinal cortex: ultrastructural study in guinea pigs. J Comp Neurol 495:722-734",
+   "doi": "10.1002/cne.20905",
+   "pmid": "16506192",
+   "doi_checked": "PubMed metadata PMID 16506192: title, authors Pinto, Fuentes, Paré, J Comp Neurol Apr 2006 match",
+   "location": "Results, 'Projection from areas 36 and 35 to the lateral entorhinal cortex'; Table 1",
+   "quote": "A total of 57 axon terminals forming synapses in the lateral entorhinal cortex were observed. These axon terminals typically formed asymmetric synapses (88% or 50 of 57) usually onto spines (68% or 34 of 50, Fig 7A) but also on dendrites (32% or 16 of 50, Fig 7B), a majority of which were immunoreactive for GABA (Fig. 7B). ... The remaining PHAL-positive axon terminals (12% or 7 of 57) were GABA-immunoreactive and formed symmetric synapses onto dendritic profiles (Fig. 7C) that were devoid of GABA immunoreactivity.",
+   "value": {
+    "terminals_total": 57,
+    "asymmetric": 50,
+    "asymmetric_onto_spines": 34,
+    "asymmetric_onto_dendrites": 16,
+    "symmetric_GABA_positive_terminals": 7,
+    "share_asymmetric_onto_dendritic_profiles": 0.32
+   },
+   "units": "PHAL-labelled axon terminals (electron microscopy)",
+   "species": "guinea pig",
+   "preparation": "PHAL anterograde tracing from perirhinal areas 36 and 35 (pooled), GABA post-embedding immunogold, EM in lateral entorhinal cortex",
+   "denominator": "57 labelled synaptic terminals in LEC from areas 36 and 35 pooled; 50 asymmetric",
+   "read_from": "full text (PMC author manuscript PMC4425285, via treg web.extract)",
+   "notes": "Feedforward-inhibition anatomy of the perirhinal -> LEC projection. Dendritic shaft targets are 'a majority' GABA+, so the share of excitatory perirhinal synapses onto interneurons is <=32% and the abstract gives 32% onto GABA+ dendrites. 12% of the projection is GABAergic long-range axons. LEC layer of the terminals is not given. Projection described as 'of moderate intensity'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Pinto, Fuentes, Paré 2006 J Comp Neurol 495:722-734",
+   "doi": "10.1002/cne.20905",
+   "pmid": "16506192",
+   "doi_checked": "PubMed metadata PMID 16506192",
+   "location": "Results, 'Projection of the temporal neocortex to area 36' and 'to area 35'; Table 1",
+   "quote": "A total of 77 axon terminals from the temporal neocortex were observed forming synapses in area 36. All these terminals formed asymmetric synapses, typically onto GABA-immunonegative spines (87% or 67 of 77, Fig. 3A) but occasionally on dendrites (13% or 10 of 77, Fig. 3B). However, all of the dendrites in area 36 that were seen to receive synaptic inputs from the temporal neocortex were GABA immunoreactive",
+   "value": {
+    "neocortex_to_A36_terminals": 77,
+    "onto_spines": 67,
+    "onto_GABA_positive_dendrites": 10,
+    "neocortex_to_A35_terminals": 76,
+    "neocortex_to_A35_asymmetric": 64,
+    "neocortex_to_A35_asym_onto_dendrites": 15,
+    "neocortex_to_A35_symmetric_GABA_terminals_percent": 16,
+    "A36_to_A35_terminals": 131,
+    "A36_to_A35_asymmetric": 122,
+    "A36_to_A35_asym_onto_dendrites": 43
+   },
+   "units": "labelled terminals",
+   "species": "guinea pig",
+   "preparation": "PHAL tracing from temporal neocortex adjacent to perirhinal, EM with GABA immunogold",
+   "denominator": "labelled synaptic terminals per pathway",
+   "read_from": "full text",
+   "notes": "Guinea pig temporal neocortex, the rodent analogue of the TE-to-perirhinal step. Area 35 additional quote: 'Most of these axon terminals formed asymmetric synapses (84% or 64 of 76), usually onto spines (77% or 49 of 64) but also on dendrites (23% or 15 of 64)'. Area 36 to 35: '93% or 122 of 131 ... onto dendritic shafts (35% or 43 of 122)'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Biella G, Uva L, de Curtis M (2002) Propagation of neuronal activity along the neocortical-perirhinal-entorhinal pathway in the guinea pig. J Neurosci 22:9972-9979",
+   "doi": "10.1523/JNEUROSCI.22-22-09972.2002",
+   "pmid": "12427854",
+   "doi_checked": "PubMed metadata PMID 12427854: title, authors Biella, Uva, de Curtis, J Neurosci Nov 2002 match",
+   "location": "Results, intracellular recordings in EC (Fig. 5A-B)",
+   "quote": "After NC stimulation, no responses could be evoked in the EC cells that regularly responded to LOT stimulation (data not shown). In 16 of 39 cells, stimuli in area 36 induced a late EPSP with onset latency of 17.65 ± 9.1 msec and peak amplitude delays >25 msec (Fig. 5 B ), whereas no response was recorded in the remaining 23 cells (Fig. 5 A ).",
+   "value": {
+    "area36_responding": 16,
+    "area36_tested": 39,
+    "area36_EPSP_onset_ms": 17.65,
+    "area36_onset_sd_ms": 9.1,
+    "neocortex_responding": 0
+   },
+   "units": "cells; ms",
+   "species": "guinea pig (young adult, 150-200 g)",
+   "preparation": "in vitro isolated whole brain, arterially perfused, 32 C; intracellular sharp recordings in EC layer II-III",
+   "denominator": "EC layer II-III neurons tested with area 36 stimulation (all responsive to lateral olfactory tract)",
+   "read_from": "full text (jneurosci.org, via treg web.extract)",
+   "notes": "Responding cells were mostly in medial EC, not lateral. Long onset latency implies polysynaptic EPSP. EPSP amplitudes not given in text.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Biella, Uva, de Curtis 2002 J Neurosci 22:9972-9979",
+   "doi": "10.1523/JNEUROSCI.22-22-09972.2002",
+   "pmid": "12427854",
+   "doi_checked": "PubMed metadata PMID 12427854",
+   "location": "Results, intracellular recordings (Fig. 5C-G, Fig. 6)",
+   "quote": "In 11 of 32 EC neurons, area 35 stimulation induced EPSPs with variable onset, ranging from 13 to 35 msec (average of 21.11 ± 7.00 msec) and peak amplitude delays (between 15 and 50 msec) (Fig. 5 C–F ). Unlike area 36 stimulation, no preferential distribution of responsive neurons to either l-EC or m-EC was found ... No IPSPs were recorded in response to areas 35/36 stimulation.",
+   "value": {
+    "area35_responding": 11,
+    "area35_tested": 32,
+    "onset_mean_ms": 21.11,
+    "onset_sd_ms": 7.0,
+    "onset_range_ms": [
+     13,
+     35
+    ],
+    "IPSPs_seen": 0
+   },
+   "units": "cells; ms",
+   "species": "guinea pig",
+   "preparation": "isolated whole brain, 32 C, intracellular EC layer II-III",
+   "denominator": "EC layer II-III neurons tested with area 35 stimulation",
+   "read_from": "full text",
+   "notes": "Same section: 'At resting membrane potential, none of the neurons generated an action potential in response to both LOT and PRC stimulation' (82 layer II-III EC neurons, mean Vm -67.26 +- 7.16 mV). No field response in EC after perirhinal stimulation. Contrast: inhibition in this pathway is located within perirhinal cortex, not at the EC neuron.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "secondary",
+   "source": "Biella, Uva, de Curtis 2002 J Neurosci 22:9972-9979",
+   "doi": "10.1523/JNEUROSCI.22-22-09972.2002",
+   "pmid": "12427854",
+   "doi_checked": "PubMed metadata PMID 12427854",
+   "location": "Discussion, first paragraph",
+   "quote": "Very weak connections were described between area 36 and the EC ( Suzuki and Amaral, 1994 ; Naber et al., 1997 ; Burwell and Amaral, 1998b ; Burwell, 2000 ). With the exception of a small contingent of deep layers neurons in the NC and the PRC that project to the PRC and the EC, respectively ( McIntyre et al., 1996 ; Burwell and Amaral, 1998a , b ), the largest contingent of fiber along the NC–PRC–EC pathway originate from layers II–III and project to the superficial layers of target areas",
+   "value": {
+    "origin_layers_of_main_projection": "II-III",
+    "area36_to_EC": "very weak"
+   },
+   "units": "qualitative",
+   "species": "rat and monkey literature",
+   "preparation": "literature statement",
+   "denominator": "n/a",
+   "read_from": "full text",
+   "notes": "Literature summary: perirhinal input to EC arises mainly in layers II-III; area 36 to EC is weak, area 35 to EC is the main step.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Suzuki WA, Amaral DG (1994b) Topographic organization of the reciprocal connections between the monkey entorhinal cortex and the perirhinal and parahippocampal cortices. J Neurosci 14:1856-1877",
+   "doi": "10.1523/JNEUROSCI.14-03-01856.1994",
+   "pmid": "8126576",
+   "doi_checked": "PubMed metadata PMID 8126576: title, authors Suzuki, Amaral, J Neurosci Mar 1994 match; journal header in OCR text gives 14(3):1856-1877",
+   "location": "Results, 'Organization of the reciprocal projections between the entorhinal cortex and the perirhinal cortex', paragraph on lateral area 36 injections (cases M-7-92, M-8-91)",
+   "quote": "This lateral region exhibits both cytoarchitectonic and immunohistochemical characteristics that appear to be \"transitional\" between area 36 and the laterally adjacent unimodal visual area TE. Area TE does not project directly to the entorhinal cortex (Insausti et al., 1987) and thus the weaker projection observed in experiments M-7-92 and M-8-91 perhaps reflects a gradual change from perirhinal-like to TE-like cortex.",
+   "value": {
+    "TE_direct_projection_to_EC": false
+   },
+   "units": "qualitative",
+   "species": "macaque monkey",
+   "preparation": "anterograde and retrograde tract tracing",
+   "denominator": "n/a",
+   "read_from": "full text (jneurosci.org scanned PDF, OCR text via treg web.extract; OCR hyphenation removed in quote)",
+   "notes": "Answers question 2: in monkey, TE reaches EC only through perirhinal cortex (statement based on the Insausti et al. 1987 retrograde data). Pelletier et al. 2004 cite a minor direct deep-layer neocortex -> lateral EC route (incl. Saleem and Tanaka 1996), so 'no direct projection' should be read as 'no substantial direct projection'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Suzuki and Amaral 1994b J Neurosci 14:1856-1877",
+   "doi": "10.1523/JNEUROSCI.14-03-01856.1994",
+   "pmid": "8126576",
+   "doi_checked": "PubMed metadata PMID 8126576",
+   "location": "Results, 'The projection from the perirhinal cortex to the entorhinal cortex', Cells of origin and Laminar organization of termination (Fig. 7A)",
+   "quote": "Cells of origin. As described by Insausti et al. (1987), cells of layer III give rise to the vast majority of the projection from the perirhinal cortex to the entorhinal cortex. Laminar organization of termination. ... In general, however, the strongest terminal labeling was observed in layers I, II, and the superficial portion of layer III of the entorhinal cortex.",
+   "value": {
+    "perirhinal_origin_layer": "III (vast majority)",
+    "EC_termination_layers": "I, II, superficial III"
+   },
+   "units": "layers",
+   "species": "macaque monkey",
+   "preparation": "retrograde (origin, from Insausti et al. 1987) and anterograde (termination) tracing",
+   "denominator": "n/a",
+   "read_from": "full text (OCR)",
+   "notes": "Monkey: perirhinal -> EC arises in layer III, unlike the rat statement (layers II and III, Burwell and Amaral 1998b, cited by Doan et al. 2019). Parahippocampal -> EC: 'arises mainly in layer III with a smaller contribution from layer V'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Suzuki and Amaral 1994b J Neurosci 14:1856-1877, Table 1 (reproduced from Insausti, Amaral and Cowan 1987)",
+   "doi": "10.1523/JNEUROSCI.14-03-01856.1994",
+   "pmid": "8126576",
+   "doi_checked": "PubMed metadata PMID 8126576",
+   "location": "Table 1, 'Percentage of retrogradely labeled cells (from Insausti et al., 1987)'",
+   "quote": "Table 1. Percentage of retrogradely labeled cells (from Insausti et al., 1987) ... Area IM-4 IM-6 IM-8 M-4-86 IM-3 IM-1 IM-7 DM-45 IM-10 / 35 64 32 18 2 1 <1 12 9 14 / 36 36 46 62 8 17 13 29 41 25 / Subtotal 100 78 80 10 18 13 41 50 39 / TH 0 7 7 23 38 35 11 14 25 / TF 0 15 13 67 44 52 48 36 36 / Subtotal 0 22 20 90 82 87 59 50 61",
+   "value": {
+    "cases": [
+     "IM-4",
+     "IM-6",
+     "IM-8",
+     "M-4-86",
+     "IM-3",
+     "IM-1",
+     "IM-7",
+     "DM-45",
+     "IM-10"
+    ],
+    "area35_percent": [
+     64,
+     32,
+     18,
+     2,
+     1,
+     "<1",
+     12,
+     9,
+     14
+    ],
+    "area36_percent": [
+     36,
+     46,
+     62,
+     8,
+     17,
+     13,
+     29,
+     41,
+     25
+    ],
+    "perirhinal_subtotal_percent": [
+     100,
+     78,
+     80,
+     10,
+     18,
+     13,
+     41,
+     50,
+     39
+    ],
+    "TH_percent": [
+     0,
+     7,
+     7,
+     23,
+     38,
+     35,
+     11,
+     14,
+     25
+    ],
+    "TF_percent": [
+     0,
+     15,
+     13,
+     67,
+     44,
+     52,
+     48,
+     36,
+     36
+    ],
+    "parahippocampal_subtotal_percent": [
+     0,
+     22,
+     20,
+     90,
+     82,
+     87,
+     59,
+     50,
+     61
+    ]
+   },
+   "units": "percent of retrogradely labelled cells",
+   "species": "macaque monkey (Macaca fascicularis, Insausti et al. 1987)",
+   "preparation": "WGA-HRP retrograde injections in entorhinal cortex",
+   "denominator": "labelled cells in perirhinal (35, 36) plus parahippocampal (TH, TF) cortices only, NOT all cortical input to EC",
+   "read_from": "full text (OCR of scanned table; columns reconstructed from OCR line order, each column sums to 100)",
+   "notes": "Per-case split between perirhinal and parahippocampal input to EC. Rostral EC cases (IM-4, IM-6, IM-8) take 78-100% of this input from perirhinal; caudal/medial cases take 10-18%. Text: 'The highest percentage of retrogradely labeled cells in the perirhinal cortex was observed after injections involving the rostral (cases IM-6, IM-8, and IM-4) and caudolateral portions of the entorhinal cortex'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Villard J, Chareyron LJ, Banta Lavenex P, Amaral DG, Lavenex P (2024) Stereological analysis of the rhesus monkey perirhinal and parahippocampal cortices. J Comp Neurol 532:e25684",
+   "doi": "10.1002/cne.25684",
+   "pmid": "39552202",
+   "doi_checked": "PubMed metadata PMID 39552202: title, authors Villard, Chareyron, Banta Lavenex, Amaral, Lavenex, J Comp Neurol Nov 2024 match",
+   "location": "Results, Table 2 'Volume, neuron number, and neuron soma size in the different layers of the distinct subdivisions'",
+   "quote": "| Perirhinal | II | 16.23 | 2.73 | 14.6 | 1,264,411 | 179,273 | 21.7 | ... | III | 34.25 | 7.98 | 30.5 | 1,715,801 | 406,328 | 29.1 | ... | Total | 111.93 | 22.23 | 100.0 | 5,865,147 | 1,109,303 | 100.0",
+   "value": {
+    "perirhinal_total_neurons": 5865147,
+    "perirhinal_total_sd": 1109303,
+    "perirhinal_LII": 1264411,
+    "perirhinal_LIII": 1715801,
+    "perirhinal_LIV": 894492,
+    "perirhinal_LV": 1215635,
+    "perirhinal_LVI": 774808,
+    "area35_total": 346934,
+    "area35_LII": 40922,
+    "area35_LIII": 78648,
+    "area35_LV": 84795,
+    "area35_LVI": 142569,
+    "area36r_total": 3479609,
+    "area36r_LII": 775309,
+    "area36r_LIII": 1065249,
+    "area36c_total": 2038604,
+    "area36c_LII": 448180,
+    "area36c_LIII": 571904,
+    "parahippocampal_total": 7185991,
+    "parahippocampal_LIII": 2243332
+   },
+   "units": "neurons (mean of 4 animals), one hemisphere",
+   "species": "rhesus macaque (Macaca mulatta), 5.3-9.4 years, n = 4",
+   "preparation": "Nissl, optical fractionator, 60 um sections; one hemisphere per animal (right in half, left in half)",
+   "denominator": "neurons per hemisphere",
+   "read_from": "full text (PMC11812466 via treg web.extract)",
+   "notes": "Already known to the requester; recorded here with laminar detail because perirhinal layer III (and II) is the source of the EC projection (question 2). Area 35 has no layer IV listed.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Villard et al. 2024 J Comp Neurol 532:e25684",
+   "doi": "10.1002/cne.25684",
+   "pmid": "39552202",
+   "doi_checked": "PubMed metadata PMID 39552202",
+   "location": "Discussion, 'Laminar organization and cortical hierarchy' (convergence paragraph)",
+   "quote": "The perirhinal and parahippocampal cortices provide about two thirds of the cortical inputs to the entorhinal cortex (Insausti et al., 1987; Suzuki & Amaral, 1994b). These projections originate predominantly in layers III, which together contain 3.96 million neurons or about 30% of the total number of neurons contained in the perirhinal and parahippocampal cortices, and terminate in the superficial layers I, II and III of the entorhinal cortex, which together contain 2.12 million neurons or about 60% of the total number of neurons in this cortex (Piguet et al., 2018).",
+   "value": {
+    "share_of_EC_cortical_input_from_perirhinal_plus_parahippocampal": 0.667,
+    "layer_III_source_neurons": 3960000,
+    "EC_superficial_neurons": 2120000
+   },
+   "units": "fraction; neurons per hemisphere",
+   "species": "rhesus macaque",
+   "preparation": "stereology plus literature tracing statement",
+   "denominator": "cortical inputs to EC (two thirds is cited from Insausti et al. 1987, not measured here)",
+   "read_from": "full text",
+   "notes": "'About two thirds' is a secondary value from Insausti et al. 1987; the neuron counts are this paper's measurements (layer III of perirhinal 1,715,801 + parahippocampal 2,243,332 = 3,959,133).",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "computed_here",
+   "source": "Villard et al. 2024 J Comp Neurol 532:e25684, Table 2 and Discussion",
+   "doi": "10.1002/cne.25684",
+   "pmid": "39552202",
+   "doi_checked": "PubMed metadata PMID 39552202",
+   "location": "computed from Table 2 and Discussion values",
+   "quote": "layers III, which together contain 3.96 million neurons ... superficial layers I, II and III of the entorhinal cortex, which together contain 2.12 million neurons",
+   "value": {
+    "perirhinal_LII_plus_LIII": 2980212,
+    "perirhinal_LIII_over_EC_superficial": 0.809,
+    "perirhinal_plus_parahippocampal_LIII_over_EC_superficial": 1.868,
+    "area35_LII_plus_LIII": 119570
+   },
+   "units": "neurons; ratio of neuron numbers",
+   "species": "rhesus macaque",
+   "preparation": "arithmetic on stereological counts",
+   "denominator": "EC superficial-layer neurons (2.12 million, Piguet et al. 2018 as cited)",
+   "read_from": "full text",
+   "notes": "Arithmetic: 1,264,411 + 1,715,801 = 2,980,212; 1,715,801 / 2,120,000 = 0.809; 3,960,000 / 2,120,000 = 1.868; 40,922 + 78,648 = 119,570. A source-to-target neuron ratio, not a measured synaptic convergence; ignores that perirhinal targets mainly rostral EC.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 3,
+   "kind": "secondary",
+   "source": "Villard et al. 2024 J Comp Neurol 532:e25684",
+   "doi": "10.1002/cne.25684",
+   "pmid": "39552202",
+   "doi_checked": "PubMed metadata PMID 39552202",
+   "location": "Discussion, 'Species differences', and Table 3",
+   "quote": "Notably, the monkey perirhinal cortex is 17 times larger and has 19 times more neurons than the rat perirhinal cortex. ... | Rat (a) | 640,703 | 49,337 | 303,540 | 47,671 | 112,900 | 34,761 | 1,057,143 |",
+   "value": {
+    "rat_perirhinal_neurons": 303540,
+    "rat_perirhinal_sd": 47671,
+    "rat_entorhinal_neurons": 640703,
+    "rat_postrhinal_neurons": 112900,
+    "monkey_to_rat_perirhinal_neuron_ratio": 19.3
+   },
+   "units": "neurons (one hemisphere)",
+   "species": "rat (Rapp et al. 2002, as cited) vs rhesus",
+   "preparation": "stereology (rat values from Rapp, Deroche, Mao and Burwell 2002)",
+   "denominator": "neurons per hemisphere",
+   "read_from": "full text",
+   "notes": "Rat values are secondary (Rapp et al. 2002 not read here).",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "abstract_only",
+   "source": "Insausti R, Amaral DG, Cowan WM (1987) The entorhinal cortex of the monkey: II. Cortical afferents. J Comp Neurol 264:356-395",
+   "doi": "10.1002/cne.902640306",
+   "pmid": "2445796",
+   "doi_checked": "PubMed metadata PMID 2445796: title, authors Insausti, Amaral, Cowan, J Comp Neurol Oct 1987 match",
+   "location": "Abstract",
+   "quote": "In the temporal lobe, retrogradely labeled cells were arranged in two rostrocaudally oriented bands. Rostral to the hippocampal formation, the first band encompassed the piriform and periamygdaloid cortices and areas 35 and 36; the labeling in area 36 was continuous to the temporal pole. At more caudal levels this band was located immediately lateral to the hippocampal formation and included areas 35 and 36 rostrally and areas TH and TF caudally. The second band was situated in the superior temporal gyrus",
+   "value": {
+    "TE_listed_among_EC_afferents": false
+   },
+   "units": "qualitative",
+   "species": "macaque (Macaca fascicularis)",
+   "preparation": "WGA-HRP retrograde injections into each entorhinal field",
+   "denominator": "n/a",
+   "read_from": "abstract (PubMed); full text not open",
+   "notes": "Area TE is absent from the list of labelled temporal regions; Suzuki and Amaral 1994b cite this paper for 'Area TE does not project directly to the entorhinal cortex'. Per-area cell counts are in its Table 1 (not read; percentages for perirhinal vs parahippocampal reproduced in Suzuki and Amaral 1994b Table 1).",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 3,
+   "kind": "abstract_only",
+   "source": "Suzuki WA, Amaral DG (1994a) Perirhinal and parahippocampal cortices of the macaque monkey: cortical afferents. J Comp Neurol 350:497-533",
+   "doi": "10.1002/cne.903500402",
+   "pmid": "7890828",
+   "doi_checked": "PubMed metadata PMID 7890828: title, authors Suzuki, Amaral, J Comp Neurol Dec 1994 match",
+   "location": "Abstract",
+   "quote": "The major cortical inputs to the perirhinal cortex arise from the unimodal visual areas TE and rostral TEO and from area TF of the parahippocampal cortex.",
+   "value": {
+    "largest_source_of_perirhinal_cortical_input": "TE and rostral TEO"
+   },
+   "units": "qualitative",
+   "species": "macaque monkey",
+   "preparation": "retrograde tracers (fast blue, diamidino yellow, WGA-HRP)",
+   "denominator": "n/a",
+   "read_from": "abstract (PubMed); full text paywalled",
+   "notes": "The share of perirhinal input from TE (percent of labelled cells) is in this paper's tables but was not read. Villard et al. 2024 paraphrase: 'receive the vast majority of their cortical inputs from unimodal visual areas TE, TEO and V4'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 1,
+   "kind": "abstract_only",
+   "source": "Burwell RD, Amaral DG (1998a) Cortical afferents of the perirhinal, postrhinal, and entorhinal cortices of the rat. J Comp Neurol 398:179-205",
+   "doi": "10.1002/(sici)1096-9861(19980824)398:2<179::aid-cne3>3.0.co;2-y",
+   "pmid": "9700566",
+   "doi_checked": "PubMed metadata PMID 9700566: title, authors Burwell, Amaral, J Comp Neurol Aug 1998 match; volume/pages from the Pinto et al. 2006 reference list",
+   "location": "Abstract",
+   "quote": "The cortical projections to the LEA are heavier than to the MEA and differ in origin. The LEA is primarily innervated by the perirhinal, insular, piriform, and postrhinal cortices.",
+   "value": {
+    "main_cortical_sources_of_LEC_input": [
+     "perirhinal",
+     "insular",
+     "piriform",
+     "postrhinal"
+    ]
+   },
+   "units": "qualitative ranking",
+   "species": "rat",
+   "preparation": "retrograde tracer injections; total labelled cells estimated for 34 cortical regions",
+   "denominator": "n/a",
+   "read_from": "abstract (PubMed); full text paywalled (Wiley)",
+   "notes": "The per-region percentages of LEC cortical input (perirhinal vs piriform vs postrhinal vs insular) are in this paper's tables but were not read. Not layer II-specific: injections covered LEA generally. Piriform input to layer II is not cortical-association input in the same sense; check denominator in the original before use.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "de Villers-Sidani E, Tahvildari B, Alonso A (2004) Synaptic activation patterns of the perirhinal-entorhinal inter-connections. Neuroscience 129:255-265; read as reprinted in Chapter 2 of Tahvildari B (2007) Functional organization of the perirhinal-lateral entorhinal circuit, PhD thesis, McGill University",
+   "doi": "10.1016/j.neuroscience.2004.07.044",
+   "pmid": "15489047",
+   "doi_checked": "PubMed metadata PMID 15489047: title, authors de Villers-Sidani, Tahvildari, Alonso, Neuroscience 2004, 129(1):255-65 match; thesis preface states 'Chapter two: Reprinted from Neuroscience, 2004, de Villers-Sidani E,...'",
+   "location": "Thesis Chapter 2, Results section 2.5.2 (intracellular recordings in PRC-LEC slice), text of Figure 2.5",
+   "quote": "As in the case illustrated in figure 2.5, all neurons tested in layer III (n=14) were pyramidal cells and invariably responded to PRC stimulation with an excitatory post-synaptic potential (EPSP) at a latency at onset of 3.2±0.2 ms (range 2.9-3.6 ms). ... With respect to the layer II neurons (n=16) they were multipolar and, similarly to the layer III pyramidal cells, all responded to PRC stimulation with an early EPSPs (latency at onset: 3.5±0.7 ms; range 2.8 ms-4.6 ms). However, as in the case illustrated in figure 2.5E, in some LEC layer II neurons (n=5; 30%) the EPSP was cut short by an inhibitory post-synaptic potential (IPSP; i.e. the cells responded with an EPSP-IPSP sequence) that displayed an early component which reversed at rather depolarized levels and a late slower component which did not reverse with hyperpolarizations down to -80 mV.",
+   "value": {
+    "LEC_layer_II_responding": 16,
+    "LEC_layer_II_tested": 16,
+    "layer_II_EPSP_onset_ms": 3.5,
+    "layer_II_onset_sd_ms": 0.7,
+    "layer_II_onset_range_ms": [
+     2.8,
+     4.6
+    ],
+    "layer_II_with_EPSP_IPSP": 5,
+    "layer_II_EPSP_IPSP_fraction_reported": 0.3,
+    "LEC_layer_III_responding": 14,
+    "LEC_layer_III_tested": 14,
+    "layer_III_onset_ms": 3.2,
+    "layer_III_onset_sd_ms": 0.2,
+    "layer_III_IPSP_seen": 0
+   },
+   "units": "cells; ms",
+   "species": "rat (Long-Evans, 150-250 g for slices)",
+   "preparation": "PRC-LEC semicoronal slice 400 um cut 20 deg to coronal, interface chamber, 34 +- 1 C; sharp intracellular current clamp; electrical stimulation in PRC",
+   "denominator": "LEC layer II multipolar neurons (n=16) and layer III pyramidal neurons (n=14) recorded",
+   "read_from": "full text of the thesis chapter (McGill institutional repository PDF, pdftotext); the journal version itself is paywalled",
+   "notes": "Perirhinal input recruits feedforward inhibition in about a third of LEC layer II cells (5/16 = 31%, reported as 30%) and in none of layer III. EPSP amplitudes are not given numerically (amplitude 'increased with stimulus intensity'). Electrical stimulation: not unitary. Layer II 'multipolar' cells correspond to fan/stellate-like cells. Value tied to the published 2004 paper, read through the author's reprint.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "computed_here",
+   "source": "de Villers-Sidani, Tahvildari, Alonso 2004 Neuroscience 129:255-265 (thesis reprint)",
+   "doi": "10.1016/j.neuroscience.2004.07.044",
+   "pmid": "15489047",
+   "doi_checked": "PubMed metadata PMID 15489047",
+   "location": "computed from section 2.5.2",
+   "quote": "layer II neurons (n=16) ... in some LEC layer II neurons (n=5; 30%) the EPSP was cut short by an inhibitory post-synaptic potential",
+   "value": {
+    "fraction_layer_II_with_feedforward_IPSP": 0.3125
+   },
+   "units": "fraction of recorded cells",
+   "species": "rat",
+   "preparation": "slice, 34 C",
+   "denominator": "16 LEC layer II neurons",
+   "read_from": "thesis full text",
+   "notes": "5 / 16 = 0.3125.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "secondary",
+   "source": "Tahvildari B (2007) Functional organization of the perirhinal-lateral entorhinal circuit. PhD thesis, McGill University (General Introduction), summarising Biella et al. 2002, 2003",
+   "doi": "none (thesis; ISBN 978-0-494-32389-2)",
+   "pmid": "none",
+   "doi_checked": "thesis title, author, year and ISBN read from the PDF title page; no DOI",
+   "location": "Chapter 1, General Introduction, paragraph on PRC-to-LEC physiology",
+   "quote": "In these studies, electrical stimulation of the PRC induced mono-synaptic EPSPs during intracellular recordings from about 40% of principal neurons in layer II of the EC (including both LEC and MEC).",
+   "value": {
+    "fraction_EC_layer_II_responding_to_PRC": 0.4
+   },
+   "units": "fraction of principal neurons",
+   "species": "guinea pig (isolated brain)",
+   "preparation": "secondary summary",
+   "denominator": "EC layer II principal neurons in Biella et al. 2002/2003",
+   "read_from": "thesis full text",
+   "notes": "Conflicts with the primary: Biella et al. 2002 report 16/39 (area 36) and 11/32 (area 35) EC layer II-III cells responding, with long latencies they call polysynaptic. Prefer the primary entries; this is kept only to flag the discrepancy.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Saleem KS, Tanaka K (1996) Divergent projections from the anterior inferotemporal area TE to the perirhinal and entorhinal cortices in the macaque monkey. J Neurosci 16:4757-4775",
+   "doi": "10.1523/JNEUROSCI.16-15-04757.1996",
+   "pmid": "8764663",
+   "doi_checked": "PubMed metadata PMID 8764663 (PMC6579015): title, authors Saleem, Tanaka, J Neurosci Aug 1996, 16(15):4757-75 match",
+   "location": "Abstract; Results, 'Global distribution patterns of labeled terminals' and 'Caudorostrally elongated core regions and laminar distribution of terminals' (Fig. 9)",
+   "quote": "In the TEav cases, labeled terminals were also distributed throughout the caudorostral extent of area 35 of the perirhinal cortex and the entorhinal cortex (area 28), although the labeling in area 28 was mostly limited to the lateral part along the medial bank of the rhinal sulcus ... The distribution of labeled terminals in area 35 was as dense as that in area 36, but that in area 28 was sparser. ... Labeled terminals were found in all of the cortical layers in areas 35 and 28 (Fig. 9 ).",
+   "value": {
+    "TE_direct_projection_to_EC": true,
+    "strength": "sparser than to areas 35/36; mostly lateral area 28; much sparser from TEad than TEav"
+   },
+   "units": "qualitative (anterograde terminal density)",
+   "species": "macaque monkey",
+   "preparation": "PHA-L, biocytin and WGA-HRP injections into anterior TE (TEav, TEad)",
+   "denominator": "n/a",
+   "read_from": "full text (jneurosci.org, via treg web.extract)",
+   "notes": "Direct conflict with Suzuki and Amaral 1994b ('Area TE does not project directly to the entorhinal cortex', based on Insausti et al. 1987 retrograde data). Resolution supported by both texts: TEav (ventral anterior TE, next to perirhinal) sends a sparse direct projection to lateral EC; TEad sends almost none; the main TE route to EC is through perirhinal cortex. Terminals in area 28 span all layers rather than targeting layer II.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Saleem and Tanaka 1996 J Neurosci 16:4757-4775",
+   "doi": "10.1523/JNEUROSCI.16-15-04757.1996",
+   "pmid": "8764663",
+   "doi_checked": "PubMed metadata PMID 8764663",
+   "location": "Abstract; Discussion, 'Differential projection of TEav and TEad'",
+   "quote": "Injections of PHA-L into the ventral part of anterior TE (TEav) resulted in labeling of terminals distributed widely in area 36 (approximately one-half of its total extent), although the injection sites were limited to 0.7 mm in width. ... After a single injection of PHA-L or WGA-HRP into the dorsal part of anterior TE (TEad), labeled terminals were confined to a small region at the lateral part of area 36 (less than one-tenth of its total extent).",
+   "value": {
+    "TEav_injection_width_mm": 0.7,
+    "TEav_area36_extent_reached_fraction": 0.5,
+    "TEad_area36_extent_reached_fraction_max": 0.1
+   },
+   "units": "fraction of area 36 extent reached by one injection site",
+   "species": "macaque monkey",
+   "preparation": "focal anterograde tracer injections",
+   "denominator": "total extent of area 36 on flattened maps",
+   "read_from": "full text",
+   "notes": "Divergence of TE -> perirhinal: one 0.7 mm TEav site reaches about half of area 36. Not a neuron-level convergence number (TE neurons per perirhinal neuron not found).",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 3,
+   "kind": "measured",
+   "source": "Saleem and Tanaka 1996 J Neurosci 16:4757-4775",
+   "doi": "10.1523/JNEUROSCI.16-15-04757.1996",
+   "pmid": "8764663",
+   "doi_checked": "PubMed metadata PMID 8764663",
+   "location": "Results, 'Caudorostrally elongated core regions and laminar distribution of terminals'; Discussion, 'Laminar organization'",
+   "quote": "The labeled terminals were most densely distributed in the middle layers from layer III to the upper part of layer V and in layer I (Figs. 9 , 10 , 11 ). The distribution of labeled terminals in layer II and layer VI tended to be sparser. ... There were three to eight separate core regions in each of the TEav cases, and one to three core regions in each of the TEad cases. The length of the core regions in the caudorostral direction varied from 1.5 to 4.5 mm.",
+   "value": {
+    "core_region_width_mm": [
+     0.2,
+     0.85
+    ],
+    "core_region_length_mm": [
+     1.5,
+     4.5
+    ],
+    "core_regions_per_TEav_case": [
+     3,
+     8
+    ],
+    "core_regions_per_TEad_case": [
+     1,
+     3
+    ],
+    "densest_termination_layers": "I and III to upper V"
+   },
+   "units": "mm; counts",
+   "species": "macaque monkey",
+   "preparation": "PHA-L anterograde tracing, flattened-map reconstruction",
+   "denominator": "per injection case",
+   "read_from": "full text",
+   "notes": "Laminar target of TE input in area 36: layer I and III-V, sparse in layer II. Retrograde: back-projecting area 36 cells were 'more numerous in layers V and VI than in layers II and III'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": 4,
+   "kind": "measured",
+   "source": "Willems JGP, Wadman WJ, Cappaert NLM (2018) Parvalbumin interneuron mediated feedforward inhibition controls signal output in the deep layers of the perirhinal-entorhinal cortex. Hippocampus 28:281-296",
+   "doi": "10.1002/hipo.22830",
+   "pmid": "29341361",
+   "doi_checked": "PubMed metadata PMID 29341361 (PMC5900730): title, authors Willems, Wadman, Cappaert, Hippocampus Apr 2018 match",
+   "location": "Abstract; Results section 3.6 (Figure 7b,d)",
+   "quote": "Activated synaptic input by AiP stimulation rarely evoked action potentials in the PER‐LEC deep layer excitatory principal neurons, most probably because the evoked synaptic response consisted of a small excitatory and large inhibitory conductance. ... The peak amplitude of the evoked synaptic response in PV interneurons (714 ± 165 pA) was larger than the evoked synaptic response in principal neurons (343 ± 104 pA; t (17) = 3.1, p = .007; Figure 7 b,d).",
+   "value": {
+    "PV_evoked_peak_pA": 714,
+    "PV_sem_pA": 165,
+    "principal_evoked_peak_pA": 343,
+    "principal_sem_pA": 104,
+    "principal_neurons_tested": 74,
+    "mean_stimulus_uA": 754
+   },
+   "units": "pA (voltage clamp at -70 mV)",
+   "species": "mouse",
+   "preparation": "horizontal slices, whole-cell, ACSF 30 C; electrical stimulation of agranular insular cortex (AiP) superficial layers",
+   "denominator": "paired PV interneuron and principal neuron recordings (t(17)); 74 principal neurons in the population",
+   "read_from": "full text (Europe PMC XML of PMC5900730)",
+   "notes": "DEEP layers of PER and LEC with insular (neocortical) input, not perirhinal input to LEC layer II. Kept as the measured feedforward-inhibition evidence in this circuit; the superficial-layer companion study (Willems et al. 2019 Neuroscience 411:222-236, PMID 31132396) is not open access and was read only as abstract: 'a larger population of superficial neurons responded with action potential firing in response to superficial cortical input, compared to the deep layer population'.",
+   "group": "prh_te_to_lec"
+  },
+  {
+   "question": "c",
+   "kind": "measured",
+   "source": "Burke SN, Hartzell AL, Lister JP, Hoang LT, Barnes CA (2012) Layer V perirhinal cortical ensemble activity during object exploration: a comparison between young and aged rats. Hippocampus 22(10):2080-93",
+   "doi": "10.1002/hipo.22066",
+   "pmid": "22987683",
+   "doi_checked": "PubMed metadata (PMID 22987683, PMC3523702) gives DOI 10.1002/hipo.22066",
+   "location": "Discussion, 'The impact of advanced age on layer V PRC neuron activity'",
+   "quote": "Following the free exploration of 5 objects ∼23% of layer V PRC neurons were positive for Arc mRNA in the young rats.",
+   "value": 0.23,
+   "units": "fraction of layer V PRC neurons Arc-positive (either epoch, foci+ cyto+ or both+)",
+   "species": "rat (F344, young)",
+   "preparation": "Arc catFISH, confocal, layer V areas 35 and 36; two 5-min epochs exploring 5 objects separated by 20 min",
+   "denominator": "all Sytox-counted layer V neurons in sampled PRC (20,964 neurons in total across all groups)",
+   "window": "two 5-min epochs of free exploration of the same 5 objects (union over both epochs)",
+   "read_from": "text",
+   "notes": "Share is for a set of 5 objects together, not one object; layer V, not the superficial layers that project to LEC. Per-epoch shares are only in Figure 8A (not read).",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "measured",
+   "source": "Burke et al. 2012 Hippocampus 22:2080-93 (as above)",
+   "doi": "10.1002/hipo.22066",
+   "pmid": "22987683",
+   "doi_checked": "PubMed metadata checked",
+   "location": "Discussion, same paragraph",
+   "quote": "Importantly, in the aged rats only ∼15% of layer V PRC neurons expressed Arc mRNA.",
+   "value": 0.15,
+   "units": "fraction Arc-positive",
+   "species": "rat (F344, aged)",
+   "preparation": "as above",
+   "denominator": "all counted layer V neurons",
+   "window": "as above",
+   "read_from": "text",
+   "notes": "Ageing value, kept separate.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "measured",
+   "source": "Burke et al. 2012 Hippocampus 22:2080-93 (as above)",
+   "doi": "10.1002/hipo.22066",
+   "pmid": "22987683",
+   "doi_checked": "PubMed metadata checked",
+   "location": "Results, 'PRC Arc expression during object exploration in young and aged rats'",
+   "quote": "post hoc analysis indicated that there was a significantly higher proportion of both+ neurons compared to the proportion of foci+ and cyto+ neurons (p < 0.001 for both comparisons; simple contrast). ... This pattern of Arc distribution indicates that for both the AA and AB conditions the majority of active neurons fired during both epochs 1 and 2.",
+   "value": "majority of active cells active in both epochs (exact both+ share in Figure 6/7 only, not read)",
+   "units": "qualitative overlap",
+   "species": "rat",
+   "preparation": "as above",
+   "denominator": "Arc-positive neurons",
+   "window": "epoch 1 vs epoch 2, same objects, 20 min apart",
+   "read_from": "text",
+   "notes": "Repeat of the same objects (AA) or same objects in a new arena (AB), not two different objects. Similarity scores are in Figure 8B only. Their score uses Vazdarjanova and Guzowski 2004: (P(both) − pE1·pE2)/(least epoch − pE1·pE2), which differs from the E10 score (ratio − 1)/(1/p − 1); the text gives no numbers to convert.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "secondary",
+   "source": "Burke et al. 2012 Hippocampus 22:2080-93, citing Burke et al. 2012b (same issue) 'Representation of three-dimensional objects by the rat perirhinal cortex'",
+   "doi": "10.1002/hipo.22066",
+   "pmid": "22987683",
+   "doi_checked": "PubMed metadata checked for the citing paper",
+   "location": "Discussion",
+   "quote": "this number is less than the ∼37% of cells that showed ‘objects fields’ during electrophysiological recordings obtained from rats that traversed a track with 8 objects (Burke et al., 2012b in this issue)",
+   "value": 0.37,
+   "units": "fraction of recorded PRC cells with object fields",
+   "species": "rat",
+   "preparation": "tetrode recording, track with 8 objects",
+   "denominator": "recorded PRC cells (count not given here)",
+   "window": "whole session on track",
+   "read_from": "text",
+   "notes": "Secondary statement of the 2012b paper; see that paper's own entry if found.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "b",
+   "kind": "measured",
+   "source": "Maurer AP, Johnson SA, Hernandez AR, Reasor J, Cossio DM, Fertal KE, Mizell JM, Lubke KN, Clark BJ, Burke SN (2017) Age-related changes in lateral entorhinal and CA3 neuron allocation predict poor performance on object discrimination. Front Syst Neurosci 11:49",
+   "doi": "10.3389/fnsys.2017.00049",
+   "pmid": "28713251",
+   "doi_checked": "PubMed metadata (PMID 28713251, PMC5491840) gives DOI 10.3389/fnsys.2017.00049",
+   "location": "Results, LEC section following Figure 7 (CA3 vs LEC similarity scores)",
+   "quote": "One difficulty with examining correlations between CA3 and LEC similarity scores is that they cluster between 0 and 0.1, which does not offer parametric space for detecting significant relationships.",
+   "value": "0 to 0.1",
+   "units": "Vazdarjanova-Guzowski similarity score (0 = independent ensembles, 1 = identical)",
+   "species": "rat (F344 young and aged)",
+   "preparation": "Arc catFISH with CTB retrograde tracer injected into CA3; layer II LEC neurons CTB+ (project to CA3)",
+   "denominator": "CTB+ layer II LEC cells in CTB-labelled fields (mean 8.26 CTB+ of 40.94 LEC cells per image in young rats)",
+   "window": "two 5-min epochs of random foraging in two different novel environments, 20 min apart",
+   "read_from": "text",
+   "notes": "Two different environments, not two objects. The range is stated for CA3 and LEC-projection-neuron scores together. The brief lists 'Maurer, Burke, Diba and Barnes 2017 J Neurosci' as already recorded; the LEC-to-CA3 Arc paper verified here is Front Syst Neurosci 11:49, so this similarity value may be new. Formula equivalence: their score is (P(both) − pE1·pE2)/(least epoch − pE1·pE2). When pE1 = pE2 = p this equals (P(both) − p²)/(p − p²) = (P(both)/p² − 1)/(1/p − 1), which is exactly the E10 score. So 0 to 0.1 maps directly onto E10's score for equal per-epoch shares.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "b",
+   "kind": "measured",
+   "source": "Maurer et al. 2017 Front Syst Neurosci 11:49 (as above)",
+   "doi": "10.3389/fnsys.2017.00049",
+   "pmid": "28713251",
+   "doi_checked": "PubMed metadata checked",
+   "location": "Results, LEC similarity score paragraph (Figure 6E)",
+   "quote": "Specifically, LEC neurons that project to CA3 are significantly more likely to have non-overlapping populations of neural activity between two epochs of exploring different novel environments than the general population of layer II LEC neurons.",
+   "value": "similarity score lower in CA3-projecting LEC II cells than in all LEC II cells (F(1,15) = 28.93, p < 0.001); numbers in Figure 6E only",
+   "units": "qualitative comparison",
+   "species": "rat",
+   "preparation": "as above",
+   "denominator": "CTB+ LEC II cells vs all LEC II cells",
+   "window": "as above",
+   "read_from": "text",
+   "notes": "Figure 6E values not read. Figure 7: all LEC II cells were active in both epochs more than chance predicts (Z = −3.54), CTB+ cells less than chance (Z = 2.36).",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "measured",
+   "source": "Maurer et al. 2017 Front Syst Neurosci 11:49 (as above)",
+   "doi": "10.3389/fnsys.2017.00049",
+   "pmid": "28713251",
+   "doi_checked": "PubMed metadata checked",
+   "location": "Results, LEC section (Figure 6B)",
+   "quote": "The percent of cells that expressed Arc was significantly higher when the LEC neuron population was restricted to those neurons that project to CA3 compared to all layer II LEC cells [Figure 6B; F(1, 15) = 261.90, p < 0.001].",
+   "value": "higher share Arc+ in CA3-projecting LEC II cells than in all LEC II cells; per-epoch shares only in Figure 6B-D (not read)",
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "Arc catFISH + CTB",
+   "denominator": "CTB+ LEC II cells vs all LEC II cells",
+   "window": "5-min epoch of foraging in a novel environment",
+   "read_from": "text",
+   "notes": "Per-environment active share for LEC II is in the figure only; brief says this paper's shares are already recorded.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "measured",
+   "source": "Burke SN, Maurer AP, Hartzell AL, Nematollahi S, Uprety A, Wallace JL, Barnes CA (2012) Representation of three-dimensional objects by the rat perirhinal cortex. Hippocampus 22(10):2032-44",
+   "doi": "10.1002/hipo.22060",
+   "pmid": "22987680",
+   "doi_checked": "PubMed metadata (PMID 22987680, PMC3447635) gives DOI 10.1002/hipo.22060",
+   "location": "Abstract; Results 'Behavioral correlates of perirhinal cortical cell spiking activity' (1,000 principal neurons; per-condition shares in Figure 3B)",
+   "quote": "Approximately 38% of PRC neurons demonstrated \"object fields\" (a selective increase in firing at the location of one or more objects).",
+   "value": 0.38,
+   "units": "fraction of PRC principal cells with an object field at one or more objects",
+   "species": "rat (F344)",
+   "preparation": "tetrode recording, area 36 mostly, layers II/III (539 cells) and V; circular track with objects",
+   "denominator": "PRC principal neurons recorded (1,000 total, interneurons excluded); object-field criterion: information score > 0.5 bits/spike and >= 4 consecutive 4.1-cm bins above mean rate overlapping an object",
+   "window": "one track session epoch (laps around track)",
+   "read_from": "text",
+   "notes": "Share across all objects on the track (8 objects per the companion paper), so the per-object share is lower; the per-object share is not given in text. No layer difference in object-field share (T(5) = 0.24, p = 0.82).",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "measured",
+   "source": "Burke et al. 2012 Hippocampus 22:2032-44 (as above)",
+   "doi": "10.1002/hipo.22060",
+   "pmid": "22987680",
+   "doi_checked": "PubMed metadata checked",
+   "location": "Results, epoch-to-epoch correlation paragraph (Figure 5)",
+   "quote": "When the proportion of cells that showed stable activity between epochs (r ≥ 0.8) was calculated for the three different behavioral conditions it was observed that when objects remained the same between epochs (Objects both epochs condition) 42.1% of cells showed high stability. In contrast, when the objects changed between epochs (Novel objects both epochs) 32.7% of cells showed stability. Finally, when the track did not contain objects between epochs only 12.5% of cells had a correlation greater than 0.8 between epochs.",
+   "value": {
+    "same_objects": 0.421,
+    "different_objects": 0.327,
+    "no_objects": 0.125
+   },
+   "units": "fraction of active cells with epoch-1 vs epoch-2 rate-map correlation r >= 0.8",
+   "species": "rat",
+   "preparation": "tetrode recording, 2 rats in all three conditions",
+   "denominator": "cells active on maze (max rate > 2.0 Hz in at least one epoch); statistics on cells, N = 2 rats",
+   "window": "epoch 1 vs epoch 2 of track running",
+   "read_from": "text",
+   "notes": "Overlap proxy for two different object sets at the same positions: about 10 percentage points fewer stable cells when objects change. Authors: 'It is also conceivable that object identity is sparsely encoded in the PRC and that a 10% change in the population of active cells when the object stimuli change is sufficient to represent the new sensory input within this brain region.' This is a rate-map correlation, not an active-set overlap, so it cannot be put into the E10 score.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "measured",
+   "source": "Xu W, Wilson DA (2012) Odor-evoked activity in the mouse lateral entorhinal cortex. Neuroscience 223:12-20",
+   "doi": "10.1016/j.neuroscience.2012.07.067",
+   "pmid": "22871522",
+   "doi_checked": "PubMed metadata (PMID 22871522, PMC3455128) gives DOI 10.1016/j.neuroscience.2012.07.067",
+   "location": "Results, 'Single Unit Spontaneous and Odor Evoked Activity in aPCX and LEC' (Figure 4a)",
+   "quote": "On average, aPCX neurons showed net excitatory responses (at least 30% change in firing rate from baseline) to 5 of 6 odors tested while LEC single-units were excited by only 3, and showed significantly more robust net suppression than aPCX (Fig. 4a).",
+   "value": "3 of 6 odors per LEC unit on average (0.5 of odors per unit)",
+   "units": "odors exciting a unit (>= 30% rate change)",
+   "species": "mouse (B6SJLF/J)",
+   "preparation": "urethane-anaesthetised, single tungsten electrode, LEC layer not identified",
+   "denominator": "42 LEC single units from 13 mice (all recorded units; selection by isolation, not by response)",
+   "window": "3 s after odour onset vs 3 s before; 2-s odour pulses, 4 presentations per odour",
+   "read_from": "text",
+   "notes": "Per-odour share of units excited is not printed; 'excited by only 3 of 6' on average implies roughly half of recorded units excited per odour if responses were spread evenly, but this is an average count per unit and units were sampled by isolation, so treat as an upper-side value. 3 pure odours and 3 overlapping mixtures, so odours are not independent.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "measured",
+   "source": "Pilkiw M, Insel N, Cui Y, Finney C, Morrissey MD, Takehara-Nishiuchi K (2017) Phasic and tonic neuron ensemble codes for stimulus-environment conjunctions in the lateral entorhinal cortex. eLife 6:e28611",
+   "doi": "10.7554/eLife.28611",
+   "pmid": "28682237",
+   "doi_checked": "PubMed metadata (PMID 28682237, PMC5536943) gives DOI 10.7554/eLife.28611",
+   "location": "Results, CS-responding cells paragraph; Table 3",
+   "quote": "Among 250 cells recorded across seven rats (Table 2), 113 cells (45.2%) significantly changed their firing rate during the CS and subsequent intervals between CS offset and US onset relative to inter-trial intervals in at least one of six trial blocks (a random permutation test, α = 0.05; Table 3).",
+   "value": 0.452,
+   "units": "fraction of recorded LEC cells responding to a conditioned stimulus in at least one of six blocks",
+   "species": "rat",
+   "preparation": "tetrode recording, awake, trace eyeblink conditioning with auditory and visual CS in two boxes",
+   "denominator": "250 recorded LEC cells (all), 7 rats",
+   "window": "CS plus trace interval vs inter-trial interval; any of six trial blocks",
+   "read_from": "text",
+   "notes": "Union over 2 stimuli x 2 environments x paired/unpaired blocks, so per-stimulus share is lower. Layer split in tables: superficial 110 cells total, 56 CS-responding (see computed_here entry).",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "computed_here",
+   "source": "Pilkiw et al. 2017 eLife 6:e28611, Table 3 (CS-responding by layer) and Table 4 (all cells by layer)",
+   "doi": "10.7554/eLife.28611",
+   "pmid": "28682237",
+   "doi_checked": "PubMed metadata checked",
+   "location": "Table 3 row 'Superficial layers 56'; Table 4 rows 'Superficial layers 110' and 'Deep layers 140' (110 + 140 = 250 cells)",
+   "quote": "Superficial layers 56\t16 (28.6%) ... ; Superficial layers 110\t5 (4.5%) ...",
+   "value": 0.509,
+   "units": "fraction of superficial-layer LEC cells responding to a CS in at least one block",
+   "species": "rat",
+   "preparation": "as above",
+   "denominator": "110 superficial-layer LEC cells (layer II/III, not split)",
+   "window": "as above",
+   "read_from": "table",
+   "notes": "Arithmetic: 56 / 110 = 0.509. Deep layers: 57 / 140 = 0.407. Superficial means layers II-III together, not fan cells specifically.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "secondary",
+   "source": "Pilkiw et al. 2017 eLife 6:e28611, Discussion, citing Leitner et al. 2016, Suzuki et al. 1997, Xu and Wilson 2012, Young et al. 1997",
+   "doi": "10.7554/eLife.28611",
+   "pmid": "28682237",
+   "doi_checked": "PubMed metadata checked",
+   "location": "Discussion, first paragraphs",
+   "quote": "In the present data set, ~45% of cells responded to the CS, which falls within the range of selective cells for unimodal sensory stimuli (47–90%, Leitner et al., 2016; Suzuki et al., 1997; Xu and Wilson, 2012; Young et al., 1997) but higher than that of cells selective for object location (~30%, Deshmukh and Knierim, 2011; Tsao et al., 2013).",
+   "value": "0.47 to 0.90 of LEC cells responsive to some stimulus of one modality; ~0.30 object-location selective",
+   "units": "fraction of cells",
+   "species": "rat, mouse, monkey (mixed sources)",
+   "preparation": "mixed (recording and imaging)",
+   "denominator": "varies by source",
+   "window": "varies",
+   "read_from": "text",
+   "notes": "A range across studies and stimulus sets, not per stimulus. Same paragraph: 'In these earlier studies, object-trace selectivity was observed in ~15% of LEC cells (Tsao et al.' (truncated in extraction).",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "abstract_only",
+   "source": "Leitner FC, Melzer S, Lütcke H, Pinna R, Seeburg PH, Helmchen F, Monyer H (2016) Spatially segregated feedforward and feedback neurons support differential odor processing in the lateral entorhinal cortex. Nat Neurosci 19(7):935-44",
+   "doi": "10.1038/nn.4303",
+   "pmid": "27182817",
+   "doi_checked": "PubMed metadata (PMID 27182817) gives DOI 10.1038/nn.4303; no PMC full text",
+   "location": "Abstract",
+   "quote": "In vivo calcium imaging revealed that RE(+) neurons responded with higher selectivity to specific odors than CB(+) neurons and GABAergic neurons. At the population level, odor discrimination was significantly better for RE(+) than CB(+) neurons, and was lowest for GABAergic neurons.",
+   "value": "reelin+ (fan) LII cells more odour-selective than calbindin+ cells; shares not in abstract",
+   "units": "qualitative",
+   "species": "mouse",
+   "preparation": "in-vivo two-photon calcium imaging of LEC layer II, anaesthetised (per abstract only 'in vivo')",
+   "denominator": "not given in abstract",
+   "window": "not given in abstract",
+   "read_from": "abstract",
+   "notes": "Full text paywalled; not read. Per-odour responsive share and overlap for RE+ cells would be in its figures.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "measured",
+   "source": "Lehky SR, Tanaka K, Sereno AB (2021) Pseudosparse neural coding in the visual system of primates. Commun Biol 4:50",
+   "doi": "10.1038/s42003-020-01572-2",
+   "pmid": "33420410",
+   "doi_checked": "PubMed metadata (PMID 33420410, PMC7794537) gives DOI 10.1038/s42003-020-01572-2",
+   "location": "Results (Fig. 5c) and Methods, data set 5 'Perirhinal'",
+   "quote": "Prh cortex[37] (pseudosparseness = 0.813 ± 0.006, Fig. 5c), and area TE in AIT cortex[37] (pseudosparseness = 0.642 ± 0.012, Fig. 5d). The AIT and Prh data were collected with the same set of object stimuli. ... These data (plotted in Fig. 5c) contains N = 92 neurons collected using single electrodes. The stimuli consisted of 110 object images, both natural and man-made objects, against a neutral background.",
+   "value": 0.813,
+   "units": "mean Pearson correlation between population response vectors for pairs of different object images (pseudosparseness index)",
+   "species": "macaque",
+   "preparation": "single-electrode recording reanalysed from Lehky and Tanaka; perirhinal cortex",
+   "denominator": "92 perirhinal neurons, 110 object images",
+   "window": "stimulus response window of the original study (not restated in the passage read)",
+   "read_from": "text",
+   "notes": "Computed on raw responses including each cell's spontaneous rate; the authors' model attributes high values mainly to the spread of spontaneous activity across cells. So this is a correlation of rate vectors, not an overlap of active sets, and cannot be turned into the E10 score. Area TE with the same images: 0.642.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "abstract_only",
+   "source": "Xiang JZ, Brown MW (1998) Differential neuronal encoding of novelty, familiarity and recency in regions of the anterior temporal lobe. Neuropharmacology 37(4-5):657-76",
+   "doi": "10.1016/s0028-3908(98)00030-6",
+   "pmid": "9705004",
+   "doi_checked": "PubMed metadata (PMID 9705004) gives DOI 10.1016/s0028-3908(98)00030-6",
+   "location": "Abstract",
+   "quote": "Activity of 2072 neurones was recorded in the anterior temporal lobe--in area TE, perirhinal cortex, entorhinal cortex and hippocampus--during performance of a visual recognition task by monkeys. In area TE, perirhinal cortex and entorhinal cortex, 454 neurones (38% of the 1162 visually responsive neurones) responded differentially on the basis of the relative familiarity or recency of presentation of the stimuli",
+   "value": "0.38 of visually responsive TE+PRh+EC cells signal familiarity/recency; perirhinal alone not separated in abstract",
+   "units": "fraction of visually responsive neurons",
+   "species": "macaque",
+   "preparation": "single-unit recording, visual recognition task",
+   "denominator": "1162 visually responsive neurons pooled across TE, perirhinal and entorhinal cortex",
+   "window": "picture presentation",
+   "read_from": "abstract",
+   "notes": "Not a per-picture active share. Full text not read.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "abstract_only",
+   "source": "Ahn JR, Lee I (2015) Neural correlates of object-associated choice behavior in the perirhinal cortex of rats. J Neurosci 35(4):1692-705",
+   "doi": "10.1523/JNEUROSCI.3160-14.2015",
+   "pmid": "25632144",
+   "doi_checked": "PubMed metadata (PMID 25632144, PMC4308609) gives DOI 10.1523/JNEUROSCI.3160-14.2015; PMC returned no full text and publisher page refused automated fetch",
+   "location": "Abstract",
+   "quote": "However, we rarely observed a PRC neuron that represented a specific object exclusively regardless of spatial response in rats, although the neurons were influenced by the perceptual ambiguity of the object at the population level.",
+   "value": "pure object-selective PRC cells rare; share not in abstract",
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "tetrode recording, touchscreen object-cued spatial choice",
+   "denominator": "not given in abstract",
+   "window": "object sampling",
+   "read_from": "abstract",
+   "notes": "Full-text counts not read.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "abstract_only",
+   "source": "Keene CS, Bladon J, McKenzie S, Liu CD, O'Keefe J, Eichenbaum H (2016) Complementary functional organization of neuronal activity patterns in the perirhinal, lateral entorhinal, and medial entorhinal cortices. J Neurosci 36(13):3660-75",
+   "doi": "10.1523/JNEUROSCI.4368-15.2016",
+   "pmid": "27030753",
+   "doi_checked": "PubMed metadata (PMID 27030753, PMC4812128) gives DOI 10.1523/JNEUROSCI.4368-15.2016; PMC returned no full text and publisher page refused automated fetch",
+   "location": "Abstract",
+   "quote": "single neurons in PRC, LEC, and MEC, including those in both superficial and deep cortical areas and in grid, border, and head direction cells of MEC, have a highly similar range of selectivity to object and spatial dimensions of the task. By contrast, representational similarity analysis of population activity reveals a key distinction in the organization of information in these areas, such that PRC and LEC populations prioritize object over location information",
+   "value": "shares and similarity values not in abstract",
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "tetrode recording, object-place task",
+   "denominator": "not given in abstract",
+   "window": "not given in abstract",
+   "read_from": "abstract",
+   "notes": "Applies to questions a, b and c; full text not read.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "abstract_only",
+   "source": "Tsao A, Moser MB, Moser EI (2013) Traces of experience in the lateral entorhinal cortex. Curr Biol 23(5):399-405",
+   "doi": "10.1016/j.cub.2013.01.036",
+   "pmid": "23434282",
+   "doi_checked": "PubMed metadata (PMID 23434282) gives DOI 10.1016/j.cub.2013.01.036; no PMC copy",
+   "location": "Abstract",
+   "quote": "Whereas some neurons fired at the objects, other cells developed specific firing at places where objects had been located on previous trials, providing a readout of past experience in the environment. The latter cells generally did not respond to the object when it was present, suggesting that object cells and object-trace cells are independent cell classes.",
+   "value": "object and object-trace cells largely non-overlapping; shares not in abstract (Pilkiw et al. 2017 cite ~15% object-trace and ~30% object-location cells from this and Deshmukh and Knierim 2011)",
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "tetrode recording, open field with objects on some trials",
+   "denominator": "not given in abstract",
+   "window": "trial",
+   "read_from": "abstract",
+   "notes": "Full text not read.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "a",
+   "kind": "abstract_only",
+   "source": "Huang X, Schlesiger MI, Barriuso-Ortega I, Leibold C, MacLaren DAA, Bieber N, Monyer H (2023) Distinct spatial maps and multiple object codes in the lateral entorhinal cortex. Neuron 111(19):3068-3083.e7",
+   "doi": "10.1016/j.neuron.2023.06.020",
+   "pmid": "37478849",
+   "doi_checked": "PubMed metadata (PMID 37478849) gives DOI 10.1016/j.neuron.2023.06.020; publisher page refused automated fetch",
+   "location": "Abstract",
+   "quote": "We demonstrate that the LEC generates distinct spatial maps for different contexts that are independent of object coding and vice versa, thus providing evidence for pure spatial and pure object codes upstream of the hippocampus.",
+   "value": "object-cell share not in abstract",
+   "units": "qualitative",
+   "species": "mouse",
+   "preparation": "tetrode recording, LEC (layer 2 tetrode tips per search snippet, not read)",
+   "denominator": "not read",
+   "window": "not read",
+   "read_from": "abstract",
+   "notes": "Likely holds object-cell shares and between-context map correlations; full text not read.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "c",
+   "kind": "measured",
+   "source": "Sethumadhavan N, Strauch C, Hoang TH, Manahan-Vaughan D (2022) The perirhinal cortex engages in area and layer-specific encoding of item dimensions. Front Behav Neurosci 15:744669",
+   "doi": "10.3389/fnbeh.2021.744669",
+   "pmid": "35058755",
+   "doi_checked": "PubMed metadata (PMID 35058755, PMC8763964) gives DOI 10.3389/fnbeh.2021.744669",
+   "location": "Results, 'Novel Object Learning Changes Nuclear Arc mRNA Expression in the Perirhinal Cortex'; Figures 2-3",
+   "quote": "Post hoc analysis revealed that novel object exploration enhances nuclear Arc mRNA expression in both test groups (microscale (micro), macroscale (macro) items) compared to control animals (control: vs. micro p < 0.000001, vs. macro p < 0.00001), whereas no difference between the two test groups was detectable (micro vs. macro p = 0.714080).",
+   "value": "percent nuclear-Arc+ cells per layer shown only in Figures 2C-D and 3 (not read)",
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "Arc FISH (nuclear only, single epoch), areas 35 and 36, layers II, III, V-VI",
+   "denominator": "DAPI nuclei per image (about 86 to 128 per ROI image, Table 1)",
+   "window": "single 5-min novel item exploration",
+   "read_from": "text",
+   "notes": "Single epoch, so no overlap measure.",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "question": "b",
+   "kind": "computed_here",
+   "source": "Identity between the Vazdarjanova-Guzowski (2004) similarity score used by Maurer et al. 2017 and Burke et al. 2012 and the E10 Arc similarity score",
+   "doi": "10.3389/fnsys.2017.00049",
+   "pmid": "28713251",
+   "doi_checked": "PubMed metadata checked for the paper the formula is read from",
+   "location": "Maurer et al. 2017 Methods (similarity score); Burke et al. 2012 Results (formula: diff(E1E2)/(least epoch − p(E1E2)))",
+   "quote": "The value for diff (E1E2) is calculated from proportion of both+ cells – p(E1E2) ... 'least epoch' is the proportion of Arc positive cells for the behavioral epoch with the smallest percent of active neurons. (Burke et al. 2012, Hippocampus 22:2080)",
+   "value": "VG score = E10 score when pA = pB",
+   "units": "dimensionless",
+   "species": "n/a",
+   "preparation": "n/a",
+   "denominator": "n/a",
+   "window": "n/a",
+   "read_from": "text",
+   "notes": "VG = (P(both) − pA·pB)/(min(pA,pB) − pA·pB). With pA = pB = p: VG = (P(both) − p²)/(p − p²). E10 = (ratio − 1)/(1/p − 1) with ratio = P(both)/p², so E10 = ((P(both) − p²)/p²)/((1 − p)/p) = (P(both) − p²)/(p(1 − p)) = VG. When pA ≠ pB they differ (E10 needs one p). Consequence: the Maurer et al. 2017 range 0 to 0.1 for CA3-projecting LEC II cells across two different environments can be read as an E10 score of 0 to 0.1, to the extent the two epoch shares are similar (the paper reports epoch 1 share higher than epoch 2, F(1,15) = 5.58).",
+   "group": "lec_prh_active_share"
+  },
+  {
+   "group": "e12_shares",
+   "kind": "computed_here",
+   "what": "Share of cells active per event, from median firing rates",
+   "source": "Deshmukh, Johnson and Knierim 2012, Hippocampus (doi 10.1002/hipo.22046; entry in ec_in_vivo.json)",
+   "inputs": "median mean rate: LEC 0.6 Hz (127 units), LEC low-rate half 0.22 Hz, perirhinal 0.27 Hz (67 units); rat tetrodes, superficial and deep layers, foraging with objects",
+   "denominator": "recorded units (silent cells not counted); LEC sample mixes superficial and deep layers, not fan cells alone",
+   "value": {
+    "one_theta_cycle_125ms": {
+     "LEC_low": 0.0275,
+     "LEC_median": 0.075,
+     "PRh_median": 0.03375
+    },
+    "one_2s_picture_poisson": {
+     "LEC_low": 0.3559635789168586,
+     "LEC_median": 0.6988057880877978,
+     "PRh_median": 0.41725174762601036
+    }
+   },
+   "arithmetic": "per cycle: rate x 0.125 s (8 Hz theta, Latuske and colleagues 2015), at most one spike per cell per cycle; per picture: 1 - exp(-rate x 2 s), Poisson spikes at the median rate, 2 s per picture in the task",
+   "notes": "Upper-biased by the denominator (recorded cells fire); medians of skewed rates. The perirhinal value is a single median: no second end is stated."
+  }
+ ],
+ "treg_spend": {
+  "lec_cells_inhibition": {
+   "balance_before_usd": 20.327172,
+   "balance_after_usd": 20.31024,
+   "this_task_calls": 4,
+   "this_task_charged_usd": 0.006252,
+   "how": "4 x valyu.research.papers.search at $0.001563 each (call_result listing). The team balance fell $0.016932 because other sessions on the same team made treg.web.extract calls in the same window; those are not this task's.",
+   "cap_usd": 0.5
+  },
+  "prh_te_to_lec": {
+   "balance_before_usd": 20.327172,
+   "balance_after_usd": 20.30304,
+   "balance_difference_usd": 0.024132,
+   "sum_of_charges_reported_by_calls_usd": 0.01293,
+   "calls": "7 publication searches at 0.00099 each (tinyfish); 9 page extracts (treg.web.extract, 0.00025-0.001 each)",
+   "note": "Balance difference exceeds the itemised charges by about 0.011; the team balance is shared, so other activity in the same window may account for it. Either figure is under the 0.50 cap."
+  },
+  "lec_prh_active_share": {
+   "calls": 3,
+   "endpoint": "tinyfish.web.search.publications",
+   "usd_per_call": 0.00099,
+   "usd_total_own_calls": 0.00297,
+   "balance_before_usd": 20.327172,
+   "balance_after_usd": 20.314616,
+   "balance_drop_usd": 0.012556,
+   "note": "Balance is shared by the team; the drop beyond 0.00297 is from other concurrent use, not from this collection."
+  }
+ },
+ "not_found": {
+  "lec_cells_inhibition": [
+   {
+    "question": 1,
+    "item": "Stereological count of LEC layer II neurons in mouse, monkey (LEC-homologue only) or human",
+    "searched": "PubMed: 'neuron number entorhinal cortex layer II stereology rat', 'number estimates neuronal phenotypes layer II entorhinal'; human and monkey counts found only for whole EC (Gomez-Isla 1996; Long 2020)"
+   },
+   {
+    "question": 1,
+    "item": "Tissue share of LEC LII cells that are reelin+ fan cells vs calbindin+ pyramidal vs other (stereology)",
+    "searched": "PubMed 'reelin calbindin entorhinal layer II neurons' (7 hits, none with LEC shares in accessible text); Leitner 2016 and Kobro-Flatmoen & Witter 2019 likely hold this but are paywalled (abstract only); Witter 2017 review gives no numbers. Recorded-sample shares only (Nilssen 189/307 fan)."
+   },
+   {
+    "question": 1,
+    "item": "Number of LEC LII cells projecting to DG/CA3 vs CA1 (counts)",
+    "searched": "Only sample shares found (Nilssen 10/20 DG/CA3-projecting cells are fan; Vandrey 2020 74% of Sim1 fan cells back-labelled from DG)."
+   },
+   {
+    "question": 2,
+    "item": "Share of LEC layer II neurons that are GABAergic; PV/SST/5HT3a densities in LEC LII",
+    "searched": "PubMed, treg Valyu 'proportion of GABAergic neurons parvalbumin somatostatin interneuron density layer II lateral entorhinal cortex stereology' (no LEC hits); Witter 2017 review gives only 'PV ~half of EC interneurons' and 'few PV somata in LEC LIIa'. Primary sources (Wouterlood 1995, Miettinen 1996) not accessible."
+   },
+   {
+    "question": 2,
+    "item": "Fan-out (fan cells contacted per interneuron) and fan-in (interneurons per fan cell); single-spike unitary IPSP/EPSP sizes for LEC fan cells",
+    "searched": "Nilssen 2018 full text (gives probabilities and 70 Hz train responses only; Table 1 image unread). Not found elsewhere."
+   },
+   {
+    "question": 2,
+    "item": "Feedforward inhibition of fan cells from olfactory (LOT/piriform) input, quantified",
+    "searched": "Bitzenhofer 2022 measured feedforward excitation and PV/SOM inhibition by optogenetic drive but no LOT-evoked disynaptic IPSC numbers in the text read."
+   },
+   {
+    "question": 3,
+    "item": "Fan cell spike threshold and rheobase",
+    "searched": "Bitzenhofer 2022 (not reported in text), Vandrey 2020 (in Table S1, supplement not read), Nilssen 2018 (threshold defined in Methods, values in image table). Tahvildari & Alonso 2005 and Canto & Witter 2012 paywalled."
+   },
+   {
+    "question": 3,
+    "item": "In vivo fan cell intrinsic properties",
+    "searched": "None found."
+   },
+   {
+    "question": 4,
+    "item": "Spines per fan cell, total dendritic length, synapses per fan cell",
+    "searched": "treg Valyu 'fan cell total dendritic length spine density lateral entorhinal cortex layer II reconstruction' (no LEC values); Bitzenhofer 2022 has dendritic heat maps only; Canto & Witter 2012 and Tahvildari & Alonso 2005 abstracts have no numbers."
+   }
+  ],
+  "prh_te_to_lec": [
+   {
+    "question": 1,
+    "item": "Number of perirhinal neurons projecting to LEC (retrograde counts) in rat",
+    "searched": "Burwell and Amaral 1998a (abstract only; tables paywalled), Doan et al. 2019 full text (gives POR counts only), PubMed and treg publication search",
+    "status": "not found in open text; per-region counts exist in Burwell and Amaral 1998a tables, unread"
+   },
+   {
+    "question": 1,
+    "item": "Number of LEC layer II cells contacted by one perirhinal axon; perirhinal synapses per fan cell",
+    "searched": "PubMed 'perirhinal single axon reconstruction entorhinal', 'fan cells dendritic spines synapse number'; Pinto et al. 2006; Doan et al. 2019; treg searches",
+    "status": "not found"
+   },
+   {
+    "question": 1,
+    "item": "Share of LEC layer II input from perirhinal vs piriform vs postrhinal vs other cortex (rat, numeric)",
+    "searched": "Burwell and Amaral 1998a abstract (ranking only), Doan et al. 2019, rabies tracing search",
+    "status": "ranking only (perirhinal, insular, piriform, postrhinal); numbers not found in open text"
+   },
+   {
+    "question": 3,
+    "item": "Share of perirhinal input from TE (percent of labelled cells), monkey",
+    "searched": "Suzuki and Amaral 1994a (abstract only; full text paywalled; an unofficial lab-site PDF was not used), Villard et al. 2024, Saleem and Tanaka 1996",
+    "status": "qualitative only ('major' / 'vast majority' with TEO and V4)"
+   },
+   {
+    "question": 3,
+    "item": "TE neurons per perirhinal neuron (convergence); total neuron number of area TE",
+    "searched": "treg publication searches on TE stereology and isotropic fractionator; Collins et al. 2010 PNAS full text (PMC2936588, no per-area TE count); PubMed",
+    "status": "not found"
+   },
+   {
+    "question": 4,
+    "item": "Unitary EPSP/EPSC size, paired-pulse ratio of perirhinal input onto LEC layer II fan cells",
+    "searched": "Doan et al. 2019 (electrical stimulation, amplitudes only in figures), de Villers-Sidani et al. 2004 via thesis (no amplitudes in text), Biella et al. 2002, Willems et al. 2018/2019",
+    "status": "not found; only response rates, latencies and EPSP-IPSP incidence"
+   }
+  ],
+  "lec_prh_active_share": {
+   "per_stimulus_share_LEC_fan_cells": "No per-object or per-odour active share for identified fan (reelin+) cells read in text. Leitner et al. 2016 (paywalled) and Lee et al. 2021 Nature (PMC8744500; percent responsive only in extended-data figures) would hold it.",
+   "overlap_two_objects_LEC": "No Arc catFISH or imaging overlap between two different objects or object configurations in superficial LEC found. Closest: Maurer et al. 2017 (two environments, similarity 0 to 0.1) and Burke et al. 2012 perirhinal layer V (same objects twice; numbers in figures only).",
+   "per_picture_share_perirhinal": "No per-picture responsive share found in text for rat or monkey perirhinal. Burke et al. 2012b gives 38% with object fields across all objects on a track; Lehky et al. 2021 gives a population-vector correlation of 0.813 between 110 object images.",
+   "Igarashi_2014": "Read abstract via PubMed (PMID 24739966, DOI 10.1038/nature13162, no PMC); no shares in abstract, not entered.",
+   "Tsao_2018_time": "Not searched in full; time coding gives no per-stimulus share.",
+   "Wang_2018_Science": "Full text read (PMC6261310); egocentric bearing tuning, no per-object active share or overlap; not entered.",
+   "Comrie_2017_thesis": "Arizona repository PDF refused automated fetch (403); not read.",
+   "Chen_2024_LEC": "Not identified among searches run.",
+   "searches": "PubMed: Burke perirhinal Arc objects; LEC odor calcium imaging; Leitner 2016; perirhinal item dimensions Arc; Maurer LEC CA3 allocation; Xu Wilson LEC odor; Vandrey fan cells; Igarashi entorhinal Nature; Pilkiw LEC; fan cells imaging dopamine; Tsao LEC object; Wang Knierim egocentric; Ahn JR perirhinal; Keene LEC; Huang 2023 LEC object codes; Tozzi 2024 LEC engram; Lehky pseudosparse; Xiang Brown perirhinal; Holscher Rolls perirhinal. treg/tinyfish: Arc catFISH LEC perirhinal; perirhinal per-stimulus selectivity monkey; LEC layer 2 calcium imaging object fraction."
+  }
+ },
+ "corrections": {
+  "prh_te_to_lec": [
+   "Doan et al. 2019: '54 of 73' is the number of PER-evoked responses that were presumed monosynaptic (jitter < 700 us), not the number of layer II cells responding. The response figure among tested principal cells is 58/80 responding to both PER and POR."
+  ]
+ }
+}

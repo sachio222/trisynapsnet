@@ -1,0 +1,98 @@
+{
+ "1.0": {
+  "overlap_score": 0.37314929173017436,
+  "overlap_ratio": 6.5451266236946894,
+  "active_share": 0.06305033713579178,
+  "eta": 1.749133766724139,
+  "closer_lure_cosine_to_source": 0.7984215617179871,
+  "loss": {
+   "repeat": 0.9189708796443682,
+   "foil": 0.8325309853079582,
+   "closer": 0.8853716216797176
+  },
+  "p3_repeat_shift_foil_sd": 0.7718949890837187,
+  "p3_lure_shift_foil_sd": 0.5010844753612326,
+  "p3_p_old_lure_at_3pct_foils": 0.15,
+  "p3_p_old_repeat_at_3pct_foils": 0.3671875
+ },
+ "0.75": {
+  "overlap_score": 0.2090093131953421,
+  "overlap_ratio": 4.105950172987862,
+  "active_share": 0.06305033713579178,
+  "eta": 1.7461762914631056,
+  "closer_lure_cosine_to_source": 0.7984215617179871,
+  "loss": {
+   "repeat": 0.8503824632757532,
+   "foil": 0.6891655809769588,
+   "closer": 0.7819704602037124
+  },
+  "p3_repeat_shift_foil_sd": 1.4189364212994542,
+  "p3_lure_shift_foil_sd": 0.8774423731304246,
+  "p3_p_old_lure_at_3pct_foils": 0.26171875,
+  "p3_p_old_repeat_at_3pct_foils": 0.515625
+ },
+ "0.5": {
+  "overlap_score": 0.09318937341603992,
+  "overlap_ratio": 2.3848260924701705,
+  "active_share": 0.06305033713579178,
+  "eta": 1.749133766724139,
+  "closer_lure_cosine_to_source": 0.7984215617179871,
+  "loss": {
+   "repeat": 0.7498887008530781,
+   "foil": 0.4990875637571037,
+   "closer": 0.6328818151821736
+  },
+  "p3_repeat_shift_foil_sd": 2.684613584512126,
+  "p3_lure_shift_foil_sd": 1.5666335714852642,
+  "p3_p_old_lure_at_3pct_foils": 0.57109375,
+  "p3_p_old_repeat_at_3pct_foils": 0.77734375
+ },
+ "0.36": {
+  "overlap_score": 0.0481725196332138,
+  "overlap_ratio": 1.715860185369845,
+  "active_share": 0.06305033713579178,
+  "eta": 1.7455853967496613,
+  "closer_lure_cosine_to_source": 0.7984215617179871,
+  "loss": {
+   "repeat": 0.6826449856976129,
+   "foil": 0.3757465062570289,
+   "closer": 0.5336529348999579
+  },
+  "p3_repeat_shift_foil_sd": 4.128100149360398,
+  "p3_lure_shift_foil_sd": 2.3392230825381177,
+  "p3_p_old_lure_at_3pct_foils": 0.70390625,
+  "p3_p_old_repeat_at_3pct_foils": 0.8828125
+ },
+ "0.25": {
+  "overlap_score": 0.023271746769084563,
+  "overlap_ratio": 1.3458261490750583,
+  "active_share": 0.06305033713579178,
+  "eta": 1.7396874359795842,
+  "closer_lure_cosine_to_source": 0.7984215617179871,
+  "loss": {
+   "repeat": 0.6264179063143387,
+   "foil": 0.28414520629755013,
+   "closer": 0.4571820935957913
+  },
+  "p3_repeat_shift_foil_sd": 6.042283853235709,
+  "p3_lure_shift_foil_sd": 3.4400763000607073,
+  "p3_p_old_lure_at_3pct_foils": 0.85234375,
+  "p3_p_old_repeat_at_3pct_foils": 0.93359375
+ },
+ "0.0": {
+  "overlap_score": 0.00033392054406086106,
+  "overlap_ratio": 1.0049621739612182,
+  "active_share": 0.06305033713579178,
+  "eta": 1.7515033530318782,
+  "closer_lure_cosine_to_source": 0.7984215617179871,
+  "loss": {
+   "repeat": 0.5610633823099226,
+   "foil": 0.1741943912725059,
+   "closer": 0.36470979919902646
+  },
+  "p3_repeat_shift_foil_sd": 7.835862013636884,
+  "p3_lure_shift_foil_sd": 4.382730821083006,
+  "p3_p_old_lure_at_3pct_foils": 0.90078125,
+  "p3_p_old_repeat_at_3pct_foils": 0.94140625
+ }
+}

@@ -1,0 +1,208 @@
+{
+ "about": "E17 sources on how specific repetition suppression and familiarity depression are in inferior temporal and perirhinal cortex, and Kirwan and colleagues 2012's patient rates. read: 'full text' means the values were read in the article's full text; 'abstract only' entries give context and are not used to set any value. Transfer T = decrement after a related adapter divided by decrement after the identical adapter; computed values are in results/e17_transfer_arithmetic.json from scripts/e17_transfer_arithmetic.py.",
+ "sources": [
+  {
+   "id": "kaliukhovich2013",
+   "citation": "Kaliukhovich DA, De Baene W, Vogels R (2013) Effect of adaptation on object representation accuracy in macaque inferior temporal cortex. J Cogn Neurosci 25(5):777-789.",
+   "doi": "10.1162/jocn_a_00355",
+   "pmid": "23469883",
+   "read": "full text (author copy, KU Leuven repository Lirias)",
+   "preparation": "Macaque IT, awake, passive fixation. Experiment 1 (single units, the De Baene and Vogels 2010 data): adapter and test 300 ms each, ISI 300 ms, six shapes along a morph line, analysis window 300 ms from 50 ms. Experiment 2 (multi-unit, laminar probe): two familiar, highly dissimilar stimuli, 500 ms each, ISI 500 ms.",
+   "values": [
+    {"name": "median response reduction, test vs adapter (repetition)", "value": 0.22, "unit": "fraction of adapter response", "denominator": "80 responsive single units", "location": "Results, Effect of adaptation on shape discriminability, p. 780"},
+    {"name": "SUA mean response to preferred shape P as adapter", "value": 49.10, "unit": "spikes/s", "denominator": "mean over 80 single units, shape distance D = 2", "location": "Table 1, p. 781"},
+    {"name": "SUA adapter minus test, P after P (identical)", "value": 14.38, "unit": "spikes/s", "denominator": "80 single units", "location": "Table 1, p. 781"},
+    {"name": "SUA adapter minus test, P after L (2 morph steps away)", "value": 9.23, "unit": "spikes/s", "denominator": "80 single units", "location": "Table 1, p. 781"},
+    {"name": "SUA mean response to less preferred shape L as adapter", "value": 33.71, "unit": "spikes/s", "denominator": "80 single units", "location": "Table 1, p. 781"},
+    {"name": "SUA adapter minus test, L after L", "value": 8.37, "unit": "spikes/s", "denominator": "80 single units", "location": "Table 1, p. 781"},
+    {"name": "SUA adapter minus test, L after P", "value": 6.19, "unit": "spikes/s", "denominator": "80 single units", "location": "Table 1, p. 781"},
+    {"name": "MUA adapter P, P after P, P after L", "value": [59.27, 12.85, 3.16], "unit": "spikes/s (response, then adapter minus test)", "denominator": "468 responsive multi-unit sites, dissimilar stimuli", "location": "Table 1, p. 781"},
+    {"name": "MUA adapter L, L after L, L after P", "value": [50.03, 8.15, 3.30], "unit": "spikes/s", "denominator": "468 sites", "location": "Table 1, p. 781"},
+    {"name": "computed T, SUA at morph distance 2 (P, L)", "value": [0.642, 0.740], "unit": "ratio", "denominator": "from Table 1", "location": "computed"},
+    {"name": "computed T, MUA dissimilar stimuli (P, L)", "value": [0.246, 0.405], "unit": "ratio", "denominator": "from Table 1", "location": "computed"}
+   ],
+   "notes": "The paper states cross-adaptation was stronger in the single-unit experiment, where P and L were more similar, than in the multi-unit experiment with highly dissimilar stimuli (Discussion). Short lag only: one adapter, 300 or 500 ms before the test."
+  },
+  {
+   "id": "sawamura2006",
+   "citation": "Sawamura H, Orban GA, Vogels R (2006) Selectivity of neuronal adaptation does not match response selectivity: a single-cell study of the fMRI adaptation paradigm. Neuron 49(2):307-318.",
+   "doi": "10.1016/j.neuron.2005.11.028",
+   "pmid": "16423703",
+   "read": "full text (publisher open archive)",
+   "preparation": "Macaque dorsolateral TE, awake, fixation. Object images (drawings of common objects or animals), 300 ms on, 300 ms ISI unless stated. Test 1: sequences of up to 30 images. Test 2: probe pairs embedded in 12-image sequences of other random images.",
+   "values": [
+    {"name": "median first-repetition adaptation index (rA - rA1)/rA, test 1", "value": 0.40, "unit": "fraction", "denominator": "169 neurons (quartiles 0.25, 0.58)", "location": "Results, Adaptation Test 1"},
+    {"name": "median ninth-repetition adaptation index, test 1", "value": 0.57, "unit": "fraction", "denominator": "169 neurons", "location": "Results, Adaptation Test 1"},
+    {"name": "%AD intercept at %RD = 0 (B then A, where A and B drive the neuron equally), test 1", "value": [53, 62], "unit": "% of the repeat's adaptation that is lost", "denominator": "range over selections in Table 1 (n = 163 to 326 data points)", "location": "Table 1 and Results, Adaptation Test 1"},
+    {"name": "%AD intercept, test 2", "value": [71, 83], "unit": "%", "denominator": "range over eight selections, Table 3 (n = 38 to 103 data points)", "location": "Table 3"},
+    {"name": "%AD intercept, other durations and ISIs (300 to 900 ms)", "value": [37, 65], "unit": "%", "denominator": "20 to 23 neurons per condition", "location": "Table 2"},
+    {"name": "slope of %AD on %RD", "value": [0.05, 0.30], "unit": "per % response difference", "denominator": "Tables 1 and 3", "location": "Tables 1 and 3"},
+    {"name": "median repeat adaptation index, test 2", "value": 0.34, "unit": "fraction", "denominator": "53 neurons (quartiles 0.19, 0.47)", "location": "Results, Adaptation Test 2"},
+    {"name": "computed T at equal drive (1 - %AD/100), test 1 and test 2", "value": [[0.38, 0.47], [0.17, 0.29]], "unit": "ratio", "denominator": "from Tables 1 and 3", "location": "computed"}
+   ],
+   "notes": "By the paper's own definition (Experimental Procedures: %AD 0 = equal reduction, 100 = no reduction after X), an intercept near 60% leaves about 40% of a repeat's adaptation after B. The Results sentence reads the other way ('still about 60% of the adaptation obtained when A is repeated'); E17 uses the definition, so T 0.38 to 0.47 for test 1, and notes that the sentence would give about 0.60. For test 2 the text gives no such sentence, and the definition gives T 0.17 to 0.29. An image to which the neuron did not respond did not alter the response to a following effective image (Summary). A and B are different objects matched by the neuron's response, not variants of one picture."
+  },
+  {
+   "id": "kuravi2017",
+   "citation": "Kuravi P, Vogels R (2017) Effect of adapter duration on repetition suppression in inferior temporal cortex. Sci Rep 7:3162.",
+   "doi": "10.1038/s41598-017-03172-3",
+   "pmid": "28600555",
+   "pmcid": "PMC5466662",
+   "read": "full text (PMC)",
+   "preparation": "Macaque IT, awake, fixation. Adapter 300, 1500 or 3000 ms; ISI 300 ms; test 300 ms; analysis window 300 ms from 60 ms. Adaptation contrast index AI = (adapter - test)/(|adapter| + |test|) on net responses.",
+   "values": [
+    {"name": "median AI, repetition, 300/1500/3000 ms adapters", "value": [0.21, 0.22, 0.20], "unit": "index", "denominator": "92 neurons", "location": "Results, first section, Fig. 2"},
+    {"name": "test after a different adapter (alternation)", "value": "responses similar to the no-adapter condition", "unit": "qualitative", "denominator": "84 neurons tested without adapter", "location": "Results, Fig. 2C"},
+    {"name": "median AI, same position vs 10 degrees apart, 300 ms adapter", "value": [0.18, 0.12], "unit": "index", "denominator": "position test sample", "location": "Results, position test, Fig. 4"},
+    {"name": "median AI, same position vs 10 degrees apart, 3000 ms adapter", "value": [0.24, 0.05], "unit": "index", "denominator": "position test sample", "location": "Results, position test, Fig. 4"},
+    {"name": "computed decrement 2AI/(1+AI) for AI 0.21", "value": 0.347, "unit": "fraction", "denominator": "computed", "location": "computed"},
+    {"name": "computed T for a position change, 300 and 3000 ms adapters", "value": [0.702, 0.246], "unit": "ratio", "denominator": "computed", "location": "computed"}
+   ],
+   "notes": "Same picture at another position, not a similar picture. Short lag."
+  },
+  {
+   "id": "verhoef2008",
+   "citation": "Verhoef BE, Kayaert G, Franko E, Vangeneugden J, Vogels R (2008) Stimulus similarity-contingent neural adaptation can be time and cortical area dependent. J Neurosci 28(42):10631-10640.",
+   "doi": "10.1523/JNEUROSCI.3333-08.2008",
+   "pmid": "18923039",
+   "pmcid": "PMC6671350",
+   "read": "full text (PMC web page; numbers per size step are in figures only)",
+   "preparation": "Macaque IT (176 neurons) and PFC (126), sequential same-different tasks, 16 stimuli (4 shapes x 4 sizes over three octaves); responses 250 ms from 50 ms, also split into two 125 ms halves.",
+   "values": [
+    {"name": "adaptation vs size difference, same shape", "value": "diminished gradually from 0 to 3 octaves; significant suppression at 0 and 1 octave (full window), 0 to 2 octaves (first 125 ms), 0 only (second 125 ms)", "unit": "qualitative", "denominator": "IT neurons with significant responses", "location": "Results, IT size dependence; Fig. 3 and 4"},
+    {"name": "different-shape trials", "value": "S2 responses enhanced relative to S1 and to same-shape S2", "unit": "qualitative", "denominator": "IT and PFC", "location": "Results, Fig. 6"}
+   ],
+   "notes": "Gives the direction of the similarity dependence (graded with size change, lost for a different shape) but no per-step values in text."
+  },
+  {
+   "id": "fabbrini2019",
+   "citation": "Fabbrini F, Van den Haute C, De Vitis M, Baekelandt V, Vanduffel W, Vogels R (2019) Probing the mechanisms of repetition suppression in inferior temporal cortex with optogenetics. Curr Biol 29(12):1988-1998.",
+   "doi": "10.1016/j.cub.2019.05.014",
+   "pmid": "31178318",
+   "read": "full text (publisher open archive)",
+   "preparation": "Macaque IT, ChR2 or ChrimsonR expressed in IT neurons, photo-stimulation as adapter or test, 300 ms stimuli.",
+   "values": [
+    {"name": "median ACI, visual adapter then same visual test", "value": 0.176, "unit": "index (S2 no S1 - S2 after S1)/(sum)", "denominator": "units excited by photo-stimulation", "location": "Results, Fig. 5"},
+    {"name": "median ACI, photo-stimulation then photo-stimulation", "value": 0.031, "unit": "index", "denominator": "all units", "location": "Results, Fig. 4"},
+    {"name": "S2 contrast index when the visual adapter response was suppressed by photo-stimulation", "value": -0.019, "unit": "index (no significant change in RS)", "denominator": "suppressed units", "location": "Results, Fig. 6"}
+   ],
+   "notes": "Driving or silencing the recorded neuron itself changes little; the abstract concludes suppression has a transsynaptic origin with limited contribution of local synaptic depression and of nearby IT neurons."
+  },
+  {
+   "id": "meyer_rust2018",
+   "citation": "Meyer T, Rust NC (2018) Single-exposure visual memory judgments are reflected in inferotemporal cortex. eLife 7:e32259.",
+   "doi": "10.7554/eLife.32259",
+   "pmid": "29517485",
+   "pmcid": "PMC5843407",
+   "read": "full text (PMC)",
+   "preparation": "Macaque IT, two monkeys, single-exposure novel/familiar report; images 400 ms; familiar = seen once earlier in the session; n-back 1 to 64 (mean delays 4.5 s to 4.8 min).",
+   "values": [
+    {"name": "grand-mean suppression (novel - familiar)/novel at 1-back", "value": 0.11, "unit": "fraction", "denominator": "799 units, window 150 to 400 ms", "location": "Results, Single-exposure visual memory signals in IT cortex; Fig. 5"},
+    {"name": "suppression at n-back 2 to 64", "value": "decreased systematically with n-back; values in Fig. 5 only", "unit": "qualitative", "denominator": "799 units", "location": "Fig. 5"},
+    {"name": "trials per n-back in the pseudopopulation", "value": [15, 15, 16, 17, 17, 15, 12], "unit": "images", "denominator": "107 images", "location": "Results, FLD section"}
+   ],
+   "notes": "No lure or variant condition; specificity to a similar picture is not tested."
+  },
+  {
+   "id": "massey2008",
+   "citation": "Massey PV, Phythian D, Narduzzo K, Warburton EC, Brown MW, Bashir ZI (2008) Learning-specific changes in long-term depression in adult perirhinal cortex. J Neurosci 28(30):7548-7554.",
+   "doi": "10.1523/JNEUROSCI.1935-08.2008",
+   "pmid": "18650332",
+   "pmcid": "PMC6670846",
+   "read": "full text (PMC web page)",
+   "preparation": "Rat perirhinal slices (400 um, 28 to 30 C), field EPSPs from temporal and entorhinal inputs, after paired viewing (one eye novel pictures, other eye familiar pictures); slices 60 min after the last viewing.",
+   "values": [
+    {"name": "LTD after 5 Hz for 10 min, novel hemisphere (methylscopolamine)", "value": "17 +/- 4", "unit": "% depression at 60 min", "denominator": "n = 10 slices", "location": "Results, Fig. 4a"},
+    {"name": "LTD, familiar hemisphere (methylscopolamine)", "value": "6 +/- 5 (not significant)", "unit": "%", "denominator": "n = 10", "location": "Results, Fig. 4a"},
+    {"name": "LTD with scopolamine, novel and familiar", "value": ["14 +/- 4", "16 +/- 3"], "unit": "%", "denominator": "n = 12", "location": "Results, Fig. 4b"},
+    {"name": "LTD in controls without pictures", "value": "17 +/- 2", "unit": "%", "denominator": "n = 10", "location": "Results"},
+    {"name": "depotentiation (1 Hz, 900 pulses), normalized to LTP", "value": ["84 +/- 3 (novel)", "97 +/- 3 (familiar)"], "unit": "% of LTP level", "denominator": "n = 13 pairs", "location": "Results, Fig. 2b"},
+    {"name": "input specificity", "value": "no plasticity in the nonconditioned pathway (data not shown)", "unit": "qualitative", "denominator": "two pathways per slice", "location": "Materials and Methods"}
+   ],
+   "notes": "Measures a synaptic depression that prior viewing occludes and that is pathway specific; it does not measure specificity to one picture among similar pictures."
+  },
+  {
+   "id": "kirwan2012",
+   "citation": "Kirwan CB, Hartshorn A, Stark SM, Goodrich-Hunsaker NJ, Hopkins RO, Stark CEL (2012) Pattern separation deficits following damage to the hippocampus. Neuropsychologia 50(10):2408-2414.",
+   "doi": "10.1016/j.neuropsychologia.2012.06.011",
+   "pmid": "22732491",
+   "pmcid": "PMC3411917",
+   "read": "full text (PMC author manuscript)",
+   "preparation": "Three patients with bilateral hippocampal damage (CA, JRW, RS) and 11 matched controls. Study 30 objects (pleasant/unpleasant, 3 s), 3 min filled delay, test 60 items: 15 repeats, 15 lures (same kind of object, different example), 30 foils; old/similar/new.",
+   "values": [
+    {"name": "patients, objects: p(old | target), p(old | lure), p(old | foil)", "value": [0.80, 0.54, 0.28], "unit": "proportion", "denominator": "patient means (SD 0.12, 0.07, 0.16)", "location": "Table 2"},
+    {"name": "patients, objects: p(similar | lure), p(new | lure)", "value": [0.29, 0.17], "unit": "proportion", "denominator": "patient means", "location": "Table 2"},
+    {"name": "controls, objects: p(old | target), p(old | lure), p(old | foil)", "value": [0.91, 0.46, 0.25], "unit": "proportion", "denominator": "11 controls (SD 0.07, 0.18, 0.22)", "location": "Table 2"},
+    {"name": "controls, objects: p(similar | lure), p(new | lure)", "value": [0.51, 0.03], "unit": "proportion", "denominator": "11 controls", "location": "Table 2"},
+    {"name": "corrected old, objects, p(old | lure) - p(old | foil)", "value": [0.21, 0.26], "unit": "proportion (controls, patients)", "denominator": "SD 0.21, 0.10; t(12) = 0.45, p = 0.66", "location": "Results, corrected old scores"},
+    {"name": "combined faces and objects, p(old | lure)", "value": [0.37, 0.38], "unit": "proportion (controls, patients)", "denominator": "group means", "location": "Table 2, Combined rows"},
+    {"name": "computed d'(target), d'(lure) from foil, objects", "value": {"patients": [1.424, 0.683], "controls": [2.015, 0.574]}, "unit": "z units", "denominator": "equal-variance signal detection on Table 2 means", "location": "computed"}
+   ],
+   "notes": "E11's 0.54 and 0.26 are the object rows; e8c_paper_notes' 0.38 against 0.37 are the combined rows. Both readings match Table 2."
+  },
+  {
+   "id": "motley_kirwan2012",
+   "citation": "Motley SE, Kirwan CB (2012) A parametric investigation of pattern separation processes in the medial temporal lobe. J Neurosci 32(38):13076-13084.",
+   "doi": "10.1523/JNEUROSCI.5920-11.2012",
+   "pmid": "22993425",
+   "pmcid": "PMC6621479",
+   "read": "full text (PMC web page)",
+   "preparation": "Human fMRI, objects rotated 0, 15, 25, 35 or 55 degrees from the studied view; 2.5 s per image.",
+   "values": [
+    {"name": "accuracy for rotated items (called rotated)", "value": [0.22, 0.35, 0.50, 0.56], "unit": "proportion at 15, 25, 35, 55 degrees", "denominator": "participants", "location": "Results, behaviour"},
+    {"name": "MTL and ventral-stream ROI fits", "value": "adjusted R2 -0.53 to 0.42 for left MTL; 35 degree point off every fit", "unit": "fit quality", "denominator": "functional ROIs", "location": "Table 3"}
+   ],
+   "notes": "BOLD in functional ROIs, no perirhinal ROI reported separately; not usable for a perirhinal transfer value."
+  },
+  {
+   "id": "vogels2016",
+   "citation": "Vogels R (2016) Sources of adaptation of inferior temporal cortical responses. Cortex 80:185-195.",
+   "doi": "10.1016/j.cortex.2015.08.024",
+   "pmid": "26518166",
+   "read": "full text (accepted manuscript, Lirias); review",
+   "preparation": "Review of macaque IT adaptation.",
+   "values": [
+    {"name": "De Baene and Vogels 2010 position test, median AI different vs same location", "value": [0.21, 0.36], "unit": "index", "denominator": "as reported by the review", "location": "section on position, p. 13 of manuscript"}
+   ],
+   "notes": "Review statement: cross-adaptation 'will depend on the overlap of the adapted input and the input related to the test stimulus' (section 2.2). De Baene and Vogels 2010 itself was not read (paywalled)."
+  },
+  {
+   "id": "li1993",
+   "citation": "Li L, Miller EK, Desimone R (1993) The representation of stimulus familiarity in anterior inferior temporal cortex. J Neurophysiol 69(6):1918-1929.",
+   "doi": "10.1152/jn.1993.69.6.1918",
+   "pmid": "8350131",
+   "read": "abstract only (subscriber access)",
+   "values": [
+    {"name": "cells declining with familiarity", "value": "about one third of anterior-ventral IT cells; plateau about 40% of peak after 6 to 8 repetitions; stimulus specific; bridged > 150 presentations", "unit": "abstract", "denominator": "abstract", "location": "abstract, points 3 and 4"}
+   ],
+   "notes": "Context only; not used for any value."
+  },
+  {
+   "id": "xiang_brown1998",
+   "citation": "Xiang JZ, Brown MW (1998) Differential neuronal encoding of novelty, familiarity and recency in regions of the anterior temporal lobe. Neuropharmacology 37(4-5):657-676.",
+   "doi": "10.1016/s0028-3908(98)00030-6",
+   "pmid": "9705004",
+   "read": "abstract only (paywalled)",
+   "values": [
+    {"name": "differential neurons in TE, perirhinal and entorhinal cortex", "value": "454 of 1162 visually responsive (38%); familiarity decrement takes 4 to 8 min to develop; memory spans about 24 h", "unit": "abstract", "denominator": "abstract", "location": "abstract"}
+   ],
+   "notes": "Context only. A course-reading PDF copy was found and not used."
+  },
+  {
+   "id": "bogacz_brown_models",
+   "citation": "Bogacz R, Brown MW and colleagues, familiarity discrimination network models (2001, 2003).",
+   "read": "not read for E17",
+   "notes": "Models, not recordings. Not used for any value."
+  }
+ ],
+ "not_found": [
+  "A recording of the long-lag familiarity decrement (minutes, many intervening pictures) to a similar variant of a once-seen picture, in IT, perirhinal cortex or a human perirhinal ROI.",
+  "A recording that ties the transfer ratio to a stated overlap of the input codes.",
+  "A synaptic rule with measured parameters that depresses responses to one picture and not to similar or unrelated pictures."
+ ],
+ "search": {
+  "scholar_queries_via_treg": 10,
+  "treg_cost_usd": 0.010,
+  "full_text_routes": "PMC XML (NCBI efetch), PMC and publisher open-archive pages, KU Leuven Lirias author copies"
+ }
+}

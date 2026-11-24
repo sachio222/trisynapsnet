@@ -1,0 +1,90 @@
+{
+ "kaliukhovich2013": {
+  "sua_P": {
+   "decrement_identical": 0.29287169042769856,
+   "decrement_related": 0.1879837067209776,
+   "T": 0.6418636995827538
+  },
+  "sua_L": {
+   "decrement_identical": 0.2482942746959359,
+   "decrement_related": 0.18362503708098488,
+   "T": 0.7395459976105139
+  },
+  "mua_P": {
+   "decrement_identical": 0.21680445419267755,
+   "decrement_related": 0.05331533659524211,
+   "T": 0.24591439688715955
+  },
+  "mua_L": {
+   "decrement_identical": 0.1629022586448131,
+   "decrement_related": 0.06596042374575255,
+   "T": 0.40490797546012264
+  }
+ },
+ "kuravi2017_position": {
+  "adapter_300ms": {
+   "decrement_same_position": 0.3050847457627119,
+   "decrement_other_position": 0.21428571428571425,
+   "T": 0.7023809523809522
+  },
+  "adapter_3000ms": {
+   "decrement_same_position": 0.3870967741935484,
+   "decrement_other_position": 0.09523809523809523,
+   "T": 0.24603174603174602
+  }
+ },
+ "kuravi2017_repeat_decrement_ai_0.21": 0.34710743801652894,
+ "sawamura2006_T": {
+  "test1_first_vs_second_ranges": [
+   0.38,
+   0.47
+  ],
+  "test1_adapting_neurons": [
+   0.38,
+   0.39
+  ],
+  "test2_ranges": [
+   0.17000000000000004,
+   0.29000000000000004
+  ]
+ },
+ "kirwan2012_objects": {
+  "patients": {
+   "lure_minus_foil": 0.26,
+   "target_minus_foil": 0.52,
+   "d_target": 1.4244627408441306,
+   "d_lure": 0.683275227782686,
+   "lure_over_target": 0.4796722358478678
+  },
+  "controls": {
+   "lure_minus_foil": 0.21000000000000002,
+   "target_minus_foil": 0.66,
+   "d_target": 2.0152447838862986,
+   "d_lure": 0.574056029684612,
+   "lure_over_target": 0.28485672523492345
+  }
+ },
+ "model_kirwan_target": {
+  "repeat_shift_R": [
+   7.256850820276938,
+   0.3000416469727159
+  ],
+  "foil_anchor": 0.026,
+  "needed_lure_shift_sd": 1.378025299098483,
+  "T_needed_at_R": 0.18989301740198847,
+  "e12_linear_rule_T_at_C1": 0.1680473372781065,
+  "excess_at_T_R": {
+   "low_0.17": 0.2130167064994812,
+   "kirwan_ratio_0.48": 0.9119483162564618,
+   "high_0.74": 0.9736947833765308
+  },
+  "R_for_hit_0.80": 2.784754984677981,
+  "T_needed_at_R_hit_0.80": 0.49484615583077335,
+  "excess_at_T_R_hit_0.80": {
+   "low_0.17": 0.0448180697946054,
+   "kirwan_ratio_0.48": 0.24580465337317606,
+   "high_0.74": 0.5208017298842895
+  },
+  "excess_e12_linear_rule": 0.20864360563973308
+ }
+}

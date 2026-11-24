@@ -1,0 +1,63 @@
+{
+ "note": "E22 part 1 inputs. Each value is quoted from the full text named; 'computed' values are arithmetic on those numbers (scripts/e22_per_viewing.py).",
+ "sources": [
+  {"id": "massey2008",
+   "citation": "Massey PV, Phythian D, Narduzzo K, Warburton EC, Brown MW, Bashir ZI (2008) Learning-specific changes in long-term depression in adult perirhinal cortex. J Neurosci 28(30):7548-7554.",
+   "doi": "10.1523/JNEUROSCI.1935-08.2008", "read": "full text",
+   "preparation": "rat perirhinal slices, extracellular field EPSPs in layers II/III, submerged chamber 28-30 C",
+   "values": [
+    {"name": "de novo LTD induction", "value": "5 Hz stimulation, 10 min train", "pulses_computed": 3000, "location": "Materials and Methods"},
+    {"name": "LTD, novel hemisphere, methylscopolamine", "value": "17 +/- 4% depression", "n": 10, "location": "Results"},
+    {"name": "LTD, controls without pictures", "value": "17 +/- 2%", "n": 10, "location": "Results"},
+    {"name": "LTD, scopolamine, novel and familiar", "value": ["14 +/- 4%", "16 +/- 3%"], "n": 12, "location": "Results"},
+    {"name": "LTD, familiar hemisphere (occluded by repeated viewing)", "value": "6 +/- 5% (not significant)", "n": 10, "location": "Results"},
+    {"name": "depotentiation", "value": "900 stimuli at 1 Hz, 20 min after LTP; LTP 122 +/- 5% to 100 +/- 5% (novel)", "location": "Results"}
+   ],
+   "dose_response": "none: one pulse count per protocol, no depression against pulse number, no time course during induction in the text"},
+  {"id": "griffiths2008",
+   "citation": "Griffiths S, Scott H, Glover C, Bienemann A, Ghorbel MT, Uney J, Brown MW, Warburton EC, Bashir ZI (2008) Expression of long-term depression underlies visual recognition memory. Neuron 58:186-194.",
+   "doi": "10.1016/j.neuron.2008.02.022", "read": "full text",
+   "preparation": "rat perirhinal slices, whole-cell, submerged chamber 20-25 C",
+   "values": [
+    {"name": "LTD", "value": "to 46% +/- 6% of baseline", "n": 9, "induction": "200 stimuli at 1 Hz paired with depolarization to -40 mV", "location": "Results, Fig. 1A"},
+    {"name": "field LTD protocol", "value": "5 Hz for 10 min (abolished by D-AP5: 98 +/- 3%)", "location": "Results; Experimental Procedures"}
+   ],
+   "dose_response": "none"},
+  {"id": "cho2001",
+   "citation": "Cho K, Aggleton JP, Brown MW, Bashir ZI (2001) An experimental test of the role of postsynaptic calcium levels in determining synaptic strength using perirhinal cortex of rat. J Physiol 532:459-466.",
+   "doi": "10.1111/j.1469-7793.2001.0459f.x", "read": "full text",
+   "preparation": "rat perirhinal slices, whole-cell, layer II-III pyramidal neurones, 28-30 C",
+   "values": [
+    {"name": "LTD at -40 mV against [EGTA] 0.2, 0.5, 2, 5, 10 mM", "value": "-2 +/- 14, -40 +/- 8, -56 +/- 7, -34 +/- 6, -1 +/- 5 %", "n": "4 (3 at 10 mM)", "induction": "200 stimuli, 1 Hz", "location": "Results, Fig. 1"},
+    {"name": "LTD at -70 mV against [EGTA]", "value": "-5 +/- 5, -39 +/- 8, -36 +/- 10, -1 +/- 4, +4 +/- 9 %", "location": "Results, Fig. 1D"},
+    {"name": "standard internal", "value": "0.5 mM EGTA gives robust LTD (Cho et al. 2000)", "location": "Results"}
+   ],
+   "dose_response": "against calcium buffering only, not against pulse number"},
+  {"id": "sawamura2006",
+   "citation": "Sawamura H, Orban GA, Vogels R (2006) Selectivity of neuronal adaptation does not match response selectivity: a single-cell study of the fMRI adaptation paradigm. Neuron 49:307-318.",
+   "doi": "10.1016/j.neuron.2005.11.028", "read": "full text",
+   "preparation": "macaque IT, awake fixation; 300 ms stimuli; spikes counted 60-360 ms after onset",
+   "values": [
+    {"name": "mean response, first presentation, adaptation test 1", "value": {"A": 52, "B": 47, "C": 12}, "unit": "spikes/s", "n": 159, "location": "Results"},
+    {"name": "mean response, search test", "value": {"A": 53, "B": 48, "C": 13}, "unit": "spikes/s", "location": "Results"}
+   ]},
+  {"id": "kaliukhovich2013",
+   "citation": "Kaliukhovich DA, De Baene W, Vogels R (2013) Effect of adaptation on object representation accuracy in macaque inferior temporal cortex. J Cogn Neurosci 25:777-789.",
+   "doi": "10.1162/jocn_a_00355", "read": "full text",
+   "preparation": "macaque IT single units, 300 ms stimuli, window 50-350 ms",
+   "values": [{"name": "mean response as adapter, preferred P and less preferred L", "value": [49.1, 33.71], "unit": "spikes/s", "n": 80, "location": "Table 1"}]},
+  {"id": "mruczek2012",
+   "citation": "Mruczek REB, Sheinberg DL (2012) Stimulus selectivity and response latency in putative inhibitory and excitatory neurons of the primate inferior temporal cortex. J Neurophysiol 108:2725-2736.",
+   "doi": "10.1152/jn.00618.2012", "read": "full text",
+   "values": [{"name": "evoked rate to most effective stimulus, putative excitatory neurons", "value": 24.0, "unit": "spikes/s", "location": "Results, Fig. 2B"},
+              {"name": "spontaneous rate, putative excitatory neurons", "value": 2.1, "unit": "spikes/s", "location": "Results, Fig. 2A"}]},
+  {"id": "meyer_rust2018",
+   "citation": "Meyer T, Rust NC (2018) Single-exposure visual memory judgments are reflected in inferotemporal cortex. eLife 7:e32259.",
+   "doi": "10.7554/eLife.32259", "read": "full text",
+   "values": [
+    {"name": "suppression at immediate repetition (1-back)", "value": "~11% decrement, grand mean of 799 units, 150-400 ms", "location": "Results, Fig. 5b"},
+    {"name": "lag", "value": "suppression magnitudes decreased systematically with n-back (1 to 64 trials; mean delays 4.5 s to 4.8 min); values beyond 1-back in Fig. 5b only", "location": "Results"},
+    {"name": "viewing time", "value": "400 ms in the monkeys; 2-3 s in classic human visual recognition memory studies", "location": "Results"}
+   ]}
+ ]
+}

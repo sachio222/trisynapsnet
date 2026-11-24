@@ -1,0 +1,1107 @@
+{
+ "title": "Source values for E14: how strongly a CA1 pyramidal cell is driven by Schaffer collateral (CA3) input against temporoammonic (EC layer III, SLM) input, their convergence, theta-phase separation, and CA1 and behaviour without CA3 input",
+ "built": "2026-11-24",
+ "rules": "Every entry was read in the text named in read_from; 'abstract_only' entries could be read only as abstracts; 'secondary' entries report a study as described by the paper read; 'computed_here' entries show their arithmetic. Quotes are verbatim from the extracted text (markdown emphasis removed; '...' marks joined sentences). Model results are labelled in notes. DOIs and PMIDs checked against PubMed metadata (get_article_metadata) on 2026-11-24 unless doi_checked says otherwise. No Sci-Hub, pirate, archived or unknown-uploader copies (an academia.edu copy of Colgin 2009 was not used). Jarsky 2005 was read in the author lab PDF on janelia.org. Direct WebFetch of PMC pages returned a browser check, so PMC pages were extracted through treg web.extract.",
+ "groups": {
+  "sc_ta_strength": "Somatic EPSP/spike output from SC against TA stimulation in CA1 pyramidal cells; dendritic attenuation of distal (SLM) inputs; whether TA alone fires CA1 pyramidal cells; feedforward inhibition",
+  "sc_ta_convergence": "Synapses per CA1 pyramidal cell in stratum radiatum/oriens (CA3) against stratum lacunosum-moleculare (EC), and presynaptic CA3 vs EC3 cell numbers",
+  "theta_phase": "Theta-phase separation of CA3 and EC3 firing and of the two inputs to CA1; slow vs fast gamma routing",
+  "ta_alone_lesion": "CA1 and behaviour with CA3 input removed, silenced or made non-plastic (Brun 2002, Nakashiba 2008/2009, Nakazawa 2002, McHugh & Tonegawa 2009)"
+ },
+ "entries": [
+  {
+   "source": "Ang CW, Carlson GC, Coulter DA 2005 J Neurosci 25(42):9567-9580",
+   "doi": "10.1523/JNEUROSCI.2992-05.2005",
+   "pmid": "16237162",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16237162, 2026-11-24): title 'Hippocampal CA1 circuitry dynamically gates direct cortical inputs preferentially at theta frequencies.', first author Ang CW, 2005 J Neurosci 25(42):9567-80, DOI 10.1523/JNEUROSCI.2992-05.2005 matches.",
+   "read_from": "PMC2048747 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'Schaffer collateral activity gates temporoammonic EPSPs', para 1; Fig. 1A",
+   "quote": "Synaptic activation of Schaffer collaterals evoked a prominent somatic EPSP (15.8 ± 1.35 mV), followed by an IPSP (-3.45 ± 0.44 mV; n = 12)",
+   "value": {
+    "SC_somatic_EPSP_mV": 15.8,
+    "SC_somatic_EPSP_sem_mV": 1.35,
+    "SC_followed_IPSP_mV": -3.45,
+    "IPSP_sem_mV": 0.44
+   },
+   "units": "mV (mean ± SEM)",
+   "species": "rat (male)",
+   "preparation": "acute hippocampal slices from 4-8-week-old male rats, whole-cell somatic and dendritic patch plus voltage-sensitive dye imaging, 34 +/- 1 C; TA stimulus = burst of 4 at 100 Hz in SLM, SC stimulus = single pulse in stratum radiatum",
+   "denominator": "n = 12 CA1 pyramidal cells (somatic whole-cell)",
+   "notes": "Single SC stimulus; stimulus strength set by the experimenter, so this is not a unitary or maximal value. Same cells as the TA-alone and gated-TA entries."
+  },
+  {
+   "source": "Ang CW, Carlson GC, Coulter DA 2005 J Neurosci 25(42):9567-9580",
+   "doi": "10.1523/JNEUROSCI.2992-05.2005",
+   "pmid": "16237162",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16237162, 2026-11-24): title 'Hippocampal CA1 circuitry dynamically gates direct cortical inputs preferentially at theta frequencies.', first author Ang CW, 2005 J Neurosci 25(42):9567-80, DOI 10.1523/JNEUROSCI.2992-05.2005 matches.",
+   "read_from": "PMC2048747 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Figure 1B legend",
+   "quote": "Temporoammonic (TA) pathway stimulation. Current-clamp response of the same cell to a burst of four stimuli at 100 Hz applied in stratum lacunosum moleculare. Note the inhibitory somatic response.",
+   "value": {
+    "TA_burst_alone_somatic_response": "net inhibitory (no somatic EPSP)",
+    "TA_alone_at_-68mV_mV": -2.1
+   },
+   "units": "qualitative; mV for the held-at -68 mV example",
+   "species": "rat (male)",
+   "preparation": "acute hippocampal slices from 4-8-week-old male rats, whole-cell somatic and dendritic patch plus voltage-sensitive dye imaging, 34 +/- 1 C; TA stimulus = burst of 4 at 100 Hz in SLM, SC stimulus = single pulse in stratum radiatum",
+   "denominator": "example cell (Fig. 1B); the -2.1 mV value is one cell held at -68 mV (Results: 'Stimulating the temporoammonic pathway alone when the cell was hyperpolarized to -68 mV by current injection nevertheless showed an inhibitory response (-2.1 mV).')",
+   "notes": "TA burst (4 at 100 Hz) alone gave an inhibitory somatic response in the 12 cells; the paper states TA EPSPs are 'normally compartmentalized to the apical dendritic tuft by feedforward inhibition' (abstract)."
+  },
+  {
+   "source": "Ang CW, Carlson GC, Coulter DA 2005 J Neurosci 25(42):9567-9580",
+   "doi": "10.1523/JNEUROSCI.2992-05.2005",
+   "pmid": "16237162",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16237162, 2026-11-24): title 'Hippocampal CA1 circuitry dynamically gates direct cortical inputs preferentially at theta frequencies.', first author Ang CW, 2005 J Neurosci 25(42):9567-80, DOI 10.1523/JNEUROSCI.2992-05.2005 matches.",
+   "read_from": "PMC2048747 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'Schaffer collateral activity gates temporoammonic EPSPs', para 2; Fig. 1C,F",
+   "quote": "Somatic recordings revealed the de novo appearance of an EPSP (4.5 ± 0.4 mV; n = 12) when the temporoammonic burst stimulus followed Schaffer activation by between 40 and 60 ms, a time coincident with the maximal Schaffer-induced IPSP (n = 12)",
+   "value": {
+    "gated_TA_somatic_EPSP_mV": 4.5,
+    "sem_mV": 0.4,
+    "SC_lead_ms": [
+     40,
+     60
+    ],
+    "effective_SC_lead_range_ms": [
+     20,
+     200
+    ]
+   },
+   "units": "mV; ms",
+   "species": "rat (male)",
+   "preparation": "acute hippocampal slices from 4-8-week-old male rats, whole-cell somatic and dendritic patch plus voltage-sensitive dye imaging, 34 +/- 1 C; TA stimulus = burst of 4 at 100 Hz in SLM, SC stimulus = single pulse in stratum radiatum",
+   "denominator": "n = 12 cells",
+   "notes": "TA reaches the soma as an EPSP only when SC precedes it by about a half theta cycle; Results also give the throughput maximum at SC leading TA by 40-60 ms ('the greatest increase in temporoammonic throughput occurred when Schaffer stimulation leads temporoammonic pathway activation by 40-60 ms'). Against the 15.8 mV SC EPSP in the same cells, the gated TA EPSP is about 0.28 of the SC EPSP (ratio computed here, 4.5/15.8)."
+  },
+  {
+   "source": "Ang CW, Carlson GC, Coulter DA 2005 J Neurosci 25(42):9567-9580",
+   "doi": "10.1523/JNEUROSCI.2992-05.2005",
+   "pmid": "16237162",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16237162, 2026-11-24): title 'Hippocampal CA1 circuitry dynamically gates direct cortical inputs preferentially at theta frequencies.', first author Ang CW, 2005 J Neurosci 25(42):9567-80, DOI 10.1523/JNEUROSCI.2992-05.2005 matches.",
+   "read_from": "PMC2048747 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, voltage-sensitive dye section; Fig. 2",
+   "quote": "Simultaneous whole-cell patch recordings from proximal dendrites in stratum radiatum confirmed that the temporoammonic activity was segregated because, consistent with the robust distal depolarization seen in the optical recording, the proximal dendrite showed only a small subthreshold membrane depolarization (1.34 ± 0.78 mV; n = 15).",
+   "value": {
+    "TA_burst_response_in_proximal_SR_dendrite_mV": 1.34,
+    "sem_mV": 0.78,
+    "distal_SLM_depolarization_from_VSD_mV": [
+     10,
+     15
+    ]
+   },
+   "units": "mV",
+   "species": "rat (male)",
+   "preparation": "acute hippocampal slices from 4-8-week-old male rats, whole-cell somatic and dendritic patch plus voltage-sensitive dye imaging, 34 +/- 1 C; TA stimulus = burst of 4 at 100 Hz in SLM, SC stimulus = single pulse in stratum radiatum",
+   "denominator": "n = 15 dendritic recordings in stratum radiatum",
+   "notes": "Distal value from the same section: 'This strip of activation generated a 0.13% amplitude dF/F signal, corresponding to a 10-15 mV depolarization during the temporoammonic-evoked EPSP.' So TA-evoked depolarization falls from ~10-15 mV in SLM to ~1.3 mV in proximal SR in control conditions."
+  },
+  {
+   "source": "Ang CW, Carlson GC, Coulter DA 2005 J Neurosci 25(42):9567-9580",
+   "doi": "10.1523/JNEUROSCI.2992-05.2005",
+   "pmid": "16237162",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16237162, 2026-11-24): title 'Hippocampal CA1 circuitry dynamically gates direct cortical inputs preferentially at theta frequencies.', first author Ang CW, 2005 J Neurosci 25(42):9567-80, DOI 10.1523/JNEUROSCI.2992-05.2005 matches.",
+   "read_from": "PMC2048747 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'Feedforward inhibition compartmentalizes temporoammonic EPSPs'; Fig. 3B",
+   "quote": "This was reflected in the whole-cell recordings from the CA1 apical dendrite in stratum radiatum, which, in the presence of the GABA antagonists, showed a 4.1 mV increase in EPSP size over control after temporoammonic stimulation (n = 4).",
+   "value": {
+    "TA_EPSP_increase_in_SR_dendrite_with_gabazine_plus_CGP_mV": 4.1
+   },
+   "units": "mV (increase over control)",
+   "species": "rat (male)",
+   "preparation": "acute hippocampal slices from 4-8-week-old male rats, whole-cell somatic and dendritic patch plus voltage-sensitive dye imaging, 34 +/- 1 C; TA stimulus = burst of 4 at 100 Hz in SLM, SC stimulus = single pulse in stratum radiatum",
+   "denominator": "n = 4 dendritic recordings",
+   "notes": "Antagonists: gabazine 1 uM + CGP 55845A 2 uM; the paper states 'CGP 55845A alone had no significant effect', so the effect is GABA-A feedforward inhibition. Measure of how strongly feedforward inhibition limits TA spread."
+  },
+  {
+   "source": "Jarsky T, Roxin A, Kath WL, Spruston N 2005 Nat Neurosci 8(12):1667-1676",
+   "doi": "10.1038/nn1599",
+   "pmid": "16299501",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16299501, 2026-11-24): title 'Conditional dendritic spike propagation following distal synaptic activation of hippocampal CA1 pyramidal neurons.', first author Jarsky T, 2005 Nat Neurosci 8(12):1667-76, DOI 10.1038/nn1599 matches.",
+   "read_from": "Author lab PDF on janelia.org (Spruston lab page, Jarsky_NN_2005.pdf), extracted through treg web.extract (parallel); no PMC copy",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, experimental tests; Fig. 6",
+   "quote": "As the stimulus intensity was increased, EPSPs increased in amplitude, but were never large enough to evoke an action potential (Fig. 6; average maximum EPSP ¼ 6.7 ± 1.0 mV, n ¼ 11).",
+   "value": {
+    "max_somatic_EPSP_single_PP_stimulus_mV": 6.7,
+    "sem_mV": 1.0,
+    "cells_with_AP_from_single_PP_stimulus": 0,
+    "cells_tested": 11
+   },
+   "units": "mV",
+   "species": "rat (Wistar, male)",
+   "preparation": "transverse hippocampal slices from 4-5-week-old male Wistar rats, whole-cell somatic recording, perforant-path (SLM) stimulation with a bipolar electrode, GABA receptor antagonists present for the EPSP series",
+   "denominator": "n = 11 CA1 pyramidal cells; maximum over stimulus intensities",
+   "notes": "Quote as extracted from the PDF; '¼' is the extraction of '='. Recorded in GABA receptor antagonists, so feedforward inhibition was removed; a single PP stimulus never fired the cell. Next sentence: 'single stimuli of the perforant path were never effective'."
+  },
+  {
+   "source": "Jarsky T, Roxin A, Kath WL, Spruston N 2005 Nat Neurosci 8(12):1667-1676",
+   "doi": "10.1038/nn1599",
+   "pmid": "16299501",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16299501, 2026-11-24): title 'Conditional dendritic spike propagation following distal synaptic activation of hippocampal CA1 pyramidal neurons.', first author Jarsky T, 2005 Nat Neurosci 8(12):1667-76, DOI 10.1038/nn1599 matches.",
+   "read_from": "Author lab PDF on janelia.org (Spruston lab page, Jarsky_NN_2005.pdf), extracted through treg web.extract (parallel); no PMC copy",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, experimental tests; Fig. 6-7",
+   "quote": "To further explore the ability of perforant path to evoke action potentials, we stimulated perforant path using high-frequency bursts (100 Hz) of five or ten pulses. In most cells, it was possible to evoke action potentials using high-intensity stimulation with five pulses; moreover, in all cells, ten pulses were effective",
+   "value": {
+    "PP_burst_5_at_100Hz_fires_cell": "most cells",
+    "PP_burst_10_at_100Hz_fires_cell": "all cells"
+   },
+   "units": "qualitative share of cells",
+   "species": "rat (Wistar, male)",
+   "preparation": "transverse hippocampal slices from 4-5-week-old male Wistar rats, whole-cell somatic recording, perforant-path (SLM) stimulation with a bipolar electrode, GABA receptor antagonists present for the EPSP series",
+   "denominator": "cells tested (count for the burst series not printed in the text read)",
+   "notes": "PP-driven spikes had lower threshold than somatic current-evoked spikes, which the authors take as dendritic-spike initiation. GABA antagonists present."
+  },
+  {
+   "source": "Jarsky T, Roxin A, Kath WL, Spruston N 2005 Nat Neurosci 8(12):1667-1676",
+   "doi": "10.1038/nn1599",
+   "pmid": "16299501",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16299501, 2026-11-24): title 'Conditional dendritic spike propagation following distal synaptic activation of hippocampal CA1 pyramidal neurons.', first author Jarsky T, 2005 Nat Neurosci 8(12):1667-76, DOI 10.1038/nn1599 matches.",
+   "read_from": "Author lab PDF on janelia.org (Spruston lab page, Jarsky_NN_2005.pdf), extracted through treg web.extract (parallel); no PMC copy",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, model section; Fig. 2-4",
+   "quote": "Only when perforant-path activation was increased to very high levels (450% of all synapses) did an action potential occur in the soma (data not shown). Even then, action potentials only occurred on some trials (about 10% at 60–70% perforant-path activa- tion)",
+   "value": {
+    "weak_excitability_model_PP_share_for_any_AP": 0.5,
+    "AP_probability_at_60_70pct_PP": 0.1,
+    "strong_excitability_model_pct_each_input_for_AP_on_half_of_trials": 4
+   },
+   "units": "fraction of available synapses activated; probability",
+   "species": "rat (Wistar, male)",
+   "preparation": "transverse hippocampal slices from 4-5-week-old male Wistar rats, whole-cell somatic recording, perforant-path (SLM) stimulation with a bipolar electrode, GABA receptor antagonists present for the EPSP series",
+   "denominator": "200 simulated trials of randomly placed synapses per condition (model)",
+   "notes": "Compartmental-model result, not a recording. Quote is as extracted from the PDF: '450%' is the extraction of '≥50%' (the ≥ glyph became '4'); value read as ≥50%. Strong-excitability model: 'About 4% of each input was necessary to produce an action potential on half of the trials'. In the weak model, modest SC activation (0-3%) gated PP-evoked dendritic spikes to the soma."
+  },
+  {
+   "source": "Golding NL, Mickus TJ, Katz Y, Kath WL, Spruston N 2005 J Physiol 568(Pt 1):69-82",
+   "doi": "10.1113/jphysiol.2005.086793",
+   "pmid": "16002454",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16002454, 2026-11-24): title 'Factors mediating powerful voltage attenuation along CA1 pyramidal neuron dendrites.', first author Golding NL, 2005 J Physiol 568(Pt 1):69-82, DOI 10.1113/jphysiol.2005.086793 matches.",
+   "read_from": "PMC1474764 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'Attenuation of EPSPs'; Fig. 6",
+   "quote": "Synapses in the distal apical dendrites were activated via a stimulating electrode placed in stratum lacunosum-moleculare and the resulting EPSPs were recorded simultaneously in the soma (1–6 mV) and the apical dendrite (6–19 mV, n = 6, 242–390 μm from the soma).",
+   "value": {
+    "SLM_EPSP_at_soma_mV": [
+     1,
+     6
+    ],
+    "SLM_EPSP_at_dendrite_mV": [
+     6,
+     19
+    ],
+    "dendrite_distance_um": [
+     242,
+     390
+    ]
+   },
+   "units": "mV (range)",
+   "species": "rat (Wistar, male)",
+   "preparation": "300 um hippocampal slices from 4-10-week-old male Wistar rats (mean 47 days), simultaneous somatic and apical dendritic whole-cell recordings at 34-37 C; compartmental models of 3 reconstructed cells",
+   "denominator": "n = 6 paired soma-dendrite recordings",
+   "notes": "Main-trunk attenuation of distal input roughly 3-6-fold to the soma at these sites (by range, computed here; per-cell ratios not printed)."
+  },
+  {
+   "source": "Golding NL, Mickus TJ, Katz Y, Kath WL, Spruston N 2005 J Physiol 568(Pt 1):69-82",
+   "doi": "10.1113/jphysiol.2005.086793",
+   "pmid": "16002454",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16002454, 2026-11-24): title 'Factors mediating powerful voltage attenuation along CA1 pyramidal neuron dendrites.', first author Golding NL, 2005 J Physiol 568(Pt 1):69-82, DOI 10.1113/jphysiol.2005.086793 matches.",
+   "read_from": "PMC1474764 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Abstract; Results 'Direct measurements of voltage attenuation'; Fig. 2",
+   "quote": "When fitted with a linear function, the half-attenuation distance was 238 μm in control conditions. Attenuation was greatly reduced in the presence of H conductance blockers, with the half-attenuation distance increasing to 409 μm in 5 mm CsCl.",
+   "value": {
+    "half_attenuation_distance_control_um": 238,
+    "half_attenuation_distance_CsCl_um": 409
+   },
+   "units": "um from soma (steady-state, soma-to-dendrite direction)",
+   "species": "rat (Wistar, male)",
+   "preparation": "300 um hippocampal slices from 4-10-week-old male Wistar rats (mean 47 days), simultaneous somatic and apical dendritic whole-cell recordings at 34-37 C; compartmental models of 3 reconstructed cells",
+   "denominator": "control n = 31 cells; CsCl n = 13 cells (ZD7288 n = 5)",
+   "notes": "Steady-state voltage, soma-to-dendrite direction along the main apical trunk; the CsCl value is extrapolated."
+  },
+  {
+   "source": "Golding NL, Mickus TJ, Katz Y, Kath WL, Spruston N 2005 J Physiol 568(Pt 1):69-82",
+   "doi": "10.1113/jphysiol.2005.086793",
+   "pmid": "16002454",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16002454, 2026-11-24): title 'Factors mediating powerful voltage attenuation along CA1 pyramidal neuron dendrites.', first author Golding NL, 2005 J Physiol 568(Pt 1):69-82, DOI 10.1113/jphysiol.2005.086793 matches.",
+   "read_from": "PMC1474764 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, model simulations; Fig. 7",
+   "quote": "The orange synapse produces a local EPSP of 4.16 mV, which attenuates 26-fold to produce a somatic EPSP of 0.16 mV. The yellow synapse produces a much larger local EPSP (19.8 mV), largely due to the small diameter of the dendrite, but attenuates much more (330-fold) to yield a very small somatic EPSP (0.06 mV).",
+   "value": {
+    "tuft_synapse_attenuation_fold": [
+     26,
+     330
+    ],
+    "tuft_somatic_EPSP_mV": [
+     0.16,
+     0.06
+    ],
+    "basal_main_apical_oblique_somatic_EPSP_mV": [
+     0.25,
+     0.3
+    ],
+    "basal_135um_attenuation_fold": 40,
+    "oblique_attenuation_fold": 34,
+    "main_apical_attenuation_fold": 4
+   },
+   "units": "fold attenuation (local/somatic EPSP); mV",
+   "species": "rat (Wistar, male)",
+   "preparation": "300 um hippocampal slices from 4-10-week-old male Wistar rats (mean 47 days), simultaneous somatic and apical dendritic whole-cell recordings at 34-37 C; compartmental models of 3 reconstructed cells",
+   "denominator": "one reconstructed model cell (cell 3), single 1 nS-scale fast synapses at chosen sites",
+   "notes": "Model result. Same section: 'Each of these three synapses considered so far (basal, main apical, and apical oblique) produces similar somatic EPSPs (0.25–0.3 mV), but EPSPs become substantially smaller for more distal synaptic locations, such as those on the distal apical tuft.' So a single tuft synapse gives about 0.2-0.6x the somatic EPSP of a single radiatum/oriens synapse. Removing H conductance reduced the most distal attenuation from 330- to 220-fold."
+  },
+  {
+   "source": "Takahashi H, Magee JC 2009 Neuron 62(1):102-111",
+   "doi": "10.1016/j.neuron.2009.03.007",
+   "pmid": "19376070",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19376070, 2026-11-24): title 'Pathway interactions and synaptic plasticity in the dendritic tuft regions of CA1 pyramidal neurons.', first author Takahashi H, 2009 Neuron 62(1):102-11, DOI 10.1016/j.neuron.2009.03.007 matches.",
+   "read_from": "Cell Press open-archive full text (cell.com/neuron/fulltext/S0896-6273(09)00206-2) extracted through treg web.extract (crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'Coincident Pathway Activation Generates Dendritic Plateau Potentials'; Fig. 1",
+   "quote": "This in effect doubled the amplitude of the synaptic input, increasing the number of evoked APs (2.2 ± 0.24 in SC versus 4.4 ± 0.2 in SC+Depol; 0.1 ± 0.01 in PP versus 3.1 ± 0.5 in PP+Depol; n = 7)",
+   "value": {
+    "APs_per_sequence_SC_alone": 2.2,
+    "APs_SC_sem": 0.24,
+    "APs_per_sequence_PP_alone": 0.1,
+    "APs_PP_sem": 0.01,
+    "APs_SC_plus_depol": 4.4,
+    "APs_PP_plus_depol": 3.1
+   },
+   "units": "action potentials per stimulus sequence (5 trains of 5 at 100 Hz, 200 ms apart)",
+   "species": "rat (Sprague-Dawley)",
+   "preparation": "400 um transverse slices from 8-12-week-old Sprague-Dawley rats, ~35 C, multisite whole-cell (soma and distal trunk/tuft) with Ca imaging; ACSF contained 10 nM SR95531 (printed 'SR99531') and 4 nM CGP55845 (low-dose GABA-A and GABA-B antagonists)",
+   "denominator": "n = 7 cells",
+   "notes": "Inputs were set so single EPSPs were <4 mV at the distal trunk; summated train EPSPs at the distal trunk were SC 16.0 ± 1.6 mV and PP 10.2 ± 1 mV (n = 7, same paragraph). At comparable dendritic depolarization, SC alone gave ~22x the AP output of PP alone (ratio computed here, 2.2/0.1)."
+  },
+  {
+   "source": "Takahashi H, Magee JC 2009 Neuron 62(1):102-111",
+   "doi": "10.1016/j.neuron.2009.03.007",
+   "pmid": "19376070",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19376070, 2026-11-24): title 'Pathway interactions and synaptic plasticity in the dendritic tuft regions of CA1 pyramidal neurons.', first author Takahashi H, 2009 Neuron 62(1):102-11, DOI 10.1016/j.neuron.2009.03.007 matches.",
+   "read_from": "Cell Press open-archive full text (cell.com/neuron/fulltext/S0896-6273(09)00206-2) extracted through treg web.extract (crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, LTP sections; Fig. 5-6",
+   "quote": "Again, a moderate PP stimulation intensity (2.8 ± 0.1 mV at ∼300 μm dendrite, which should equal <1 mV amplitude at the soma) was paired with a moderate SC input",
+   "value": {
+    "moderate_PP_EPSP_at_300um_dendrite_mV": 2.8,
+    "expected_at_soma_mV": "<1",
+    "moderate_PP_EPSP_at_soma_mV_separate_series": 0.9
+   },
+   "units": "mV",
+   "species": "rat (Sprague-Dawley)",
+   "preparation": "400 um transverse slices from 8-12-week-old Sprague-Dawley rats, ~35 C, multisite whole-cell (soma and distal trunk/tuft) with Ca imaging; ACSF contained 10 nM SR95531 (printed 'SR99531') and 4 nM CGP55845 (low-dose GABA-A and GABA-B antagonists)",
+   "denominator": "dendritic series n = 10; somatic series n = 8 ('moderate PP stimulation alone (0.9 ± 0.1 mV at soma; n = 8)')",
+   "notes": "Moderate PP alone did not induce LTP; PP paired with SC produced plateaus and PP LTP (130.1% ± 30.5% increase, n = 10)."
+  },
+  {
+   "source": "Takahashi H, Magee JC 2009 Neuron 62(1):102-111",
+   "doi": "10.1016/j.neuron.2009.03.007",
+   "pmid": "19376070",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19376070, 2026-11-24): title 'Pathway interactions and synaptic plasticity in the dendritic tuft regions of CA1 pyramidal neurons.', first author Takahashi H, 2009 Neuron 62(1):102-11, DOI 10.1016/j.neuron.2009.03.007 matches.",
+   "read_from": "Cell Press open-archive full text (cell.com/neuron/fulltext/S0896-6273(09)00206-2) extracted through treg web.extract (crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'The Effect of Temporal Dispersion on PP and SC Input Interaction'; Fig. 2",
+   "quote": "If the SC input was delayed by over 150 ms, only single or pairs of bAPs were observed with no sign of plateau potential generation. Strong plateau potential generation was observed, however, when SC input was stimulated within 150 ms of PP input stimulation, and the duration of the plateau potential increased as the delay was decreased",
+   "value": {
+    "max_SC_delay_after_PP_for_plateau_ms": 150,
+    "plateau_amplitude_both_pathways_mV": 66.0,
+    "plateau_duration_both_pathways_ms": 73.6
+   },
+   "units": "ms; mV",
+   "species": "rat (Sprague-Dawley)",
+   "preparation": "400 um transverse slices from 8-12-week-old Sprague-Dawley rats, ~35 C, multisite whole-cell (soma and distal trunk/tuft) with Ca imaging; ACSF contained 10 nM SR95531 (printed 'SR99531') and 4 nM CGP55845 (low-dose GABA-A and GABA-B antagonists)",
+   "denominator": "cells per delay not printed in this sentence; plateau amplitude/duration n = 7",
+   "notes": "Window measured with PP first then SC delayed 0-250 ms. Plateau values from Results para on simultaneous stimulation (66.0 ± 1.6 mV; 73.6 ± 10.1 ms; n = 7)."
+  },
+  {
+   "source": "Dvorak-Carbone H, Schuman EM 1999 J Neurophysiol 82(6):3213-3222",
+   "doi": "10.1152/jn.1999.82.6.3213",
+   "pmid": "10601455",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 10601455, 2026-11-24): title 'Patterned activity in stratum lacunosum moleculare inhibits CA1 pyramidal neuron firing.', first author Dvorak-Carbone H, 1999 J Neurophysiol 82(6):3213-22, DOI 10.1152/jn.1999.82.6.3213 matches.",
+   "read_from": "journals.physiology.org full text (doi/full/10.1152/jn.1999.82.6.3213) extracted through treg web.extract (crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'Burst stimulation in SLM results in a large IPSP and blocks SC-induced spiking'; Fig. 1A",
+   "quote": "A single stimulus in SLM usually resulted in a biphasic response in the postsynaptic pyramidal cell, with a small EPSP (0.9 ± 0.1 mV, peaking 31.3 ± 1.7 ms after the stimulus artifact, n = 23), presumably mediated by excitatory axons from layer III of EC",
+   "value": {
+    "single_SLM_somatic_EPSP_mV": 0.9,
+    "sem_mV": 0.1,
+    "EPSP_time_to_peak_ms": 31.3,
+    "late_IPSP_mV": -1.1,
+    "late_IPSP_peak_ms": 281,
+    "burst_10_at_100Hz_IPSP_mV": -4.4,
+    "burst_IPSP_peak_ms": 391
+   },
+   "units": "mV; ms",
+   "species": "rat (Sprague-Dawley, male)",
+   "preparation": "hippocampal slices from 6-8-week-old male Sprague-Dawley rats, whole-cell recording of CA1 pyramidal cells, SLM and stratum radiatum stimulation",
+   "denominator": "EPSP n = 23 cells; single-stimulus IPSP n = 28; burst IPSP n = 27",
+   "notes": "IPSP values from the next sentences: '(−1.1 ± 0.1 mV, peaking 281 ± 10 ms after the stimulus artifact, n = 28)' and burst 'IPSP (−4.4 ± 0.4 mV, peaking 391 ± 13 ms ..., n = 27)'. SLM stimulation may also recruit nucleus reuniens axons, as the authors note."
+  },
+  {
+   "source": "Dvorak-Carbone H, Schuman EM 1999 J Neurophysiol 82(6):3213-3222",
+   "doi": "10.1152/jn.1999.82.6.3213",
+   "pmid": "10601455",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 10601455, 2026-11-24): title 'Patterned activity in stratum lacunosum moleculare inhibits CA1 pyramidal neuron firing.', first author Dvorak-Carbone H, 1999 J Neurophysiol 82(6):3213-22, DOI 10.1152/jn.1999.82.6.3213 matches.",
+   "read_from": "journals.physiology.org full text (doi/full/10.1152/jn.1999.82.6.3213) extracted through treg web.extract (crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, spike-blocking; Fig. 1E, Fig. 2",
+   "quote": "spike-blocking efficacy 400 ms after an SLM burst of 10 stimuli at 100 Hz was 0.73 ± 0.05 (n = 19).",
+   "value": {
+    "spike_blocking_efficacy_at_400ms": 0.73,
+    "sem": 0.05,
+    "efficacy_at_1500ms": 0.15
+   },
+   "units": "fraction of SC-evoked spikes blocked (1 - P(spike with SLM burst)/P(spike SR alone), as defined in Methods)",
+   "species": "rat (Sprague-Dawley, male)",
+   "preparation": "hippocampal slices from 6-8-week-old male Sprague-Dawley rats, whole-cell recording of CA1 pyramidal cells, SLM and stratum radiatum stimulation",
+   "denominator": "n = 19 cells at 400 ms; n = 4 at 1,500 ms",
+   "notes": "GABA-B dependent (eliminated by GABA-B antagonists, abstract). SR-alone spike probability was >0.8 in 76% of 176 tests. Shows that patterned TA/SLM activity can veto SC-driven firing for ~100-1000 ms."
+  },
+  {
+   "source": "Otmakhova NA, Otmakhov N, Lisman JE 2002 J Neurosci 22(4):1199-1207",
+   "doi": "10.1523/JNEUROSCI.22-04-01199.2002",
+   "pmid": "11850447",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 11850447, 2026-11-24): title 'Pathway-specific properties of AMPA and NMDA-mediated transmission in CA1 hippocampal pyramidal cells.', first author Otmakhova NA, 2002 J Neurosci 22(4):1199-207, DOI 10.1523/JNEUROSCI.22-04-01199.2002 matches.",
+   "read_from": "PMC6757557 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Materials and Methods, stimulation; Table 1",
+   "quote": "two monopolar stimulating electrodes (glass pipettes filled with ACSF; resistance, 0.25–0.35 MΩ) were positioned on the stratum lacunosum moleculare (∼300 ± 9 μm from the cell body) and the upper third of stratum radiatum (∼160 ± 11 μm from the cell body), respectively.",
+   "value": {
+    "PP_site_um_from_soma": 300,
+    "SC_site_um_from_soma": 160,
+    "AMPA_EPSC_amplitude_pA_SC": 156.3,
+    "AMPA_EPSC_amplitude_pA_PP": 160.3,
+    "AMPA_EPSC_time_to_peak_ms_SC": 8.6,
+    "AMPA_EPSC_time_to_peak_ms_PP": 14.0,
+    "NMDA_area_ratio_plus60_minus20_SC": 3.2,
+    "NMDA_area_ratio_plus60_minus20_PP": 0.56
+   },
+   "units": "um; pA; ms; ratio",
+   "species": "rat (Long-Evans)",
+   "preparation": "acute hippocampal slices, whole-cell voltage clamp of CA1 pyramidal cells, monopolar stimulation in SLM and upper third of stratum radiatum",
+   "denominator": "n = 10 cells (Table 1, at −65 mV)",
+   "notes": "Table column header for SC is printed as 'SD' in the extracted text. EPSC amplitudes were matched by stimulus intensity ('adjusted the SC and PP EPSC to be of approximately the same size'), so the equal amplitudes do not compare pathway strength. PP EPSCs are slower (time to peak 14.0 vs 8.6 ms) and have a larger NMDA/AMPA charge ratio (abstract)."
+  },
+  {
+   "source": "Bittner KC, Grienberger C, Vaidya SP, Milstein AD, Macklin JJ, Suh J, Tonegawa S, Magee JC 2015 Nat Neurosci 18(8):1133-1142",
+   "doi": "10.1038/nn.4062",
+   "pmid": "26167906",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 26167906, 2026-11-24): title 'Conjunctive input processing drives feature selectivity in hippocampal CA1 neurons.', first author Bittner KC, 2015 Nat Neurosci 18(8):1133-42, DOI 10.1038/nn.4062 matches.",
+   "read_from": "PMC4888374 full text (Europe PMC REST fullTextXML)",
+   "kind": "measured",
+   "group": "sc_ta_strength",
+   "location": "Results, 'Experimental reduction of EC3 input to CA1'; Fig. 3, Supplementary Fig. 8",
+   "quote": "A similar manipulation reduced synaptically evoked EPSP area ~30% in hippocampal brain slices from these transgenic mice ( Supplementary Fig 8 ). Activation of Arch impacted our measures of burst firing ( Fig 3e, f ) and significantly reduced plateau probability and normalized duration by ~50% (nolight vs light: prob. 3.8 ± 0.8 vs 1.7 ± 0.5 plateau/100AP; duration; 63.4 ± 6.8 vs 27.8 ± 6.0 ms/100AP; N=8 neurons",
+   "value": {
+    "EC3_EPSP_area_reduction_by_Arch_in_slice": 0.3,
+    "plateaus_per_100AP_light_off": 3.8,
+    "plateaus_per_100AP_light_on": 1.7,
+    "plateau_duration_ms_per_100AP_off": 63.4,
+    "on": 27.8
+   },
+   "units": "fraction; plateaus per 100 APs; ms per 100 APs",
+   "species": "mouse",
+   "preparation": "head-fixed mice running on a linear treadmill, whole-cell CA1 pyramidal recordings in vivo with a nearby LFP electrode (pyramidal layer in most experiments); Arch/ArchT in EC3 pyramidal cells for EC3 silencing; theta band 4-11 Hz, Hilbert phase",
+   "denominator": "N = 8 CA1 place cells in vivo (plateau measures); slice value from Supplementary Fig. 8 (not read)",
+   "notes": "Partial EC3 silencing (~30% EPSP reduction) halves plateau incidence; CA1 place-field firing persisted (plateaus need coincident EC3 and CA3 input)."
+  },
+  {
+   "source": "Remondes M, Schuman EM 2002 Nature 416(6882):736-740",
+   "doi": "10.1038/416736a",
+   "pmid": "11961555",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 11961555, 2026-11-24): title 'Direct cortical input modulates plasticity and spiking in CA1 pyramidal neurons.', first author Remondes M, 2002 Nature 416(6882):736-40, DOI 10.1038/416736a matches.",
+   "read_from": "PubMed abstract only (full text paywalled)",
+   "kind": "abstract_only",
+   "group": "sc_ta_strength",
+   "location": "Abstract",
+   "quote": "Bursts of TA activity can, depending on their timing, either increase or decrease the probability of Schaffer-collateral (SC)-evoked CA1 spikes. TA bursts can also significantly reduce the magnitude of synaptic potentiation at SC-CA1 synapses.",
+   "value": {
+    "TA_effect_on_SC_spike_probability": "increase or decrease depending on timing"
+   },
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "hippocampal slices",
+   "denominator": "n/a (abstract)",
+   "notes": "No numbers in the abstract; timing windows not read."
+  },
+  {
+   "source": "Megias M, Emri Z, Freund TF, Gulyas AI 2001 Neuroscience 102(3):527-540",
+   "doi": "10.1016/s0306-4522(00)00496-6",
+   "pmid": "11226691",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 11226691, 2026-11-24): title 'Total number and distribution of inhibitory and excitatory synapses on hippocampal CA1 pyramidal cells.', first author Megias M, 2001 Neuroscience 102(3):527-40, DOI 10.1016/s0306-4522(00)00496-6 matches.",
+   "read_from": "PubMed abstract (full text Elsevier, paywalled); Table 3 read as reproduced in Bezaire & Soltesz 2013 (next entries)",
+   "kind": "abstract_only",
+   "group": "sc_ta_convergence",
+   "location": "Abstract",
+   "quote": "A single pyramidal cell has approximately 12,000 microm dendrites and receives around 30,000 excitatory and 1700 inhibitory inputs, of which 40 % are concentrated in the perisomatic region and 20 % on dendrites in the stratum lacunosum-moleculare.",
+   "value": {
+    "excitatory_inputs_per_cell": 30000,
+    "inhibitory_inputs_per_cell": 1700,
+    "total_dendritic_length_um": 12000
+   },
+   "units": "synapses per CA1 pyramidal cell",
+   "species": "rat (Wistar, male, adult)",
+   "preparation": "3D dendritic reconstruction plus electron-microscopic synapse density (GABA immunogold) by dendritic compartment, dorsal CA1",
+   "denominator": "per average reconstructed dorsal CA1 pyramidal cell",
+   "notes": "'of which 40%/20%' most plausibly refers to the inhibitory inputs (the 20% would otherwise conflict with Table 3, where SLM holds ~6% of excitatory synapses). Abstract also: SLM excitatory synapses are larger, ~40% perforated, and can sit on shafts; inhibitory share in SLM ~14-17%."
+  },
+  {
+   "source": "Bezaire MJ, Soltesz I 2013 Hippocampus 23(9):751-785",
+   "doi": "10.1002/hipo.22141",
+   "pmid": "23674373",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23674373, 2026-11-24): title 'Quantitative assessment of CA1 local circuits: knowledge base for interneuron-pyramidal cell connectivity.', first author Bezaire MJ, 2013 Hippocampus 23(9):751-85, DOI 10.1002/hipo.22141 matches.",
+   "read_from": "PMC3775914 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "secondary",
+   "group": "sc_ta_convergence",
+   "location": "Table 19 (reprint of Megias et al. 2001 Table 3, with permission)",
+   "quote": "Number of GABA− and GABA+ synapses on pyramidal cell dendrites by layer and thickness of dendrite. Reprinted from Table 3 of Neuroscience, 102, Megias M, Emri Z, Freund T, Gulyas A, Total number and distribution of inhibitory and excitatory synapses on hippocampal CA1 pyramidal cells, 527–540, 2001, with permission from Elsevier.",
+   "value": {
+    "rows_GABA_negative": {
+     "Ori_dist": 11735,
+     "Ori_prox": 246,
+     "Rad_T_prox": 4,
+     "Rad_T_med": 277,
+     "Rad_T_dist": 2171,
+     "Rad_t": 14425,
+     "LM_T": 486,
+     "LM_M": 418,
+     "LM_t": 873
+    },
+    "rows_GABA_positive": {
+     "Ori_dist": 405,
+     "Ori_prox": 233,
+     "Rad_T_prox": 193,
+     "Rad_T_med": 63,
+     "Rad_T_dist": 48,
+     "Rad_t": 437,
+     "LM_T": 80,
+     "LM_M": 76,
+     "LM_t": 179
+    },
+    "total_all": 32351,
+    "total_GABA_negative": 30637,
+    "total_GABA_positive": 1713
+   },
+   "units": "synapses per CA1 pyramidal cell (GABA− = putative excitatory)",
+   "species": "rat",
+   "preparation": "literature-based quantitative estimate (knowledge base) of CA1 cell numbers and convergence",
+   "denominator": "average rat dorsal CA1 pyramidal cell (Megias 2001, adult male Wistar)",
+   "notes": "Quote is the table caption; row values transcribed into value (Total row as printed: 32,351 all; 30,637 GABA−; 1,713 GABA+). GABA− includes some non-glutamatergic (e.g. cholinergic) synapses, as Bezaire note."
+  },
+  {
+   "source": "Computed here from Megias et al. 2001 Table 3 (as reprinted in Bezaire & Soltesz 2013 Table 19)",
+   "doi": "10.1016/s0306-4522(00)00496-6",
+   "pmid": "11226691",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 11226691, 2026-11-24): title 'Total number and distribution of inhibitory and excitatory synapses on hippocampal CA1 pyramidal cells.', first author Megias M, 2001 Neuroscience 102(3):527-40, DOI 10.1016/s0306-4522(00)00496-6 matches.",
+   "read_from": "Bezaire & Soltesz 2013, PMC3775914, Table 19",
+   "kind": "computed_here",
+   "group": "sc_ta_convergence",
+   "location": "Table 19 rows",
+   "quote": "n/a (arithmetic on the table rows in the previous entry)",
+   "value": {
+    "excitatory_SR_plus_SO": 28858,
+    "excitatory_SLM": 1777,
+    "SLM_share_of_excitatory": 0.058,
+    "SR_SO_to_SLM_ratio": 16.2,
+    "inhibitory_SLM": 335,
+    "inhibitory_share_within_SLM": 0.159
+   },
+   "units": "synapses per cell; fraction; ratio",
+   "species": "rat",
+   "preparation": "as Megias 2001",
+   "denominator": "per average CA1 pyramidal cell",
+   "notes": "SR+SO GABA− = 11,735+246+4+277+2,171+14,425 = 28,858 (Bezaire give 28,860). SLM GABA− = 486+418+873 = 1,777; Bezaire's text uses 1,742 for SLM excitatory synapses, a 35-synapse difference not explained in the text read. 1,777/30,637 = 0.058; 28,858/1,777 = 16.2. SLM GABA+ = 80+76+179 = 335 (Bezaire: 'The total number of synapses made onto the distal apical dendrites of a pyramidal cell is 335'); 335/(1,777+335) = 0.159."
+  },
+  {
+   "source": "Bezaire MJ, Soltesz I 2013 Hippocampus 23(9):751-785",
+   "doi": "10.1002/hipo.22141",
+   "pmid": "23674373",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23674373, 2026-11-24): title 'Quantitative assessment of CA1 local circuits: knowledge base for interneuron-pyramidal cell connectivity.', first author Bezaire MJ, 2013 Hippocampus 23(9):751-85, DOI 10.1002/hipo.22141 matches.",
+   "read_from": "PMC3775914 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "secondary",
+   "group": "sc_ta_convergence",
+   "location": "Section 3.3.1 Excitatory Synapses; Table 22",
+   "quote": "Given the calculations above, we estimated that each pyramidal cell received 13,059 – 28,697 synapses from the Schaffer Collateral pathway. Additionally, each pyramidal cell received up to 1,742 synapses from the entorhinal cortex via the stratum lacunosum-moleculare-targeting portion of the temporoammonic pathway, and a smaller number of synapses from the entorhinal cortex via the alvear pathway.",
+   "value": {
+    "SC_synapses_per_CA1_pyramidal": [
+     13059,
+     28697
+    ],
+    "EC_SLM_synapses_per_CA1_pyramidal_max": 1742,
+    "local_CA1_collateral_synapses": 197,
+    "total_excitatory": 30636
+   },
+   "units": "synapses per CA1 pyramidal cell",
+   "species": "rat",
+   "preparation": "literature-based quantitative estimate (knowledge base) of CA1 cell numbers and convergence",
+   "denominator": "per average rat CA1 pyramidal cell",
+   "notes": "Lower SC bound from bouton counts of filled CA3 axons (ipsilateral only); upper bound = all SR+SO excitatory synapses. EC value is an upper bound assuming all SLM excitatory synapses are EC; nucleus reuniens also contributes. Ratio SC:EC synapses about 7.5-16.5 (computed here)."
+  },
+  {
+   "source": "Bezaire MJ, Soltesz I 2013 Hippocampus 23(9):751-785",
+   "doi": "10.1002/hipo.22141",
+   "pmid": "23674373",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23674373, 2026-11-24): title 'Quantitative assessment of CA1 local circuits: knowledge base for interneuron-pyramidal cell connectivity.', first author Bezaire MJ, 2013 Hippocampus 23(9):751-85, DOI 10.1002/hipo.22141 matches.",
+   "read_from": "PMC3775914 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "secondary",
+   "group": "sc_ta_convergence",
+   "location": "Section 3.2.1 Glutamatergic Afferents, 'Schaffer Collaterals' and 'Entorhinal cortex'",
+   "quote": "The number of principal neurons in the entorhinal cortex layer III was found to be 250,000, with 130,000 in the medial entorhinal cortex and 120,000 in the lateral entorhinal cortex (Mulders et al., 1997). ... With those assumptions, each entorhinal cortical neuron would need to provide an average of 2,171 boutons to the stratum lacunosum-moleculare-targeting part of the temporoammonic path.",
+   "value": {
+    "EC3_principal_neurons": 250000,
+    "MEC3": 130000,
+    "LEC3": 120000,
+    "boutons_per_EC3_neuron_to_SLM": 2171,
+    "CA3_neurons": 230000,
+    "CA3_pyramidal": 204700,
+    "CA3c_divergence_CA1_pyramidal_ipsilateral": [
+     12760,
+     25520
+    ],
+    "CA3c_share_of_CA1_contacted": [
+     0.04,
+     0.08
+    ]
+   },
+   "units": "cells; boutons per cell",
+   "species": "rat",
+   "preparation": "literature-based quantitative estimate (knowledge base) of CA1 cell numbers and convergence",
+   "denominator": "rat, one hemisphere",
+   "notes": "CA3 numbers: 'The CA3 is estimated to contain 230,000 neurons ... for a total of 204,700 pyramidal cells and 25,300 interneurons in the CA3.' Divergence: 'most connections made onto CA1 pyramidal cells comprise one to two synapses (Ropireddy and Ascoli, 2011), for an ipsilateral divergence of 12,760 – 25,520 CA1 pyramidal cells ... each CA3c pyramidal cell contacting 4–8% of CA1 pyramidal cells ipsilaterally'. Quote joined with '...' across two sentences of the same paragraph."
+  },
+  {
+   "source": "Computed here from Megias 2001 / Bezaire & Soltesz 2013 values",
+   "doi": "10.1002/hipo.22141",
+   "pmid": "23674373",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23674373, 2026-11-24): title 'Quantitative assessment of CA1 local circuits: knowledge base for interneuron-pyramidal cell connectivity.', first author Bezaire MJ, 2013 Hippocampus 23(9):751-85, DOI 10.1002/hipo.22141 matches.",
+   "read_from": "Bezaire & Soltesz 2013, PMC3775914",
+   "kind": "computed_here",
+   "group": "sc_ta_convergence",
+   "location": "Section 3.2.1 and Table 19",
+   "quote": "n/a",
+   "value": {
+    "CA3_cells_converging_on_one_CA1_pyramidal_est": [
+     14429,
+     28858
+    ],
+    "EC3_cells_converging_on_one_CA1_pyramidal": "not estimable from text read (no synapses-per-connection value for EC3 to CA1)"
+   },
+   "units": "presynaptic cells per CA1 pyramidal cell",
+   "species": "rat",
+   "preparation": "estimate",
+   "denominator": "per average CA1 pyramidal cell",
+   "notes": "28,858 SR+SO excitatory synapses / (1-2 synapses per CA3-CA1 connection, Ropireddy & Ascoli 2011 as cited by Bezaire) = 14,429-28,858 CA3 cells, ignoring contralateral and non-CA3 inputs (an upper estimate). If each EC3 axon made one synapse per CA1 cell, up to ~1,777 EC3 cells would converge; this assumption is not supported by any measurement read."
+  },
+  {
+   "source": "Mizuseki K, Sirota A, Pastalkova E, Buzsaki G 2009 Neuron 64(2):267-280",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "pmid": "19874793",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19874793, 2026-11-24): title 'Theta oscillations provide temporal windows for local circuit computation in the entorhinal-hippocampal loop.', first author Mizuseki K, 2009 Neuron 64(2):267-80, DOI 10.1016/j.neuron.2009.08.037 matches.",
+   "read_from": "PMC2771122 full text (NCBI efetch db=pmc XML)",
+   "kind": "measured",
+   "group": "theta_phase",
+   "location": "Figure legend (single-neuron polar plots, the legend beginning 'Each circle represents'); Results",
+   "quote": "Each circle represents preferred phase (peak of theta = 0,360°, trough = 180°in all figures) and modulation depth (mean resultant length or R̄ , 0–1, represented by the distance from the center of the plot) of a single neuron.",
+   "value": {
+    "phase_convention": "peak = 0/360 deg, trough = 180 deg",
+    "reference_LFP": "EC3 layer theta (in phase, <90 deg shift, with CA1 pyramidal layer theta)"
+   },
+   "units": "degrees",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "5 rats with silicon probes in dorsal hippocampus (CA1, CA3 or DG) and dorsocaudal medial EC, unit and LFP recording during running (maze, wheel, open field); theta phase referenced to EC3 LFP unless stated",
+   "denominator": "n/a (convention)",
+   "notes": "Results: 'EC3 theta was typically in phase (<90° shift in all experiments) and highly coherent (0.6–0.9 ...) with theta recorded from the CA1 pyramidal layer of the dorsal hippocampus'. Same relative phases were obtained with CA1 pyramidal-layer reference (Fig. S10)."
+  },
+  {
+   "source": "Mizuseki K, Sirota A, Pastalkova E, Buzsaki G 2009 Neuron 64(2):267-280",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "pmid": "19874793",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19874793, 2026-11-24): title 'Theta oscillations provide temporal windows for local circuit computation in the entorhinal-hippocampal loop.', first author Mizuseki K, 2009 Neuron 64(2):267-80, DOI 10.1016/j.neuron.2009.08.037 matches.",
+   "read_from": "PMC2771122 full text (NCBI efetch db=pmc XML)",
+   "kind": "measured",
+   "group": "theta_phase",
+   "location": "Results, 'Theta phase modulation of principal cells'",
+   "quote": "Dentate putative principal neurons and CA3 pyramidal cells shared a similar phase space, preceding the firing of CA1 pyramidal cells by 90–120°",
+   "value": {
+    "CA3_DG_lead_over_CA1_deg": [
+     90,
+     120
+    ]
+   },
+   "units": "degrees of theta",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "5 rats with silicon probes in dorsal hippocampus (CA1, CA3 or DG) and dorsocaudal medial EC, unit and LFP recording during running (maze, wheel, open field); theta phase referenced to EC3 LFP unless stated",
+   "denominator": "population discharge of principal cells pooled across 5 rats (cell counts per region in Table S1, not read)",
+   "notes": "Per-region preferred phases in degrees are shown only in Fig. 3 (not read numerically). CA1 pyramidal population fires near the trough of reference theta."
+  },
+  {
+   "source": "Mizuseki K, Sirota A, Pastalkova E, Buzsaki G 2009 Neuron 64(2):267-280",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "pmid": "19874793",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19874793, 2026-11-24): title 'Theta oscillations provide temporal windows for local circuit computation in the entorhinal-hippocampal loop.', first author Mizuseki K, 2009 Neuron 64(2):267-80, DOI 10.1016/j.neuron.2009.08.037 matches.",
+   "read_from": "PMC2771122 full text (NCBI efetch db=pmc XML)",
+   "kind": "measured",
+   "group": "theta_phase",
+   "location": "Results; Figure 3 legend",
+   "quote": "Note that the majority of EC3 neurons occupy a phase space (ascending phase of EC3 theta), in which the discharge probability of all other neurons groups is at minimum (shaded columns in A, B, E and F).",
+   "value": {
+    "EC3_preferred_phase": "ascending phase of EC3 theta (between trough 180 and peak 360 deg; exact value only in Fig. 3)",
+    "EC2_vs_EC3": "opposite theta phases"
+   },
+   "units": "qualitative phase range",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "5 rats with silicon probes in dorsal hippocampus (CA1, CA3 or DG) and dorsocaudal medial EC, unit and LFP recording during running (maze, wheel, open field); theta phase referenced to EC3 LFP unless stated",
+   "denominator": "EC3 principal cells, 5 rats",
+   "notes": "Results: 'Principal cells of EC2 and EC3 fired with time lags corresponding to preferences of opposite phases of the theta cycle'. A small EC3 subset fired in phase with EC2. EC3 cells did not phase-precess."
+  },
+  {
+   "source": "Mizuseki K, Sirota A, Pastalkova E, Buzsaki G 2009 Neuron 64(2):267-280",
+   "doi": "10.1016/j.neuron.2009.08.037",
+   "pmid": "19874793",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19874793, 2026-11-24): title 'Theta oscillations provide temporal windows for local circuit computation in the entorhinal-hippocampal loop.', first author Mizuseki K, 2009 Neuron 64(2):267-80, DOI 10.1016/j.neuron.2009.08.037 matches.",
+   "read_from": "PMC2771122 full text (NCBI efetch db=pmc XML)",
+   "kind": "measured",
+   "group": "theta_phase",
+   "location": "Discussion",
+   "quote": "For example, the arrival of the rat at the beginning of the place field of a CA1 neuron is signaled by the occurrence of a single spike on the late ascending phase of the local theta wave. Given that the EC3 principal cell population fire maximally at this phase ( Figure 3 ), the EC3 input may be responsible for the CA1 spikes that occur at this late phase.",
+   "value": {
+    "EC3_dominant_window": "late ascending phase (CA1 place-field entry spikes)",
+    "CA3_dominant_window": "trough (mid-field CA1 spikes, EC3 output minimal)"
+   },
+   "units": "qualitative",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "5 rats with silicon probes in dorsal hippocampus (CA1, CA3 or DG) and dorsocaudal medial EC, unit and LFP recording during running (maze, wheel, open field); theta phase referenced to EC3 LFP unless stated",
+   "denominator": "n/a (interpretation of population data)",
+   "notes": "Next sentence: 'In the middle of the field, CA1 spikes fire maximally at the trough of the theta cycle, i.e., at the phase where EC3 output is at its minimum.' Authors' interpretation, not a direct measurement of input dominance. Delays: upstream population peak to target-layer sink expected within ~30 deg; target discharge offset by about a half cycle."
+  },
+  {
+   "source": "Bittner KC, Grienberger C, Vaidya SP, Milstein AD, Macklin JJ, Suh J, Tonegawa S, Magee JC 2015 Nat Neurosci 18(8):1133-1142",
+   "doi": "10.1038/nn.4062",
+   "pmid": "26167906",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 26167906, 2026-11-24): title 'Conjunctive input processing drives feature selectivity in hippocampal CA1 neurons.', first author Bittner KC, 2015 Nat Neurosci 18(8):1133-42, DOI 10.1038/nn.4062 matches.",
+   "read_from": "PMC4888374 full text (Europe PMC REST fullTextXML)",
+   "kind": "measured",
+   "group": "theta_phase",
+   "location": "Results, 'Spatio-temporal properties of plateaus'; Fig. 2b",
+   "quote": "Consistent with previous reports for CA1 cells, the phase preference of APs recorded here was near the trough of extracellular theta (173±16°; 12784 events; 21 neurons). The phase preference of plateaus, however, was more advanced than APs (56±7°; 223 events; 16 neurons; two-tailed unpaired t-test, p=1.8e −6 ; Fig 2b ), making their phase preference more similar to that previously reported for EC3 input.",
+   "value": {
+    "CA1_AP_phase_deg": 173,
+    "AP_phase_sd_or_sem_deg": 16,
+    "plateau_phase_deg": 56,
+    "plateau_phase_err_deg": 7,
+    "induced_plateau_phase_deg": 25
+   },
+   "units": "degrees (trough ≈ 180, so peak = 0)",
+   "species": "mouse",
+   "preparation": "head-fixed mice running on a linear treadmill, whole-cell CA1 pyramidal recordings in vivo with a nearby LFP electrode (pyramidal layer in most experiments); Arch/ArchT in EC3 pyramidal cells for EC3 silencing; theta band 4-11 Hz, Hilbert phase",
+   "denominator": "APs: 12,784 events in 21 neurons; plateaus: 223 events in 16 neurons",
+   "notes": "Reference LFP from an electrode advanced to the pyramidal cell layer (phase offset to the patch site corrected). Preceding sentence (secondary for EC3/CA3): 'EC3 and CA3 inputs tend to be active at different phases of theta with the phase preference of EC3 being near the peak of theta, while CA3 inputs are most active near the trough of extracellular theta'. Plateaus (needing both inputs) fall ~120 deg before the AP preference."
+  },
+  {
+   "source": "Colgin LL, Denninger T, Fyhn M, Hafting T, Bonnevie T, Jensen O, Moser MB, Moser EI 2009 Nature 462(7271):353-357",
+   "doi": "10.1038/nature08573",
+   "pmid": "19924214",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19924214, 2026-11-24): title 'Frequency of gamma oscillations routes flow of information in the hippocampus.', first author Colgin LL, 2009 Nature 462(7271):353-7, DOI 10.1038/nature08573 matches.",
+   "read_from": "PubMed abstract; nature.com article page (treg web.extract, parallel) returned abstract and reference list only",
+   "kind": "abstract_only",
+   "group": "theta_phase",
+   "location": "Abstract",
+   "quote": "Fast gamma oscillations in CA1 were synchronized with fast gamma in medial entorhinal cortex, and slow gamma oscillations in CA1 were coherent with slow gamma in CA3. Significant proportions of cells in medial entorhinal cortex and CA3 were phase-locked to fast and slow CA1 gamma waves, respectively. The two types of gamma occurred at different phases of the CA1 theta rhythm and mostly on different theta cycles.",
+   "value": {
+    "slow_gamma_source": "CA3",
+    "fast_gamma_source": "MEC",
+    "same_theta_cycle": "mostly different cycles",
+    "gamma_range_Hz": [
+     25,
+     150
+    ]
+   },
+   "units": "qualitative",
+   "species": "rat (Long-Evans)",
+   "preparation": "tetrode recordings in CA1, CA3, MEC of freely moving rats",
+   "denominator": "n/a (abstract)",
+   "notes": "Theta phases (degrees) of slow and fast gamma and the share of theta cycles with each type are in the paper's figures/text, not read (full text paywalled)."
+  },
+  {
+   "source": "Hasselmo ME, Bodelon C, Wyble BP 2002 Neural Comput 14(4):793-817",
+   "doi": "10.1162/089976602317318965",
+   "pmid": "11936962",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 11936962, 2026-11-24): title 'A proposed function for hippocampal theta rhythm: separate phases of encoding and retrieval enhance reversal of prior learning.', first author Hasselmo ME, 2002 Neural Comput 14(4):793-817, DOI 10.1162/089976602317318965 matches.",
+   "read_from": "PubMed abstract only",
+   "kind": "abstract_only",
+   "group": "theta_phase",
+   "location": "Abstract",
+   "quote": "Retrieval of old associations occurs in the phase when entorhinal input is weak and synaptic input from region CA3 is strong, but when depotentiation occurs at synapses from CA3 (to allow extinction of prior learned associations that do not match current input). ... Consistent with these requirements, our recent data show that synaptic transmission in stratum radiatum is weakest at the positive peak of local theta, which is when previous data show that induction of LTP is strongest in this layer.",
+   "value": {
+    "SR_transmission_minimum": "positive peak of local theta",
+    "model_phases": "encoding = EC strong / CA3 weak; retrieval = EC weak / CA3 strong"
+   },
+   "units": "qualitative",
+   "species": "rat (data cited); model",
+   "preparation": "computational model plus cited in vivo data",
+   "denominator": "n/a",
+   "notes": "Quote joined with '...'. Which LFP 'local theta' refers to (likely stratum radiatum or fissure) not stated in the abstract."
+  },
+  {
+   "source": "Brankack J, Stewart M, Fox SE 1993 Brain Res 615(2):310-327",
+   "doi": "10.1016/0006-8993(93)90043-m",
+   "pmid": "8364740",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 8364740, 2026-11-24): title 'Current source density analysis of the hippocampal theta rhythm: associated sustained potentials and candidate synaptic generators.', first author Brankack J, 1993 Brain Res 615(2):310-27, DOI 10.1016/0006-8993(93)90043-m matches.",
+   "read_from": "PubMed abstract only",
+   "kind": "abstract_only",
+   "group": "theta_phase",
+   "location": "Abstract",
+   "quote": "The largest theta-related generator was a sink at the fissure, having both phasic and tonic components. This sink may reflect activity in afferents from the lateral entorhinal cortex. The phase of the dentate mid-molecular sink suggests that medial entorhinal afferents drive the theta-related granule and pyramidal cell firing.",
+   "value": {
+    "largest_theta_sink": "hippocampal fissure (SLM/outer molecular layer)"
+   },
+   "units": "qualitative",
+   "species": "rat (Sprague-Dawley; urethane-anesthetized and freely moving)",
+   "preparation": "single-electrode depth profiles, CSD with DC-corrected profiles",
+   "denominator": "n/a",
+   "notes": "Sink phases in degrees not in the abstract; full text not read."
+  },
+  {
+   "source": "Ang CW, Carlson GC, Coulter DA 2005 J Neurosci 25(42):9567-9580",
+   "doi": "10.1523/JNEUROSCI.2992-05.2005",
+   "pmid": "16237162",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16237162, 2026-11-24): title 'Hippocampal CA1 circuitry dynamically gates direct cortical inputs preferentially at theta frequencies.', first author Ang CW, 2005 J Neurosci 25(42):9567-80, DOI 10.1523/JNEUROSCI.2992-05.2005 matches.",
+   "read_from": "PMC2048747 full text (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "theta_phase",
+   "location": "Abstract; Results (interval series, Fig. 6)",
+   "quote": "These afferent interactions, tuned for synaptic inputs arriving one-half theta interval apart, are in turn modulated by feedback inhibition initiated via axon collaterals of pyramidal cells.",
+   "value": {
+    "optimal_SC_before_TA_ms": [
+     40,
+     60
+    ],
+    "interval_range_tested_ms": [
+     0,
+     200
+    ]
+   },
+   "units": "ms",
+   "species": "rat (male)",
+   "preparation": "acute hippocampal slices from 4-8-week-old male rats, whole-cell somatic and dendritic patch plus voltage-sensitive dye imaging, 34 +/- 1 C; TA stimulus = burst of 4 at 100 Hz in SLM, SC stimulus = single pulse in stratum radiatum",
+   "denominator": "n = 12 somatic recordings (gating), VSD series n = 9",
+   "notes": "Slice result: TA reaches the soma best when SC input leads by 40-60 ms, about half a theta cycle; links to the in vivo half-cycle offset between CA3 and EC3 firing."
+  },
+  {
+   "source": "Brun VH, Otnass MK, Molden S, Steffenach HA, Witter MP, Moser MB, Moser EI 2002 Science 296(5576):2243-2246",
+   "doi": "10.1126/science.1071089",
+   "pmid": "12077421",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 12077421, 2026-11-24): title 'Place cells and place recognition maintained by direct entorhinal-hippocampal circuitry.', first author Brun VH, 2002 Science 296(5576):2243-6, DOI 10.1126/science.1071089 matches.",
+   "read_from": "PubMed abstract; science.org article page (treg web.extract, parallel) gave abstract and reference notes only (full text behind registration)",
+   "kind": "abstract_only",
+   "group": "ta_alone_lesion",
+   "location": "Abstract; reference notes 17, 26",
+   "quote": "Pyramidal cells in the isolated CA1 area developed sharp and stable place fields. Rats with an isolated CA1 area showed normal acquisition of an associative hippocampal-dependent spatial recognition task. Spatial recall was impaired.",
+   "value": {
+    "CA1_place_fields_without_CA3": "sharp and stable",
+    "spatial_recognition": "normal acquisition",
+    "spatial_recall": "impaired"
+   },
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "CA3 removed (lesion plus transection isolating CA1 from CA3 input), CA1 tetrode recording; water-maze recognition and recall tasks",
+   "denominator": "n/a (abstract)",
+   "notes": "Reference note 26 on the page: 'Complete hippocampal lesions disrupted recognition. Thus, the intact recognition of rats with selective CA3 lesions was mediated either by the spared dentate gyrus or by the spared entorhinal-CA1 circuit.' Note 17: 'In most cells, firing peaked regularly at theta intervals (∼125 ms).' Field sizes, rates, n of cells and rats not read."
+  },
+  {
+   "source": "Nakashiba T, Young JZ, McHugh TJ, Buhl DL, Tonegawa S 2008 Science 319(5867):1260-1264",
+   "doi": "10.1126/science.1151120",
+   "pmid": "18218862",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 18218862, 2026-11-24): title 'Transgenic inhibition of synaptic transmission reveals role of CA3 output in hippocampal learning.', first author Nakashiba T, 2008 Science 319(5867):1260-4, DOI 10.1126/science.1151120 matches.",
+   "read_from": "PubMed abstract only (no PMC copy)",
+   "kind": "abstract_only",
+   "group": "ta_alone_lesion",
+   "location": "Abstract",
+   "quote": "We found that synaptic output from CA3 in the trisynaptic pathway is dispensable and the short monosynaptic pathway is sufficient for incremental spatial learning. In contrast, the full trisynaptic pathway containing CA3 is required for rapid one-trial contextual learning, for pattern completion-based memory recall, and for spatial tuning of CA1 cells.",
+   "value": {
+    "incremental_spatial_learning": "normal",
+    "one_trial_contextual_learning": "impaired",
+    "pattern_completion_recall": "impaired",
+    "CA1_spatial_tuning": "impaired"
+   },
+   "units": "qualitative",
+   "species": "mouse (CA3-TeTX, Dox-off)",
+   "preparation": "inducible tetanus-toxin block of CA3 output; TA (EC3) to CA1 preserved",
+   "denominator": "n/a (abstract)",
+   "notes": "Effect sizes and n not read; see Nakashiba 2009 entries for numbers on the same mouse line."
+  },
+  {
+   "source": "Nakashiba T, Buhl DL, McHugh TJ, Tonegawa S 2009 Neuron 62(6):781-787",
+   "doi": "10.1016/j.neuron.2009.05.013",
+   "pmid": "19555647",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19555647, 2026-11-24): title 'Hippocampal CA3 output is crucial for ripple-associated reactivation and consolidation of memory.', first author Nakashiba T, 2009 Neuron 62(6):781-7, DOI 10.1016/j.neuron.2009.05.013 matches.",
+   "read_from": "PMC2728553 author manuscript (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "secondary",
+   "group": "ta_alone_lesion",
+   "location": "Results and Discussion, para 1-2 (describing Nakashiba et al. 2008)",
+   "quote": "More specifically, it requires two weeks of Dox withdrawal from the diet before any significant blockade of transmission occurs at the Schaffer Collateral (SC)-CA1 synapses, while by the end of the third week of Dox withdrawal the field excitatory postsynaptic potential (fEPSP) at the SC-CA1 synapses is reduced by over 90% ( Nakashiba et al., 2008 ).",
+   "value": {
+    "SC_CA1_fEPSP_reduction_after_3wk_Dox_off": ">0.90",
+    "population_spikes_from_SC": "none even with high-frequency stimulation",
+    "TA_to_CA1": "unaffected"
+   },
+   "units": "fraction of control fEPSP",
+   "species": "mouse (CA3-TeTX: KA-1-Cre x tetO-TeTX, Dox-off)",
+   "preparation": "CA1 tetrode recording in sleep and awake quiescence (SQ) and on a linear track, after Dox withdrawal (CA3 output blocked)",
+   "denominator": "as reported in Nakashiba 2008 (slice fEPSPs; n not given here)",
+   "notes": "Same paragraph: CA3 output 'becomes blocked following Dox withdrawal without the converging output to CA1 from the temporoammonic (TA) axons being affected'; mutants 'were impaired in the acquisition of contextual fear memory (recent memory) when a 3 min exposure to a novel context was paired with a mild footshock'. Line 100: 'CA1 neurons in CA3-TeTX mice have, on average, poorer spatial specificity than control neurons, particularly in a novel space'."
+  },
+  {
+   "source": "Nakashiba T, Buhl DL, McHugh TJ, Tonegawa S 2009 Neuron 62(6):781-787",
+   "doi": "10.1016/j.neuron.2009.05.013",
+   "pmid": "19555647",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19555647, 2026-11-24): title 'Hippocampal CA3 output is crucial for ripple-associated reactivation and consolidation of memory.', first author Nakashiba T, 2009 Neuron 62(6):781-7, DOI 10.1016/j.neuron.2009.05.013 matches.",
+   "read_from": "PMC2728553 author manuscript (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "ta_alone_lesion",
+   "location": "Results, ripple analysis; Fig. 2A-B",
+   "quote": "In the mutant mice, the lack of CA3 output did not alter the number of high frequency oscillations meeting ripple criteria (Control 0.65 ± 0.07 ripples/sec; Mutant 0.48 ± 0.05 ripples/sec; see SOM), but did result in a significant reduction of the average intrinsic frequency (119.50 Hz ± 1.77 Hz; P<0.001) of the oscillations, with the majority (~80%) of events ranging between 110–125 Hz",
+   "value": {
+    "ripple_rate_per_s_control": 0.65,
+    "ripple_rate_per_s_mutant": 0.48,
+    "ripple_freq_Hz_control": 148.84,
+    "ripple_freq_Hz_mutant": 119.5,
+    "ripple_length_ms_mutant": 42.3,
+    "ripple_length_ms_control": 48.62,
+    "wavelets_per_ripple": [
+     4.04,
+     2.32
+    ]
+   },
+   "units": "ripples/s; Hz; ms; count",
+   "species": "mouse (CA3-TeTX: KA-1-Cre x tetO-TeTX, Dox-off)",
+   "preparation": "CA1 tetrode recording in sleep and awake quiescence (SQ) and on a linear track, after Dox withdrawal (CA3 output blocked)",
+   "denominator": "CA1 tetrode recordings; reactivation analysis used control 91 cells from 14 mice, mutant 94 cells from 12 mice",
+   "notes": "Control frequency from preceding sentence ('average intrinsic frequency of 148.84 ± 1.57 Hz'). Wavelets: 'a significant reduction in the number of wavelets per ripple epoch in the mutants (4.04 ± 0.49 vs. 2.32 ± 0.41, P<0.01)'; order of the two values is ambiguous in the text (the length sentence lists mutant first). Ripple-associated reactivation of CA1 place-cell pairs was reduced in mutants."
+  },
+  {
+   "source": "Nakazawa K, Quirk MC, Chitwood RA, Watanabe M, Yeckel MF, Sun LD, Kato A, Carr CA, Johnston D, Wilson MA, Tonegawa S 2002 Science 297(5579):211-218",
+   "doi": "10.1126/science.1071795",
+   "pmid": "12040087",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 12040087, 2026-11-24): title 'Requirement for hippocampal CA3 NMDA receptors in associative memory recall.', first author Nakazawa K, 2002 Science 297(5579):211-8, DOI 10.1126/science.1071795 matches.",
+   "read_from": "PMC2877140 author manuscript (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "ta_alone_lesion",
+   "location": "Table 1 and Results 'Spatial coding in CA1'",
+   "quote": "However, under full-cue conditions, we found no significant differences between fNR1 control and mutant animals in either place field size (number of pixels above a 1 Hz threshold) or average firing rate within a cell’s place field (integrated firing) ( Table 1 ).",
+   "value": {
+    "place_field_size_pixels_control": 125.6,
+    "mutant": 133.1,
+    "integrated_firing_control": 549.5,
+    "integrated_firing_mutant": 544.7,
+    "mean_rate_Hz_control": 1.175,
+    "mean_rate_Hz_mutant": 1.179,
+    "complex_spike_index_control": 24.26,
+    "complex_spike_index_mutant": 16.84,
+    "burst_spike_freq_pct_control": 52.93,
+    "burst_spike_freq_pct_mutant": 42.18,
+    "interneuron_rate_Hz_control": 30.96,
+    "interneuron_rate_Hz_mutant": 12.62
+   },
+   "units": "pixels; sum(Hz/pixel); Hz; index; %",
+   "species": "mouse (CA3-NR1 KO, Cre/loxP, KA-1 promoter; fNR1 floxed controls)",
+   "preparation": "adult mice; Morris water maze with full and partial (1 of 4) extramaze cues; CA1 tetrode recording during open-field foraging",
+   "denominator": "pyramidal cells: control 155 (3 mice, 19 sessions), mutant 188 (5 mice, 24 sessions); interneurons: 8 and 9",
+   "notes": "CA3-NR1 KO removes NMDA-receptor plasticity at CA3 recurrents, not CA3 output, so this is a weaker test of 'TA alone' than CA3 removal. Complex spike index and burst frequency P < 1e-4; interneuron rate P < 0.003."
+  },
+  {
+   "source": "Nakazawa K, Quirk MC, Chitwood RA, Watanabe M, Yeckel MF, Sun LD, Kato A, Carr CA, Johnston D, Wilson MA, Tonegawa S 2002 Science 297(5579):211-218",
+   "doi": "10.1126/science.1071795",
+   "pmid": "12040087",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 12040087, 2026-11-24): title 'Requirement for hippocampal CA3 NMDA receptors in associative memory recall.', first author Nakazawa K, 2002 Science 297(5579):211-8, DOI 10.1126/science.1071795 matches.",
+   "read_from": "PMC2877140 author manuscript (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "ta_alone_lesion",
+   "location": "Results 'Spatial reference memory' / partial-cue probe; Fig. 5",
+   "quote": "The target radial-quadrant occupancy of the Cre, fNR1, and mutant mice were 63.0 ± 4%, 65.9 ± 4%, and 66.4 ± 4% under the full cue conditions (P3), respectively, and 55.8 ± 5%, 58.8 ± 5%, and 44.6 ± 5% under the partial-cue conditions (P4), respectively.",
+   "value": {
+    "full_cue_occupancy_pct": {
+     "Cre": 63.0,
+     "fNR1": 65.9,
+     "mutant": 66.4
+    },
+    "partial_cue_occupancy_pct": {
+     "Cre": 55.8,
+     "fNR1": 58.8,
+     "mutant": 44.6
+    },
+    "chance_pct": 25
+   },
+   "units": "% time in target radial quadrant (of 4)",
+   "species": "mouse (CA3-NR1 KO, Cre/loxP, KA-1 promoter; fNR1 floxed controls)",
+   "preparation": "adult mice; Morris water maze with full and partial (1 of 4) extramaze cues; CA1 tetrode recording during open-field foraging",
+   "denominator": "mice; training cohort mutant n = 44, fNR1 n = 37, Cre n = 14, wild-type n = 11; RRI analysis fNR1 n = 18, mutant n = 22",
+   "notes": "Partial-cue effect significant only in mutants (paired t, P < 0.002). Full-cue acquisition and retrieval were normal. With all cues removed (P5), RRI did not differ (P = 0.9). Chance = 25% is inferred from four quadrants."
+  },
+  {
+   "source": "Nakazawa K, Quirk MC, Chitwood RA, Watanabe M, Yeckel MF, Sun LD, Kato A, Carr CA, Johnston D, Wilson MA, Tonegawa S 2002 Science 297(5579):211-218",
+   "doi": "10.1126/science.1071795",
+   "pmid": "12040087",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 12040087, 2026-11-24): title 'Requirement for hippocampal CA3 NMDA receptors in associative memory recall.', first author Nakazawa K, 2002 Science 297(5579):211-8, DOI 10.1126/science.1071795 matches.",
+   "read_from": "PMC2877140 author manuscript (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "ta_alone_lesion",
+   "location": "Results 'CA1 place cells' (partial cue removal); Fig. 6",
+   "quote": "Using three fNR1 control mice, we identified 28 and 26 complex spike cells during five “4 to 4” sessions and five “4 to 1” sessions, respectively. From five mutant mice we were able to isolate 43 and 47 complex spike cells during six “4 to 4” and six “4 to 1” recording sessions, respectively",
+   "value": {
+    "cells_control_4to4": 28,
+    "cells_control_4to1": 26,
+    "cells_mutant_4to4": 43,
+    "cells_mutant_4to1": 47,
+    "effect": "burst spike frequency, place-field size (>1 Hz) and integrated rate reduced only in mutant 4-to-1"
+   },
+   "units": "cells; relative change index (RCI)",
+   "species": "mouse (CA3-NR1 KO, Cre/loxP, KA-1 promoter; fNR1 floxed controls)",
+   "preparation": "adult mice; Morris water maze with full and partial (1 of 4) extramaze cues; CA1 tetrode recording during open-field foraging",
+   "denominator": "cells identified across both sessions (ANOVA df 3,140)",
+   "notes": "RCI values are only in Fig. 6C-E (bar plots, not read numerically). ANOVA: burst F(3,140)=4.16 P<0.007; field size F(3,140)=2.68 P<0.049; integrated rate F(3,140)=3.20 P<0.025."
+  },
+  {
+   "source": "McHugh TJ, Tonegawa S 2009 Hippocampus 19(12):1153-1158",
+   "doi": "10.1002/hipo.20684",
+   "pmid": "19650121",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 19650121, 2026-11-24): title 'CA3 NMDA receptors are required for the rapid formation of a salient contextual representation.', first author McHugh TJ, 2009 Hippocampus 19(12):1153-8, DOI 10.1002/hipo.20684 matches.",
+   "read_from": "PMC2788054 author manuscript (PMC HTML page extracted through treg web.extract, crawl4ai)",
+   "kind": "measured",
+   "group": "ta_alone_lesion",
+   "location": "Results; Fig. 1c legend",
+   "quote": "Planned comparisons (Bonferroni posttest) of genotypes at each PSI shows a significant deficit in the CA3-NR1 KO mice at the 40″ PSI (P<0.05; CA3-NR1 KO 33.6±4.4%; flNR1 49.4±4.7 %;).",
+   "value": {
+    "freezing_pct_mutant_40s_PSI": 33.6,
+    "freezing_pct_control_40s_PSI": 49.4
+   },
+   "units": "% time freezing in context 24 h after training",
+   "species": "mouse (CA3-NR1 KO and floxed NR1 controls)",
+   "preparation": "contextual fear conditioning with varied placement-to-shock intervals (PSI), freezing scored 24 h later",
+   "denominator": "mice per PSI group: 40 s PSI mutant n = 27, control n = 30 (from Fig. 1a legend)",
+   "notes": "Deficit appears only at intermediate placement-to-shock intervals (brief context exposure); delay-tone protocol also gave a context-freezing deficit. This paper does not test partial-cue recall or CA1 place fields; those are in Nakazawa 2002."
+  }
+ ],
+ "treg_spend": {
+  "balance_before_usd": 20.23922,
+  "balance_after_usd": 19.21858,
+  "this_task_calls": 18,
+  "this_task_charged_usd": 0.01045,
+  "how": "5 x tinyfish.web.search.publications at $0.00099 = $0.00495; 10 x treg.web.extract served by crawl4ai at $0.00025 = $0.0025; 3 x treg.web.extract served by parallel at $0.001 = $0.003. Itemised from each call's charged_micro.",
+  "note": "The team balance fell $1.02 over the same window; the team balance is shared and the difference is other concurrent use, not this collection. Cap $0.50."
+ },
+ "not_found": {
+  "sc_ta_strength": [
+   {
+    "item": "Paired somatic EPSP sizes for SC vs TA at matched or maximal stimulus in the same cells without pharmacology",
+    "searched": "Ang 2005, Jarsky 2005, Takahashi 2009, Otmakhova 2002 (amplitudes matched by design), Dvorak-Carbone 1999 full texts",
+    "status": "not found; closest are Ang 2005 SC 15.8 mV vs TA-alone net inhibitory, and Takahashi 2009 AP counts"
+   },
+   {
+    "item": "Remondes & Schuman 2002 numbers (TA EPSP size, timing windows)",
+    "searched": "PubMed abstract; Nature full text paywalled",
+    "status": "abstract only"
+   },
+   {
+    "item": "Unitary (single-fibre) TA EPSP at soma",
+    "searched": "texts above",
+    "status": "not found"
+   }
+  ],
+  "sc_ta_convergence": [
+   {
+    "item": "Bannister & Larkman 1995 spine counts by layer",
+    "searched": "not fetched (cited in Golding 2005 only)",
+    "status": "not read"
+   },
+   {
+    "item": "Number of EC3 cells converging on one CA1 pyramidal cell; synapses per EC3-CA1 connection",
+    "searched": "Bezaire & Soltesz 2013 (gives only boutons per EC3 neuron, 2,171)",
+    "status": "not found"
+   },
+   {
+    "item": "Megias 2001 full text",
+    "searched": "PubMed (no PMC); Elsevier paywalled",
+    "status": "Table 3 read only as reprinted in Bezaire & Soltesz 2013"
+   }
+  ],
+  "theta_phase": [
+   {
+    "item": "Colgin 2009 slow and fast gamma theta phases (degrees) and share of theta cycles with each",
+    "searched": "PubMed, nature.com page via treg extract (abstract and references only), Colgin 2015 review PMC4340819 (no numbers)",
+    "status": "not found in text read"
+   },
+   {
+    "item": "Mizuseki 2009 per-region preferred phase in degrees",
+    "searched": "PMC2771122 full text",
+    "status": "figures only (Fig. 3); text gives CA3/DG lead of 90-120 deg and phase ranges"
+   },
+   {
+    "item": "Brankack 1993 sink phases in degrees",
+    "searched": "PubMed abstract",
+    "status": "abstract only"
+   },
+   {
+    "item": "Hasselmo 2002 full text and the LFP reference for 'local theta'",
+    "searched": "PubMed abstract; publication search found only third-party copies of a later review",
+    "status": "abstract only"
+   },
+   {
+    "item": "Measured share of the theta cycle during which each input dominates CA1 drive",
+    "searched": "Mizuseki 2009, Bittner 2015, Ang 2005",
+    "status": "qualitative only"
+   }
+  ],
+  "ta_alone_lesion": [
+   {
+    "item": "Brun 2002 place-field numbers (size, spatial information, stability r, n cells/rats) and task scores",
+    "searched": "PubMed abstract; science.org page via treg extract (registration wall)",
+    "status": "abstract only"
+   },
+   {
+    "item": "Nakashiba 2008 per-task numbers, CA1 spatial-information values, gamma changes",
+    "searched": "PubMed (no PMC); described in Nakashiba 2009 only qualitatively",
+    "status": "not found"
+   },
+   {
+    "item": "Object recognition or novelty preference in animals without CA3 output",
+    "searched": "PubMed '(CA3 lesion OR CA3 silencing OR CA3-TeTX) AND (object recognition OR novelty preference OR recognition memory)' (query too broad, no direct hit in top results)",
+    "status": "not found; Brun 2002 spatial recognition (abstract) is the closest"
+   },
+   {
+    "item": "Baseline gamma in CA3-TeTX mice",
+    "searched": "Yu et al. 2016 eNeuro PMC4797997 (reports kainate-induced changes only in the text read)",
+    "status": "not entered"
+   },
+   {
+    "item": "McHugh & Tonegawa 2009 partial-cue recall and CA1 place fields",
+    "searched": "PMC2788054 full text",
+    "status": "that paper reports contextual fear only; partial-cue and place-field data are in Nakazawa 2002"
+   }
+  ]
+ }
+}

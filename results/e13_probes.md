@@ -12,8 +12,8 @@ Each probe is E10's `cand_p0.30` with one part changed to a source-stated end, o
 
 | Part | End run | Source of the end | CA3 cells at recall (repeats) | Completion, median repeat | Completion, C1 | M2 | M3 | M4 |
 |---|---|---|---|---|---|---|---|---|
-| none (E10's gains) | — | — | 67.5 | 0.545 | 0.308 | 0.79 | 4.01 | 2.52 |
-| none (gains set again) | — | — | 63.4 | 0.554 | 0.299 | 0.76 | 3.97 | 2.48 |
+| none (E10's gains) | none | none | 67.5 | 0.545 | 0.308 | 0.79 | 4.01 | 2.52 |
+| none (gains set again) | none | none | 63.4 | 0.554 | 0.299 | 0.76 | 3.97 | 2.48 |
 | recurrent unitary weight | × 0.48 (0.27 mV) | Guzman and colleagues 2016, about 34 °C | 62.3 | 0.528 | 0.290 | 0.77 | 3.87 | 2.42 |
 | | × 1.55 (0.87 mV) | Watson and colleagues 2025, mouse | 63.5 | 0.559 | 0.308 | 0.75 | 3.93 | 2.53 |
 | recurrent connection probability | × 1.60 (1.47%) | Watson and colleagues 2025, corrected | 64.1 | 0.566 | 0.313 | 0.75 | 3.98 | 2.49 |

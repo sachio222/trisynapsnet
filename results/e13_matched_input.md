@@ -27,7 +27,7 @@ Binned over the 30,720 closer and other-drawer lures, normalised completion is 0
 | Lee and colleagues 2004; Neunuebel and Knierim 2014; Neunuebel and colleagues 2013 | local and global cues rotated apart by 45° to 180° | 52% (Lee) and 31% (Neunuebel) of CA3 fields follow the local cues | LEC 9% and MEC 9% of cells follow the local cues; DG 19% | no counterpart | CA3 follows the local frame in 3 to 5 times the share of its entorhinal inputs; a share of cells, not an overlap |
 | Leutgeb and colleagues 2005, Science, Table 1 | black against white box | 0.65 (population-vector r of rates) | MEC grid maps reported unchanged (secondary); CA1 0.83 | 0.78 at CA1's change | recorded CA3 changes more than CA1, by rate; the model's 0/1 states carry no rate |
 | same | circle against square box | 0.29 | CA1 0.55 | 0.56 | as above |
-| Leutgeb and colleagues 2005, Neuron | box morphed from square to circle in seven steps | CA3 r 0.91 at one step, 0.50 at six, "in approximately equal steps" | not recorded | — | CA3 changes gradually, as the model's curve does |
+| Leutgeb and colleagues 2005, Neuron | box morphed from square to circle in seven steps | CA3 r 0.91 at one step, 0.50 at six, "in approximately equal steps" | not recorded | none | CA3 changes gradually, as the model's curve does |
 
 Guzowski, Knierim and Moser 2004 draw CA3 as a sigmoid against input change and CA1 as close to linear, but their figure is a schematic: the input change was assumed, not measured. So the CA1 proxy in rows 1 and 4 to 5 rests on that hypothesis.
 

@@ -41,9 +41,14 @@ def cell_count(n_in, ratio):
 class Perirhinal():
     """The module for one list: wiring, weights and plastic cells."""
 
-    def __init__(self, n_in, n_cells, share, k_in, seed):
+    def __init__(self, n_in, n_cells, share, k_in, seed, response_share=None):
+        """response_share None: each cell fires by the margin its drive
+        exceeds the average cell's initial drive (E11). A number s: the
+        threshold for each picture is set so that a share s of cells exceed
+        it with initial weights (E11b); learning can only lower rates."""
         g = torch.Generator().manual_seed(int(seed))
         self.n_in, self.n_cells, self.k_in = n_in, n_cells, k_in
+        self.response_share = response_share
         self.idx = torch.randint(n_in, (n_cells, k_in), generator=g, dtype=torch.long)
         self.plastic = torch.zeros(n_cells, dtype=torch.bool)
         self.plastic[torch.randperm(n_cells, generator=g)[:half_up(share * n_cells)]] = True
@@ -71,8 +76,15 @@ class Perirhinal():
         offs = torch.repeat_interleave(starts - (lens.cumsum(0) - lens), lens) + torch.arange(total)
         return self.order[offs], torch.repeat_interleave(xp[act], lens), xp
 
-    def threshold(self, x):
-        return self.k_in / self.n_in * x.clamp_min(0).sum().item()
+    def threshold(self, x, _syn=None):
+        syn = _syn if _syn is not None else self._synapses(x)
+        if self.response_share is None:
+            return self.k_in / self.n_in * syn[2].sum().item()
+        u0 = self.drive(x, naive=True, _syn=syn)
+        k = self.n_cells - half_up(self.response_share * self.n_cells)
+        if k <= 0:
+            return float("-inf")
+        return torch.kthvalue(u0, k).values.item()
 
     def drive(self, x, naive=False, _syn=None):
         syn, xs, _ = _syn if _syn is not None else self._synapses(x)
@@ -82,7 +94,7 @@ class Perirhinal():
     def respond(self, x, naive=False):
         """Rates for one picture; naive: with every weight at 1."""
         syn = self._synapses(x)
-        return (self.drive(x, naive, syn) - self.k_in / self.n_in * syn[2].sum().item()).clamp_min(0)
+        return (self.drive(x, naive, syn) - self.threshold(x, syn)).clamp_min(0)
 
     # ---------------------------------------------------------- learning
 
@@ -90,7 +102,7 @@ class Perirhinal():
         """One viewing at study: returns the rates (before this viewing's
         own depression) and depresses the eligible synapses."""
         syn, xs, xp = self._synapses(x)
-        r = (self.drive(x, _syn=(syn, xs, xp)) - self.k_in / self.n_in * xp.sum().item()).clamp_min(0)
+        r = (self.drive(x, _syn=(syn, xs, xp)) - self.threshold(x, (syn, xs, xp))).clamp_min(0)
         cell = syn // self.k_in
         elig = self.plastic[cell] & (r[cell] > 0)
         if elig.any():
@@ -108,7 +120,7 @@ def _drop_terms(m, x, eta, cells="plastic"):
     sum of rates at an immediate repeat), over the familiarity cells
     (cells="plastic") or every cell ("all"), without changing the module."""
     syn, xs, xp = m._synapses(x)
-    theta = m.k_in / m.n_in * xp.sum().item()
+    theta = m.threshold(x, (syn, xs, xp))
     cell = syn // m.k_in
     wv = m.w.view(-1)[syn]
     u = torch.zeros(m.n_cells).index_add_(0, cell, wv * xs)
@@ -154,6 +166,32 @@ def calibrate_eta(modules, pictures, delta, tol=1e-6, iters=200, cells="plastic"
         else:
             hi = mid
     return mid
+
+
+def cross_adaptation(m, a, b, eta, rd_max=0.2):
+    """Sawamura, Orban and Vogels's paradigm on the module's current weights.
+
+    One viewing of A, then A again; separately one viewing of B, then A.
+    Over familiarity cells that respond to both A and B with a response
+    difference |rA - rB| / rA of at most rd_max: the ratio of A's summed
+    loss after B to its summed loss after A (0 = no cross-adaptation,
+    1 = as much as after A itself). The module is restored afterwards."""
+    w0 = m.w.clone()
+    mf = m.min_factor
+    ra, rb = m.respond(a), m.respond(b)
+    sel = m.plastic & (ra > 0) & (rb > 0) & ((ra - rb).abs() <= rd_max * ra)
+    m.view(a, eta)
+    after_a = m.respond(a)
+    m.w.copy_(w0)
+    m.view(b, eta)
+    after_b = m.respond(a)
+    m.w.copy_(w0)
+    m.min_factor = mf
+    same = (ra - after_a)[sel].sum().item()
+    cross = (ra - after_b)[sel].sum().item()
+    return {"ratio": cross / same if same > 0 else float("nan"), "cells": int(sel.sum()),
+            "same_loss": same, "cross_loss": cross,
+            "cross_loss_all_cells": (ra - after_b)[m.plastic].sum().item()}
 
 
 # ---------------------------------------------------------------- readouts

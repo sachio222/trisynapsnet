@@ -1,0 +1,58 @@
+{
+ "0.005": {
+  "eta": 1.1211964352014334,
+  "pooled_ratio": 0.43583622205308115,
+  "median_pair_ratio": 0.4406538939855451,
+  "pairs_with_cells": 37,
+  "mean_cells_per_pair": 0.22
+ },
+ "0.01": {
+  "eta": 1.1835856108154381,
+  "pooled_ratio": 0.424384520415151,
+  "median_pair_ratio": 0.40396454556103656,
+  "pairs_with_cells": 83,
+  "mean_cells_per_pair": 0.575
+ },
+ "0.02": {
+  "eta": 1.2664765043978714,
+  "pooled_ratio": 0.41332971939810703,
+  "median_pair_ratio": 0.3766878716973774,
+  "pairs_with_cells": 146,
+  "mean_cells_per_pair": 1.62
+ },
+ "0.05": {
+  "eta": 1.4075284295965607,
+  "pooled_ratio": 0.3748433632191339,
+  "median_pair_ratio": 0.352774676234434,
+  "pairs_with_cells": 198,
+  "mean_cells_per_pair": 6.72
+ },
+ "0.1": {
+  "eta": 1.552685485863202,
+  "pooled_ratio": 0.36228064088524914,
+  "median_pair_ratio": 0.3430952412610193,
+  "pairs_with_cells": 200,
+  "mean_cells_per_pair": 20.03
+ },
+ "0.2": {
+  "eta": 1.749133766724139,
+  "pooled_ratio": 0.34162009045107145,
+  "median_pair_ratio": 0.3405401716879394,
+  "pairs_with_cells": 200,
+  "mean_cells_per_pair": 62.27
+ },
+ "0.4": {
+  "eta": 2.0548918982375275,
+  "pooled_ratio": 0.3290041365859023,
+  "median_pair_ratio": 0.3250916967309974,
+  "pairs_with_cells": 200,
+  "mean_cells_per_pair": 208.245
+ },
+ "E11 rule": {
+  "eta": 2.329124239848207,
+  "pooled_ratio": 0.3298550006281787,
+  "median_pair_ratio": 0.3264550606498495,
+  "pairs_with_cells": 200,
+  "mean_cells_per_pair": 282.61
+ }
+}

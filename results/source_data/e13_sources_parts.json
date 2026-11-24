@@ -1,0 +1,745 @@
+{
+ "title": "E13 source values: dentate drive at retrieval, CA3 part ranges, and the stimulus specificity of perirhinal depression",
+ "built": "2026-11-24",
+ "rules": "Every entry was read in the text named in read_from; 'abstract_only' entries could be read only as abstracts; 'computed_here' arithmetic is in notes. DOIs and PMIDs checked against PubMed metadata (get_article_metadata or convert_article_ids) on 2026-11-24, except where doi_checked says otherwise. Quotes from full texts were checked by script as substrings of the fetched text (whitespace and markdown escapes normalised; ' ... ' joins separate passages). No Sci-Hub, pirate or archived copies. Searches and page fetches went through the treg gateway; PubMed tools were used for metadata and two PMC full texts. Items already in docs/e10_sources.md or in the e12 groups novel_response_session and similarity_preservation were not repeated.",
+ "groups": {
+  "mossy_at_retrieval": "Is the dentate (mossy fibre) drive onto CA3 weaker at retrieval than at encoding: silencing and lesion studies that separate the two, granule-cell activity in familiar vs novel contexts, and mossy efficacy with familiarity",
+  "ca3_part_ranges": "CA3 part ranges not already in docs/e10_sources.md: in-vivo threshold spread and active share",
+  "stimulus_specific_depression": "Perirhinal/IT repetition suppression: what confines the decrement to the repeated stimulus, and bounds on the shared (non-specific) loss over a session"
+ },
+ "entries": [
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Madroñal N, Delgado-García JM, Fernández-Guizán A, Chatterjee J, Köhn M, Mattucci C, Jain A, Tsetsenis T, Illarionova A, Grinevich V, Gross CT, Gruart A 2016 Nat Commun 7:10923",
+   "doi": "10.1038/ncomms10923",
+   "pmid": "26988806",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Rapid erasure of hippocampal memory following inhibition of dentate gyrus granule cells.', Madroñal N ... Gruart A, 2016 Nat Commun 7:10923, DOI matches; PMC4802048.",
+   "read_from": "PMC4802048 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'Rapid pharmacogenetic inhibition of DG granule cells'; Fig. 1b-d",
+   "quote": "neurotransmission via DG mossy fibres was rapidly and significantly suppressed in Htr1aDG mice treated with 8-OH-DPAT as revealed by an ∼80% reduction of field excitatory postsynaptic potentials (fEPSPs) evoked in CA3 by electrical stimulation of perforant path (PP) inputs (Fig. 1b–d). ... Importantly, the short latency fEPSP component that reflects direct entorhinal inputs to CA3 was unaffected by 8-OH-DPAT treatment",
+   "value": {
+    "mossy_fEPSP_reduction": 0.8,
+    "direct_PP_to_CA3_component": "unaffected"
+   },
+   "units": "fraction of control fEPSP removed",
+   "species": "mouse (Htr1aKO/Htr1aKO;Nrip2::Htr1a/+ 'Htr1aDG')",
+   "preparation": "anaesthetised mice, PP stimulation, CA3 field recording; systemic 8-OH-DPAT 0.3 mg/kg s.c. activates Htr1a expressed only in granule cells",
+   "denominator": "fEPSP in CA3 evoked by PP stimulation (granule-cell-relayed component)",
+   "window": "acute, minutes after agonist",
+   "notes": "Size of the silencing used in the behavioural tests below. The 80% is a field measure of the relayed (disynaptic) component; it bounds the share of mossy drive removed, not the share of cells silenced.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Madroñal N, Delgado-García JM, Fernández-Guizán A, Chatterjee J, Köhn M, Mattucci C, Jain A, Tsetsenis T, Illarionova A, Grinevich V, Gross CT, Gruart A 2016 Nat Commun 7:10923",
+   "doi": "10.1038/ncomms10923",
+   "pmid": "26988806",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Rapid erasure of hippocampal memory following inhibition of dentate gyrus granule cells.', Madroñal N ... Gruart A, 2016 Nat Commun 7:10923, DOI matches; PMC4802048.",
+   "read_from": "PMC4802048 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'Memory loss can be induced by Npy1r activation'; Supplementary figure",
+   "quote": "rapidly and significantly suppressed neurotransmission via DG mossy fibres in vivo as revealed by a ∼60% reduction of fEPSPs evoked in CA3 by electrical stimulation of PP inputs",
+   "value": {
+    "mossy_fEPSP_reduction": 0.6
+   },
+   "units": "fraction of control fEPSP removed",
+   "species": "mouse (wild type)",
+   "preparation": "anaesthetised mice; intracerebroventricular Npy1r agonist [Pro30,Nle31,Bpa32,Leu34]NPY(28-36), 20 nmol",
+   "denominator": "PP-evoked CA3 fEPSP",
+   "window": "acute",
+   "notes": "Second silencing method, weaker (60%) than 8-OH-DPAT (80%).",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Madroñal N, Delgado-García JM, Fernández-Guizán A, Chatterjee J, Köhn M, Mattucci C, Jain A, Tsetsenis T, Illarionova A, Grinevich V, Gross CT, Gruart A 2016 Nat Commun 7:10923",
+   "doi": "10.1038/ncomms10923",
+   "pmid": "26988806",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Rapid erasure of hippocampal memory following inhibition of dentate gyrus granule cells.', Madroñal N ... Gruart A, 2016 Nat Commun 7:10923, DOI matches; PMC4802048.",
+   "read_from": "PMC4802048 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'Generalization of memory loss phenomenon'; Fig. 5b; and 'Memory loss can be induced by Npy1r activation', Fig. 5d-e",
+   "quote": "Although treatment of Htr1aDG mice with 8-OH-DPAT did not affect trace fear conditioning recall (recall 1), it was associated with a significant impairment of recall on the day following treatment (recall 2, Fig. 5b). ... No deficit in conditioned responding was observed on the first recall day (recall 1) during drug treatment",
+   "value": {
+    "retrieval_during_silencing": "intact (trace fear, both silencing methods)",
+    "next_day_recall": "impaired when tone-shock pairing occurred under silencing"
+   },
+   "units": "qualitative (freezing difference scores in Fig. 5, not read)",
+   "species": "mouse",
+   "preparation": "trace fear conditioning; silencing on day 2 during recall 1 and a second training",
+   "denominator": "groups of mice",
+   "window": "recall 1 (under silencing) vs recall 2 (next day, drug-free)",
+   "notes": "Retrieval of trace fear survived an 80% (or 60%) loss of mossy fEPSP. The later deficit needs new tone-shock pairing under silencing and is attributed by the authors to depotentiation of Schaffer synapses via direct entorhinal input to CA1, not to failed retrieval.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Madroñal N, Delgado-García JM, Fernández-Guizán A, Chatterjee J, Köhn M, Mattucci C, Jain A, Tsetsenis T, Illarionova A, Grinevich V, Gross CT, Gruart A 2016 Nat Commun 7:10923",
+   "doi": "10.1038/ncomms10923",
+   "pmid": "26988806",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Rapid erasure of hippocampal memory following inhibition of dentate gyrus granule cells.', Madroñal N ... Gruart A, 2016 Nat Commun 7:10923, DOI matches; PMC4802048.",
+   "read_from": "PMC4802048 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'DG inhibition induces loss of plasticity and memory'; Fig. 2d",
+   "quote": "Agonist-treated Htr1aDG, but not Htr1aKO mice showed a significant decrease in the per cent of successful conditioned responses on the treatment day (Fig. 2d) suggesting a requirement of neural activity in DG granule cells for retrieval of the conditioned response.",
+   "value": {
+    "retrieval_during_silencing": "impaired (trace eye-blink, day 8 of training)",
+    "recovery": "did not reach control levels before day 12"
+   },
+   "units": "qualitative here; per cent conditioned responses in Fig. 2d (not read)",
+   "species": "mouse",
+   "preparation": "trace eye-blink conditioning with CA1 fEPSP monitoring, 8-OH-DPAT on day 8 after acquisition",
+   "denominator": "groups of mice",
+   "window": "treatment day and days 9-12",
+   "notes": "The one retrieval test in this paper that failed under granule-cell silencing; conditioning continued (paired trials) during the test session, so retrieval and new pairing are mixed in the same session, as in the fear experiment where recall 1 was intact.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Bernier BE, Lacagnina AF, Ayoub A, Shue F, Zemelman BV, Krasne FB, Drew MR 2017 J Neurosci 37(26):6359-6371",
+   "doi": "10.1523/JNEUROSCI.3029-16.2017",
+   "pmid": "28546308",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Dentate Gyrus Contributes to Retrieval as well as Encoding: Evidence from Context Fear Conditioning, Recall, and Extinction.', Bernier BE ... Drew MR, 2017 J Neurosci 37(26):6359-6371, DOI matches; PMC5490069.",
+   "read_from": "PMC5490069 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'Optogenetic inhibition of DG neural activity'; Figs. 1-2",
+   "quote": "Although eNpHR activation had no effect on EPSP slope, it significantly reduced the amplitude of population spikes (Fig. 1C–E). ... Inhibition of DG blocked the novelty-induced increase in Arc expression, leaving Arc expression at the level of home-cage control mice (Fig. 2B–F).",
+   "value": {
+    "granule_population_spike": "reduced (size in Fig. 1, not read)",
+    "novelty_Arc_increase": "abolished (to home-cage level) in dorsal DG"
+   },
+   "units": "qualitative",
+   "species": "mouse (male C57BL/6)",
+   "preparation": "AAV hSyn eNpHR3.0 in dorsal DG, 532 nm 7-9 mW; anaesthetised PP-evoked DG field; Arc after 15 min novel environment",
+   "denominator": "Arc+ cells per mm2 per section, dorsal DG",
+   "window": "15 min illumination",
+   "notes": "The authors' model assumes 'optogenetic suppression of DG silenced 50% of BACON's 10,000 DG cells' (Methods); that 50% is a model setting, not a measurement.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Bernier BE, Lacagnina AF, Ayoub A, Shue F, Zemelman BV, Krasne FB, Drew MR 2017 J Neurosci 37(26):6359-6371",
+   "doi": "10.1523/JNEUROSCI.3029-16.2017",
+   "pmid": "28546308",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Dentate Gyrus Contributes to Retrieval as well as Encoding: Evidence from Context Fear Conditioning, Recall, and Extinction.', Bernier BE ... Drew MR, 2017 J Neurosci 37(26):6359-6371, DOI matches; PMC5490069.",
+   "read_from": "PMC5490069 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'DG neural activity is required for acquisition of CFC but not retrieval'; Fig. 4B; and Fig. 7B",
+   "quote": "On the following day, mice received a 5 min exposure to the training context without shock during which the DG was continuously illuminated. ... There was no difference in freezing between groups (Fig. 4B; t(25) = 0.1875, p = 0.8528) ... As predicted, the DG-Halo mice did not distinguish well between the two contexts, freezing at similar levels in both context tests (Fig. 7B).",
+   "value": {
+    "retrieval_training_context": "intact (t(25) = 0.19, p = 0.85)",
+    "retrieval_when_similar_neutral_context_must_be_distinguished": "impaired (virus x context F(1,18) = 7.97, p = 0.011)"
+   },
+   "units": "freezing (Fig. 4B, 7B; percentages not read)",
+   "species": "mouse",
+   "preparation": "context fear conditioning without light; recall with dorsal DG illuminated",
+   "denominator": "27 mice (t(25)); 20 mice (F(1,18))",
+   "window": "5 min recall session",
+   "notes": "Retrieval in the training context survives DG silencing; retrieval that requires separating the feared context from a similar neutral one does not. Encoding under silencing was impaired (F(1,13) = 7.55, p = 0.038).",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Kheirbek MA, Drew LJ, Burghardt NS, Costantini DO, Tannenholz L, Ahmari SE, Zeng H, Fenton AA, Hen R 2013 Neuron 77(5):955-968",
+   "doi": "10.1016/j.neuron.2012.12.038",
+   "pmid": "23473324",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Differential control of learning and anxiety along the dorsoventral axis of the dentate gyrus.', Kheirbek MA ... Hen R, 2013 Neuron 77(5):955-968, DOI matches; PMC3595120.",
+   "read_from": "PMC3595120 (pmc.ncbi.nlm.nih.gov author manuscript, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'Optogenetic control of DG GCs' (Fig. 1D) and 'Selective role of GCs in the dorsal DG in contextual encoding but not retrieval' (Fig. 3C)",
+   "quote": "In POMC-eNpHR3.0 mice ~60% fewer cells were cFos positive in the region below the implanted fiber optic, indicating effective local inhibition of GC recruitment (Figure 1D). ... Interestingly, POMC-eNpHR3.0 mice froze at similar levels to single transgenic controls, indicating that inhibition of the dorsal DG does not impair the retrieval of already learned contextual fear memories (Figure 3C).",
+   "value": {
+    "granule_cFos_reduction_under_fibre": 0.6,
+    "retrieval": "intact",
+    "encoding": "impaired (Fig. 3B)"
+   },
+   "units": "fraction of cFos+ granule cells removed",
+   "species": "mouse (POMC-Cre x Ai39 eNpHR3.0)",
+   "preparation": "granule-cell-specific halorhodopsin, 594 nm, bilateral fibres over dorsal DG; contextual fear conditioning",
+   "denominator": "cFos+ granule cells below the fibre during novel exploration",
+   "window": "3 min training or test sessions",
+   "notes": "Measured silencing ~60% of recruited granule cells locally (activity marker, not spikes); retrieval survived. ChR2 activation of granule cells at retrieval impaired it (Figure 5B).",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Nakashiba T, Cushman JD, Pelkey KA, Renaudineau S, Buhl DL, McHugh TJ, Rodriguez Barrera V, Chittajallu R, Iwamoto KS, McBain CJ, Fanselow MS, Tonegawa S 2012 Cell 149(1):188-201",
+   "doi": "10.1016/j.cell.2012.01.046",
+   "pmid": "22365813",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Young dentate granule cells mediate pattern separation, whereas old granule cells facilitate pattern completion.', Nakashiba T ... Tonegawa S, 2012 Cell 149(1):188-201, DOI matches; PMC3319279.",
+   "read_from": "PMC3319279 (PubMed Central author manuscript, full text via the PubMed full-text tool; treg fetch of the PMC page returned empty content)",
+   "location": "Results, 'MF synaptic transmission is blocked in DG-TeTX mice' (Fig. 2A-D) and 'Rapid pattern completion-mediated contextual recall is impaired in DG-TeTX mice' (Fig. 7B-C)",
+   "quote": "In contrast, slices from activated DG-TeTX mice exhibited severely impaired MF transmission but normal PP and RC transmission (Figure 2A, C and D). ... Even in the presence of forskolin to maximally enhance release probability (Weisskopf et al., 1994), MF transmission remained barely detectable in slices from activated DG-TeTX mice ... At the probe test, activated DG-TeTX mice displayed a freezing deficit (Figure 7B, p<0.01, t-test) that was likely due to the animals’ inability to rapidly (10 s reexposure to a context) recall a full contextual representation previously formed (presumably in CA3) during pre-exposure under normal MF transmission, as the freezing deficit was not present when the context reexposure time was prolonged to 3 min",
+   "value": {
+    "mossy_transmission_from_old_GCs": "barely detectable (slices)",
+    "young_adult_born_GCs": "transmission relatively intact up to ~3 weeks old",
+    "rapid_recall_10s": "impaired (p<0.01)",
+    "recall_3min": "intact"
+   },
+   "units": "qualitative (input-output curves in Fig. 2)",
+   "species": "mouse (DG-TeTX, Dox-off 4 weeks)",
+   "preparation": "tetanus toxin light chain in developmentally born and older adult-born granule cells; slices for transmission; pre-exposure-dependent contextual fear for recall",
+   "denominator": "MF-CA3 field input-output in slices",
+   "window": "chronic (weeks); recall test 10 s vs 3 min",
+   "notes": "Near-complete, chronic loss of mossy output from older granule cells leaves recall intact when the animal has 3 min, and slows recall from a brief (10 s) cue. Water-maze recall under partial cues was likewise slowed, not lost.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "measured",
+   "source": "Denny CA, Kheirbek MA, Alba EL, Tanaka KF, Brachman RA, Laughman KB, Tomm NK, Turi GF, Losonczy A, Hen R 2014 Neuron 83(1):189-201",
+   "doi": "10.1016/j.neuron.2014.05.018",
+   "pmid": "24991962",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Hippocampal memory traces are differentially modulated by experience, time, and adult neurogenesis.', Denny CA ... Hen R, 2014 Neuron 83(1):189-201, DOI matches; PMC4169172.",
+   "read_from": "PMC4169172 (pmc.ncbi.nlm.nih.gov author manuscript, full text, via treg tinyfish.web.fetch)",
+   "location": "Results, 'Optogenetic Inhibition of DG and CA3 Context-Specific Cells Impairs Memory Expression'; Fig. 5F, 5K",
+   "quote": "When comparing minute 1 (light ON) and minute 4 (light OFF), optogenetic inhibition of DG neurons impaired expression of the fear memory as evidenced by the lower percent of freezing in context A in ArcCreERT2(+) mice when compared with ArcCreERT2(−) mice (Figure 5F) (p = 0.02). ... When comparing minute 1 (light ON) and minute 4 (light OFF), optogenetic inhibition of DG neurons labeled in context C did not impair freezing in either context A",
+   "value": {
+    "silencing_encoding_tagged_DG_cells_at_retrieval": "impaired (p = 0.02)",
+    "silencing_unrelated_tagged_DG_cells": "no effect"
+   },
+   "units": "qualitative (freezing in Fig. 5)",
+   "species": "mouse (ArcCreERT2 x Arch-GFP)",
+   "preparation": "Arch in DG cells active during conditioning (tamoxifen-tagged); 593.5 nm, 15 mW, 3 min light ON then 3 min OFF",
+   "denominator": "groups of mice",
+   "window": "first minute of recall",
+   "notes": "Contrast with whole-DG silencing (Kheirbek 2013, Bernier 2017, Madroñal 2016): silencing only the tagged ensemble impairs retrieval, silencing an unrelated ensemble does not. The fraction of granule cells tagged is not given in the text read.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "abstract_only",
+   "source": "Lassalle JM, Bataille T, Halley H 2000 Neurobiol Learn Mem 73(3):243-257",
+   "doi": "10.1006/nlme.1999.3931",
+   "pmid": "10775494",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Reversible inactivation of the hippocampal mossy fiber synapses in mice impairs spatial learning, but neither consolidation nor memory retrieval, in the Morris navigation task.', Lassalle JM, Bataille T, Halley H, 2000 Neurobiol Learn Mem 73(3):243-57, DOI matches.",
+   "read_from": "PubMed abstract (journal paywalled)",
+   "location": "Abstract",
+   "quote": "The functional integrity of the mossy fibers proved essential for the storage of the spatial representation on the modifiable synapses of the recurrent collaterals of the CA3 pyramidal cells, whereas it is not necessary for the consolidation and recall of spatial memories.",
+   "value": {
+    "learning": "impaired",
+    "retrieval": "intact"
+   },
+   "units": "qualitative",
+   "species": "mouse (C57BL/6)",
+   "preparation": "reversible inactivation of mossy fibre synaptic fields by diethyldithiocarbamate (zinc chelator); Morris water maze",
+   "denominator": "not stated in abstract",
+   "window": "not stated in abstract",
+   "notes": "The fraction of mossy transmission removed by diethyldithiocarbamate is not in the abstract.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "abstract_only",
+   "source": "Lee I, Kesner RP 2004 Hippocampus 14(1):66-76",
+   "doi": "10.1002/hipo.10167",
+   "pmid": "15058484",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Encoding versus retrieval of spatial memory: double dissociation between the dentate gyrus and the perforant path inputs into CA3 in the dorsal hippocampus.', Lee I, Kesner RP, 2004 Hippocampus 14(1):66-76, DOI matches.",
+   "read_from": "PubMed abstract (journal paywalled)",
+   "location": "Abstract",
+   "quote": "The DG-lesioned animals exhibited deficits regarding the encoding index, but not the retrieval index, whereas the PPCA3-lesioned rats displayed deficits regarding the retrieval index, but not the encoding index.",
+   "value": {
+    "DG_lesion": {
+     "encoding": "impaired",
+     "retrieval": "intact"
+    },
+    "PP_to_CA3_lesion": {
+     "encoding": "intact",
+     "retrieval": "impaired"
+    }
+   },
+   "units": "qualitative",
+   "species": "rat (Long-Evans)",
+   "preparation": "colchicine DG lesions or electrolytic lesions of the perforant path to CA3; modified Hebb-Williams maze; encoding = errors reduced within a day, retrieval = errors reduced between days",
+   "denominator": "not stated in abstract",
+   "window": "within-day vs between-day",
+   "notes": "Lesion extent (share of granule cells lost) is not in the abstract.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1a",
+   "kind": "abstract_only",
+   "source": "Lee I, Kesner RP 2004 Hippocampus 14(3):301-310",
+   "doi": "10.1002/hipo.10177",
+   "pmid": "15132429",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Differential contributions of dorsal hippocampal subregions to memory acquisition and retrieval in contextual fear-conditioning.', Lee I, Kesner RP, 2004 Hippocampus 14(3):301-10, DOI matches.",
+   "read_from": "PubMed abstract (journal paywalled)",
+   "location": "Abstract",
+   "quote": "The role of CA3, however, was minimal in retrieving contextual memory after a long time period (i.e., 24 h), whereas the other subregions (i.e., CA1 and dentate gyrus) were critically involved.",
+   "value": {
+    "DG_lesion_retrieval_24h": "impaired"
+   },
+   "units": "qualitative",
+   "species": "rat (Long-Evans)",
+   "preparation": "post-training lesions (colchicine DG; ibotenic acid CA3/CA1); contextual fear conditioning",
+   "denominator": "not stated in abstract",
+   "window": "24 h after training",
+   "notes": "A lesion study in which DG loss after training did impair 24 h contextual retrieval; it disagrees with the acute optogenetic results (Kheirbek 2013, Bernier 2017). Permanent lesions remove the DG for the whole test and beyond; the optogenetic work silences it only during the test.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1b",
+   "kind": "measured",
+   "source": "Hainmueller T, Bartos M 2018 Nature 558(7709):292-296",
+   "doi": "10.1038/s41586-018-0191-2",
+   "pmid": "29875406",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Parallel emergence of stable and dynamic memory engrams in the hippocampus.', Hainmueller T, Bartos M, 2018 Nature 558:292-296, DOI matches; PMC7115829.",
+   "read_from": "PMC7115829 (Europe PMC author manuscript, full text via the PubMed full-text tool; the treg fetch of the PMC page returned only the title)",
+   "location": "Main text, paragraph comparing contexts; Fig. 2a",
+   "quote": "Consistent with a previous study[15] and their inputs from the entorhinal contex[18], mean activity in GCs decreased in the novel context, whereas mean activity of CA1 and CA2/3 PYRs increased (Fig. 2a).",
+   "value": {
+    "granule_cell_mean_activity": "lower in the novel than in the familiar context (size in Fig. 2a only)",
+    "CA1_and_CA2_3_mean_activity": "higher in the novel context"
+   },
+   "units": "direction only; activity difference scores in Fig. 2a, not read",
+   "species": "mouse",
+   "preparation": "two-photon GCaMP6f imaging, head-fixed, virtual linear tracks; familiar track after >=10 days of familiarisation vs a novel track, alternating runs",
+   "denominator": "all imaged granule cells (about 500 neurons per volume)",
+   "window": "day 1 of each experiment",
+   "notes": "Direction opposes a weaker dentate drive at retrieval: granule cells are more active in the familiar context. The same file already holds this paper's place-cell counts (30.50 vs 16.42 per experiment; dg_ca3_in_vivo.json). DG PV interneurons were also less active in the novel context.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1b",
+   "kind": "abstract_only",
+   "source": "Nitz D, McNaughton B 2004 J Neurophysiol 91(2):863-872",
+   "doi": "10.1152/jn.00614.2003",
+   "pmid": "14523073",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Differential modulation of CA1 and dentate gyrus interneurons during exploration of novel environments.', Nitz D, McNaughton B, 2004 J Neurophysiol 91(2):863-72, DOI matches.",
+   "read_from": "PubMed abstract (journal page refused the automated fetch: bot_blocked)",
+   "location": "Abstract",
+   "quote": "Dentate gyrus interneurons, however, were much more likely to exhibit large increases in firing in the novel environment. ... Principal cells in CA1 and dentate gyrus exhibited similar patterns of place specific activity each being indicative of incorporation of novel spatial information into the spatial representation of the familiar environment.",
+   "value": {
+    "DG_interneurons_novel": "increase",
+    "DG_principal_cells": "no rate change stated in abstract"
+   },
+   "units": "qualitative",
+   "species": "rat (F344)",
+   "preparation": "tetrodes, foraging in a familiar and an adjacent novel environment",
+   "denominator": "not stated",
+   "window": "single session",
+   "notes": "Rate values for granule cells are in the full text, which was not readable.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1c",
+   "kind": "measured",
+   "source": "Hagena H, Manahan-Vaughan D 2011 Cereb Cortex 21(11):2442-2449",
+   "doi": "10.1093/cercor/bhq271",
+   "pmid": "21493717",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Learning-facilitated synaptic plasticity at CA3 mossy fiber and commissural-associational synapses reveals different roles in information processing.', Hagena H, Manahan-Vaughan D, 2011 Cereb Cortex 21(11):2442-9, DOI matches; PMC3183418.",
+   "read_from": "PMC3183418 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Abstract; Results (Fig. 6C)",
+   "quote": "We report that in freely behaving rats, long-term potentiation (LTP) is facilitated at both mossy fiber (mf)–CA3 and commissural–associational (AC)–CA3 synapses by exploration of a novel (empty) environment. ... Reexposing the animals 1 week later to the same objects, in the same constellation, did not alter synaptic responses compared with baseline values (ANOVA, F1,3 = 0.21; P = 0.65; n = 8) (Fig. 6C).",
+   "value": {
+    "novel_exploration_plus_weak_HFS": "mossy LTP facilitated",
+    "novel_large_landmarks_plus_weak_LFS": "mossy LTD facilitated",
+    "re-exposure_after_1_week": "no change from baseline"
+   },
+   "units": "qualitative; effect sizes only in figures",
+   "species": "rat (Wistar, adult)",
+   "preparation": "chronic electrodes, mossy fibre fEPSP in CA3 in freely behaving rats; subthreshold patterned stimulation paired with 10 min holeboard exploration",
+   "denominator": "fEPSP slope vs pre-exposure baseline",
+   "window": "hours after exposure",
+   "notes": "Novelty gates mossy plasticity in either direction; once the space is familiar, the same pairing leaves mossy responses at baseline. No basal (unpaired) change in mossy efficacy with familiarity is reported.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1c",
+   "kind": "measured",
+   "source": "Hagena H, Manahan-Vaughan D 2012 Front Integr Neurosci 6:23",
+   "doi": "10.3389/fnint.2012.00023",
+   "pmid": "22654741",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Learning-facilitated long-term depression and long-term potentiation at mossy fiber-CA3 synapses requires activation of β-adrenergic receptors.', Hagena H, Manahan-Vaughan D, 2012 Front Integr Neurosci 6:23, DOI matches; PMC3358719.",
+   "read_from": "frontiersin.org full text via treg tinyfish.web.fetch",
+   "location": "Results, 'LTP facilitated by novelty exploration is dependent on β-adrenergic receptors' and 'Learning-facilitated long-term depression ...'",
+   "quote": "Application of LFS that is sub-threshold for inducing LTD (sLFS, 1 Hz, 600 pulses) induced STD at the mf-CA3 synapse that lasted for approximately 2 h before it returned to basal levels",
+   "value": {
+    "novelty_facilitated_mossy_LTP_and_LTD": "blocked by propranolol 2 ug i.c.v.",
+    "basal_transmission_under_propranolol": "unchanged"
+   },
+   "units": "qualitative; sizes in figures",
+   "species": "rat (Wistar)",
+   "preparation": "freely behaving rats, mossy fEPSP; holeboard exploration 10 min",
+   "denominator": "fEPSP vs baseline",
+   "window": "about 2-24 h",
+   "notes": "Same lab and preparation as Hagena 2011; adds that the novelty gating runs through beta-adrenergic receptors.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1c",
+   "kind": "abstract_only",
+   "source": "Galimberti I, Gogolla N, Alberi S, Santos AF, Muller D, Caroni P 2006 Neuron 50(5):749-763",
+   "doi": "10.1016/j.neuron.2006.04.026",
+   "pmid": "16731513",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Long-term rearrangements of hippocampal mossy fiber terminal connectivity in the adult regulated by experience.', Galimberti I ... Caroni P, 2006 Neuron 50(5):749-63, DOI matches.",
+   "read_from": "PubMed abstract",
+   "location": "Abstract",
+   "quote": "LMT-Cs exhibited two types of long-term rearrangements in connectivity in the adult: progressive expansion of LMT-C subsets along individual dendrites throughout life, and pronounced increases in LMT-C complexities in response to an enriched environment.",
+   "value": {
+    "enriched_environment": "mossy terminal complexes more complex"
+   },
+   "units": "qualitative",
+   "species": "mouse",
+   "preparation": "structural imaging of mossy fibre large terminal complexes",
+   "denominator": "not stated",
+   "window": "weeks",
+   "notes": "Structural, not a measured change of transmission with familiarity.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "1c",
+   "kind": "abstract_only",
+   "source": "Ruediger S, Vittori C, Bednarek E, Genoud C, Strata P, Sacchetti B, Caroni P 2011 Nature 473(7348):514-518",
+   "doi": "10.1038/nature09946",
+   "pmid": "21532590",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Learning-related feedforward inhibitory connectivity growth required for memory precision.', Ruediger S ... Caroni P, 2011 Nature 473:514-8, DOI matches.",
+   "read_from": "PubMed abstract",
+   "location": "Abstract",
+   "quote": "We show that one-trial and incremental learning lead to robust, circuit-specific, long-lasting and reversible increases in the numbers of filopodial synapses onto fast-spiking interneurons that trigger feedforward inhibition. The increase in feedforward inhibition connectivity involved a majority of the presynaptic terminals, restricted the numbers of c-Fos-expressing postsynaptic neurons at memory retrieval",
+   "value": {
+    "after_learning": "more mossy filopodial synapses onto fast-spiking interneurons, in a majority of terminals",
+    "at_retrieval": "fewer c-Fos+ CA3 cells"
+   },
+   "units": "qualitative",
+   "species": "mouse",
+   "preparation": "contextual fear conditioning, water maze; mossy terminal filopodia counts; c-Fos in CA3",
+   "denominator": "mossy terminals",
+   "window": "days after learning",
+   "notes": "After learning, mossy output recruits more feedforward inhibition, so the net drive a mossy terminal delivers to CA3 pyramidal cells at retrieval is lower than at first encoding, in direction. Counts are in the paywalled text.",
+   "group": "mossy_at_retrieval"
+  },
+  {
+   "question": "2c",
+   "kind": "measured",
+   "source": "Malezieux M, Kees AL, Mulle C 2020 Cell Rep 32(1):107868",
+   "doi": "10.1016/j.celrep.2020.107868",
+   "pmid": "32640233",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Theta Oscillations Coincide with Sustained Hyperpolarization in CA3 Pyramidal Cells, Underlying Decreased Firing.', Malezieux M, Kees AL, Mulle C, 2020 Cell Rep 32(1):107868, DOI matches.",
+   "read_from": "cell.com full text (open access) via treg.web.extract; supplementary Tables S1-S2 (PDF) not read",
+   "location": "Results, 'Theta-associated ... ' paragraph on spike threshold; Fig. S5",
+   "quote": "Specifically, we found that, in individual cells, the thresholds of spikes ( STAR Methods ) varied by several millivolts over short timescales ( Figure S5 A). ... This distance between membrane potential and threshold was not different during theta compared with unlabeled states ( Figure S5 C)",
+   "value": {
+    "within_cell_threshold_variation": "several mV over short timescales",
+    "per_cell_thresholds": "in Tables S1-S2, not read"
+   },
+   "units": "mV (qualitative)",
+   "species": "mouse (C57Bl6J)",
+   "preparation": "whole-cell recordings of CA3 pyramidal cells in awake head-fixed mice; threshold = Vm when dV/dt first exceeds 5 V/s",
+   "denominator": "33 cells",
+   "window": "whole recordings",
+   "notes": "In-vivo threshold spread across cells was not found in the text read; within a cell the threshold tracks the slow membrane potential. The slice rheobase spreads (Linaro 2022, Watson 2025) and the anaesthetised in-vivo current threshold (Kowalski 2016, 18 ± 3 pA, n = 36) are already in docs/e10_sources.md.",
+   "group": "ca3_part_ranges"
+  },
+  {
+   "question": "2d",
+   "kind": "measured",
+   "source": "Malezieux M, Kees AL, Mulle C 2020 Cell Rep 32(1):107868",
+   "doi": "10.1016/j.celrep.2020.107868",
+   "pmid": "32640233",
+   "doi_checked": "as above",
+   "read_from": "cell.com full text (open access) via treg.web.extract",
+   "location": "Results, firing during theta",
+   "quote": "In our dataset, all but 2 cells fired at least one spike during the recording ( Table S2 ), and 14 of 33 cells (42%) were silent during theta, matching proportions seen in the literature ( Hainmueller and Bartos, 2018 ).",
+   "value": {
+    "silent_during_theta": "14/33",
+    "share_silent": 0.42,
+    "share_firing_during_theta": 0.58,
+    "silent_whole_recording": "2/33"
+   },
+   "units": "share of recorded cells",
+   "species": "mouse",
+   "preparation": "whole-cell, awake head-fixed (wheel)",
+   "denominator": "33 recorded CA3 pyramidal cells (patched cells, not a random sample of the population)",
+   "window": "theta epochs of one recording",
+   "notes": "Active share per brain state, not per event. Whole-cell sampling is less biased toward active cells than extracellular sorting.",
+   "group": "ca3_part_ranges"
+  },
+  {
+   "question": "2d",
+   "kind": "measured",
+   "source": "Csicsvari J, Hirase H, Mamiya A, Buzsáki G 2000 Neuron 28(2):585-594",
+   "doi": "10.1016/s0896-6273(00)00135-5",
+   "pmid": "11144366",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Ensemble patterns of hippocampal CA3-CA1 neurons during sharp wave-associated population events.', Csicsvari J, Hirase H, Mamiya A, Buzsáki G, 2000 Neuron 28(2):585-94, DOI matches.",
+   "read_from": "cell.com full text (open archive) via treg.web.extract",
+   "location": "Abstract; Results, 'Discharge Rates and Synchrony in CA1 and CA3 Regions'; Fig. 3C, Fig. 5",
+   "quote": "Synchronous discharge of >10% of the CA3 within a 100 ms window was required to exert a detectable influence on CA1 pyramidal cells. ... First, the same degree of population synchrony (e.g., 15%) in CA3 was achieved with significantly lower average firing rates (1.5 Hz ± 0.07) than in the CA1 region (2.5 Hz ± 0.15).",
+   "value": {
+    "CA3_share_needed_to_move_CA1": ">0.10 within 100 ms",
+    "example_synchrony": 0.15,
+    "CA3_rate_at_15pct_synchrony_Hz": 1.5
+   },
+   "units": "share of recorded CA3 pyramidal cells firing in a 100 ms window",
+   "species": "rat (Sprague-Dawley)",
+   "preparation": "tetrodes and silicon probes, immobility and slow-wave sleep",
+   "denominator": "recorded CA3 pyramidal cells; sessions with >= 10 cells, 5 rats",
+   "window": "100 ms window around sharp waves",
+   "notes": "Per-event CA3 participation during sharp waves is plotted in Fig. 3C (not read numerically); the text gives the >10% threshold and a 15% example. Sharp-wave events, not awake encoding or retrieval.",
+   "group": "ca3_part_ranges"
+  },
+  {
+   "question": "3a",
+   "kind": "measured",
+   "source": "Griffiths S, Scott H, Glover C, Bienemann A, Ghorbel MT, Uney J, Brown MW, Warburton EC, Bashir ZI 2008 Neuron 58(2):186-194",
+   "doi": "10.1016/j.neuron.2008.02.022",
+   "pmid": "18439404",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Expression of long-term depression underlies visual recognition memory.', Griffiths S ... Bashir ZI, 2008 Neuron 58(2):186-94, DOI matches.",
+   "read_from": "cell.com full text (Neuron open archive) via treg.web.extract",
+   "location": "Results, 'GluR2-AP2 Interaction Underlies Expression of NMDAR-Dependent LTD in Perirhinal Cortex'; Fig. 1A",
+   "quote": "Robust LTD (to 46% ± 6% of baseline, n = 9, p < 0.001; Figure 1 A) was induced by pairing depolarization of the postsynaptic neuron to −40 mV with conditioning stimulation (200 stimuli at 1 Hz). ... This form of LTD was homosynaptic; no depression was observed in the nonconditioned input (96% ± 7%, n = 9, p > 0.05; Figure 1 A).",
+   "value": {
+    "conditioned_input_pct_of_baseline": 46,
+    "conditioned_sem": 6,
+    "nonconditioned_input_pct_of_baseline": 96,
+    "nonconditioned_sem": 7,
+    "n_cells": 9
+   },
+   "units": "% of baseline EPSC/EPSP",
+   "species": "rat",
+   "preparation": "perirhinal slices, whole-cell, two inputs, pairing 200 stimuli at 1 Hz with depolarisation to -40 mV; recordings at 20-25 C",
+   "denominator": "9 cells (same cells for both inputs)",
+   "window": "after LTD induction (time in Fig. 1A)",
+   "notes": "Heterosynaptic (shared) loss on the non-stimulated input: 4% ± 7% (100 - 96), not significant; the homosynaptic loss is 54% ± 6%. Computed ratio shared/specific = 4/54 = 0.07, with the SEM spanning 0 to 0.20 ((4+7)/54).",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3a",
+   "kind": "measured",
+   "source": "Massey PV, Phythian D, Narduzzo K, Warburton EC, Brown MW, Bashir ZI 2008 J Neurosci 28(30):7548-7554",
+   "doi": "10.1523/JNEUROSCI.1935-08.2008",
+   "pmid": "18650332",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Learning-specific changes in long-term depression in adult perirhinal cortex.', Massey PV ... Bashir ZI, 2008 J Neurosci 28(30):7548-54, DOI matches; PMC6670846.",
+   "read_from": "jneurosci.org full text via treg tinyfish.web.fetch",
+   "location": "Materials and Methods (electrophysiology); Results, 'LTD' paragraphs (Fig. 4)",
+   "quote": "LTP, LTD, and depotentiation were input specific with no plasticity observed in the nonconditioned pathway (data not shown), as has previously been described (Ziakopoulos et al., 1999; Cho et al., 2000; Warburton et al., 2003; Massey et al., 2004). ... With paired viewing in the presence of methylscopolamine (control), LTD was induced in novel hemisphere slices (17 ± 4% depression; p < 0.05; n = 10) but not in familiar hemisphere slices (6 ± 5% depression; p > 0.05; n = 10) (Fig. 4a).",
+   "value": {
+    "nonconditioned_pathway": "no plasticity (data not shown)",
+    "LTD_novel_hemisphere_pct": 17,
+    "LTD_familiar_hemisphere_pct": 6,
+    "LTD_control_animals_pct": 17
+   },
+   "units": "% depression of fEPSP",
+   "species": "rat (adult)",
+   "preparation": "perirhinal slices, layer II/III fEPSP, entorhinal-side (area 35) and temporal-side (area 36) inputs stimulated alternately; LTD by 5 Hz for 10 min; animals first shown pictures to one hemisphere (paired viewing)",
+   "denominator": "slices (n = 10 per group)",
+   "window": "60 min after induction",
+   "notes": "Two readings: (1) in field recordings the non-conditioned pathway shows no plasticity; (2) viewing familiar pictures occludes later LTD in that hemisphere's slices, which the authors read as 'a learning-related generalized change in plasticity gain' (Abstract), i.e. a non-synapse-specific change after multiple exposures.",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3a",
+   "kind": "measured",
+   "source": "Cho K, Aggleton JP, Brown MW, Bashir ZI 2001 J Physiol 532(Pt 2):459-466",
+   "doi": "10.1111/j.1469-7793.2001.0459f.x",
+   "pmid": "11306664",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): PMID 11306664 converts to PMC2278549 and DOI 10.1111/j.1469-7793.2001.0459f.x (convert_article_ids); title, authors and year as in perirhinal.json.",
+   "read_from": "PMC2278549 (pmc.ncbi.nlm.nih.gov, full text, via treg tinyfish.web.fetch)",
+   "location": "Methods; Results (Fig. 1)",
+   "quote": "Low frequency stimulation (LFS: 200 stimuli, 1 Hz) was delivered to one input in any one slice in order to induce LTD. ... Under these conditions the magnitude of synaptic change was -2 ± 14, -40 ± 8, -56 ± 7, -34 ± 6 and -1 ± 5 %, respectively (n= 4, except for 10 mm EGTA where n= 3).",
+   "value": {
+    "LTD_pct_at_EGTA_0.2_0.5_2_5_10mM": [
+     -2,
+     -40,
+     -56,
+     -34,
+     -1
+    ]
+   },
+   "units": "% change of EPSC",
+   "species": "rat",
+   "preparation": "perirhinal slices, whole-cell, recording chamber 28-30 C; LFS to one input",
+   "denominator": "4 cells per point (3 at 10 mM)",
+   "window": "after LFS",
+   "notes": "The homosynaptic LTD range in whole-cell perirhinal recordings is 34-56% at intermediate calcium buffering; the second-input value is not given in the text read.",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3a",
+   "kind": "abstract_only",
+   "source": "Ziakopoulos Z, Brown MW, Bashir ZI 2000 Eur J Neurosci 12(3):803-809",
+   "doi": "10.1046/j.1460-9568.2000.00965.x",
+   "pmid": "10762309",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'GABAB receptors mediate frequency-dependent depression of excitatory potentials in rat perirhinal cortex in vitro.', Ziakopoulos Z, Brown MW, Bashir ZI, 2000 Eur J Neurosci 12(3):803-9, DOI matches.",
+   "read_from": "PubMed abstract",
+   "location": "Abstract",
+   "quote": "Heterosynaptic depression mediated by GABAB receptors was also observed. The depression of the entorhinal pathway by stimulation of the temporal pathway is greater than depression of the temporal pathway by stimulation of the entorhinal pathway.",
+   "value": {
+    "short_term_heterosynaptic_depression": "present, GABA-B mediated, asymmetric (temporal -> entorhinal larger)"
+   },
+   "units": "qualitative",
+   "species": "rat",
+   "preparation": "perirhinal slices, field potentials, two pathways",
+   "denominator": "not stated",
+   "window": "100-1000 ms intervals (short-term)",
+   "notes": "A short-term (sub-second) shared depression between perirhinal inputs; not a lasting effect. Sizes not in the abstract.",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3a",
+   "kind": "abstract_only",
+   "source": "Ziakopoulos Z, Tillett CW, Brown MW, Bashir ZI 1999 Neuroscience 92(2):459-472",
+   "doi": "10.1016/s0306-4522(98)00764-7",
+   "pmid": "10408597",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Input-and layer-dependent synaptic plasticity in the rat perirhinal cortex in vitro.', Ziakopoulos Z, Tillett CW, Brown MW, Bashir ZI, 1999 Neuroscience 92(2):459-72, DOI matches.",
+   "read_from": "PubMed abstract (journal paywalled)",
+   "location": "Abstract",
+   "quote": "Low-frequency stimulation resulted in synaptic depression, which returned to baseline within 60 min. ... Long-lasting depression (depotentiation) was induced by low-frequency stimulation following the induction of long-term potentiation.",
+   "value": {
+    "de_novo_LFS_depression_field": "returned to baseline within 60 min",
+    "depotentiation": "long-lasting"
+   },
+   "units": "qualitative",
+   "species": "rat (Wistar)",
+   "preparation": "perirhinal slices, field potentials, four pathways (temporal/entorhinal x superficial/intermediate)",
+   "denominator": "not stated in abstract",
+   "window": "60 min",
+   "notes": "The four-pathway design tests input specificity; the specificity numbers are in the paywalled text. A search-engine snippet showed 'depression (8±3% at 60 min; n=12 inputs from six slices)' with its context unread, so it is not used as a value.",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3a",
+   "kind": "measured",
+   "source": "Warburton EC, Koder T, Cho K, Massey PV, Duguid G, Barker GRI, Aggleton JP, Bashir ZI, Brown MW 2003 Neuron 38(6):987-996",
+   "doi": "10.1016/s0896-6273(03)00358-1",
+   "pmid": "12818183",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Cholinergic neurotransmission is essential for perirhinal cortical plasticity and recognition memory.', Warburton EC ... Brown MW, 2003 Neuron 38(6):987-96, DOI matches.",
+   "read_from": "cell.com full text (Neuron open archive) via treg.web.extract",
+   "location": "Results, 'Perirhinal LTD and LTP'; Fig. 4",
+   "quote": "After a stable baseline had been established for each of two inputs that were alternately stimulated, LTP was induced [29% ± 7%, n = 5; t(4) = 4.14, p < 0.05] by HFS applied to one input while baseline stimulation continued for the second input; see [Figure 4](#FIG4).",
+   "value": {
+    "two_input_design": "LTP in one input while the second continued at baseline; second input then potentiated 34% ± 8% when tetanised"
+   },
+   "units": "% change",
+   "species": "rat",
+   "preparation": "perirhinal slices, two inputs",
+   "denominator": "5 slices",
+   "window": "1 h",
+   "notes": "The text read gives no value for the untetanised input during the first induction, only that it was used later as an independent input. The LTD values from this paper (44% ± 5% at -70 mV) are already in perirhinal.json.",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3b",
+   "kind": "abstract_only",
+   "source": "Li L, Miller EK, Desimone R 1993 J Neurophysiol 69(6):1918-1929",
+   "doi": "10.1152/jn.1993.69.6.1918",
+   "pmid": "8350131",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'The representation of stimulus familiarity in anterior inferior temporal cortex.', Li L, Miller EK, Desimone R, 1993 J Neurophysiol 69(6):1918-29, DOI matches.",
+   "read_from": "PubMed abstract and journals.physiology.org abstract page (via treg.web.extract; full text behind sign-in)",
+   "location": "Abstract, point 3",
+   "quote": "A few cells showed increasing responses with repetition over the recording session, but these changes were accompanied by changes in baseline firing rate, suggesting that they were caused by nonspecific effects.",
+   "value": {
+    "nonspecific_session_drift": "present in a few cells, as rising responses with rising baseline"
+   },
+   "units": "qualitative",
+   "species": "macaque (2 rhesus)",
+   "preparation": "anterior-ventral IT single units, delayed matching to sample, 20 novel pictures per cell over an hour-long session",
+   "denominator": "recorded cells",
+   "window": "one hour-long session",
+   "notes": "Adds to the e12 entries from the same abstract (stimulus-specific decrement; no change for already-familiar stimuli): session-wide drifts exist and run with baseline rate; the abstract gives no size.",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3b",
+   "kind": "measured",
+   "source": "Sobotka S, Ringo JL 1996 J Neurosci 16(13):4222-4230",
+   "doi": "10.1523/JNEUROSCI.16-13-04222.1996",
+   "pmid": "8753883",
+   "doi_checked": "PubMed metadata (get_article_metadata, 2026-11-24): title 'Mnemonic responses of single units recorded from monkey inferotemporal cortex, accessed via transcommissural versus direct pathways: a dissociation between unit activity and behavior.', Sobotka S, Ringo JL, 1996 J Neurosci 16(13):4222-30, DOI matches; PMC6579006.",
+   "read_from": "jneurosci.org full text via treg tinyfish.web.fetch",
+   "location": "Results, 'Cell selection'",
+   "quote": "we selected cells for further analysis that were visually excited by both the ipsi- and contralateral stimulation and that did not show slow drifts in responsiveness (for example, a continuous increase or decrease of activity through the recording session). ... A quadratic regression of response against sequential trial number was used to eliminate those cells with significant drifts in responsiveness across time (see Sobotka and Ringo, 1994). ... In this analysis, responses to the nonrepeated supplemental images were used (40 separate images for each cell), thereby avoiding any confound with SSA. ... A total of 92 cells (35, 38, and 19 from the three monkeys) qualified.",
+   "value": {
+    "isolated_cells": 480,
+    "qualified_after_visual_and_drift_criteria": 92,
+    "drift_test_stimuli": "40 never-repeated images per cell"
+   },
+   "units": "cells",
+   "species": "macaque (3)",
+   "preparation": "IT single units, split-chiasm/callosum animals, serial new/repeat recognition task, 140 trials per session",
+   "denominator": "480 isolated cells",
+   "window": "one recording session",
+   "notes": "Session drift in the response to never-repeated images was tested and drifting cells were removed, so the published adaptation excludes them. The 92/480 passing both criteria cannot be split into the visual and the drift criterion from the text, so the share of drifting cells is unknown.",
+   "group": "stimulus_specific_depression"
+  },
+  {
+   "question": "3b",
+   "kind": "measured",
+   "source": "Erickson CA, Desimone R 1999 J Neurosci 19(23):10404-10416",
+   "doi": "10.1523/JNEUROSCI.19-23-10404.1999",
+   "pmid": "10575038",
+   "doi_checked": "PubMed convert_article_ids (2026-11-24): DOI 10.1523/JNEUROSCI.19-23-10404.1999 maps to PMID 10575038, PMC6782407.",
+   "read_from": "jneurosci.org full text via treg tinyfish.web.fetch",
+   "location": "Results, cells studied with familiar vs novel stimuli",
+   "quote": "Although other studies have found significant decreases in inferior temporal responses as novel stimuli have become familiar within a single recording session (e.g., Fahy et al., 1993; Li et al., 1993), these decreases were apparently not large enough to cause substantial differences in firing rates between the cells studied in the first versus subsequent recording sessions in the present study.",
+   "value": {
+    "novel_vs_familiar_set_mean_rate": "higher for novel set, not significant (t(2990) = 1.61, p = 0.054)"
+   },
+   "units": "qualitative",
+   "species": "macaque",
+   "preparation": "perirhinal single units, pair-association task",
+   "denominator": "cells studied with novel vs familiar stimulus sets",
+   "window": "first vs later sessions",
+   "notes": "A between-session comparison, not a late-vs-early within-session value for never-seen stimuli.",
+   "group": "stimulus_specific_depression"
+  }
+ ],
+ "skipped_as_covered": {
+  "2a_unitary_EPSP": "docs/e10_sources.md: Guzman 2016 Table S1 0.56 ± 0.01 mV (n = 40, ~22 C) and 0.27 ± 0.1 mV (n = 5, ~34 C); Watson 2025 mouse 0.87 ± 0.14 mV (n = 21), human 0.80 ± 0.16 mV (n = 9); Debanne-style pair spread 9.6 ± 2.4 mV (slice cultures).",
+  "2b_connection_probability": "docs/e10_sources.md: Guzman 2016 0.92% (rat); Watson 2025 measured 0.94%, corrected 1.47%, predicted 5.99% mouse, 2.65% rat, 0.52% human.",
+  "2c_threshold_spread_slices_and_anaesthetised": "docs/e10_sources.md: Linaro 2022 rheobase medians and IQRs; Watson 2025 Fig. 4H; Kowalski 2016 (anaesthetised rats in vivo) current threshold 18 ± 3 pA (n = 36). Only the awake in-vivo item was searched here.",
+  "2d_active_share_environment": "docs/e10_sources.md: Vazdarjanova and Guzowski 2004 Arc (~18% CA3); Alme 2014 eleven rooms; dg_ca3_in_vivo.json: GoodSmith 2017 per-environment active shares. Only per-event and per-state shares were searched here."
+ },
+ "treg_spend": {
+  "usd_own_calls": 0.035,
+  "calls": "24 tinyfish.web.fetch at $0.00099 (4 wasted on a malformed URL, several returned bot checks or empty pages), 5 treg.web.extract ($0.00025 to $0.001), 8 billed tinyfish.web.search.publications at $0.00099 (6 more were refused for wrong parameters and not billed); sum of per-call charge lines $0.0349",
+  "balance_before_usd": 20.27736,
+  "balance_after_usd": 19.2412,
+  "note": "The team balance fell $1.036 over the same window; the balance is shared and other sessions were active, so most of that drop is not this task's. Own itemised charges are about $0.035, under the $0.50 cap.",
+  "cap_usd": 0.5
+ },
+ "not_found": [
+  {
+   "group": "mossy_at_retrieval",
+   "item": "Fraction of mossy transmission removed by diethyldithiocarbamate (Lassalle 2000) and DG lesion extent (Lee and Kesner 2004a,b)",
+   "searched": "PubMed metadata; full texts paywalled (Elsevier, Wiley); abstracts give no fraction"
+  },
+  {
+   "group": "mossy_at_retrieval",
+   "item": "Granule-cell firing rate or burst share recorded in a familiar vs a novel environment, or at retrieval vs encoding, as numbers",
+   "searched": "treg publication search 'dentate granule cell activity familiar versus novel environment'; Hainmueller 2018 gives direction only (lower in novel); Nitz and McNaughton 2004 full text bot-blocked; Pernía-Andrade 2014, Diamantaki 2016, GoodSmith 2017/2019 already in dg_ca3_in_vivo.json and do not compare familiar with novel"
+  },
+  {
+   "group": "mossy_at_retrieval",
+   "item": "Basal (unpaired) mossy fibre fEPSP change with familiarity or behavioural state in awake animals",
+   "searched": "treg search 'mossy fiber synaptic transmission exploration novel environment field potential freely moving rat'; Hagena 2011/2012 report only plasticity gated by novelty, effect sizes in figures"
+  },
+  {
+   "group": "mossy_at_retrieval",
+   "item": "Bernier 2017 population-spike reduction size and Kheirbek 2013 spike-level silencing fraction in vivo",
+   "searched": "full texts read; sizes only in figures"
+  },
+  {
+   "group": "ca3_part_ranges",
+   "item": "Spread of spike threshold or rheobase across CA3 pyramidal cells in awake animals",
+   "searched": "treg search 'CA3 pyramidal cells whole-cell recording awake mice spike threshold in vivo'; Malezieux 2020 per-cell values only in supplementary Tables S1-S2 (20 MB PDF, not read)"
+  },
+  {
+   "group": "ca3_part_ranges",
+   "item": "Numeric per-event CA3 participation during sharp waves",
+   "searched": "treg search 'fraction of CA3 pyramidal cells active during sharp wave ripple'; Csicsvari 2000 values plotted in Fig. 3C only"
+  },
+  {
+   "group": "stimulus_specific_depression",
+   "item": "Size of heterosynaptic LTD on the non-conditioned perirhinal input in field recordings (Ziakopoulos 1999; Massey 2004; Cho 2000 Nat Neurosci)",
+   "searched": "treg search 'perirhinal cortex long-term depression heterosynaptic input specific two pathways slices'; Massey 2008 says 'data not shown'; Ziakopoulos 1999 and Cho 2000 paywalled (abstracts only)"
+  },
+  {
+   "group": "stimulus_specific_depression",
+   "item": "A recorded late-vs-early-in-session value of the response to never-seen stimuli in perirhinal, TE or entorhinal units (beyond the Meyer and Rust 2018 inclusion bound already in e12)",
+   "searched": "treg search 'responses to novel images early versus late in session inferotemporal perirhinal'; Li 1993 and Xiang and Brown 1998 full texts paywalled; Sobotka and Ringo 1996 excluded drifting cells without a count; Riches, Wilson and Brown 1991 and Miller, Li and Desimone 1993 returned abstracts only; Meyer, Walker, Cho and Olson 2014 PMC fetch failed"
+  }
+ ]
+}

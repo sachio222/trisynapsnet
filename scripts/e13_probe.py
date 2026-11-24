@@ -56,7 +56,9 @@ VARIANTS = {
     "apool_double": {"set": {"athorny_inhibition": fd.ATHORNY_INHIBITION_RANGE["apool_double"]}},
     "inh0.86": {"set": {"recall_ratio": 0.86}},
     "spread_watson": {"set": {"theta_spread": fd.THETA_SPREAD_WATSON}},
-    "mossy_recall0": {"mossy_recall": 0.0},
+    # addition 2: dentate output cut at retrieval as recorded (Madronal 2016)
+    "mossy_recall0.2": {"mossy_recall": 0.2},
+    "mossy_recall0.4": {"mossy_recall": 0.4},
     # protocol addition 1: plateau share at its recorded ends and the logical bound,
     # and the encoding state at recall
     "plateau0.05": {"p": 0.05},

@@ -151,7 +151,28 @@ def write_md(r):
           "to come from recorded responses to never-seen images late in a session (Koyano and colleagues 2023: a new "
           "set introduced mid-session \"initially elicited strong sustained responses\"; Li, Miller and Desimone "
           "1993: the decrement \"was stimulus specific\"). It also needs a mechanism that keeps it picture-specific "
-          "with dense input. Source search running; no protocol entry until both ends have a stated basis.", "",
+          "with dense input.", "",
+          "**Recorded bounds on the shared loss** (`e12_sources.json`, group novel_response_session):", "",
+          "- No source read reports the response to never-seen images by their position in a session.",
+          "- The decrement is stimulus-specific: \"The decrement in response with familiarity was stimulus specific and "
+          "bridged > 150 presentations of other stimuli ... There was no significant change in response to stimuli "
+          "that were already familiar\" (Li, Miller and Desimone 1993, abstract only).",
+          "- New novel sets introduced late \"initially elicited strong sustained responses\", while responses to "
+          "familiar images did not change over 4 weeks (P = 0.25) (Koyano and colleagues 2023; values in a supplement "
+          "not read).",
+          "- Meyer and Rust 2018 kept a session only if the grand mean rate changed less than 2-fold across it, and "
+          "34 of 37 sessions passed, with about 300 to 500 novel images shown twice each. That is an inclusion rule, "
+          "not a measurement, so it bounds the shared loss loosely, at under about half.",
+          "- Mohan and colleagues 2024 (preprint) report rates to highly familiar images \"near-constant\" over about 25 "
+          "repetitions, an 11% decline by their fit. Those fit numbers were read through a summary, not verbatim, and "
+          "need a recheck against the PDF.", "",
+          "Every recorded bound puts a never-seen picture's loss over a session at under about half. Most put it far "
+          "lower. The module's 89% lies outside all of them, so this cause is real. But no source gives a mechanism "
+          "or two stated ends for the shared part. And at the most favourable end, fully picture-specific depression "
+          "with δ 0.44, the arithmetic gives p(old | lure) {:.2f} at the current overlap. That is below 0.253, the "
+          "lower edge of E11's H1 band, and any δ below 0.44 lowers it further. By the cheapest-check rule this "
+          "candidate is not run: even its best case falls short at the current overlap. It would need the lure "
+          "overlap raised as well, to {:.2f} at δ 0.44.".format(s["p_old_lure_C1"][0], s["needed_overlap"][0]), "",
           MARK1]
     p = RESULTS / "e12_lure_overlap_solve.md"
     t = p.read_text()

@@ -81,3 +81,31 @@ def test_readouts_rank_repeat_lure_foil():
             for st in (prr.REPEAT, prr.LURE, prr.FOIL)]
     for k in ("p1", "p2", "p3"):
         assert vals[0][k] > vals[1][k] > vals[2][k]
+
+
+def test_e30_shared_noise_keeps_variance_and_gives_recorded_correlations():
+    g = torch.Generator().manual_seed(7)
+    n, trials = 200, 20000
+    dec = torch.zeros(n, dtype=torch.bool)
+    dec[:50] = True
+    lam = prr.loadings(dec, 0.05, 1.42)
+    mu = torch.full((n,), 1.49, dtype=torch.float64)
+    X = torch.stack([prr.shared_trial(mu, torch.randn(n, generator=g, dtype=torch.float64),
+                                      torch.randn(1, generator=g, dtype=torch.float64).item(), 1.0, lam)
+                     for _ in range(trials)])
+    assert abs(X.var(0).mean().item() / (prr.FANO * 1.49) - 1) < 0.03
+    C = torch.corrcoef(X.T)
+    iu = torch.triu_indices(50, 50, 1)
+    r_dd = C[:50, :50][iu[0], iu[1]].mean().item()
+    r_oo = C[50:, 50:][torch.triu_indices(150, 150, 1)[0], torch.triu_indices(150, 150, 1)[1]].mean().item()
+    r_do = C[:50, 50:].mean().item()
+    assert abs(r_oo - 0.05) < 0.01 and abs(r_dd - 1.42 ** 2 * 0.05) < 0.015 and abs(r_do - 1.42 * 0.05) < 0.01
+
+
+def test_e30_zero_loading_is_e29_trial():
+    m = stage()
+    mu = m.mean_counts(m.responders(picture(seed=2)), prr.FOIL)
+    xi = torch.randn(mu.shape[0], generator=torch.Generator().manual_seed(1), dtype=torch.float64)
+    a = prr.shared_trial(mu, xi, 0.7, 1.03, torch.zeros_like(mu))
+    b = 1.03 * (mu + torch.sqrt(prr.FANO * mu) * xi)
+    assert torch.allclose(a, b)

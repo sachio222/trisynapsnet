@@ -79,3 +79,22 @@ def readouts(counts, decremental):
     other = counts[~decremental].mean().item()
     return {"p1": -counts.mean().item(), "p2": -dec,
             "p3": (1.0 - dec / other) if other > 0 else 0.0}
+
+
+# ---------------------------------------------------------------- E30: shared noise
+
+def loadings(decremental, r, k):
+    """One-factor loadings (docs/e30_protocol.md): sqrt(r) for cells that do not
+    decrement, k sqrt(r) for decrementing cells, so that pairwise noise correlation
+    is r among the first, k^2 r among the second and k r between them."""
+    lo = math.sqrt(r)
+    ld = min(k * lo, 0.999)
+    return torch.where(decremental, torch.tensor(ld, dtype=torch.float64),
+                       torch.tensor(lo, dtype=torch.float64))
+
+
+def shared_trial(mu, xi, z, gain, lam, fano=FANO):
+    """One test trial with E29's independent noise xi (cells,), one shared factor z
+    and E29's shared gain: g (mu + sqrt(F mu) (sqrt(1 - l^2) xi + l z)).
+    Each cell's noise variance stays F mu; lam = 0 gives E29's trial."""
+    return gain * (mu + torch.sqrt(fano * mu) * (torch.sqrt(1.0 - lam * lam) * xi + lam * z))

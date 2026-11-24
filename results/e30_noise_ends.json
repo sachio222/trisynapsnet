@@ -1,0 +1,7 @@
+{"ends": {
+ "e29_none": {"r": {"a": 0.0, "b": 0.0}, "k": 1.0, "basis": "E29, independent noise (check only, not run)"},
+ "low": {"r": {"a": 0.02, "b": 0.02}, "k": 0.92,
+         "basis": "r: Tamura and colleagues 2014 (J Neurophysiol 111:2589, doi 10.1152/jn.00336.2013), median over 4,191 IT single-unit pairs, 500 ms counts; k: Jannuzi monkey 2, within-session pairs of top-quartile suppressed units, sqrt(0.0431/0.0505) (results/e30_noise_correlation.json)"},
+ "high": {"r": {"a": 0.13, "b": 0.13}, "k": 1.42,
+          "basis": "r: Hung, Cui, Chen, Lin and Levine 2014 (Front Comput Neurosci 8:171, doi 10.3389/fncom.2014.00171), IT multi-unit sites with strongly correlated tuning, 0.13 (100 to 200 ms); the highest Jannuzi session mean is 0.131; k: Jannuzi monkey 1, sqrt(0.0735/0.0362)"}
+}}

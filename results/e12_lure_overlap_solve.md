@@ -55,3 +55,40 @@ The map uses only the pair overlap and the share. It tracks the simulations clos
 | Random wiring itself: a stage that keeps more of a pair's drive correlation | drive correlation 0.846 between a lure and its source entering layer II | the perirhinal stage passes on 0.490 (arithmetic) | see addendum |
 
 Reading the rows: in-degree barely moves the lure overlap, and dropping the perirhinal stage, which anatomy does not allow, would not reach the need either. What would reach it is a vision code whose lures overlap their sources far more than 0.70, or relay stages whose wiring keeps similar inputs on the same cells instead of drawing inputs at random. The next step is the recorded similarity preservation in perirhinal cortex, TE and LEC (source search running), not a run.
+
+<!-- shared depression: begin -->
+
+## 5. A fifth candidate: depression shared by every drawing
+
+Built by `scripts/e12_shared_depression_solve.py`, arithmetic on the picture_lo evaluation files.
+
+In the module, homosynaptic depression weakens a synapse whenever its input and its cell are both active during a studied drawing. With a dense input, a never-seen drawing uses synapses that earlier drawings already weakened, so it loses response too. After one list the familiarity cells keep, of their initial rate: repeats 5.1%, foils 10.5%, C1 lures 11.3%, C5 lures 11.8%. The foils' rates also spread more after the list: their coefficient of variation is 0.061 with initial weights and 0.183 after.
+
+**Chance arithmetic.** The share of a never-seen drawing's active synapses onto responding cells that a 128-drawing list has already depressed at least once is 1 − (1 − a × 0.20)^128:
+
+| Input | Share active a | Share already depressed |
+|---|---|---|
+| vision code (units with a positive value) | 0.062 | 0.798 |
+| cycle_lo | 0.028 | 0.506 |
+| cycle_hi | 0.075 | 0.856 |
+| picture_lo | 0.356 | 1.000 |
+| picture_hi | 0.699 | 1.000 |
+
+At the picture shares, nearly every synapse a foil uses has been depressed. Even per cycle, half or more have. So with homosynaptic depression and a list of 128 drawings, most of the loss is shared at any recorded share, and the denser the input, the more of it is shared.
+
+**Picture-specific depression.** If a viewing lowered only the response to that drawing, and to others in proportion to their overlap with it above chance, foils would keep their initial rates and spread. With δ = 0.44 at test, a repeat would then shift by 7.3 ± 0.3 foil sd (initial foil spread of each seed). A lure at overlap o would shift by that much × (o − u)/(1 − u), with u = 0.155.
+
+| | Value (mean ± sd over seeds) |
+|---|---|
+| p(old \| lure), C1 at the current overlap 0.297 | 0.233 ± 0.015 |
+| p(old \| lure), C5 at 0.218 | 0.080 ± 0.003 |
+| lure overlap needed for p(old \| lure) 0.40 | 0.352 ± 0.008 |
+| event_lo (initial spread assumed equal to picture_lo's), C1 at 0.082 | p(old \| lure) 0.062 |
+| event_hi (initial spread assumed equal to picture_lo's), C1 at 0.126 | p(old \| lure) 0.090 |
+
+So with shared depression removed, the current layer II lure overlap (0.30) would come close. Picture-specific depression needs 0.35, against the 0.64 that the fitted line asks for with shared depression in place. Of the five candidates, this one moves the outcome furthest at the current overlap. Two limits:
+
+- δ at test after a whole list is taken at the immediate-repeat value, 0.44, which is an upper end. Meyer and Rust 2018 show the decrement falling with the number of intervening images only in a figure, so the lower end is unknown until it is read.
+- A rule that depresses only picture-specific responses is not yet a measured synaptic rule. Its basis has to come from recorded responses to never-seen images late in a session (Koyano and colleagues 2023: a new set introduced mid-session "initially elicited strong sustained responses"; Li, Miller and Desimone 1993: the decrement "was stimulus specific"). It also needs a mechanism that keeps it picture-specific with dense input. Source search running; no protocol entry until both ends have a stated basis.
+
+<!-- shared depression: end -->

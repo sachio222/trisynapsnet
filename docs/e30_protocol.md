@@ -108,3 +108,13 @@ E10's hippocampus calls 0.132, 0.254, 0.418, 0.542 and 0.666 of lures "new" from
 
 - **Step 2 result** (evaluation seed 300 list 0, criterion from background seed 0's eight lists; `results/e30_probe_scores.json`). Model checks reproduce E29's exactly (mean count 1.490; P2 decrement 0.500; P1 at IT's decrement over 1,024 cells 1.33 and 1.34). Hippocampus-removed p(old | lure) − p(old | foil): low end, P2 0.20 to 0.88 and P3 0.95 to 1.00; high end, window a, at most 0.10 under every readout (P3 0.04 to 0.10); high end, window b, P2 0.08 to 0.29 and P3 0.81 to 1.00. The stop rule is not met, so step 3 follows at both ends.
 - **The arithmetic's P3 at the high end was wrong.** At window a it predicted hippocampus-removed repeats 0.95 to 0.96; the probe gives 0.14 to 0.84, and a direct simulation of the model's own counts and readouts with random responder sets gives 0.31 (f 0.09, s 0.051, 2,000 trials). The Gaussian arithmetic linearised P3, a ratio of two population means; at r 0.13 the other cells' mean moves by about 30% of itself on each trial, so the ratio has heavy tails and the foil sd is 0.34, not 0.13. P1 and P2 are sums and were not linearised. `scripts/e30_montecarlo.py` replaces the linearised P3 with that simulation for every end; predictions 1 to 7 stand as written and are scored as written.
+
+## Addition, 2026-11-24, after the three-seed scores and before this test is scored: the patients' foil rate
+
+- **Test.** High noise end, 200 ms window, hippocampus removed, P1, P2 and P3, ten evaluation seeds (300 to 309). The familiarity criterion is set on background foils alone (seeds 0 to 9) so that familiarity calls 0.28 of them old, the patients' foil rate (Kirwan 2012), in place of people's 0.026. Repeats and lures are not used to set it. Script: `scripts/e30_patient_anchor.py`.
+- **Prediction** (arithmetic, `results/e30_patient_anchor_prediction.json`): each setting's three-seed separation at the 2.6% anchor, d = Φ⁻¹(p(old | repeat or lure)) − Φ⁻¹(p(old | foil)), carried to the new criterion as p = Φ(d + Φ⁻¹(0.28)), which assumes equal-variance Gaussian signals. Ranges over s, T and f:
+  - P1: repeats 0.30 to 0.33, lures 0.28 to 0.30.
+  - P2: repeats 0.59 to 0.65, lures 0.33 to 0.44.
+  - P3: repeats 0.82 to 0.87, lures 0.38 to 0.52.
+  - Patients: 0.80 and 0.54.
+- **Expected error.** P3's foil distribution has heavy tails at r 0.13 (addition after the probe), so the Gaussian transfer from the 2.6% tail to the 28% point is least reliable for P3. A scored rate within 0.10 of the predicted range counts as agreement.

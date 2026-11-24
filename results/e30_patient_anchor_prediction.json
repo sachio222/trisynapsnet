@@ -1,0 +1,258 @@
+{
+ "high_f0.09_wa_s0.051_T0.29": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.146087758674462,
+    "predicted_at_0.28": 0.3311449724345482
+   },
+   "lure old": {
+    "separation_at_2.6pct": -0.011363769459684647,
+    "predicted_at_0.28": 0.27618741195582996
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.8177126157387031,
+    "predicted_at_0.28": 0.5928456127693411
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.134768368072949,
+    "predicted_at_0.28": 0.3270502063931825
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.5064282709873826,
+    "predicted_at_0.28": 0.822149246054348
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.28567267897666104,
+    "predicted_at_0.28": 0.3831688094434267
+   }
+  }
+ },
+ "high_f0.09_wa_s0.051_T0.41": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.146087758674462,
+    "predicted_at_0.28": 0.3311449724345482
+   },
+   "lure old": {
+    "separation_at_2.6pct": -0.006787681574708104,
+    "predicted_at_0.28": 0.2777196391421463
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.8177126157387031,
+    "predicted_at_0.28": 0.5928456127693411
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.23698551410285762,
+    "predicted_at_0.28": 0.3647254711622815
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.5064282709873826,
+    "predicted_at_0.28": 0.822149246054348
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.44858842866081927,
+    "predicted_at_0.28": 0.4466012275530133
+   }
+  }
+ },
+ "high_f0.09_wa_s0.24_T0.29": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.14253964716608536,
+    "predicted_at_0.28": 0.32985924684771817
+   },
+   "lure old": {
+    "separation_at_2.6pct": -0.013587477535500714,
+    "predicted_at_0.28": 0.2754443410465831
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.911875807338345,
+    "predicted_at_0.28": 0.6289351187691171
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.20363563538066431,
+    "predicted_at_0.28": 0.35226749575006777
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.6524324313601464,
+    "predicted_at_0.28": 0.8575982588963253
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.2921688172431254,
+    "predicted_at_0.28": 0.38565083018000557
+   }
+  }
+ },
+ "high_f0.09_wa_s0.24_T0.41": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.14253964716608536,
+    "predicted_at_0.28": 0.32985924684771817
+   },
+   "lure old": {
+    "separation_at_2.6pct": -0.007721525966947196,
+    "predicted_at_0.28": 0.2774066199348789
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.911875807338345,
+    "predicted_at_0.28": 0.6289351187691171
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.28464072629048354,
+    "predicted_at_0.28": 0.38277496287895996
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.6524324313601464,
+    "predicted_at_0.28": 0.8575982588963253
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.45984744268427447,
+    "predicted_at_0.28": 0.4510558990273355
+   }
+  }
+ },
+ "high_f0.03_wa_s0.051_T0.29": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.06779041550429321,
+    "predicted_at_0.28": 0.303258659008415
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.06414054347331444,
+    "predicted_at_0.28": 0.30198464474488884
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.9732939130537527,
+    "predicted_at_0.28": 0.6518989787172572
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.3258656683580343,
+    "predicted_at_0.28": 0.39859871232375876
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.7105207710818826,
+    "predicted_at_0.28": 0.8702723009412172
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.4727283458083147,
+    "predicted_at_0.28": 0.4561598151470487
+   }
+  }
+ },
+ "high_f0.03_wa_s0.051_T0.41": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.06779041550429321,
+    "predicted_at_0.28": 0.303258659008415
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.06960613044565922,
+    "predicted_at_0.28": 0.303893341150092
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.9732939130537527,
+    "predicted_at_0.28": 0.6518989787172572
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.4260699762741824,
+    "predicted_at_0.28": 0.4377124551754512
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.7105207710818826,
+    "predicted_at_0.28": 0.8702723009412172
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.6324761357232576,
+    "predicted_at_0.28": 0.5197932244421656
+   }
+  }
+ },
+ "high_f0.03_wa_s0.24_T0.29": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.07413594835823423,
+    "predicted_at_0.28": 0.30547931267389017
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.040193980380740735,
+    "predicted_at_0.28": 0.29368625462008513
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.9185830258502606,
+    "predicted_at_0.28": 0.6314671029955475
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.240030087976135,
+    "predicted_at_0.28": 0.36587016730473004
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.6336877020138378,
+    "predicted_at_0.28": 0.8533353822671698
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.37394864758238655,
+    "predicted_at_0.28": 0.4172659391729235
+   }
+  }
+ },
+ "high_f0.03_wa_s0.24_T0.41": {
+  "p1": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.07413594835823423,
+    "predicted_at_0.28": 0.30547931267389017
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.04386876239395199,
+    "predicted_at_0.28": 0.2949528304749032
+   }
+  },
+  "p2": {
+   "repeat old": {
+    "separation_at_2.6pct": 0.9185830258502606,
+    "predicted_at_0.28": 0.6314671029955475
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.3399439599092644,
+    "predicted_at_0.28": 0.40404238280316496
+   }
+  },
+  "p3": {
+   "repeat old": {
+    "separation_at_2.6pct": 1.6336877020138378,
+    "predicted_at_0.28": 0.8533353822671698
+   },
+   "lure old": {
+    "separation_at_2.6pct": 0.5342112985683607,
+    "predicted_at_0.28": 0.48060699768758286
+   }
+  }
+ }
+}

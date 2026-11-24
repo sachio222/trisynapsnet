@@ -136,6 +136,18 @@ def main():
             out["part_b_model"][key] = {k: {"z_repeat": z, "rows": [dict(t=t, **rule_b(h, z, t * z))
                                                                    for t in T_LURE]}
                                         for k, z in zm.items()}
+    # Needed (reported, never run): decremental cells read by P3 for the
+    # patients' repeat separation 1.42, other cells as many as in the model.
+    zp = out["need"]["patients_repeat_z"]
+    nd_need = {}
+    for wn, wms in WINDOWS.items():
+        w = wms / 200.0
+        mu = M_COUNT * w
+        v = FANO * mu + (FANO * M_COUNT / RHO) * w * w
+        inv = (DECREMENT / zp) ** 2 / (v / mu ** 2) - 1.0 / (0.91 * N_CELLS)
+        nd_need[wn] = 1.0 / inv
+    out["need"]["p3_decremental_cells_for_patients_repeat_z"] = nd_need
+    out["need"]["model_decremental_cells"] = {k: v * N_CELLS for k, v in SHARES.items()}
     (RESULTS / "e29_arithmetic.json").write_text(json.dumps(out, indent=1))
     print("c {:.5f}  sigma_gain {:.4f}  fit {}".format(c, sigma_g, {k: round(v, 3) for k, v in fit.items()}))
     print("hippocampus", json.dumps({t: {a: round(x, 3) for a, x in v.items()} for t, v in h.items()}))

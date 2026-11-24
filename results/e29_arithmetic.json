@@ -55,7 +55,15 @@
   "patients_lure_z": 0.683275227782686,
   "p_pass_lure_for_people": 0.9665049485736463,
   "z_lure_for_people": 3.774874175963931,
-  "max_p_old_lure_rule_b": 0.4164843750000001
+  "max_p_old_lure_rule_b": 0.4164843750000001,
+  "p3_decremental_cells_for_patients_repeat_z": {
+   "a_it_window_200ms": 7.009251348135392,
+   "b_whole_viewing_2000ms": 1.8688227189221895
+  },
+  "model_decremental_cells": {
+   "fahy_9pct": 3055.0499999999997,
+   "passive_3pct": 1018.3499999999999
+  }
  },
  "part_a_e28": {
   "fahy_9pct / a_it_window_200ms": [

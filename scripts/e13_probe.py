@@ -57,6 +57,12 @@ VARIANTS = {
     "inh0.86": {"set": {"recall_ratio": 0.86}},
     "spread_watson": {"set": {"theta_spread": fd.THETA_SPREAD_WATSON}},
     "mossy_recall0": {"mossy_recall": 0.0},
+    # protocol addition 1: plateau share at its recorded ends and the logical bound,
+    # and the encoding state at recall
+    "plateau0.05": {"p": 0.05},
+    "plateau0.09": {"p": 0.09},
+    "plateau1_bound": {"p": 1.0},
+    "ach_recall": {"set": {"ach_recall": True}},
 }
 
 
@@ -112,7 +118,8 @@ def run(name, threads):
     t0 = time.time()
     s = ci.settings("built", pl.BASE_F)
     s.update(v.get("set", {}))
-    with patched(v), pl.plateau_rule(P), ci.rules(s, ci.RHO_AT_REST, ci.RECALL_REDUCTION):
+    p = v.get("p", P)
+    with patched(v), pl.plateau_rule(p), ci.rules(s, ci.RHO_AT_REST, ci.RECALL_REDUCTION):
         if v.get("e10_gains"):
             gs = {"gain": E10_GAINS["study"]["gain"], "source": "results/e10_candidate.json"}
             gr = {"gain": E10_GAINS["recall"]["gain"], "source": "results/e10_candidate.json"}
@@ -120,7 +127,7 @@ def run(name, threads):
             gin = sw.list_inputs([(GAIN_LIST, sw.study_codes(codes, GAIN_LIST, cd.SHARE))], cfg)
             gs = sw.set_gain(s, cfg, gin, base)
             gr = None
-            if not s.get("recall_ratio"):
+            if not s.get("recall_ratio") and not s.get("ach_recall"):
                 ci.STATE["phase"] = "recall"
                 sr = dict(s, ach=None, ach_recall=False)
                 m = v.get("mossy_recall")
@@ -147,11 +154,12 @@ def run(name, threads):
         res = fd.run_list(codes, lst, seed * 1000 + li, baseline, ["intact"], cfg, gains, close=close,
                           conditions=(ci.NAME,))
     out = {"variant": name, "spec": {k: (list(x) if isinstance(x, tuple) else x) for k, x in v.items()},
-           "settings_changed": {k: s[k] for k in v.get("set", {})}, "p": P,
+           "settings_changed": {k: s[k] for k in v.get("set", {})}, "p": p,
            "list": "background seed {} list {}".format(*PROBE_LIST),
            "gain_list": "background seed {} list 0".format(GAIN_LIST),
            "study_gain": gs, "recall_gain": gr if gr is not None else
-           {"gain": gs["gain"] / s["recall_ratio"], "rule": "study gain / recall_ratio"},
+           ({"gain": gs["gain"], "rule": "study gain (encoding state at recall)"} if s.get("ach_recall") else
+            {"gain": gs["gain"] / s["recall_ratio"], "rule": "study gain / recall_ratio"}),
            "seconds": time.time() - t0, "peak_rss_gb": rc.peak_rss_gb(), **measures(res, ci.NAME)}
     path = LOGS / "e13_probe_{}.json".format(name)
     path.write_text(json.dumps(out, indent=1, default=str))

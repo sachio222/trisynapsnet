@@ -73,3 +73,11 @@ E10's hippocampus (`cand_p0.30`) answers the mnemonic similarity task close to p
 - **Q3.** Of the parts, the DG against perforant drive at retrieval moves M2 the most.
 - **Q4.** The combined probe raises M2 above the baseline probe but either stays below 1.39 or drops M3 below 80% of the baseline's.
 - **Q5.** The module's shared depression stays open: no read source gives both a confining mechanism and both ends of the shared loss.
+
+## Addition 1, 2026-11-24, after the baseline, the model curve and eleven single-part probes
+
+What was seen before this was written: the baseline check passed (`results/e13_baseline.json`); the model curve is in `results/e13_model_curve.json`; on the probe list the baseline probe gives M2 0.76, and the recurrent weight at both ends, the corrected connection probability, both ends of recurrent potentiation, the low end of perforant potentiation and half the athorny feedback inhibition each move M2 by less than 0.03. The remaining single-part probes were still running.
+
+20. **Plateau share, added to the table of item 9.** E10's one-shot rule potentiates every eligible input of a stored cell that has a plateau, with probability p per drawing; `cand_p0.30` uses p = 0.30, above the recorded 0.05 to 0.09 (Li and colleagues 2024; Balind and colleagues 2026; Dong, Madar and Sheffield 2021; E10 change 27). Run: p = 0.05 and 0.09, the recorded ends. Run as a bound and labelled as one, never as a candidate: p = 1, every stored cell potentiating every eligible input, the largest one-shot change the rule allows. A bound that leaves M2 below 1.39 rules out the one-shot size as the fix.
+21. **The encoding state at recall, added to the table of item 9 under the DG against perforant balance.** E10's measured cholinergic factors (recurrent × 0.424, mossy × 0.756, perforant × 0.645) act at study only; E10 declared the same factors at recall as well as a range (`ach_recall`, E10 eighth amendment). Run once, with recall at the study gain as E10 does for that range.
+22. The mossy drive at retrieval (item 9) is still run only after its ends are stated in a further addition.

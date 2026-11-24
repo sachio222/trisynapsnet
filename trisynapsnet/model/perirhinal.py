@@ -205,3 +205,56 @@ def readouts(r, plastic):
     other = r[~plastic].mean().item()
     return {"p1": -r.mean().item(), "p2": -fam,
             "p3": (1.0 - fam / other) if other > 0 else 0.0}
+
+
+# ---------------------------------------------------------------- E18
+
+class FixedLTD(Perirhinal):
+    """E18 (docs/e18_protocol.md): one viewing multiplies every synapse from
+    an active input onto a familiarity cell responding at that viewing by
+    (1 - d), with d the measured LTD size; no rate dependence, no eta."""
+
+    def view(self, x, d):
+        syn, xs, xp = self._synapses(x)
+        r = (self.drive(x, _syn=(syn, xs, xp)) - self.threshold(x, (syn, xs, xp))).clamp_min(0)
+        cell = syn // self.k_in
+        elig = self.plastic[cell] & (r[cell] > 0)
+        if elig.any():
+            wf = self.w.view(-1)
+            wf[syn[elig]] *= (1.0 - d)
+            self.min_factor = min(self.min_factor, 1.0 - d)
+        return r
+
+
+def fixed_drop(m, xs, d):
+    """delta_cell for FixedLTD on the module's current weights: 1 - summed
+    familiarity-cell rate at an immediate repeat / at the first viewing,
+    pooled over pictures xs; the module is restored."""
+    first = again = 0.0
+    w0, mf = m.w.clone(), m.min_factor
+    for x in xs:
+        r = m.view(x, d)
+        first += r[m.plastic].sum().item()
+        again += m.respond(x)[m.plastic].sum().item()
+        m.w.copy_(w0)
+    m.min_factor = mf
+    return 1.0 - again / first if first > 0 else 0.0
+
+
+def fixed_transfer(m, pairs, d):
+    """Single-adapter transfer on the module's current weights: for each
+    (adapter, tests) pair, one viewing of the adapter, then each test
+    picture's familiarity-cell summed loss; returns summed loss of the
+    adapter itself and of each test position. Module restored."""
+    w0, mf = m.w.clone(), m.min_factor
+    same, cross = 0.0, None
+    for a, tests in pairs:
+        before = [m.respond(t)[m.plastic].sum().item() for t in tests]
+        ra = m.respond(a)[m.plastic].sum().item()
+        m.view(a, d)
+        same += ra - m.respond(a)[m.plastic].sum().item()
+        loss = [b - m.respond(t)[m.plastic].sum().item() for b, t in zip(before, tests)]
+        cross = loss if cross is None else [c + l for c, l in zip(cross, loss)]
+        m.w.copy_(w0)
+    m.min_factor = mf
+    return same, cross

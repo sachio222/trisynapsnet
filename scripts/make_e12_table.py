@@ -112,7 +112,8 @@ def score_end(end):
     name = RUN.condition(end)
     hb, he = json.loads(f["hb"].read_text()), json.loads(f["he"].read_text())
     fb, fe = json.loads(f["fb"].read_text()), json.loads(f["fe"].read_text())
-    aligned(fb, hb)
+    # the module's background lists carry no closer lures (as in E11); only
+    # the evaluation items must match the hippocampus's item for item
     aligned(fe, he)
     edges = json.loads(T10.E8B.E8_CALIBRATION.read_text())["bin_edges"]
     cal = hippo_cal(hb, name, edges)

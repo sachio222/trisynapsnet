@@ -164,3 +164,26 @@ def test_every_prediction_is_scored_and_the_tables_build(split):
     text = tb.tables(cal, scores, ca3, dg, preds)
     assert text.startswith("## Tables") and "Signal detection" in text
     assert "CA1, 57% of cells removed" in text and "No CA1" in text
+
+
+def _no_recurrent_record(sustained, signal=0.0):
+    """One seed of three items (a repeat, a closer lure, a foil) with only
+    the no-recurrent logs prediction 10 reads."""
+    return {"per_seed": {"0": {
+        "types": [0, 3, 2], "level": [0, 1, 0], "paired": [0, 1, -1],
+        "ca3": {"no_recurrent": {"sustained_share": list(sustained)}},
+        "signal": {r: {"no_recurrent": [signal, 0.0, 0.0]} for r in ("r2", "r3", "r3s")}}}}
+
+
+def test_prediction_10_reports_the_measured_finding_when_it_fails():
+    tb = load_table_script()
+    c = tb.INHIBITION[0]
+    key, v, text = tb.prediction_10({c: _no_recurrent_record([0.0004, 0.0003, 0.0005])}, (c,))
+    assert key == "10" and v == "failed"
+    # the row states what was measured, not the prediction
+    assert "no activity is sustained" not in text
+    assert "0.0004" in text and "0.0003" in text and "0.0005" in text
+    key, v, text = tb.prediction_10({c: _no_recurrent_record([0.0, 0.0, 0.0], signal=0.2)}, (c,))
+    assert v == "failed" and "not 0 for every item" in text
+    key, v, text = tb.prediction_10({c: _no_recurrent_record([0.0, 0.0, 0.0])}, (c,))
+    assert v == "held" and "are 0 for every item" in text and "no activity is sustained" in text

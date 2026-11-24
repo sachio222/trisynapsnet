@@ -584,6 +584,39 @@ def prediction_13(scores, main=None):
     return ("13", "held" if held else "failed", "R1, intact: " + "; ".join(parts))
 
 
+def prediction_10(records, conditions=NEW):
+    """Prediction 10, without recurrent synapses: R2, R3 and R3s are 0 for
+    every item and, under feedback inhibition, no activity is sustained. The
+    row's text states what was measured: which conditions have a nonzero
+    signal, and each condition's sustained share of the target for repeats,
+    closer lures and foils."""
+    held, zero_signal, nonzero, sustained = True, [], [], []
+    for c in conditions:
+        zero = all(v == 0 for items in records[c]["per_seed"].values()
+                   for r in ("r2", "r3", "r3s") for v in items["signal"][r]["no_recurrent"])
+        (zero_signal if zero else nonzero).append(c)
+        held = held and zero
+        if c in INHIBITION:
+            sus = ca3_summary(records[c], "no_recurrent")
+            v = [sus["sustained share of target, {}".format(TYPE_NAMES[t])]["mean"]
+                 for t in (0, 3, 2)]
+            held = held and all(x == 0 for x in v)
+            sustained.append((c, v))
+    parts = []
+    if nonzero:
+        parts.append("R2, R3 and R3s are not 0 for every item in " + ", ".join(nonzero))
+        if zero_signal:
+            parts.append("they are 0 for every item in " + ", ".join(zero_signal))
+    else:
+        parts.append("R2, R3 and R3s are 0 for every item in " + ", ".join(zero_signal))
+    if sustained and all(x == 0 for _, v in sustained for x in v):
+        parts.append("no activity is sustained in " + ", ".join(c for c, _ in sustained))
+    elif sustained:
+        parts.append("sustained share of the target (repeats, closer lures, foils): " + "; ".join(
+            "{} {}".format(c, ", ".join("{:.4f}".format(x) for x in v)) for c, v in sustained))
+    return ("10", "held" if held else "failed", "without recurrent synapses: " + "; ".join(parts))
+
+
 def predictions(records, cal, scores):
     """Each prediction, scored as docs/e10_protocol.md fixes it. H1 to H5 on
     the main condition under the CA1 comparator (primary), then the same
@@ -639,20 +672,7 @@ def predictions(records, cal, scores):
     out.append(("9", "held" if held else "failed",
                 "R1 LDI intact, 75%, 50%, 25% kept: {}".format(fmt(ldis))))
     # 10: no recurrent synapses
-    held, parts = True, []
-    for c in NEW:
-        for items in records[c]["per_seed"].values():
-            for r in ("r2", "r3", "r3s"):
-                held = held and all(v == 0 for v in items["signal"][r]["no_recurrent"])
-        if c in INHIBITION:
-            sus = ca3_summary(records[c], "no_recurrent")
-            v = [sus["sustained share of target, {}".format(TYPE_NAMES[t])]["mean"]
-                 for t in (0, 3, 2)]
-            held = held and all(x == 0 for x in v)
-        parts.append(c)
-    out.append(("10", "held" if held else "failed",
-                "without recurrent synapses: R2, R3 and R3s are 0 for every item, and no "
-                "activity is sustained, in " + ", ".join(parts)))
+    out.append(prediction_10(records))
     # 11: no CA1
     s1 = fixed[("r1", "close")]["no_ca1"]
     held = all(mean(s1, "rates {} new".format(t)) == 1 for t in ("repeat", "lure", "foil"))

@@ -1,0 +1,76 @@
+{
+ "title": "Distribution across IT neurons of the share of pictures each responds to, lifetime sparseness, and signal and noise correlation between IT neurons",
+ "read": "2026-11-24. Tamura, Mori and Kaneko 2014 and Rust and DiCarlo 2012 fetched as full page text through treg (crawl4ai.web.scrape) from journals.physiology.org and PubMed Central; search through treg (serper Google Scholar) and PubMed. Gawne and Richmond 1993 found but its full text could not be opened (PubMed Central gives a scan only, publisher refused), so it is not used. Total treg spend about $0.003.",
+ "entries": [
+  {
+   "measure": "share_of_pictures_per_neuron",
+   "kind": "measured",
+   "source": "Rust and DiCarlo 2012, J Neurosci 32:10170-10182",
+   "doi": "10.1523/JNEUROSCI.6125-11.2012",
+   "pmid": "22836252",
+   "pmcid": "PMC3485085",
+   "location": "Results, sparseness paragraph; Fig. 4 legend",
+   "quote": "we computed the fraction of images that elicited a firing rate more than half of the peak rate ... we determined the peak rate using approximately half of the trials (three of five) and determined the fraction of images evoking firing rates exceeding 50% of this value using the remaining trials (two of five ...). This measure of tuning bandwidth was also remarkably similar between V4 and IT (means +- SEM: V4, 11.0 +- 1%; IT, 9.4 +- 1%; medians: V4, 6.7%; IT, 6.7%",
+   "value": {"IT_mean": 0.094, "IT_SEM_printed": 0.01, "IT_median": 0.067},
+   "units": "fraction of 300 natural images above half the neuron's peak rate",
+   "species": "macaque", "area": "IT", "preparation": "awake; RSVP, about 218 ms per image, 5 deg aperture; spikes in a window matched to the presentation, offset by latency",
+   "denominator": "142 IT neurons (Fig. 4 legend), including neurons not responding significantly (NV bin)",
+   "read_from": "PMC3485085 page text"
+  },
+  {
+   "measure": "share_of_pictures_per_neuron",
+   "kind": "computed_here",
+   "source": "Rust and DiCarlo 2012 (as above)",
+   "computation": "sd across neurons = SEM x sqrt(n) = 0.01 x sqrt(142) = 0.119. The SEM is printed rounded to 1%, so it lies between 0.5% and 1.5%, and the sd between 0.060 and 0.179.",
+   "value": {"sd_low": 0.060, "sd_central": 0.119, "sd_high": 0.179}
+  },
+  {
+   "measure": "lifetime_sparseness",
+   "kind": "measured",
+   "source": "Rust and DiCarlo 2012 (as above)",
+   "location": "Results, sparseness paragraph",
+   "quote": "the distributions of sparseness in V4 and IT ... were statistically indistinguishable [mean +- SEM: V4, 0.384 +- 0.017; IT, 0.376 +- 0.017",
+   "value": {"IT_mean_S": 0.376, "IT_SEM": 0.017, "IT_sd_computed": 0.203},
+   "units": "S = (1 - a)/(1 - 1/n), Rolls-Tovee a",
+   "denominator": "142 IT neurons, 300 images; sd = 0.017 x sqrt(142)"
+  },
+  {
+   "measure": "signal_and_noise_correlation",
+   "kind": "measured",
+   "source": "Tamura, Mori and Kaneko 2014, J Neurophysiol 111:2589-2602",
+   "doi": "10.1152/jn.00336.2013",
+   "pmid": "24671542",
+   "location": "Methods (visual responses; signal and noise correlation); Results, Figs. 5 and 6",
+   "quote": "The similarity in stimulus preference between two neurons in a pair was assessed using Pearson's correlation coefficient between the two sets of signals (signal correlation). ... Population data show that signal correlation for the 4,191 neuron pairs was slightly positive and significantly different from 0 (Fig. 5A; median, r = 0.07 ... adjacent (0-mm distance) pairs showed the largest positive signal correlation (median, r = 0.24 ...) ... those separated by at least 0.4 mm produced correlation values less than 0.1. ... neuron pairs showed slightly positive noise correlation (median r = 0.02, n = 4,191 ... Adjacent pairs (0-mm distance) showed the largest noise correlation (median, r = 0.09)",
+   "value": {"signal_r_median": 0.07, "signal_r_adjacent_median": 0.24, "signal_r_0.4mm_or_more": "below 0.1", "noise_r_median": 0.02, "noise_r_adjacent_median": 0.09},
+   "units": "Pearson r between two neurons' mean responses over 100 stimuli (signal); between normalised single-trial responses (noise)",
+   "species": "macaque (M. fuscata, M. fascicularis)", "area": "IT", "preparation": "anaesthetised (isoflurane in N2O, fentanyl), eight-tetrode array; rates over 0.5 s from 80 ms after onset, 30 trials",
+   "denominator": "4,191 pairs within 1.4 mm; 197 visually responsive neurons",
+   "read_from": "journals.physiology.org page text"
+  },
+  {
+   "measure": "breadth_vs_signal_correlation",
+   "kind": "measured",
+   "source": "Tamura, Mori and Kaneko 2014 (as above)",
+   "location": "Results, Fig. 5D",
+   "quote": "the signal correlation measures were weakly correlated with the average sparseness (r = 0.07, P < 0.001 ...), although the correlation coefficient was close to zero",
+   "value": {"r_pair_mean_sparseness_vs_signal_r": 0.07},
+   "units": "Pearson r over pairs between the pair's mean sparseness (raw rates) and its signal correlation"
+  },
+  {
+   "measure": "lifetime_sparseness",
+   "kind": "measured",
+   "source": "Tamura, Mori and Kaneko 2014 (as above)",
+   "location": "Results, sparseness paragraph (Fig. 4)",
+   "quote": "The median sparseness index for all 197 visually responsive IT neurons was 0.29 ... The median sparseness index calculated with baseline-subtracted responses for all visually responsive IT neurons was 0.74",
+   "value": {"S_median_raw": 0.29, "S_median_baseline_subtracted": 0.74},
+   "units": "Rolls-Tovee sparseness rescaled to 0 (equal responses) to 1 (one stimulus)",
+   "denominator": "197 neurons, 100 stimuli"
+  },
+  {
+   "measure": "earlier_reads",
+   "kind": "pointer",
+   "notes": "Mruczek and Sheinberg 2012 (medians 0.20 and 0.24, 252 putative excitatory neurons) and Zoccolan and colleagues 2007 (S range 0.05 to 0.94, 94 neurons) were read in full text for E20; values and quotes in results/source_data/e20_sources.json."
+  }
+ ]
+}

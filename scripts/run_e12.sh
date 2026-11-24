@@ -5,6 +5,7 @@
 #   G  gains for both ends, and the module's eta for both ends
 #   B  hippocampus on background seeds 0 to 9 (both ends) and the module on them
 #   Bh, Bf  the hippocampus part and the module part of B, run apart
+#   Eh_*, Bf_*, Ef_*  one end of one part, so slots can be filled as they free up
 #   E  hippocampus on evaluation seeds 300 to 309 (both ends) and the module on them
 set -e
 cd "$(dirname "$0")/.."
@@ -54,5 +55,20 @@ case "$1" in
     "$PY" $R fam --end picture_hi --split background --seeds 0 1 2 3 4 5 6 7 8 9 \
         --out results/e12_fam_background_picture_hi.json >> $L/e12_fam_background.log 2>&1
     ;;
-  *) echo "usage: $0 G|B|Bh|Bf|E"; exit 1 ;;
+  Eh_lo|Eh_hi)
+    e="picture_${1#Eh_}"
+    "$PY" $R hippo --end $e --split evaluation --first-seed 300 --seeds 10 \
+        --out-prefix results/e12_evaluation >> $L/e12_hippo_evaluation_$e.log 2>&1
+    ;;
+  Bf_lo|Bf_hi)
+    e="picture_${1#Bf_}"
+    "$PY" $R fam --end $e --split background --seeds 0 1 2 3 4 5 6 7 8 9 \
+        --out results/e12_fam_background_$e.json >> $L/e12_fam_background_$e.log 2>&1
+    ;;
+  Ef_lo|Ef_hi)
+    e="picture_${1#Ef_}"
+    "$PY" $R fam --end $e --split evaluation --seeds 300 301 302 303 304 305 306 307 308 309 \
+        --out results/e12_fam_evaluation_$e.json >> $L/e12_fam_evaluation_$e.log 2>&1
+    ;;
+  *) echo "usage: $0 G|B|Bh|Bf|E|Eh_lo|Eh_hi|Bf_lo|Bf_hi|Ef_lo|Ef_hi"; exit 1 ;;
 esac

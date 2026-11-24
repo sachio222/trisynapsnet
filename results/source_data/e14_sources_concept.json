@@ -1,0 +1,1070 @@
+{
+ "title": "Source values for E14: human medial temporal lobe concept cells as a channel for same picture, other picture of the same concept, and a different concept",
+ "built": "2026-11-24",
+ "rules": "Every entry was read in the text named in read_from; 'abstract_only' entries could be read only as abstracts; 'computed_here' arithmetic is stated in notes. All PMC pages were fetched through treg.web.extract (crawl4ai) because direct PMC and J Neurosci fetches returned a browser check. DOIs and PMIDs checked against PubMed metadata or the PubMed ID converter as stated in doi_checked. No Sci-Hub, pirate or archived copies. Quian Quiroga et al. 2005 main text was not read (paywalled); only its abstract, publisher-page figure legends and the Supplementary Notes PDF on the Caltech institutional repository. No values read by eye from figures.",
+ "groups": {
+  "concept_share_sparseness": "Share of recorded units responsive to any stimulus, by region, and per-stimulus sparseness, with denominators and windows",
+  "concept_invariance": "Response to other pictures, written and spoken names of the same concept against the preferred picture, response to other concepts, and share of responsive units that are invariant",
+  "concept_trial_variability": "Trial-to-trial variability to the same picture and repetition effects within and across sessions",
+  "concept_to_hippocampus": "Region order of concept responses, novelty and familiarity cells, and human single-unit work bearing on lure discrimination"
+ },
+ "entries": [
+  {
+   "source": "Waydo S, Kraskov A, Quian Quiroga R, Fried I, Koch C 2006 J Neurosci 26(40):10232-10234",
+   "doi": "10.1523/JNEUROSCI.2101-06.2006",
+   "pmid": "17021178",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 17021178): title 'Sparse representation in the human medial temporal lobe.', authors Waydo, Kraskov, Quian Quiroga, Fried, Koch, 2006 J Neurosci, DOI matches; PMCID PMC6674629.",
+   "read_from": "PMC6674629 full text (pmc.ncbi.nlm.nih.gov, fetched through treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Results, paragraphs 1-2; Fig. 2",
+   "quote": "For a threshold of five SDs above baseline, the peaks of the 34 individual distributions lie in the range of 0.16–1.64%, with a mean peak location of 0.51% and a SD of 0.40%. ... The peaks of the average distributions shown in Figure 2 are at a = 0.23 and 0.70% for thresholds of five and three SDs, respectively, whereas the means are at a = 0.54 and 1.2%. ... the values below which a is likely to lie with 95% probability are a = 1.4 and 2.6%. ... From this figure, we conclude that a most likely lies in the range of 0.2–1%.",
+   "value": {
+    "sparseness_mean_5SD": 0.0054,
+    "sparseness_mean_3SD": 0.012,
+    "sparseness_peak_5SD": 0.0023,
+    "sparseness_peak_3SD": 0.007,
+    "upper95_5SD": 0.014,
+    "upper95_3SD": 0.026,
+    "likely_range": [
+     0.002,
+     0.01
+    ]
+   },
+   "units": "fraction of stimuli to which a unit responds (probability that a unit responds to a random stimulus)",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "Bayesian estimate over 34 sessions, 1425 MTL units (hippocampus, entorhinal cortex, parahippocampal cortex, amygdala pooled), 11 patients, dataset of Quian Quiroga et al. 2005; screening paradigm: ~100 pictures (persons, landmarks, animals, objects), 1 s each, 6 presentations each in pseudorandom order",
+   "denominator": "all recorded units including those responsive to no stimulus (1425 units, 34 sessions); response = firing above baseline mean + 5 SD (or 3 SD)",
+   "notes": "Authors call it an upper bound: silent neurons near the electrode are not sampled. Leaving out half of the unresponsive units raises the mean to 0.9% (5 SD) and 1.8% (3 SD). Region-pooled; no per-region sparseness given."
+  },
+  {
+   "source": "Waydo S, Kraskov A, Quian Quiroga R, Fried I, Koch C 2006 J Neurosci 26(40):10232-10234",
+   "doi": "10.1523/JNEUROSCI.2101-06.2006",
+   "pmid": "17021178",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 17021178): title 'Sparse representation in the human medial temporal lobe.', authors Waydo, Kraskov, Quian Quiroga, Fried, Koch, 2006 J Neurosci, DOI matches; PMCID PMC6674629.",
+   "read_from": "PMC6674629 full text (pmc.ncbi.nlm.nih.gov, fetched through treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Results, paragraph 3",
+   "quote": "The average number of simultaneously recorded units per session, N, is 41.9, and the mean number of images shown to the subjects, S, is 88.4. ... In our experiments, N ranged from 18 to 74 and S ranged from 57 to 114, and with a five SD threshold, we found on average 7.9 responsive units (range, 3–20) responding to 16.4 stimuli (range, 3–44). ... At a five SD threshold, on average, 4.1% of stimuli produced a (simultaneous) response in at least two neurons (range, 0–17.9%; median, 1.6%), compared with a predicted value (at 0.54% sparseness) of 2.2%.",
+   "value": {
+    "units_per_session_mean": 41.9,
+    "units_per_session_range": [
+     18,
+     74
+    ],
+    "stimuli_per_session_mean": 88.4,
+    "responsive_units_per_session_mean_5SD": 7.9,
+    "responsive_units_per_session_range": [
+     3,
+     20
+    ],
+    "responsive_share_per_session_approx": 0.19,
+    "stimuli_with_response_per_session_mean": 16.4,
+    "share_of_stimuli_driving_two_or_more_units": 0.041
+   },
+   "units": "counts per session; shares",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "34 sessions, 1425 MTL units pooled across hippocampus, EC, PHC, amygdala; screening paradigm: ~100 pictures (persons, landmarks, animals, objects), 1 s each, 6 presentations each in pseudorandom order",
+   "denominator": "per session; responsive_share_per_session_approx = 7.9/41.9 computed here (ratio of session means, not a per-session mean)",
+   "notes": "computed_here item: 7.9/41.9 = 0.19. Model prediction at a = 0.54%: each responsive unit responds to 1.3 images on average and each effective stimulus drives 1.1 units (of ~42 recorded)."
+  },
+  {
+   "source": "Waydo S, Kraskov A, Quian Quiroga R, Fried I, Koch C 2006 J Neurosci 26(40):10232-10234",
+   "doi": "10.1523/JNEUROSCI.2101-06.2006",
+   "pmid": "17021178",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 17021178): title 'Sparse representation in the human medial temporal lobe.', authors Waydo, Kraskov, Quian Quiroga, Fried, Koch, 2006 J Neurosci, DOI matches; PMCID PMC6674629.",
+   "read_from": "PMC6674629 full text (pmc.ncbi.nlm.nih.gov, fetched through treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Discussion, paragraph 2",
+   "quote": "Assuming on the order of 109 neurons in both left and right human medial temporal lobes (Harding et al., 1998; Henze et al., 2000; Schumann et al., 2004), this corresponds to ∼5 million neurons being activated by a typical stimulus, whereas a sparseness of 0.23% implies activity in a bit more than 2 million neurons. Furthermore, if we assume that a typical adult recognizes between 10,000 and 30,000 discrete objects (Biederman, 1987), a = 0.54% implies that each neuron fires in response to 50–150 distinct representations.",
+   "value": {
+    "MTL_neurons_assumed": 1000000000.0,
+    "neurons_active_per_stimulus_at_0.54pct": 5000000.0,
+    "concepts_per_neuron_at_0.54pct": [
+     50,
+     150
+    ]
+   },
+   "units": "neurons; concepts per neuron",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "extrapolation from the sparseness estimate; '109' in the extracted text is 10^9 with the superscript lost",
+   "denominator": "assumed 10^9 MTL neurons (both hemispheres); assumed 10,000-30,000 known objects",
+   "notes": "Authors' extrapolation, not a measurement."
+  },
+  {
+   "source": "Mormann F, Kornblith S, Quian Quiroga R, Kraskov A, Cerf M, Fried I, Koch C 2008 J Neurosci 28(36):8865-8872",
+   "doi": "10.1523/JNEUROSCI.1640-08.2008",
+   "pmid": "18768680",
+   "doi_checked": "PubMed metadata (PMID 18768680): title 'Latency and selectivity of single neurons indicate hierarchical processing in the human medial temporal lobe.', Mormann, Kornblith, Quiroga, Kraskov, Cerf, Fried..., 2008 J Neurosci, DOI matches; PMCID PMC2676868.",
+   "read_from": "PMC2676868 full text (treg.web.extract); figures not read",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Materials and Methods (data analysis) and Results, paragraph 1",
+   "quote": "A total of 398 units [47 of 293 (16%) in the parahippocampal cortex; 79 of 844 (9%) in the entorhinal cortex; 171 of 1194 (14%) in the hippocampus; 101 of 947 (11%) in the amygdala] responded significantly to one or more of the presented stimuli (cf. Waydo et al., 2006).",
+   "value": {
+    "PHC": {
+     "responsive": 47,
+     "recorded": 293,
+     "share": 0.16
+    },
+    "EC": {
+     "responsive": 79,
+     "recorded": 844,
+     "share": 0.09
+    },
+    "hippocampus": {
+     "responsive": 171,
+     "recorded": 1194,
+     "share": 0.14
+    },
+    "amygdala": {
+     "responsive": 101,
+     "recorded": 947,
+     "share": 0.11
+    },
+    "total": {
+     "responsive": 398,
+     "recorded": 3278,
+     "share": 0.121
+    }
+   },
+   "units": "units responsive to >=1 stimulus / units recorded",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "96 sessions, 35 patients, 3278 units (1356 multi-units, 1922 single units); median 97 images per session (range 60-202), each shown 6 times for 1 s (23 sessions at 500 or 750 ms)",
+   "denominator": "all recorded units per region; response = any of 19 overlapping 100 ms bins in 0-1000 ms after onset with spike rate across the 6 presentations above the 500 ms pre-stimulus baseline, Mann-Whitney U, Simes-corrected, p = 0.001",
+   "notes": "Total share 398/3278 computed here. Per-region selectivity (number of stimuli each responsive unit answers) is in Figs. 3-4B only; the text states it varied by region and correlated with latency (Spearman rho = 0.24 across 398 units). PHC units responded to more stimuli (less selective) than EC, hippocampus and amygdala; values not printed in text."
+  },
+  {
+   "source": "Mormann F, Kornblith S, Quian Quiroga R, Kraskov A, Cerf M, Fried I, Koch C 2008 J Neurosci 28(36):8865-8872",
+   "doi": "10.1523/JNEUROSCI.1640-08.2008",
+   "pmid": "18768680",
+   "doi_checked": "PubMed metadata (PMID 18768680): title 'Latency and selectivity of single neurons indicate hierarchical processing in the human medial temporal lobe.', Mormann, Kornblith, Quiroga, Kraskov, Cerf, Fried..., 2008 J Neurosci, DOI matches; PMCID PMC2676868.",
+   "read_from": "PMC2676868 full text (treg.web.extract); figures not read",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Results, latency paragraph",
+   "quote": "Average response latencies in the parahippocampal cortex (271 ms) were significantly earlier than those in the entorhinal cortex (392 ms), hippocampus (394 ms), and amygdala (397 ms), preceding these regions typically by >100 ms",
+   "value": {
+    "PHC_ms": 271,
+    "EC_ms": 392,
+    "hippocampus_ms": 394,
+    "amygdala_ms": 397
+   },
+   "units": "ms, mean onset latency (Poisson spike train analysis; median over the 6 trials per response)",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "same as above; 398 responsive units",
+   "denominator": "responsive units per region (47 PHC, 79 EC, 171 hippocampus, 101 amygdala)",
+   "notes": "Authors read the PHC lead as hierarchical processing PHC -> EC -> hippocampus."
+  },
+  {
+   "source": "Pedreira C, Mormann F, Kraskov A, Cerf M, Fried I, Koch C, Quian Quiroga R 2010 J Neurophysiol 103(1):97-107",
+   "doi": "10.1152/jn.91323.2008",
+   "pmid": "19864436",
+   "doi_checked": "PubMed metadata (PMID 19864436): title 'Responses of human medial temporal lobe neurons are modulated by stimulus repetition.', Pedreira, Mormann, Kraskov, Cerf, Fried, Koch..., 2010 J Neurophysiol, DOI matches; PMCID PMC2807242.",
+   "read_from": "PMC2807242 full text (treg.web.extract); figures not read",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Results, first paragraph",
+   "quote": "In 26 first experimental sessions for each patient, we recorded from 1,210 MTL units (515 single units and 695 multiunits), with an average of 46.6 units per session. Of these 1,210 units, 262 (22%; 132 single units and 130 multiunits) had a statistically significant response to a total of 725 pictures (an average of 2.77 responses per unit). For the second experimental sessions, we recorded from a total of 745 units (328 single units and 417 multiunits), with an average of 41.3 units per session. Of these 745 units, 110 (15%; 57 single units and 53 multiunits) had a significant response to a total of 289 pictures (2.63 responses per unit).",
+   "value": {
+    "session1": {
+     "recorded": 1210,
+     "responsive": 262,
+     "share": 0.22,
+     "responses": 725,
+     "responses_per_responsive_unit": 2.77,
+     "units_per_session": 46.6
+    },
+    "session2": {
+     "recorded": 745,
+     "responsive": 110,
+     "share": 0.15,
+     "responses": 289,
+     "responses_per_responsive_unit": 2.63,
+     "units_per_session": 41.3
+    }
+   },
+   "units": "units; shares; responses (unit-picture pairs)",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "screening paradigm: ~100 pictures (persons, landmarks, animals, objects), 1 s each, 6 presentations each in pseudorandom order; first and second screening sessions per patient (second on a later day)",
+   "denominator": "all recorded units, hippocampus + EC + PHC + amygdala pooled",
+   "notes": "Session-1 responses by region: 238 amygdala, 311 hippocampus, 105 EC, 71 PHC. The drop from 22% to 15% between sessions was significant (chi-square P < 0.001). Response criterion is more lenient than the 5 SD criterion of Waydo 2006, hence the higher share."
+  },
+  {
+   "source": "Ison MJ, Quian Quiroga R, Fried I 2015 Neuron 87(1):220-230",
+   "doi": "10.1016/j.neuron.2015.06.016",
+   "pmid": "26139375",
+   "doi_checked": "PubMed metadata (PMID 26139375): title 'Rapid Encoding of New Memories by Individual Neurons in the Human Brain.', Ison, Quian Quiroga, Fried, 2015 Neuron, DOI matches; PMCID PMC4509714.",
+   "read_from": "PMC4509714 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Results: Population Responses; Regional Analysis",
+   "quote": "We recorded from a total of 613 units (438 multi-units and 175 single units) from the hippocampus (138 units), entorhinal cortex (117 units), amygdala (194 units), and parahippocampal cortex (164 units). ... Altogether, we identified 51 visually responsive units across different regions within the MTL: 10 in hippocampus, 7 in the entorhinal cortex, 29 in the parahippocampal cortex, and 5 in the amygdala.",
+   "value": {
+    "hippocampus": {
+     "responsive": 10,
+     "recorded": 138
+    },
+    "EC": {
+     "responsive": 7,
+     "recorded": 117
+    },
+    "PHC": {
+     "responsive": 29,
+     "recorded": 164
+    },
+    "amygdala": {
+     "responsive": 5,
+     "recorded": 194
+    },
+    "total": {
+     "responsive": 51,
+     "recorded": 613,
+     "share": 0.083
+    }
+   },
+   "units": "units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "25 sessions, 14 patients; Task 1 = each single picture of the pair set shown 1 s, 6 times; pictures pre-selected in a separate screening session",
+   "denominator": "all recorded units per region; responsive = Wilcoxon rank-sum baseline vs response to >=1 stimulus before learning",
+   "notes": "Shares per region computed here: hippocampus 0.072, EC 0.060, PHC 0.177, amygdala 0.026. Small stimulus set (pairs of person and place), so not comparable to the ~100-picture screening share."
+  },
+  {
+   "source": "Quian Quiroga R, Kraskov A, Koch C, Fried I 2009 Curr Biol 19(15):1308-1313",
+   "doi": "10.1016/j.cub.2009.06.060",
+   "pmid": "19631538",
+   "doi_checked": "PubMed: PMID 19631538 returned for the title 'Explicit encoding of multimodal percepts by single neurons in the human brain' (title search), ID converter gives DOI 10.1016/j.cub.2009.06.060 and PMCID PMC3032396; volume/pages taken from the PMC page.",
+   "read_from": "PMC3032396 full text (treg.web.extract); Table S1 (per-region counts) not read",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Results, opening paragraph",
+   "quote": "In 16 experimental sessions with 7 subjects implanted with depth electrodes for clinical reasons, we recorded from 750 MTL units (335 single units and 415 multiunits; 46.9 units per session; ... Of the 750 recorded units, 79 had a significant response to at least one stimulus (see Table S1 available online).",
+   "value": {
+    "recorded": 750,
+    "responsive": 79,
+    "share": 0.105,
+    "units_per_session": 46.9
+   },
+   "units": "units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "testing sessions: 3 pictures, written name and spoken name per person or object, 6 presentations each in pseudorandom order; response threshold 5 SD above baseline",
+   "denominator": "all recorded MTL units (hippocampus, EC, PHC, amygdala pooled)",
+   "notes": "Share 79/750 computed here."
+  },
+  {
+   "source": "Quian Quiroga R, Mukamel R, Isham EA, Malach R, Fried I 2008 Proc Natl Acad Sci USA 105(9):3599-3604",
+   "doi": "10.1073/pnas.0707043105",
+   "pmid": "18299568",
+   "doi_checked": "PubMed metadata (PMID 18299568): title 'Human single-neuron responses at the threshold of conscious recognition.', Quiroga, Mukamel, Isham, Malach, Fried, 2008 PNAS, DOI matches; PMCID PMC2265174.",
+   "read_from": "PMC2265174 full text (treg.web.extract); SI figures not read",
+   "kind": "measured",
+   "group": "concept_share_sparseness",
+   "location": "Results, first paragraphs",
+   "quote": "Of the 440 MTL units, 68 (15.4%) elicited a significant response to a total of 98 pictures. Most of the responsive units were located in hippocampus (36/68, 53%), but this was mainly due to the larger sampling in this area (see above). Of the remaining responsive cells, 27 (40%) were located in the entorhinal cortex, 4 (6%) in amygdala, and 1 (1%) in the parahippocampal gyrus.",
+   "value": {
+    "recorded": 440,
+    "responsive": 68,
+    "share": 0.154,
+    "responsive_by_region": {
+     "hippocampus": 36,
+     "EC": 27,
+     "amygdala": 4,
+     "PHG": 1
+    },
+    "recorded_by_region_share": {
+     "hippocampus": 0.44,
+     "EC": 0.29,
+     "amygdala": 0.19,
+     "PHG": 0.08
+    }
+   },
+   "units": "units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "backward-masked presentations at 33, 66, 132, 264 ms of pictures chosen from screening (83-99 images, 1 s, 6 times each)",
+   "denominator": "all recorded MTL units; recorded_by_region_share is the share of the 440 recorded units per region as printed",
+   "notes": "Recorded counts per region not printed; only their shares (44% hippocampus, 29% EC, 19% amygdala, 8% PHG)."
+  },
+  {
+   "source": "Kreiman G, Koch C, Fried I 2000 Nat Neurosci 3(9):946-953",
+   "doi": "10.1038/78868",
+   "pmid": "10966627",
+   "doi_checked": "PubMed metadata (PMID 10966627): title 'Category-specific visual responses of single neurons in the human medial temporal lobe.', Kreiman, Koch, Fried, 2000 Nat Neurosci 3(9):946-53, DOI matches.",
+   "read_from": "PubMed abstract only",
+   "kind": "abstract_only",
+   "group": "concept_share_sparseness",
+   "location": "Abstract",
+   "quote": "Recording from 427 single neurons in the human hippocampus, entorhinal cortex and amygdala, we found a remarkable degree of category-specific firing of individual neurons on a trial-by-trial basis. Of the recorded neurons, 14% responded selectively to visual stimuli from different categories, including faces, natural scenes and houses, famous people and animals. Based on the firing rate of individual neurons, stimulus category could be predicted with a mean probability of error of 0.24.",
+   "value": {
+    "recorded": 427,
+    "category_selective_share": 0.14,
+    "category_decoding_error": 0.24
+   },
+   "units": "share of recorded single neurons; probability of error",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "pictures from categories (faces, natural scenes, houses, famous people, animals, others); details unread",
+   "denominator": "all 427 recorded single neurons (hippocampus, EC, amygdala)",
+   "notes": "Category cells, not identity cells. Window and criterion not read."
+  },
+  {
+   "source": "Steinmetz PN 2020 J Neural Eng 17(2):026030",
+   "doi": "10.1088/1741-2552/ab6cb8",
+   "pmid": "31951220",
+   "doi_checked": "PubMed metadata (PMID 31951220): title 'Estimates of distributed coding of visual objects by single neurons in the human brain depend on which spike sorting technique is used.', Steinmetz PN, 2020 J Neural Eng 17(2):026030, DOI matches.",
+   "read_from": "PubMed abstract only",
+   "kind": "abstract_only",
+   "group": "concept_share_sparseness",
+   "location": "Abstract",
+   "quote": "The 4 spike sorting techniques examined here yielded fractions of responsive SUA varying from 8% in the left anterior cingulate cortex to 27% in the right amgdala. ... Prior estimates of the fraction of single neurons in the human medial temporal lobe coding semantic memory of visual objects have yielded fractions ranging from 0.04% by very strict response criteria to 47% by other criteria.",
+   "value": {
+    "responsive_SUA_share_range": [
+     0.08,
+     0.27
+    ],
+    "literature_range": [
+     0.0004,
+     0.47
+    ]
+   },
+   "units": "share of single units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "33 objects; four spike-sorting methods on one dataset",
+   "denominator": "single units per area, varies with sorting method",
+   "notes": "Shows the responsive share depends on spike sorting and criterion; treat any single share as method-bound."
+  },
+  {
+   "source": "Quian Quiroga R, Reddy L, Kreiman G, Koch C, Fried I 2005 Nature 435(7045):1102-1107",
+   "doi": "10.1038/nature03687",
+   "pmid": "15973409",
+   "doi_checked": "PubMed metadata (PMID 15973409): title 'Invariant visual representation by single neurons in the human brain.', Quiroga, Reddy, Kreiman, Koch, Fried, 2005 Nature, DOI matches; no PMC copy.",
+   "read_from": "Main text paywalled. Read: PubMed abstract; nature.com article page (figure legends visible in the preview, via treg.web.extract); Supplementary Notes PDF from the Caltech authors repository (authors.library.caltech.edu record n4amc-krw30, file nature03687-s1.pdf)",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Figure 4 legend (publisher page preview)",
+   "quote": "Distribution of the area under the ROC curves for the 51 units (out of 132 responsive units) showing an invariant representation.",
+   "value": {
+    "invariant": 51,
+    "responsive": 132,
+    "share_of_responsive": 0.386
+   },
+   "units": "units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "screening session followed by testing sessions with 3-8 different pictures of each response-eliciting person, landmark or object (Supplementary Notes); hippocampus, EC, PHC, amygdala",
+   "denominator": "responsive units (132); total recorded not read (main text paywalled)",
+   "notes": "Share computed here (51/132). Invariance was tested by ROC area across pictures of one concept; the lowest invariant ROC area was near 0.78 (Supplementary Fig. S4 legend). Valdez 2015 summarizes this paper as finding '5% of neurons with invariant representations' (of all recorded units; secondary)."
+  },
+  {
+   "source": "Quian Quiroga R, Reddy L, Kreiman G, Koch C, Fried I 2005 Nature 435(7045):1102-1107",
+   "doi": "10.1038/nature03687",
+   "pmid": "15973409",
+   "doi_checked": "PubMed metadata (PMID 15973409): title 'Invariant visual representation by single neurons in the human brain.', Quiroga, Reddy, Kreiman, Koch, Fried, 2005 Nature, DOI matches; no PMC copy.",
+   "read_from": "Main text paywalled. Read: PubMed abstract; nature.com article page (figure legends visible in the preview, via treg.web.extract); Supplementary Notes PDF from the Caltech authors repository (authors.library.caltech.edu record n4amc-krw30, file nature03687-s1.pdf)",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Supplementary Notes, 'More examples of invariant responses'; legends S3, S9",
+   "quote": "Then, invariance was tested in later testing sessions by showing between 3 and 8 pictures of these individuals or objects. ... Figure S3: A single-unit in the right posterior hippocampus that responded to pictures of the actress Pamela Anderson, including a caricature of her and the letter string “Pamela Anderson”, but not to other letter strings. ... Figure S9: A single-unit in the right anterior hippocampus responding selectively to pictures of Julia Roberts and to the letter string with her name.",
+   "value": {
+    "pictures_per_concept_tested": [
+     3,
+     8
+    ],
+    "letter_string_responses": "present in example units (qualitative)"
+   },
+   "units": "n/a",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "testing sessions after screening",
+   "denominator": "example units only",
+   "notes": "Single-unit evidence that written names (letter strings) drive the same unit as pictures; no counts in the supplement."
+  },
+  {
+   "source": "Rey HG, Gori B, Chaure FJ, Collavini S, Blenkmann AO, Seoane P, Seoane E, Kochen S, Quian Quiroga R 2020 Curr Biol 30(6):1152-1159",
+   "doi": "10.1016/j.cub.2020.01.035",
+   "pmid": "32142694",
+   "doi_checked": "PubMed metadata (PMID 32142694): title 'Single Neuron Coding of Identity in the Human Hippocampal Formation.', Rey, Gori, Chaure, Collavini, Blenkmann..., 2020 Curr Biol, DOI matches; PMCID PMC7103760. Author list beyond the first five taken from the PMC page, not checked against PubMed.",
+   "read_from": "PMC7103760 full text (treg.web.extract); supplementary figures not read",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results: 'Invariant Responses in the Human MTL'",
+   "quote": "We found that 36 out of 47 identities (77%) showed significant visual invariance, indicating a tendency to respond to different pictures from a particular identity ... When text and sound stimuli were considered, 38% and 45% of the identities showed significant responses, respectively, with larger proportions in hippocampus compared to the amygdala. Moreover, 28% of the identities showed visual invariance and significant text and sound responses",
+   "value": {
+    "visually_invariant_identities": 36,
+    "response_eliciting_identities": 47,
+    "share_visual": 0.77,
+    "share_text": 0.38,
+    "share_sound": 0.45,
+    "share_triple": 0.28
+   },
+   "units": "identities (unit-identity pairs)",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "16 sessions, 6 patients; per identity 3 different pictures, written name, spoken name; 30 presentations per stimulus, pseudorandom; 450 units recorded, 35 responsive (16 amygdala, 19 hippocampus)",
+   "denominator": "47 response-eliciting identities in 35 responsive units",
+   "notes": "Response window: 500 ms from a threshold-crossing time t_THR; criterion = median spikes >= 2 and z > 5 over baseline (200-700 ms pre-onset) plus sign test p < 0.01."
+  },
+  {
+   "source": "Rey HG, Gori B, Chaure FJ, Collavini S, Blenkmann AO, Seoane P, Seoane E, Kochen S, Quian Quiroga R 2020 Curr Biol 30(6):1152-1159",
+   "doi": "10.1016/j.cub.2020.01.035",
+   "pmid": "32142694",
+   "doi_checked": "PubMed metadata (PMID 32142694): title 'Single Neuron Coding of Identity in the Human Hippocampal Formation.', Rey, Gori, Chaure, Collavini, Blenkmann..., 2020 Curr Biol, DOI matches; PMCID PMC7103760. Author list beyond the first five taken from the PMC page, not checked against PubMed.",
+   "read_from": "PMC7103760 full text (treg.web.extract); supplementary figures not read",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results: 'Invariant Responses'; Discussion",
+   "quote": "We also observed that if there was a response to at least one picture from a given identity, the probability of responding to another picture from the same identity was 0.78. ... About 70%–80% of these neurons fired indistinguishably to different pictures of this particular person.",
+   "value": {
+    "P_respond_other_picture_given_one": 0.78,
+    "share_indistinguishable": [
+     0.7,
+     0.8
+    ]
+   },
+   "units": "probability; share",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "as above (30 trials per stimulus)",
+   "denominator": "pictures of response-eliciting identities in 35 responsive units",
+   "notes": "The 0.78 holds also for novel pictures only (text: 'similar to the 0.78 observed for all the pictures'). This is the probability that a second picture of the same concept drives the unit, the nearest printed value to 'lure response given target response'."
+  },
+  {
+   "source": "Rey HG, Gori B, Chaure FJ, Collavini S, Blenkmann AO, Seoane P, Seoane E, Kochen S, Quian Quiroga R 2020 Curr Biol 30(6):1152-1159",
+   "doi": "10.1016/j.cub.2020.01.035",
+   "pmid": "32142694",
+   "doi_checked": "PubMed metadata (PMID 32142694): title 'Single Neuron Coding of Identity in the Human Hippocampal Formation.', Rey, Gori, Chaure, Collavini, Blenkmann..., 2020 Curr Biol, DOI matches; PMCID PMC7103760. Author list beyond the first five taken from the PMC page, not checked against PubMed.",
+   "read_from": "PMC7103760 full text (treg.web.extract); supplementary figures not read",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results: permutation and surrogate tests; decoding",
+   "quote": "When the surrogate test was applied to the response-eliciting pairs of pictures from the same identity, we found that only 20% and 8% of them exhibited significant differences in strength and latency, respectively (Figure 3A). ... Across all of the responsive units, it was only possible to predict (above chance) the stimuli to which the neurons responded in 7 out of 35 units (20%) ... we repeated the decoding analysis after binarizing the responses using a threshold on the strength (STAR Methods), finding a similar percentage of neurons with significant decoding performance (8 out of 35, 23%).",
+   "value": {
+    "picture_pairs_differing_in_strength_surrogate": 0.2,
+    "picture_pairs_differing_in_latency_surrogate": 0.08,
+    "picture_pairs_differing_in_strength_permutation": 0.25,
+    "picture_pairs_differing_in_latency_permutation": 0.1,
+    "n_picture_pairs_permutation": 141,
+    "units_decoding_picture_above_chance": {
+     "n": 7,
+     "of": 35
+    },
+    "units_decoding_after_binarizing": {
+     "n": 8,
+     "of": 35
+    }
+   },
+   "units": "share of response-eliciting picture pairs within identity; units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "as above (30 trials per stimulus); spike count in the response window per trial",
+   "denominator": "response-eliciting picture pairs within identity (141 pairs for the permutation test); 35 responsive units for decoding",
+   "notes": "Picture vs written name pairs differ more often (surrogate test: 35% strength, 44% latency; permutation: 57%, 50%); picture vs spoken name 37%/55% (surrogate) and 50%/49% (permutation). Read as: the response to another picture of the same concept is statistically equal to the preferred picture's in about 75-80% of pairs. No ratio of means is printed."
+  },
+  {
+   "source": "Rey HG, Gori B, Chaure FJ, Collavini S, Blenkmann AO, Seoane P, Seoane E, Kochen S, Quian Quiroga R 2020 Curr Biol 30(6):1152-1159",
+   "doi": "10.1016/j.cub.2020.01.035",
+   "pmid": "32142694",
+   "doi_checked": "PubMed metadata (PMID 32142694): title 'Single Neuron Coding of Identity in the Human Hippocampal Formation.', Rey, Gori, Chaure, Collavini, Blenkmann..., 2020 Curr Biol, DOI matches; PMCID PMC7103760. Author list beyond the first five taken from the PMC page, not checked against PubMed.",
+   "read_from": "PMC7103760 full text (treg.web.extract); supplementary figures not read",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results, Figure 1 description",
+   "quote": "From an average baseline firing of 3.65 Hz (SD 3.89), upon presentation of these stimuli, the neuron increased its firing to an average of 14.19 Hz (SD 5.66,) with peaks of up to 30 Hz, in the response window. ... In this case, from an average baseline firing of 3.05 Hz (SD 2.76), the neuron had an average firing of 11.67 Hz (SD 4.96) in response to these stimuli.",
+   "value": {
+    "unit_A_hippocampus": {
+     "baseline_Hz": 3.65,
+     "baseline_sd": 3.89,
+     "response_Hz": 14.19,
+     "response_sd": 5.66,
+     "peak_Hz": 30
+    },
+    "unit_B_hippocampus": {
+     "baseline_Hz": 3.05,
+     "baseline_sd": 2.76,
+     "response_Hz": 11.67,
+     "response_sd": 4.96
+    }
+   },
+   "units": "Hz, mean and SD across trials",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "two example hippocampal units; response pooled over all 5 stimuli of the identity (3 pictures, text, sound), 30 trials each",
+   "denominator": "trials (about 150 per identity per unit); example units only",
+   "notes": "SD is across trials, so trial-to-trial CV of the response is about 0.40 (unit A, 5.66/14.19) and 0.43 (unit B), computed here. Non-preferred stimuli stayed at baseline (text: 'other stimuli elicited activations at baseline levels')."
+  },
+  {
+   "source": "Quian Quiroga R, Kraskov A, Koch C, Fried I 2009 Curr Biol 19(15):1308-1313",
+   "doi": "10.1016/j.cub.2009.06.060",
+   "pmid": "19631538",
+   "doi_checked": "PubMed: PMID 19631538 returned for the title 'Explicit encoding of multimodal percepts by single neurons in the human brain' (title search), ID converter gives DOI 10.1016/j.cub.2009.06.060 and PMCID PMC3032396; volume/pages taken from the PMC page.",
+   "read_from": "PMC3032396 full text (treg.web.extract); Table S1 (per-region counts) not read",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results: Population Results; Multimodal Invariance; Discussion",
+   "quote": "In particular, in the parahippocampal cortex, half of the responsive neurons showed visual invariance while none fired to the spoken or written names, whereas in hippocampus and entorhinal cortex, three-quarters of the responsive neurons showed visual invariance and half of them responded to sound and text.",
+   "value": {
+    "PHC_visually_invariant_share": 0.5,
+    "hippocampus_EC_visually_invariant_share": 0.75,
+    "PHC_text_or_sound_share": 0.0,
+    "hippocampus_EC_text_and_sound_share": 0.5
+   },
+   "units": "share of responsive units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "16 sessions, 7 patients, 750 units, 79 responsive; 3 pictures + written + spoken name per concept, 6 trials each; 5 SD threshold",
+   "denominator": "responsive units per region (counts in Table S1, not read)",
+   "notes": "Text adds: amygdala intermediate; region differences in visual invariance not significant, trend PHC < amygdala < hippocampus = EC. Rounded fractions as printed in the Discussion."
+  },
+  {
+   "source": "Quian Quiroga R, Kraskov A, Koch C, Fried I 2009 Curr Biol 19(15):1308-1313",
+   "doi": "10.1016/j.cub.2009.06.060",
+   "pmid": "19631538",
+   "doi_checked": "PubMed: PMID 19631538 returned for the title 'Explicit encoding of multimodal percepts by single neurons in the human brain' (title search), ID converter gives DOI 10.1016/j.cub.2009.06.060 and PMCID PMC3032396; volume/pages taken from the PMC page.",
+   "read_from": "PMC3032396 full text (treg.web.extract); Table S1 (per-region counts) not read",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results: Multimodal Invariance",
+   "quote": "Of the 79 responsive units, 17 showed triple invariance according to this definition. In line with the hierarchical organization shown in Figure 4A, between 35% and 40% of the responsive neurons in the hippocampus and entorhinal cortex had multimodal triple invariance. This was the case for only 14% of the neurons in amygdala and for no neuron in the parahippocampal cortex (see Table S1). ... A one-way ANOVA test showed that the number of spikes elicited in these three conditions were not significantly different (p = 0.33).",
+   "value": {
+    "triple_invariant": 17,
+    "responsive": 79,
+    "share": 0.215,
+    "hippocampus_EC_share": [
+     0.35,
+     0.4
+    ],
+    "amygdala_share": 0.14,
+    "PHC_share": 0.0,
+    "picture_vs_text_vs_sound_spike_count_ANOVA_p": 0.33
+   },
+   "units": "units; shares of responsive units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "as above; spikes counted 0-1000 ms (picture, text) and 500-1500 ms (sound)",
+   "denominator": "79 responsive units; per region, responsive units in that region",
+   "notes": "Written names drive these units as strongly as pictures in triple-invariant units (17 units). Ten further units were invariant across 2 of 3 modalities."
+  },
+  {
+   "source": "Valdez AB, Papesh MH, Treiman DM, Smith KA, Goldinger SD, Steinmetz PN 2015 J Neurosci 35(13):5180-5186",
+   "doi": "10.1523/JNEUROSCI.1958-14.2015",
+   "pmid": "25834044",
+   "doi_checked": "PubMed ID converter (PMID 25834044 -> DOI 10.1523/JNEUROSCI.1958-14.2015, PMCID PMC4380994); PMID returned by PubMed title search 'Distributed representation of visual objects by single neurons'. Author list after the first three from the PMC page.",
+   "read_from": "PMC4380994 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Methods (stimuli); Results; Discussion",
+   "quote": "During each session, we showed four representations (three color pictures and the printed name) of each object six times each, for a total of 792 trials per experimental session. ... the printed words were in English in 30 point, Helvetica font ... Applying those criteria to both single- and multi-unit activity, as combined in prior reports (Quiroga et al., 2005; Quian Quiroga et al., 2009), we found one cluster of multi-unit activity (from a grand total of 1573, or 0.06%) that met the criteria for invariant single-neuron representations; whereas these same prior reports found 5% of neurons with invariant representations",
+   "value": {
+    "invariant_units": 1,
+    "units_tested": 1573,
+    "share": 0.0006,
+    "prior_reports_share_as_cited": 0.05,
+    "objects": 33,
+    "representations_per_object": 4
+   },
+   "units": "units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "33 objects (animals, landmarks, people), 3 photos + printed name each, 6 presentations each; no screening session; hippocampus and amygdala; window 200-1000 ms",
+   "denominator": "all hippocampal and amygdala SUA + MUA (1573)",
+   "notes": "Same criteria as Quian Quiroga 2005 give a 78-fold lower invariant share without a screening session; authors relate it partly to fewer stimuli (33 vs 71-114). The 5% figure for the earlier papers is secondary. With GLM criteria they report 26% of objects encoded per neuron (432 single units), i.e. distributed, not sparse."
+  },
+  {
+   "source": "Valdez AB, Papesh MH, Treiman DM, Smith KA, Goldinger SD, Steinmetz PN 2015 J Neurosci 35(13):5180-5186",
+   "doi": "10.1523/JNEUROSCI.1958-14.2015",
+   "pmid": "25834044",
+   "doi_checked": "PubMed ID converter (PMID 25834044 -> DOI 10.1523/JNEUROSCI.1958-14.2015, PMCID PMC4380994); PMID returned by PubMed title search 'Distributed representation of visual objects by single neurons'. Author list after the first three from the PMC page.",
+   "read_from": "PMC4380994 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Abstract and Results",
+   "quote": "We found that, across 432 well isolated neurons recorded in the hippocampus and amygdala, the average fraction of objects encoded was 26%. We also found that more neurons encoded several objects versus only one object in the hippocampus (28 vs 18%, p < 0.001) and in the amygdala (30 vs 19%, p < 0.001).",
+   "value": {
+    "fraction_of_objects_encoded_mean": 0.26,
+    "hippocampus_multi_object_share": 0.28,
+    "hippocampus_single_object_share": 0.18,
+    "amygdala_multi_object_share": 0.3,
+    "amygdala_single_object_share": 0.19
+   },
+   "units": "fraction of 33 objects; share of neurons",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "as above; generalized linear models on firing rate 200-1000 ms after onset",
+   "denominator": "432 well-isolated single units (hippocampus + amygdala)",
+   "notes": "Lenient statistical criterion (p < 0.05 per neuron model) against the 5 SD criteria of the Quian Quiroga group; the two lab estimates bracket sparseness from ~0.5% to ~26%."
+  },
+  {
+   "source": "Ison MJ, Quian Quiroga R, Fried I 2015 Neuron 87(1):220-230",
+   "doi": "10.1016/j.neuron.2015.06.016",
+   "pmid": "26139375",
+   "doi_checked": "PubMed metadata (PMID 26139375): title 'Rapid Encoding of New Memories by Individual Neurons in the Human Brain.', Ison, Quian Quiroga, Fried, 2015 Neuron, DOI matches; PMCID PMC4509714.",
+   "read_from": "PMC4509714 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results: Firing Patterns of Single Cells during Learning (Figure 2 unit)",
+   "quote": "Figure 2 shows a neuron in the hippocampus that responded strongly to the picture of a member of the patient’s family (with a mean firing rate of 13.1 spikes/s, SD = 3.9, median = 12.5) but not to the Eiffel tower (3.6 spikes/s on average, SD = 3.4, median = 3.3.",
+   "value": {
+    "preferred_mean_Hz": 13.1,
+    "preferred_sd": 3.9,
+    "preferred_median": 12.5,
+    "nonpreferred_mean_Hz": 3.6,
+    "nonpreferred_sd": 3.4,
+    "nonpreferred_median": 3.3
+   },
+   "units": "spikes/s across trials",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "Task 1 (pre-learning): each picture 1 s, 6 times",
+   "denominator": "trials (6 per stimulus), one example hippocampal unit",
+   "notes": "Other-concept response is 0.27 of the preferred response (3.6/13.1, computed here). After one-trial learning of the family-member-at-Eiffel-tower association the Eiffel tower response rose to 7.6 spikes/s (SD 5.1)."
+  },
+  {
+   "source": "De Falco E, Ison MJ, Fried I, Quian Quiroga R 2016 Nat Commun 7:13408",
+   "doi": "10.1038/ncomms13408",
+   "pmid": "27845773",
+   "doi_checked": "PubMed metadata (PMID 27845773): title 'Long-term coding of personal and universal associations underlying the memory web in the human brain.', De Falco, Ison, Fried, Quian Quiroga, 2016 Nat Commun, DOI matches; PMCID PMC5116073.",
+   "read_from": "PMC5116073 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results: 'Probability of responses to associated concepts'; Discussion",
+   "quote": "In particular, the probability of neurons responding to highly associated items saturated at about 4%, going down to about 1% for weakly associated ones. ... the long-term probability of joint responses to picture pairs is an order of magnitude lower (about 4% for highly related concepts and <1% for non-related ones).",
+   "value": {
+    "P_second_concept_highly_associated": 0.04,
+    "P_second_concept_weakly_associated": 0.01,
+    "P_second_concept_unrelated_upper": 0.01
+   },
+   "units": "probability that a unit responding to one picture also responds to a second picture of a different concept",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "99 sessions, 49 patients; ~100 pictures of known people and places, 1 s, 6 times each; web-based association score",
+   "denominator": "550 units with at least one response (260 single, 290 multi-units)",
+   "notes": "This is the 'different object' end of the scale: given a response to concept A, another concept B drives the same unit with probability ~0.01 (unrelated) to ~0.04 (strongly associated). Compare 0.78 for another picture of the same concept (Rey 2020). Units with >1 response: 3.1 pictures per neuron (sd 4.8, 32 units, personal scores) and 3.0 (sd 3.9, 261 units, web scores)."
+  },
+  {
+   "source": "Urgolites ZJ, Wixted JT, Goldinger SD, Papesh MH, Treiman DM, Squire LR, Steinmetz PN 2022 Proc Natl Acad Sci USA 119(20):e2115128119",
+   "doi": "10.1073/pnas.2115128119",
+   "pmid": "35512097",
+   "doi_checked": "PubMed metadata (PMID 35512097): title 'Two kinds of memory signals in neurons of the human hippocampus.', first author Urgolites, 2022 PNAS, DOI matches; PMCID PMC9171769. Co-authors after the first from the PMC page, not checked against PubMed.",
+   "read_from": "PMC9171769 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_invariance",
+   "location": "Results; Table 1; Discussion",
+   "quote": "The other memory signal was item-specific and pattern-separated: each neuron responded strongly to a small fraction of repeated words (∼1.66 words), and each repeated word elicited strong responding in a small fraction of neurons (∼1.18 neurons).",
+   "value": {
+    "repeated_words_per_neuron_in_top_0.25pct": 1.66,
+    "neurons_per_repeated_word_in_top_0.25pct": 1.18,
+    "unique_neurons": 396,
+    "unique_words": 821,
+    "neurons_per_session": 7.76
+   },
+   "units": "words per neuron; neurons per word",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "continuous recognition of written words (and an auditory version); hippocampus; 30 patients, 51 sessions, 77,431 neuron x word recordings",
+   "denominator": "top 0.25% of normalized spike counts to repeated words (186 recordings, 112 neurons, 144 words)",
+   "notes": "Single-unit responses to written words; item-specific to the repeated word. No test across fonts, handwriting or letter case."
+  },
+  {
+   "source": "Pedreira C, Mormann F, Kraskov A, Cerf M, Fried I, Koch C, Quian Quiroga R 2010 J Neurophysiol 103(1):97-107",
+   "doi": "10.1152/jn.91323.2008",
+   "pmid": "19864436",
+   "doi_checked": "PubMed metadata (PMID 19864436): title 'Responses of human medial temporal lobe neurons are modulated by stimulus repetition.', Pedreira, Mormann, Kraskov, Cerf, Fried, Koch..., 2010 J Neurophysiol, DOI matches; PMCID PMC2807242.",
+   "read_from": "PMC2807242 full text (treg.web.extract); figures not read",
+   "kind": "measured",
+   "group": "concept_trial_variability",
+   "location": "Results: Population results; Fig. 2 legend",
+   "quote": "For each trial Fig. 2A shows the mean normalized number of spikes of the 725 responses recorded in the first sessions: 238 neurons in the amygdala, 311 in the hippocampus, 105 in the entorhinal cortex, and 71 in the parahippocampal cortex. ... The mean number of spikes was reduced by 17% from the 1st trial to the last one of the session. ... There was a significant decay with picture repetition for responses in the amygdala, hippocampus, and entorhinal cortex but not for the parahippocampal cortex.",
+   "value": {
+    "spike_count_drop_trial1_to_trial6": 0.17,
+    "regions_with_decay": [
+     "amygdala",
+     "hippocampus",
+     "EC"
+    ],
+    "regions_without_decay": [
+     "PHC"
+    ],
+    "n_responses": 725
+   },
+   "units": "fraction decrease in mean normalized spike count (normalized to the maximum across trials)",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "screening paradigm: ~100 pictures (persons, landmarks, animals, objects), 1 s each, 6 presentations each in pseudorandom order; first session per patient",
+   "denominator": "725 unit-picture responses (238 amygdala, 311 hippocampus, 105 EC, 71 PHC)",
+   "notes": "Repetition effect within one session over 6 presentations. Onset latency did not change with trial; peak latency shortened (time-sharpening) in amygdala, hippocampus, EC. Hippocampal neurons fell below baseline on later presentations."
+  },
+  {
+   "source": "Pedreira C, Mormann F, Kraskov A, Cerf M, Fried I, Koch C, Quian Quiroga R 2010 J Neurophysiol 103(1):97-107",
+   "doi": "10.1152/jn.91323.2008",
+   "pmid": "19864436",
+   "doi_checked": "PubMed metadata (PMID 19864436): title 'Responses of human medial temporal lobe neurons are modulated by stimulus repetition.', Pedreira, Mormann, Kraskov, Cerf, Fried, Koch..., 2010 J Neurophysiol, DOI matches; PMCID PMC2807242.",
+   "read_from": "PMC2807242 full text (treg.web.extract); figures not read",
+   "kind": "measured",
+   "group": "concept_trial_variability",
+   "location": "Results: second sessions",
+   "quote": "The average slope value in session 2 was 50% lower for responses in hippocampus and entorhinal cortex and 30% for the amygdala responses. Parahippocampal responses had flat slopes, reflecting a similar firing for all trials in both sessions.",
+   "value": {
+    "slope_reduction_session2_hippocampus_EC": 0.5,
+    "slope_reduction_session2_amygdala": 0.3,
+    "PHC": "flat in both sessions"
+   },
+   "units": "relative reduction of the per-response linear slope of spike count vs trial number, session 2 vs session 1",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "second screening session on a later day (289 responses: 138 amygdala, 68 hippocampus, 45 EC, 38 PHC)",
+   "denominator": "responses per region in each session",
+   "notes": "Repetition decrement weakens on the following day; the share of responsive units also fell from 22% to 15%."
+  },
+  {
+   "source": "Quian Quiroga R, Mukamel R, Isham EA, Malach R, Fried I 2008 Proc Natl Acad Sci USA 105(9):3599-3604",
+   "doi": "10.1073/pnas.0707043105",
+   "pmid": "18299568",
+   "doi_checked": "PubMed metadata (PMID 18299568): title 'Human single-neuron responses at the threshold of conscious recognition.', Quiroga, Mukamel, Isham, Malach, Fried, 2008 PNAS, DOI matches; PMCID PMC2265174.",
+   "read_from": "PMC2265174 full text (treg.web.extract); SI figures not read",
+   "kind": "measured",
+   "group": "concept_trial_variability",
+   "location": "Results: Single-Cell Responses",
+   "quote": "The neuron fired in an all-or-none fashion, going from a nearly silent baseline to close to 50 Hz for recognized trials, and it did not fire at all for nearly all nonrecognized trials. ... In fact, for the three trials in which the picture was recognized, the neuron fired 5–8 spikes between 300 ms and 1,000 ms after stimulus onset, and for the five trials in which the picture was not recognized, the neuron did not fire a single spike. ... This neuron had a response going up to 50 Hz from an average baseline firing rate of 0.05 Hz; i.e., a 1,000-fold increase in firing rate.",
+   "value": {
+    "recognized_trials_spikes_300_1000ms": [
+     5,
+     8
+    ],
+    "nonrecognized_trials_spikes": 0,
+    "baseline_Hz": 0.05,
+    "peak_Hz": 50
+   },
+   "units": "spikes per trial in 300-1000 ms; Hz",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "masked presentation at threshold durations; example hippocampal unit (patient's brother), 66 ms presentations",
+   "denominator": "3 recognized and 5 nonrecognized trials of the same picture and duration",
+   "notes": "Trial-to-trial variability of a concept cell to the same picture is dominated by whether the subject recognized it: near all-or-none across trials."
+  },
+  {
+   "source": "Quian Quiroga R, Mukamel R, Isham EA, Malach R, Fried I 2008 Proc Natl Acad Sci USA 105(9):3599-3604",
+   "doi": "10.1073/pnas.0707043105",
+   "pmid": "18299568",
+   "doi_checked": "PubMed metadata (PMID 18299568): title 'Human single-neuron responses at the threshold of conscious recognition.', Quiroga, Mukamel, Isham, Malach, Fried, 2008 PNAS, DOI matches; PMCID PMC2265174.",
+   "read_from": "PMC2265174 full text (treg.web.extract); SI figures not read",
+   "kind": "measured",
+   "group": "concept_trial_variability",
+   "location": "Behavioral Responses; Single-Trial Prediction",
+   "quote": "For all stimulus durations, the percentage of trials in which pictures were recognized was relatively high, going from 47% for 33 ms to 96% for 264 ms. ... shows the distribution of ROC areas for all of the 55 responses with at least 5 nonrecognized trials. The median of this distribution was 0.71. ... In this case, the median of the distribution was 0.52.",
+   "value": {
+    "recognized_trial_share_33ms": 0.47,
+    "recognized_trial_share_264ms": 0.96,
+    "single_trial_ROC_recognized_vs_not_median": 0.71,
+    "baseline_control_ROC_median": 0.52
+   },
+   "units": "share of trials; area under ROC (single-trial spike count 300-1000 ms)",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "masked presentations, 33/66/132/264 ms",
+   "denominator": "55 responses with >=5 nonrecognized trials (ROC); all trials (recognition share)",
+   "notes": "Mean normalized responses for recognized vs nonrecognized trials are in Figs. 5-6 only (not read). For 29 responses with 4 recognized and 4 nonrecognized trials at one duration, recognized > nonrecognized (T test P < 10^-6)."
+  },
+  {
+   "source": "Mormann F, Kornblith S, Quian Quiroga R, Kraskov A, Cerf M, Fried I, Koch C 2008 J Neurosci 28(36):8865-8872",
+   "doi": "10.1523/JNEUROSCI.1640-08.2008",
+   "pmid": "18768680",
+   "doi_checked": "PubMed metadata (PMID 18768680): title 'Latency and selectivity of single neurons indicate hierarchical processing in the human medial temporal lobe.', Mormann, Kornblith, Quiroga, Kraskov, Cerf, Fried..., 2008 J Neurosci, DOI matches; PMCID PMC2676868.",
+   "read_from": "PMC2676868 full text (treg.web.extract); figures not read",
+   "kind": "measured",
+   "group": "concept_trial_variability",
+   "location": "Materials and Methods: response detection",
+   "quote": "To determine whether a unit responded selectively to one or more of the stimuli presented, we divided the 1000 ms after stimulus onset into 19 overlapping 100 ms bins, and for each bin we compared the spike rates for the six presentations of each stimulus to the baseline intervals of 500 ms before all of the stimulus onsets in a session (∼100 × 6) by means of a two-tailed Mann–Whitney U test, using the Simes procedure (Rodland, 2006) to correct for multiple comparisons and applying a conservative significance threshold of p = 0.001 to reduce false-positive detections.",
+   "value": {
+    "trials_per_stimulus": 6,
+    "bins": 19,
+    "bin_ms": 100,
+    "window_ms": [
+     0,
+     1000
+    ],
+    "baseline_ms": 500,
+    "alpha": 0.001
+   },
+   "units": "n/a",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "screening paradigm",
+   "denominator": "per unit-stimulus pair",
+   "notes": "Method record: with 6 trials per picture, a response must recur on most trials to pass p = 0.001 against ~600 baseline intervals; no per-trial hit rate or Fano factor is printed. Given the 'all-or-none character of the firing response (Quiroga et al., 2007)' the authors scored selectivity by count of stimuli."
+  },
+  {
+   "source": "Rey HG, Gori B, Chaure FJ, Collavini S, Blenkmann AO, Seoane P, Seoane E, Kochen S, Quian Quiroga R 2020 Curr Biol 30(6):1152-1159",
+   "doi": "10.1016/j.cub.2020.01.035",
+   "pmid": "32142694",
+   "doi_checked": "PubMed metadata (PMID 32142694): title 'Single Neuron Coding of Identity in the Human Hippocampal Formation.', Rey, Gori, Chaure, Collavini, Blenkmann..., 2020 Curr Biol, DOI matches; PMCID PMC7103760. Author list beyond the first five taken from the PMC page, not checked against PubMed.",
+   "read_from": "PMC7103760 full text (treg.web.extract); supplementary figures not read",
+   "kind": "measured",
+   "group": "concept_trial_variability",
+   "location": "Results and Discussion",
+   "quote": "Each stimulus was presented 30 times in pseudorandom order (in contrast to the limited six trials used in many previous works). ... we have shown that MTL responses were nearly binary, meaning that response-eliciting stimuli triggered the same activations while other stimuli elicited activations at baseline levels—i.e., without showing a graded coding.",
+   "value": {
+    "trials_per_stimulus": 30,
+    "nonpreferred_response": "at baseline",
+    "code": "nearly binary"
+   },
+   "units": "n/a",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "35 responsive units (16 amygdala, 19 hippocampus); 3 pictures + text + sound per identity",
+   "denominator": "35 responsive units",
+   "notes": "Trial-by-trial SDs for two example units are in the concept_invariance group (CV about 0.4 of the response rate, baseline SD about equal to the baseline mean). No Fano factor or per-trial hit rate printed in text."
+  },
+  {
+   "source": "Ison MJ, Quian Quiroga R, Fried I 2015 Neuron 87(1):220-230",
+   "doi": "10.1016/j.neuron.2015.06.016",
+   "pmid": "26139375",
+   "doi_checked": "PubMed metadata (PMID 26139375): title 'Rapid Encoding of New Memories by Individual Neurons in the Human Brain.', Ison, Quian Quiroga, Fried, 2015 Neuron, DOI matches; PMCID PMC4509714.",
+   "read_from": "PMC4509714 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_trial_variability",
+   "location": "Results: Population Responses; Pair-Coding Units",
+   "quote": "Of the 562 non-responsive units, 12 (2.1%) exhibited a significant increase to at least one image (mean = 4.1 images, SD = 1.5) after learning took place ... Of the 51 visually responsive units, 21 (41%) were “pair-coding neurons” and selectively increased their response to the NP stimuli after learning. ... Across the population of pair-coding neurons, the responses to the non-preferred stimuli showed an average increase of 281% (from 1.44 ± 0.22 to 4.06 ± 0 0.38, mean ± SEM) after learning",
+   "value": {
+    "pair_coding_share_of_responsive": {
+     "n": 21,
+     "of": 51,
+     "share": 0.41
+    },
+    "new_responders_among_nonresponsive": {
+     "n": 12,
+     "of": 562,
+     "share": 0.021
+    },
+    "NP_response_before": 1.44,
+    "NP_response_before_sem": 0.22,
+    "NP_response_after": 4.06,
+    "NP_response_after_sem": 0.38,
+    "P_response_after_relative": 0.87,
+    "nonassociated_after_relative": 1.01
+   },
+   "units": "units; NP response values in the units of the authors' response-strength measure (not stated in the sentence read)",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "one-trial association learning (person at place composite), 25 sessions, 14 patients",
+   "denominator": "51 visually responsive units; 562 non-responsive units",
+   "notes": "One-trial change: a unit's response to an associated other concept rises within one exposure; preferred-stimulus response fell to 87% (n.s.), non-associated 101%. Pair-coding by region: hippocampus 6/10, EC 4/7, PHC 11/29, amygdala 1/5."
+  },
+  {
+   "source": "Mormann F, Kornblith S, Quian Quiroga R, Kraskov A, Cerf M, Fried I, Koch C 2008 J Neurosci 28(36):8865-8872",
+   "doi": "10.1523/JNEUROSCI.1640-08.2008",
+   "pmid": "18768680",
+   "doi_checked": "PubMed metadata (PMID 18768680): title 'Latency and selectivity of single neurons indicate hierarchical processing in the human medial temporal lobe.', Mormann, Kornblith, Quiroga, Kraskov, Cerf, Fried..., 2008 J Neurosci, DOI matches; PMCID PMC2676868.",
+   "read_from": "PMC2676868 full text (treg.web.extract); figures not read",
+   "kind": "measured",
+   "group": "concept_to_hippocampus",
+   "location": "Discussion, first paragraph",
+   "quote": "The latencies found in the parahippocampal cortex, entorhinal cortex, and hippocampus reflect the well-established neuroanatomical connections of these structures, with the entorhinal cortex providing the predominant input to the hippocampus and receiving major connections from the parahippocampal region (Suzuki and Amaral, 1994).",
+   "value": {
+    "latency_order_ms": {
+     "PHC": 271,
+     "EC": 392,
+     "hippocampus": 394
+    }
+   },
+   "units": "ms",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "as in concept_share_sparseness",
+   "denominator": "responsive units per region",
+   "notes": "EC and hippocampal latencies are nearly equal (392 vs 394 ms), so the data do not show EC concept responses leading hippocampal ones; the feed-forward reading rests on anatomy. Perirhinal cortex is not sampled separately in these recordings."
+  },
+  {
+   "source": "Rutishauser U, Ye S, Koroma M, Tudusciuc O, Ross IB, Chung JM, Mamelak AN 2015 Nat Neurosci 18(7):1041-1050",
+   "doi": "10.1038/nn.4041",
+   "pmid": "26053402",
+   "doi_checked": "PubMed ID converter (PMID 26053402 -> DOI 10.1038/nn.4041, PMCID PMC4482779); PMID returned by PubMed title search 'Representation of retrieval confidence by single neurons'. Co-author list from the PMC page.",
+   "read_from": "PMC4482779 author manuscript full text (treg.web.extract); Tables S1-S2 not read",
+   "kind": "measured",
+   "group": "concept_to_hippocampus",
+   "location": "Results: Single-neuron signatures of memory; Visually selective neurons",
+   "quote": "We found that the response of 8.5% (81 out of 954, p<1e-5, Bernoulli; correct trials only in Group 1, n=38 sessions ...) of all neurons differed between novel and familiar stimuli ... This was true for both amygdala (43/577, 7.5%) and hippocampal (38/377, 10.1%) neurons. ... The response of 17.5% (186/1065) of units was significantly modulated by category (1-way ANOVA, p<0.05 ...) ... A small group of neurons (15/1065, 1.5%) were both MS and VS cells",
+   "value": {
+    "memory_selective": {
+     "all": {
+      "n": 81,
+      "of": 954,
+      "share": 0.085
+     },
+     "amygdala": {
+      "n": 43,
+      "of": 577,
+      "share": 0.075
+     },
+     "hippocampus": {
+      "n": 38,
+      "of": 377,
+      "share": 0.101
+     }
+    },
+    "visually_selective": {
+     "n": 186,
+     "of": 1065,
+     "share": 0.175
+    },
+    "both": {
+     "n": 15,
+     "of": 1065,
+     "share": 0.015
+    },
+    "visually_responsive_any": {
+     "n": 321,
+     "of": 1065,
+     "share": 0.3
+    }
+   },
+   "units": "units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "recognition memory test, 100 images rated seen before or not with confidence; 44 sessions, 28 patients; hippocampus and amygdala",
+   "denominator": "all recorded units in the group stated (954 in Group 1 correct trials; 1065 all)",
+   "notes": "Memory-selective (MS) = novelty-selective plus familiarity-selective; the split between the two is in Fig. 2/Table S2 (not read; FS n = 29 in Group 2 confidence analysis). MS and VS populations were independent (chi-square p = 0.91)."
+  },
+  {
+   "source": "Urgolites ZJ, Wixted JT, Goldinger SD, Papesh MH, Treiman DM, Squire LR, Steinmetz PN 2022 Proc Natl Acad Sci USA 119(20):e2115128119",
+   "doi": "10.1073/pnas.2115128119",
+   "pmid": "35512097",
+   "doi_checked": "PubMed metadata (PMID 35512097): title 'Two kinds of memory signals in neurons of the human hippocampus.', first author Urgolites, 2022 PNAS, DOI matches; PMCID PMC9171769. Co-authors after the first from the PMC page, not checked against PubMed.",
+   "read_from": "PMC9171769 full text (treg.web.extract)",
+   "kind": "measured",
+   "group": "concept_to_hippocampus",
+   "location": "Results, paragraphs 1-3",
+   "quote": "Aggregated across sessions and patients, 38 hippocampal neurons (out of 397 recorded; 9.6%) exhibited statistically significant repetition/novelty signals ... Of these memory-selective neurons, 20 were repetition detectors and 18 were novelty detectors ... We found a similar pattern in the amygdala, where 30 neurons (out of 378, or 7.9%) exhibited significant repetition/novelty signals",
+   "value": {
+    "hippocampus": {
+     "memory_selective": 38,
+     "recorded": 397,
+     "share": 0.096,
+     "repetition_detectors": 20,
+     "novelty_detectors": 18,
+     "chance_expected": 19.9
+    },
+    "amygdala": {
+     "memory_selective": 30,
+     "recorded": 378,
+     "share": 0.079
+    }
+   },
+   "units": "units",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "continuous recognition of written words (each repeated once); behaviour 83.5% correct rejections, 80.6% hits",
+   "denominator": "all recorded neurons per region",
+   "notes": "Generic novelty/repetition cells, distinct from item-specific responses (see concept_invariance)."
+  },
+  {
+   "source": "Kolibius LD, Roux F, Parish G, Ter Wal M, Van Der Plas M, et al. 2023 Nat Hum Behav 7(11):1968-1979",
+   "doi": "10.1038/s41562-023-01706-6",
+   "pmid": "37798368",
+   "doi_checked": "PubMed metadata (PMID 37798368): title 'Hippocampal neurons code individual episodic memories in humans.', Kolibius, Roux, Parish, Ter Wal, Van Der Plas..., 2023 Nat Hum Behav, DOI matches; PMCID PMC10663153.",
+   "read_from": "PMC10663153 full text (treg.web.extract); supplementary figures not read",
+   "kind": "measured",
+   "group": "concept_to_hippocampus",
+   "location": "Results: Identifying ESNs; control analyses",
+   "quote": "Using this approach, we identified a significant number of hippocampal ESNs in Experiment 1 (136 out of 585 neurons (23.25%); P < 0.001; permutation test; ... To address this concern, we drastically reduced the threshold of what constitutes a concept neuron—that is, lowering the uncorrected threshold from P = 0.0005 to P = 0.05—which increased the number of concept neurons from 58 to 155 (out of 216 neurons). ... we did not find a significant number of ESNs in the parahippocampus (15 out of 104 neurons; P = 0.5396; permutation test).",
+   "value": {
+    "episode_specific_hippocampus_exp1": {
+     "n": 136,
+     "of": 585,
+     "share": 0.2325
+    },
+    "episode_specific_hippocampus_exp2": {
+     "n": 38,
+     "of": 216,
+     "share": 0.1759
+    },
+    "concept_neurons_hippocampus_exp2_strict": {
+     "n": 58,
+     "of": 216,
+     "share": 0.269
+    },
+    "concept_neurons_hippocampus_exp2_lenient": {
+     "n": 155,
+     "of": 216
+    },
+    "episode_specific_parahippocampus_exp1": {
+     "n": 15,
+     "of": 104,
+     "significant": false
+    }
+   },
+   "units": "neurons",
+   "species": "human (patients with drug-resistant epilepsy, depth microwires)",
+   "preparation": "associative episodic memory task (cue plus associates), 16 + 14 participants; separate visual tuning task in Experiment 2 to detect concept neurons",
+   "denominator": "all recorded hippocampal (or parahippocampal) neurons per experiment",
+   "notes": "Concept share 58/216 computed here; the visual tuning task used few stimuli, so this share is not comparable to screening sparseness. Not a mnemonic similarity task; no lure condition."
+  }
+ ],
+ "treg_spend": {
+  "balance_before_usd": 19.23027,
+  "balance_after_usd": 19.20984,
+  "balance_drop_usd": 0.02043,
+  "this_task_calls": "2 x tinyfish.web.search.publications at $0.00099 = $0.00198; 15 x treg.web.extract (served by crawl4ai.web.scrape) at $0.00025 = $0.00375",
+  "this_task_charged_usd": 0.00573,
+  "cap_usd": 0.5,
+  "note": "Team balance is shared; the drop beyond $0.00573 is other sessions' use in the same window."
+ },
+ "not_found": {
+  "concept_share_sparseness": [
+   {
+    "item": "Quian Quiroga et al. 2005 total units recorded and responsive share by region",
+    "searched": "Nature main text paywalled; Caltech repository holds only the supplement; nature.com preview gives only figure legends (51 of 132 responsive units invariant)."
+   },
+   {
+    "item": "Quian Quiroga et al. 2008 Trends Cogn Sci sparseness estimate (0.2% of neurons per concept as cited by Rey 2020)",
+    "searched": "PMID 18262826, no PMC copy; not read. Rey 2020 cites ~0.2% neurons per familiar concept (secondary, not entered)."
+   },
+   {
+    "item": "Per-region selectivity values (stimuli per responsive unit) in Mormann 2008",
+    "searched": "Full text read; values only in Figs. 3-4 (not read by eye)."
+   },
+   {
+    "item": "Share of concept-invariant units in perirhinal cortex",
+    "searched": "Human recordings sample hippocampus, EC, PHC and amygdala; no perirhinal-specific single-unit share found in the papers read."
+   },
+   {
+    "item": "Projections of human EC, perirhinal or parahippocampal concept cells to DG, CA3, CA1 (single-unit or tract evidence)",
+    "searched": "Not addressed in any single-unit paper read; Mormann 2008 cites Suzuki and Amaral 1994 anatomy only. Recording sites are not subfield-resolved except Suthana 2015 (already held)."
+   }
+  ],
+  "concept_invariance": [
+   {
+    "item": "Mean response to other pictures of the same concept as a numeric fraction of the preferred picture's response",
+    "searched": "Rey 2020 and Quian Quiroga 2009 give tests of equality (75-80% of picture pairs not different; ANOVA p = 0.33 for picture vs text vs sound) but no ratio of means in text; per-unit normalized values only in figures."
+   },
+   {
+    "item": "Invariance across handwritten characters, single letters, fonts or letter case",
+    "searched": "PubMed 'single neurons human medial temporal lobe letters handwritten written words' (0 hits). Only typed letter strings of names (Quian Quiroga 2005 supplement, 2009, Rey 2020) and printed words (Valdez 2015 Helvetica names; Urgolites 2022 written words) exist in what was read. No single-unit study of character or handwriting invariance found."
+   },
+   {
+    "item": "Reddy et al. 2015 Nat Commun (PMID 26449885, PMC4617602) object or category values",
+    "searched": "Identified (anticipatory responses to sequences), not read in time."
+   },
+   {
+    "item": "Quian Quiroga 2012 Nat Rev Neurosci review",
+    "searched": "Not read."
+   },
+   {
+    "item": "Mormann et al. 2011 (animal category, amygdala) and 2017 (scene cells, PHC) values",
+    "searched": "Identified in PubMed (PMC3505687, PMC5293078); not read."
+   }
+  ],
+  "concept_trial_variability": [
+   {
+    "item": "Fano factor or spike-count SD across trials for concept cell responses at the population level",
+    "searched": "Mormann 2008, Pedreira 2010, Rey 2020, Quian Quiroga 2008, Ison 2015 full texts: no Fano factor; only example-unit SDs (Rey 2020, Ison 2015)."
+   },
+   {
+    "item": "Per-trial hit rate (share of trials with a response) to the preferred picture against non-preferred pictures",
+    "searched": "Not printed in the texts read. Quian Quiroga et al. 2007 J Neurophysiol (PMID 17671106, 'all-or-none' decoding) has no PMC copy; not read."
+   },
+   {
+    "item": "Response to a repeated picture after a delay of days in the same unit",
+    "searched": "Pedreira 2010 compares sessions on different days but not the same units; De Falco 2016 discusses long-term stability qualitatively. Not found."
+   },
+   {
+    "item": "Rey et al. 2015 / 2018 repetition values",
+    "searched": "Rey 2018 Nat Commun (PMID 30348996, PMC6197188) identified (associations, unitization), not read."
+   }
+  ],
+  "concept_to_hippocampus": [
+   {
+    "item": "Human single-unit recordings during the mnemonic similarity task (target, lure, foil) other than Suthana 2015",
+    "searched": "PubMed '(mnemonic similarity OR lure OR pattern separation) AND single neurons AND human hippocampus' (30 hits; first 12 screened): Quian Quiroga 2020 TiCS opinion (no data), Suthana et al. 2021 TiCS reply (PMC8725200, read; proposes a task, no data), Urgolites 2022 (word repetition, no lures), Sakon & Suzuki 2019 (monkey). None found."
+   },
+   {
+    "item": "Kolibius et al. 2023 lure or similarity data",
+    "searched": "Full text read; associative episodes, no lure condition."
+   },
+   {
+    "item": "Rutishauser et al. 2006 Neuron novelty and familiarity cell shares",
+    "searched": "PMID 16543129, no PMC copy; abstract read, gives no shares; not entered."
+   },
+   {
+    "item": "Latency evidence that EC concept responses lead hippocampal ones",
+    "searched": "Mormann 2008: EC 392 ms vs hippocampus 394 ms, no lead; no other timing data found."
+   }
+  ]
+ }
+}

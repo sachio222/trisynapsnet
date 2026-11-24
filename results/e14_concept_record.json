@@ -1,0 +1,35 @@
+{
+ "needed_by_grid": {
+  "g": 0.6,
+  "iota": [
+   0.75,
+   1.0
+  ],
+  "sigma": 0.5
+ },
+ "g": {
+  "recorded_cell_shares": {
+   "hippocampus": 0.10741206030150753,
+   "EC": 0.07020142180094786,
+   "no_screening_lab": 0.0006357279084551812
+  },
+  "verdict": "range unknown, find it: no source gives the share of hippocampal input drive from concept cells, or their projection to DG, CA3 or CA1; the recorded cell shares (0.0006 to 0.11 of all units) lie below 0.6 if a cell share maps one to one onto an answer weight, which no source shows"
+ },
+ "iota": {
+  "recorded_for_photographs_of_people": {
+   "if non-responding pictures give 0": 0.78,
+   "if responding pictures are equal": 1.0
+  },
+  "pairs_same_strength": [
+   0.75,
+   0.8
+  ],
+  "verdict": "0.78 to 1 for photographs of known people, inside the needed 0.75 to 1; unmeasured for handwritten characters or letters (not found)"
+ },
+ "sigma": {
+  "one_unit_trial_sd_over_gap": 0.5370018975332069,
+  "verdict": "one unit gives 0.54 per trial, beside the needed 0.5; the needed sigma is item-level (shared across the population), and responses follow whether the person recognised the picture (Quian Quiroga and colleagues 2008), but no source gives the population's trial-to-trial sd: range unknown, find it"
+ },
+ "stimulus_mapping": "a stretch: the recordings use photographs of famous people, landmarks and objects that the person already knows; the model's drawings are characters from unfamiliar alphabets seen once, with no concept to respond to before study",
+ "decision": "no run: g and population sigma have no recorded ends, iota is unmeasured for this stimulus type"
+}

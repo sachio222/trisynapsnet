@@ -1,0 +1,31 @@
+{
+ "end": "cycle_lo",
+ "thresholds": {
+  "old": 0.930112,
+  "q_old": 0.936000000000007,
+  "new": 0.602765,
+  "q_new": 0.9599999999999937,
+  "feasible": true
+ },
+ "lists": "background seed 0 lists 0-1; evaluation seed 300 lists 0-1",
+ "close": {
+  "rec": 0.859375,
+  "ldi": 0.03125,
+  "lure old": 0.0,
+  "lure similar": 0.375,
+  "foil similar": 0.34375,
+  "foil old": 0.0,
+  "repeat old": 0.859375
+ },
+ "drawer": {
+  "rec": 0.859375,
+  "ldi": -0.0625,
+  "lure old": 0.0,
+  "lure similar": 0.28125,
+  "foil similar": 0.34375,
+  "foil old": 0.0,
+  "repeat old": 0.859375
+ },
+ "perforant_potentiated_share": 0.024003521126760564,
+ "stop": true
+}

@@ -518,6 +518,12 @@ SETTINGS = {
     "localffi": _main(spread="local"),
 }
 REPRO = {"e9_ec": "ec", "e9_dg1.9": "dg1.9"}
+# E12 (docs/e12_protocol.md): an entorhinal layer II stage. None keeps E10:
+# the vision code feeds DG, CA3's perforant path and CA1 alike. A callable
+# f(codes, list_seed) returns the layer II code of each drawing; it then
+# feeds DG and CA3's perforant input, while CA1 keeps the vision code (its
+# EC3 input and the code R1 compares with).
+LAYER2 = None
 CONDITIONS = tuple(REPRO) + tuple(SETTINGS)
 MAIN = "full"
 KNOCKOUTS = ("ko_record", "ko_inhibition", "ko_mossy", "ko_ec_ca1", "ko_naive", "ko_celltypes",
@@ -2035,13 +2041,18 @@ class Shared():
     def __init__(self, study_codes, test_codes, seed, cfg, baseline):
         in_dim = study_codes.shape[1]
         self.study_codes, self.test_codes = study_codes, test_codes
-        dg = rc.StreamDG(in_dim, cfg["dg_units"], cfg["dg_k"], cfg["dg_gamma"],
+        if LAYER2 is None:
+            self.l2_study, self.l2_test = study_codes, test_codes
+        else:
+            self.l2_study, self.l2_test = LAYER2(study_codes, seed), LAYER2(test_codes, seed)
+        l2_dim = self.l2_study.shape[1]
+        dg = rc.StreamDG(l2_dim, cfg["dg_units"], cfg["dg_k"], cfg["dg_gamma"],
                          cfg["dg_knockout"], seed=seed)
-        self.drive_study = dg.drive(study_codes)
-        self.drive_test = dg.drive(test_codes)
+        self.drive_study = dg.drive(self.l2_study)
+        self.drive_test = dg.drive(self.l2_test)
         self.mossy = rc.MossyFibres(cfg["dg_units"], cfg["ca3_units"], cfg["mossy_in_degree"],
                                     seed)
-        self.C = rc.wire_perforant(cfg["ca3_units"], in_dim, seed)
+        self.C = rc.wire_perforant(cfg["ca3_units"], l2_dim, seed)
         self.pp_idx = perforant_inputs_of(self.C)
         if cfg["pp_presynaptic"] != "positive":
             raise ValueError("study_sequence counts EC units with a positive code as active")
@@ -2082,7 +2093,7 @@ class Study():
         self.g_ca3 = gains["ca3"][gain_name(condition)]["gain"] if self.inhibition else None
         self.cells = make_cells(s, self.theta, self.thorny)
         self.gains = gains
-        act = (shared.study_codes.detach().float().cpu() > 0)
+        act = (shared.l2_study.detach().float().cpu() > 0)
         batch_cells = make_cells(s, self.theta[None], self.thorny[None], phase="study")
         res = study_sequence(exc[None], None if ffi is None else ffi[None], act[None],
                              shared.pp_idx.long()[None], self.thorny[None],
@@ -2167,8 +2178,10 @@ class Memory():
     def __init__(self, study_codes, stored, C, seed, baseline, cfg, shared, k, partial=False,
                  scale=None, potentiated=None):
         n, in_dim = cfg["ca3_units"], study_codes.shape[1]
+        l2_study = shared.l2_study if shared is not None else study_codes
+        l2_dim = l2_study.shape[1]
         self.cfg, self.stored, self.S = cfg, stored, scale
-        self.pp = rc.Perforant(in_dim, n, k, "willshaw", seed=seed,
+        self.pp = rc.Perforant(l2_dim, n, k, "willshaw", seed=seed,
                                presynaptic=cfg["pp_presynaptic"], normalise=cfg["pp_normalise"],
                                emax=cfg["pp_emax"], connections=C)
         self.ca3 = modules.CA3(n, n_iter=cfg["ca3_iters"], k=k, start="cue")
@@ -2177,11 +2190,11 @@ class Memory():
             # a potentiated pair carries its connected weight; unconnected
             # pairs cannot potentiate (change 15; the diagonal stays zero)
             self.ca3.W = self.ca3.W * scale
-        self.pp.store(study_codes, stored)
+        self.pp.store(l2_study, stored)
         if potentiated is not None:
             rec = potentiated["rec"]
             self.ca3.W = rec if scale is None else rec * scale
-            W = torch.zeros(n, in_dim)
+            W = torch.zeros(n, l2_dim)
             W.scatter_(1, potentiated["idx"], potentiated["pp"])
             self.pp.W = W * self.pp.C.float()
         args = (n, in_dim, cfg["ca1_units"], cfg["ca1_plateau_share"], cfg["ca1_connect"],
@@ -2222,7 +2235,7 @@ class Memory():
 
 # ---------------------------------------------------------------- recall
 
-def recall(mem, codes, condition, study, arm, W, block=128):
+def recall(mem, codes, condition, study, arm, W, block=128, pp_codes=None):
     """CA3's starting state, final state under input, and (under feedback
     inhibition) the state left after the inputs are withdrawn, for one arm
     under one condition, each as 0/1 (firing or not). Time-stepped dynamics
@@ -2234,7 +2247,9 @@ def recall(mem, codes, condition, study, arm, W, block=128):
     # the encoding state at recall, under ach_recall only (change 18); the
     # study's mossy excitation is stored at recall strength
     f = ach_at(s, "recall")
-    pp_all = perforant_input(mem.pp, codes, s["naive"], s["pp_ltp"]) * f["pp"]
+    # E12: the perforant input comes from layer II's code when one is given
+    pp_all = perforant_input(mem.pp, codes if pp_codes is None else pp_codes, s["naive"],
+                             s["pp_ltp"]) * f["pp"]
     with_dg = arm != "no_dg"
     exc_all = study.mossy_burst * f["mossy"] if with_dg else None
     single_all = study.mossy_single * f["mossy"] if with_dg else None
@@ -2359,7 +2374,8 @@ def recall_arms(mem, codes, condition, study, shared, arms, paired):
             W = torch.zeros_like(mem.ca3.W)
         else:
             W = recurrent_weights(mem.ca3.W, mem.S, s_c["naive"], s_c["rec_ltp"])
-        start, final, after, dyn = recall(mem, codes, condition, study, arm, W)
+        start, final, after, dyn = recall(mem, codes, condition, study, arm, W,
+                                          pp_codes=shared.l2_test)
         s = signals_for(mem, codes, start, final, arm, coincident, gain)
         for r in READOUTS:
             sig[r][arm] = s[r]
@@ -2461,10 +2477,10 @@ def run_list(codes, lst, seed, baseline, arms, cfg, gains, close=None, condition
                    s["event_f"], s["express"], s["pp_f"])
             by_k.setdefault(key, []).append(c)
         for (k, *_), group in by_k.items():
-            stored = pp_patterns(shared.C, study_codes, k)
+            stored = pp_patterns(shared.C, shared.l2_study, k)
             S0 = lite[study_key(group[0])].S
             # its patterns potentiate by the same rule (change 21)
-            pot = potentiated_set(stored, study_codes.detach().float().cpu() > 0, S0 > 0,
+            pot = potentiated_set(stored, shared.l2_study.detach().float().cpu() > 0, S0 > 0,
                                   shared.pp_idx.long(), SETTINGS[group[0]], seed)
             pot["idx"] = shared.pp_idx.long()
             mem = Memory(study_codes, stored, shared.C, seed, baseline, cfg, shared, k,

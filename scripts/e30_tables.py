@@ -103,6 +103,19 @@ def main():
             L.append("| {} | {} | {} | {} |".format(name, r.upper(), " | ".join(
                 fmt(*rng(cells, ks, r, "close", "no_hippocampus", m))
                 for m in ("repeat old", "lure old", "foil old")), fmt(min(lmf), max(lmf))))
+    L += ["", "## Hippocampus removed, separations from the rates (patients' measure)", "",
+          "Phi^-1(p(old | repeat or lure)) - Phi^-1(p(old | foil)), rates clipped to 0.001 to 0.999.", "",
+          "| End | Readout | repeats | lures |", "|---|---|---|---|",
+          "| patients (Kirwan 2012) | | 1.42 | 0.68 |"]
+    from statistics import NormalDist
+    inv = lambda x: NormalDist().inv_cdf(min(max(x, 0.001), 0.999))
+    for (n, f, w), name in ENDS.items():
+        ks = keys_for(n, f, w, keys)
+        for r in ("p1", "p2", "p3"):
+            H = [cells[k][r]["close"]["no_hippocampus"] for k in ks]
+            dr = [inv(h["repeat old"]["mean"]) - inv(h["foil old"]["mean"]) for h in H]
+            dl = [inv(h["lure old"]["mean"]) - inv(h["foil old"]["mean"]) for h in H]
+            L.append("| {} | {} | {} | {} |".format(name, r.upper(), fmt(min(dr), max(dr)), fmt(min(dl), max(dl))))
     L += ["", "## Other-drawer lures, intact", "",
           "| End | Readout | p(old \\| lure) | LDI |", "|---|---|---|---|"]
     for (n, f, w), name in ENDS.items():

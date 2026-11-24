@@ -58,3 +58,7 @@ Order: treg first (at most $0.50 in total), then PubMed and Europe PMC. A value 
 ## What is never fitted
 
 No response share, threshold or overlap is set from p(old | lure), the lure excess or any recognition answer, and none is run at the value the solve needs.
+
+## Addition during step 1 (2026-11-24): one extra solve, written before the comparison
+
+The analytic part gained one solve not listed above: under the graded rule, with independent responder sets at the recorded IT shares (0.20, and 0.094 and 0.067 from Rust and DiCarlo 2012), the share a_sh of a foil's active synapses that a studied picture may also drive for foils to keep 0.90 and 0.50 after the list. It points at the next factor if the share alone is ruled out. It sets no run.

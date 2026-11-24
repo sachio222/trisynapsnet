@@ -4,6 +4,7 @@
 # (picture_lo, picture_hi) are run.
 #   G  gains for both ends, and the module's eta for both ends
 #   B  hippocampus on background seeds 0 to 9 (both ends) and the module on them
+#   Bh, Bf  the hippocampus part and the module part of B, run apart
 #   E  hippocampus on evaluation seeds 300 to 309 (both ends) and the module on them
 set -e
 cd "$(dirname "$0")/.."
@@ -40,5 +41,18 @@ case "$1" in
           --out results/e12_fam_evaluation_picture_hi.json ) >> $L/e12_fam_evaluation.log 2>&1 &
     wait
     ;;
-  *) echo "usage: $0 G|B|E"; exit 1 ;;
+  Bh)
+    "$PY" $R hippo --end picture_lo --split background --first-seed 0 --seeds 10 \
+        --out-prefix results/e12_background >> $L/e12_hippo_background_picture_lo.log 2>&1 &
+    "$PY" $R hippo --end picture_hi --split background --first-seed 0 --seeds 10 \
+        --out-prefix results/e12_background >> $L/e12_hippo_background_picture_hi.log 2>&1 &
+    wait
+    ;;
+  Bf)
+    "$PY" $R fam --end picture_lo --split background --seeds 0 1 2 3 4 5 6 7 8 9 \
+        --out results/e12_fam_background_picture_lo.json >> $L/e12_fam_background.log 2>&1
+    "$PY" $R fam --end picture_hi --split background --seeds 0 1 2 3 4 5 6 7 8 9 \
+        --out results/e12_fam_background_picture_hi.json >> $L/e12_fam_background.log 2>&1
+    ;;
+  *) echo "usage: $0 G|B|Bh|Bf|E"; exit 1 ;;
 esac

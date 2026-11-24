@@ -99,3 +99,7 @@ E10's hippocampus calls 0.132, 0.254, 0.418, 0.542 and 0.666 of lures "new" from
 - Whether perirhinal noise correlations match IT's; none were found in full text.
 - Whether decrementing perirhinal cells share more noise with each other than with other cells beyond the IT ordering measured here, and whether a downstream reader can single them out (P2, P3).
 - The combination rule.
+
+## Addition, 2026-11-24, before any run
+
+- **Correction to the needed values.** At the high end (r 0.13), P3 reaches the patients' 1.42 at window a at k = 2.2, not 2.9; 2.9 came from a draft end. `results/e30_arithmetic.json` (`needed_k_for_patients_repeat_z_p3`) holds the committed value. The recorded k is 0.92 to 1.42.

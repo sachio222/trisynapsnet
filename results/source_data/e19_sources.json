@@ -1,0 +1,69 @@
+{
+ "note": "E19 sources for the perirhinal input-to-firing rule (docs/e19_protocol.md). Every value below was read in the full text at the stated location. Search: Google Scholar through treg (6 queries, $0.006 in total), then PubMed, Europe PMC and publisher pages.",
+ "sources": [
+  {
+   "key": "carandini2004",
+   "citation": "Carandini M (2004) Amplification of trial-to-trial response variability by neurons in visual cortex. PLoS Biol 2:e264",
+   "doi": "10.1371/journal.pbio.0020264",
+   "pmcid": "PMC509408",
+   "read": "full text (Europe PMC XML)",
+   "preparation": "cat primary visual cortex (V1), in vivo, paralyzed and anaesthetized; 22 cells recorded intracellularly; drifting gratings in 12 directions and a blank screen",
+   "rule": "instantaneous firing rate R = k [V - V_thresh]+^n applied to the spike-removed, 50 Hz low-passed potential, which is Gaussian around its stimulus mean with sd sigma (the Gaussian-rectification model)",
+   "values": {
+    "V_thresh_minus_V_rest_mV": {"population_mean": 8.0, "population_sd": 4.2, "n_cells": 22, "example_cell": 5.1, "where": "Materials and Methods, fit of R(V)"},
+    "exponent_n": {"population_mean": 1.1, "population_sd": 0.6, "n_cells": 22, "median_37_cells": 1.06, "example_cell": 1.2, "where": "Materials and Methods; Results ('typically close to unity'); Figure 10 text (13 of 37 cells below 1)"},
+    "V_thresh_mV": {"population_mean": -46.6, "population_sd": 10.5, "example_cell": -55.3},
+    "V_rest_definition": "mean potential with the blank screen",
+    "V_rest_example_cell_mV": -60.4,
+    "sigma_potential_mV": {"example_cell_Vmean_-70_to_-65": 2.8, "example_cell_Vmean_-55_to_-50": 4.0, "regression_intercept_at_V_rest": 3.3, "where": "Results, variability of potential"},
+    "mean_potentials_reached_example_cell_mV": {"bins": [-64, -54, -50], "points": [1575, 273, 21], "dV_above_rest_at_-54_and_-50": [6.4, 10.4], "where": "Results, Figure 5 text", "computation": "-54 - (-60.4) = 6.4; -50 - (-60.4) = 10.4"}
+   },
+   "unit_and_denominator": "mV of somatic potential; dV is the stimulus mean potential minus the blank-screen mean, for one cell; V1, not perirhinal cortex or IT (borrowed preparation)"
+  },
+  {
+   "key": "pelletier2005",
+   "citation": "Pelletier JG, Apergis-Schoute J, Pare D (2005) Interaction between amygdala and neocortical inputs in the perirhinal cortex. J Neurophysiol 94:1837-1848",
+   "doi": "10.1152/jn.00260.2005",
+   "read": "full text (journal page, free to read)",
+   "preparation": "cat perirhinal cortex, in vivo, isoflurane anaesthesia; 28 cells recorded intracellularly (12 cats); electrical stimulation of neocortex and lateral amygdala, no visual stimuli",
+   "values": {
+    "V_rest_mV": {"mean": -77.8, "sem": 1.4},
+    "input_resistance_MOhm": {"mean": 29.4, "sem": 1.3},
+    "silent_at_rest": 0.77,
+    "neocortical_or_amygdala_stimuli_evoking_monophasic_IPSPs_preceded_by_small_EPSPs": "12 of 28 cells (43%)",
+    "IPSP_peak_from_-60mV_mV": {"amygdala": -7.6, "neocortex": -7.4}
+   },
+   "missing": "no spike threshold, no stimulus-evoked depolarization to pictures, no f-I gain in vivo; the paper states it is the first in vivo intracellular study of perirhinal neurons"
+  },
+  {
+   "key": "kaliukhovich_vogels2016",
+   "citation": "Kaliukhovich DA, Vogels R (2016) Divisive normalization predicts adaptation-induced response changes in macaque inferior temporal cortex. J Neurosci 36:6116-6128",
+   "doi": "10.1523/JNEUROSCI.2011-15.2016",
+   "pmcid": "PMC6601820",
+   "read": "full text (PMC page)",
+   "preparation": "macaque IT, awake, passive fixation, extracellular single units; adapter 300 ms, 500 ms gap, test 300 ms",
+   "values": {
+    "model_equation": "resp = (U beta_V Eff + W beta_Z Ineff) / (U gamma_V + W alpha gamma_Z + sigma) + delta (Eq. 1): linear in the inputs, no exponent fitted",
+    "sigma": "fixed at 0.5",
+    "adaptation_gain_driving_input_beta": {"median": 0.49, "quartiles": [0.30, 0.76]},
+    "adaptation_gain_normalisation_input_gamma": {"median": 0.40, "quartiles": [0.04, 0.86]},
+    "tuned_normalisation_alpha": {"median": 0.89, "quartiles": [0.23, 2.32]},
+    "n": "151 position x neuron combinations"
+   },
+   "missing": "no normalisation exponent measured; the exponent is 1 by construction"
+  },
+  {
+   "key": "persi2011",
+   "citation": "Persi E, Hansel D, Nowak L, Barone P, van Vreeswijk C (2011) Power-law input-output transfer functions explain the contrast-response and tuning properties of neurons in visual cortex. PLoS Comput Biol 7:e1001078",
+   "doi": "10.1371/journal.pcbi.1001078",
+   "read": "full text (PLoS XML)",
+   "preparation": "marmoset V1, extracellular, 98 cells (their own recordings, Comparison with experimental data)",
+   "values": {"contrast_response_exponent": {"median": 3.44, "interquartile": 2.54, "n_cells": 98}},
+   "unit_and_denominator": "exponent of rate against stimulus contrast (Naka-Rushton), which includes every stage from retina to the cell; not an exponent of rate against synaptic drive or potential"
+  }
+ ],
+ "not_read_in_full": [
+  {"citation": "Priebe NJ, Mechler F, Carandini M, Ferster D (2004) Nat Neurosci 7:1113", "doi": "10.1038/nn1310", "why": "PMC page behind a CAPTCHA check; Europe PMC has no full text; abstract only, sets nothing"},
+  {"citation": "Zoccolan D, Cox DD, DiCarlo JJ (2005) J Neurosci 25:8150", "doi": "10.1523/JNEUROSCI.2058-05.2005", "why": "not needed once Kaliukhovich and Vogels 2016 gave the IT normalisation form; sets nothing"}
+ ]
+}

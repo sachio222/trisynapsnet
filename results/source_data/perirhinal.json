@@ -213,7 +213,7 @@
    "evidence": "ageing",
    "kind": "measured",
    "source": "Burke, Wallace, Nematollahi, Uprety and Barnes 2010, Behavioral Neuroscience",
-   "doi": "10.1037/a0020595",
+   "doi": "10.1037/a0020893",
    "location": "Abstract",
    "quote": "this experiment confirmed that aged rats falsely “recognize” the novel object",
    "value": "Aged rats showed novelty preference only at a 2 min delay; adults up to 24 h. The authors liken the aged pattern to young rats with perirhinal lesions.",
@@ -221,7 +221,7 @@
    "species": "rat",
    "preparation": "spontaneous object recognition and two variants",
    "read_from": "PubMed Central full text PMC3071152 (NCBI efetch XML)",
-   "notes": "DOI taken from the PMC record; check against Crossref before citing in a paper."
+   "notes": "DOI checked against the PubMed record (PMID 20939657)."
   },
   {
    "question": 1,
@@ -303,7 +303,7 @@
    "evidence": "recording",
    "kind": "measured",
    "source": "von Linstow Roloff, Muller and Brown 2016, Hippocampus",
-   "doi": "10.1002/hipo.22571",
+   "doi": "10.1002/hipo.22584",
    "location": "Abstract; Results; Discussion, first paragraph",
    "quote": "In the first condition 30 (25%) of 120 perirhinal neurons were visually responsive; of these responsive neurons 19 (63%) responded significantly differently to novel and familiar stimuli.",
    "value": {"recorded": 120, "visually_responsive": 30, "familiarity_sensitive": 19, "share_of_all_recorded": 0.16, "reductions": "14 of 19 (73%)", "novelty_type": 4, "recency_type": 6, "familiarity_type": 6, "other": 3, "object_arena_familiarity_responses": "0 of 8 object-field cells"},
@@ -311,7 +311,7 @@
    "species": "rat",
    "preparation": "tetrodes in perirhinal cortex; pictures on a monitor ('paired viewing') and free object exploration",
    "read_from": "PubMed Central full text PMC4973686 (NCBI efetch XML)",
-   "notes": "DOI taken from the PMC record; check before citing. The Discussion gives the familiarity-sensitive share as '30% of the visually responsive neurons', which does not match 19 of 30 in the Results; the Results figure (63%) is the one computed from the counts."
+   "notes": "DOI checked against PubMed (PMID 26972751). The Discussion gives the familiarity-sensitive share as '30% of the visually responsive neurons', which does not match 19 of 30 in the Results; the Results figure (63%) is the one computed from the counts."
   },
   {
    "question": 2,
@@ -341,7 +341,7 @@
    "species": "rhesus monkey",
    "preparation": "inferotemporal cortex (IT) on the ventral surface, 14 to 17 mm anterior to the ear canals; each image seen once before its repeat; 400 ms viewing",
    "read_from": "PubMed Central full text PMC5843407 (NCBI efetch XML)",
-   "notes": "DOI from the eLife article number; check before citing. IT here is the visual area that feeds perirhinal cortex, not perirhinal cortex itself. One exposure was enough. The introduction states that single viewings 'produce response reductions in inferotemporal cortex (IT) that can last tens of minutes to hours', citing Fahy 1993 and Xiang and Brown 1998."
+   "notes": "DOI checked against PubMed (PMID 29517485). IT here is the visual area that feeds perirhinal cortex, not perirhinal cortex itself. One exposure was enough. The introduction states that single viewings 'produce response reductions in inferotemporal cortex (IT) that can last tens of minutes to hours', citing Fahy 1993 and Xiang and Brown 1998."
   },
   {
    "question": 2,
@@ -362,8 +362,8 @@
    "question": 2,
    "evidence": "recording",
    "kind": "measured",
-   "source": "Bohn and colleagues 2025, bioRxiv preprint 'Resolving a paradox about how vision is transformed into familiarity'",
-   "doi": "",
+   "source": "Bohn, Hacker, Jannuzi, Meyer, Hay and Rust 2025, bioRxiv preprint 'Resolving a paradox about how vision is transformed into familiarity'",
+   "doi": "10.1101/2025.06.13.659490",
    "location": "Summary; Results",
    "quote": "within ITC, more memorable images evoke higher firing rate responses than less memorable ones, even when they are repeated",
    "value": "IT units: 290 and 333 (two monkeys); hippocampal units: 312 and 503. Memorability raised IT firing; hippocampal responses carried a memory signal larger for more memorable images without the memorability-driven firing.",
@@ -438,7 +438,7 @@
    "evidence": "anatomy",
    "kind": "measured",
    "source": "Agster and Burwell 2013, Behavioural Brain Research",
-   "doi": "10.1016/j.bbr.2013.07.024",
+   "doi": "10.1016/j.bbr.2013.07.005",
    "location": "Abstract; Introduction; Results (anterograde, Table 3)",
    "quote": "Neither the POR nor the PER projects directly to the DG or to CA3",
    "value": "Perirhinal areas 35 and 36 project weakly, and only to CA1 and subiculum (light input to ventral subiculum; area 36 also to ventral CA1); no direct projection to dentate gyrus or CA3",
@@ -446,14 +446,14 @@
    "species": "rat",
    "preparation": "anterograde (PHA-L, BDA; perirhinal n = 10) and retrograde tracers",
    "read_from": "PubMed Central full text PMC3792719 (NCBI efetch XML)",
-   "notes": "DOI taken from the PMC record; check before citing. The perirhinal route to DG and CA3 therefore runs through lateral entorhinal cortex."
+   "notes": "DOI checked against PubMed (PMID 23872326). The perirhinal route to DG and CA3 therefore runs through lateral entorhinal cortex."
   },
   {
    "question": 3,
    "evidence": "anatomy",
    "kind": "measured",
    "source": "Agster and Burwell 2013, Behavioural Brain Research",
-   "doi": "10.1016/j.bbr.2013.07.024",
+   "doi": "10.1016/j.bbr.2013.07.005",
    "location": "Results (retrograde, Table 5)",
    "quote": "For PER area 35, the greatest input was from ventral CA1, which provided nearly 40% of total input from the afferent structures.",
    "value": {"area35_from_ventral_CA1": 0.40, "area36_from_ventral_CA1": 0.54, "from_DG": "essentially none"},
@@ -498,7 +498,7 @@
    "evidence": "anatomy",
    "kind": "measured",
    "source": "Agster and Burwell 2009, Hippocampus",
-   "doi": "10.1002/hipo.20577",
+   "doi": "10.1002/hipo.20578",
    "location": "Results, temporal regions",
    "quote": "In terms of quantity of input to temporal regions, the majority of fibers terminated in TEv",
    "value": "Perirhinal efferents to temporal cortex were moderate to heavy from area 36 and light to moderate from area 35, mostly to ventral temporal cortex (TEv)",
@@ -506,14 +506,14 @@
    "species": "rat",
    "preparation": "anterograde tracing",
    "read_from": "PubMed Central full text PMC3066185 (NCBI efetch XML)",
-   "notes": "DOI taken from the PMC record; check before citing. These are outputs back to TEv. The matching inputs from TE are in Burwell and Amaral 1998 (J Comp Neurol), which could not be read."
+   "notes": "DOI checked against PubMed (PMID 19360714). These are outputs back to TEv. The matching inputs from TE are in Burwell and Amaral 1998 (J Comp Neurol), which could not be read."
   },
   {
    "question": 3,
    "evidence": "anatomy",
    "kind": "secondary",
-   "source": "Villard, Chareyron, Piguet, Lambercy, Lavenex and Banta Lavenex 2024, Journal of Comparative Neurology (Discussion, describing Suzuki and Amaral 1994a)",
-   "doi": "10.1002/cne.70016",
+   "source": "Villard, Chareyron, Banta Lavenex, Amaral and Lavenex 2024, Journal of Comparative Neurology (Discussion, describing Suzuki and Amaral 1994a)",
+   "doi": "10.1002/cne.25684",
    "location": "Discussion",
    "quote": "Visual object information from area TE and rostral TEO reaches predominantly the perirhinal cortex",
    "value": "Perirhinal and parahippocampal cortices receive most cortical input from unimodal visual areas TE, TEO and V4; TE goes mainly to perirhinal cortex",
@@ -521,14 +521,14 @@
    "species": "rhesus monkey",
    "preparation": "review of tracing studies",
    "read_from": "PubMed Central full text PMC11812466 (NCBI efetch XML)",
-   "notes": "DOI not checked; verify against Crossref before citing. Suzuki and Amaral 1994a (J Comp Neurol) itself could not be read."
+   "notes": "DOI checked against PubMed (PMID 39552202). Suzuki and Amaral 1994a (J Comp Neurol) itself could not be read."
   },
   {
    "question": 3,
    "evidence": "anatomy",
    "kind": "measured",
    "source": "Villard and colleagues 2024, Journal of Comparative Neurology",
-   "doi": "10.1002/cne.70016",
+   "doi": "10.1002/cne.25684",
    "location": "Results, 'Neuron numbers in different layers and subdivisions'; Table 2; Table 3",
    "quote": "About half of the neurons are located in the superficial layers II and III of area 36 (including 36r and 36c), which contribute the main feedforward projections to the entorhinal cortex",
    "value": {
@@ -572,7 +572,7 @@
    "question": 3,
    "evidence": "recording",
    "kind": "measured",
-   "source": "Maurer, Johnson, Hernandez, Reasor, Cossio, Fertal, Mizell, Lubke, Clark and Burke 2017, Journal of Neuroscience",
+   "source": "Maurer, Burke, Diba and Barnes 2017, Journal of Neuroscience",
    "doi": "10.1523/JNEUROSCI.0531-17.2017",
    "location": "Abstract; Methods (cross-correlograms); Results, Fig. 4B",
    "quote": "in the aged rats, relative to young rats, there was a significant reduction in detected excitatory and inhibitory monosynaptic connections",
@@ -632,8 +632,8 @@
    "question": 5,
    "evidence": "recording",
    "kind": "measured",
-   "source": "Jannuzi, Hasse, Bohn, Meyer, Hassan and Rust 2026, Journal of Neuroscience",
-   "doi": "",
+   "source": "Jannuzi, Hacker, Bohn, Meyer, Hay and Rust 2026, Journal of Neuroscience",
+   "doi": "10.1523/JNEUROSCI.0833-25.2025",
    "location": "Results, 'The adapted mnemonic similarity task' (Fig. 2) and 'Neural analogs of sharpening in HC and ITC' (Figs. 3 to 6)",
    "quote": "classifier predictions based on ITC neural responses also clearly reflected robust sharpening relative to the benchmark of ITC visual representations in both monkeys",
    "value": {
@@ -647,7 +647,7 @@
    "species": "rhesus monkey",
    "preparation": "single-exposure task with exact repeats and lures graded by a model of IT (CORnet_S-IT); recordings in hippocampus (CA3/DG) and inferotemporal cortex",
    "read_from": "PubMed Central full text PMC12828887 (NCBI efetch XML)",
-   "notes": "DOI not in the text read; find it before citing. A repetition-suppression readout trained on exact repeats and tested on lures called similar lures 'repeated' less often than their IT similarity predicts, in IT as well as hippocampus. So a suppression signal from the visual stream already falls off with lure dissimilarity faster than linearly. Perirhinal cortex was not recorded."
+   "notes": "DOI from PubMed (PMID 41326244). A repetition-suppression readout trained on exact repeats and tested on lures called similar lures 'repeated' less often than their IT similarity predicts, in IT as well as hippocampus. So a suppression signal from the visual stream already falls off with lure dissimilarity faster than linearly. Perirhinal cortex was not recorded."
   },
   {
    "question": 5,
@@ -669,7 +669,7 @@
    "evidence": "imaging",
    "kind": "measured",
    "source": "Naspi, Hoffman, Devereux and Morcom 2021, Journal of Neuroscience",
-   "doi": "10.1523/JNEUROSCI.2754-20.2021",
+   "doi": "10.1523/JNEUROSCI.0677-21.2021",
    "location": "Abstract",
    "quote": "false recognition of similar lure objects was associated with weaker visual analysis posteriorly in early visual and left occipitotemporal cortex",
    "value": "At encoding, coarse taxonomic coding predicted forgetting in anterior ventral temporal cortex and, in an exploratory analysis, left perirhinal cortex; false recognition of lures followed weaker visual coding in posterior visual cortex",
@@ -677,7 +677,7 @@
    "species": "human",
    "preparation": "fMRI with representational similarity analysis; old/similar-lure/new recognition of objects",
    "read_from": "PubMed Central record PMC8496201 (abstract only in the XML)",
-   "notes": "DOI not checked; verify before citing. Treat as abstract only."
+   "notes": "DOI checked against PubMed (PMID 34413205). Treat as abstract only."
   }
  ]
 }

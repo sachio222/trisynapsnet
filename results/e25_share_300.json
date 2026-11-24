@@ -1,0 +1,20 @@
+{
+ "SU_reliable": {
+  "share_median": 0.03133333333333334,
+  "share_mean": 0.05900351634300327,
+  "share_sd": 0.08668446535911803,
+  "lifetime_S_mean": 0.590285760000643
+ },
+ "SU_anterior_reliable": {
+  "share_median": 0.03183333333333333,
+  "share_mean": 0.0585352380952381,
+  "share_sd": 0.07784218580735777,
+  "lifetime_S_mean": 0.5630046643730252
+ },
+ "MUA_reliable": {
+  "share_median": 0.051000000000000004,
+  "share_mean": 0.06883722195551288,
+  "share_sd": 0.06414090965638433,
+  "lifetime_S_mean": 0.46456598404203636
+ }
+}

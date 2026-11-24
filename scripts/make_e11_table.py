@@ -425,7 +425,15 @@ def main(argv=None):
     first = next(iter(res["cells"]["anchor"].values()))
     res["reproduction"] = reproduction(e10_scores, first["scores"]["close"])
     (RESULTS / "e11.json").write_text(json.dumps(res))
-    (RESULTS / "e11.md").write_text(scored_md(res))
+    md = scored_md(res)
+    old = RESULTS / "e11.md"
+    marker, nxt = "## Result\n", "## Anchored module: every prediction in each cell"
+    if old.is_file() and marker in old.read_text():
+        # keep the hand-written result section across rebuilds
+        text = old.read_text()
+        block = text[text.index(marker):text.index(nxt)]
+        md = md.replace(nxt, block + nxt, 1)
+    old.write_text(md)
     print("Wrote results/e11.json and results/e11.md")
     return res
 

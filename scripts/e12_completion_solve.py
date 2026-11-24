@@ -147,6 +147,27 @@ def write_md(res):
               a["rule_threshold"][0], a["rule_p_old_foil"][0], a["rule_p_old_repeat"][0], sep,
               a["completion_lure_share_at_repeat_q188"][0], a["completion_by_level"][0],
               a["completion_repeat_median"][0], b["completion_by_level"][0]), ""]
+    rep, c1 = a["completion_repeat_median"][0], a["completion_by_level"][0]
+    L += ["## Recorded CA3 completion for a changed input", "",
+          "Arc catFISH in rats, in the model's overlap score (Vazdarjanova and Guzowski 2004, full text; "
+          "`e12_sources.json`, group ca3_completion):", "",
+          "| Epoch pair | CA3 | CA1 |", "|---|---|---|",
+          "| same box twice (A/A) | 0.81 ± 0.03 | 0.76 ± 0.10 |",
+          "| altered box (A/A′: objects swapped, rearranged, or the box moved to a new room) | about 0.60, by eye | about 0.47, by eye |",
+          "| different room and box (A/B) | 0.02 ± 0.06 | 0.18 ± 0.08 |", "",
+          "So CA3 keeps about 0.60 / 0.81 = 0.74 of its same-input overlap after a moderate change. CA1 keeps about "
+          "0.62 of its own. Lee and colleagues 2004 and Neunuebel and Knierim 2014 point the same way: CA3 stays "
+          "coherent with the original arrangement at cue mismatches where CA1 or DG do not (their correlation values "
+          "are in figures only).", "",
+          "In E10 a C1 lure's CA3 state overlaps the studied pattern by {:.2f}, against a median repeat of {:.2f}, "
+          "so CA3 keeps {:.2f} of a repeat's completion. Recorded CA3 keeps about 0.74. With 2% of CA3 active, the "
+          "symmetric overlap is close to the overlap score, so the two are on about the same scale. The input changes "
+          "are not matched: an altered box and a distorted drawing are not the same size of change, and no "
+          "source gives the entorhinal overlap of A/A′. So the comparison says only this: recorded CA3 completes a "
+          "moderately changed input more fully than the model completes its most similar lure. The candidate cause is "
+          "the completion signal, and its size is close to the gap found above (lures 0.87 sd above foils, people's "
+          "rates imply 1.69). By the cheapest-check rule the next step is arithmetic on a CA3 completion "
+          "parameter with a source-stated basis. None is in hand yet, so nothing is run.".format(c1, rep, c1 / rep), ""]
     (RESULTS / "e12_completion_solve.md").write_text("\n".join(L) + "\n")
 
 

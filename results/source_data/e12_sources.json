@@ -7,7 +7,8 @@
   "prh_te_to_lec": "Inputs to LEC layer II from perirhinal cortex and TE, and TE to perirhinal",
   "lec_prh_active_share": "Share of LEC and perirhinal cells active per stimulus, and overlap between stimuli",
   "novel_response_session": "Response to never-seen images over a session and the stimulus specificity of the repetition decrement (TE, perirhinal)",
-  "similarity_preservation": "Population similarity for similar against different stimuli in perirhinal cortex, TE and LEC"
+  "similarity_preservation": "Population similarity for similar against different stimuli in perirhinal cortex, TE and LEC",
+  "ca3_completion": "CA3 completion and remapping for changed input (Arc overlap, place-cell coherence, monkey and human units)"
  },
  "entries": [
   {
@@ -2900,6 +2901,782 @@
    "read_from": "Table 2 (text values)",
    "notes": "Second-source human evidence: two near-identical scenes cannot be told apart from PRC or EC voxel patterns (decoding at chance, 49-53%), while DG can (57%). Consistent with PRC/EC keeping similar inputs similar, but fMRI voxels pool thousands of neurons and the stimuli are scenes, not objects.",
    "group": "similarity_preservation"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "full text, PMC6729865 HTML (read through a page-extraction service because PMC blocks scripted fetches)",
+   "kind": "measured",
+   "location": "Results, paragraph on similarity scores (Fig. 4a)",
+   "quote": "exploring the same environment during both epoch 1 and epoch 2 activated primarily the same neuronal ensemble, as evidenced by a similarity score close to 1 for the A/A group (mean ± SEM: CA3, 0.81 ± 0.03; CA1, 0.76 ± 0.10).",
+   "value": {
+    "CA3": 0.81,
+    "CA3_sem": 0.03,
+    "CA1": 0.76,
+    "CA1_sem": 0.1
+   },
+   "units": "similarity score (0 = independent ensembles, 1 = same ensemble)",
+   "denominator": "all counted neuronal nuclei in the pyramidal layer (non-neuronal small nuclei excluded); ~242 CA3 and ~260 CA1 nuclei per rat",
+   "input_change": "none: same environment A twice (A/A)",
+   "notes": "Methods define the score: diff = P(both) - pE1*pE2; score = diff/(least epoch - pE1*pE2), where least epoch is the smaller active fraction. When pE1 = pE2 = p this equals (P(both) - p^2)/(p(1-p)), the model's overlap score. Results also say epoch 1 and epoch 2 active fractions were comparable (ANOVA CA3 p = 0.57, CA1 p = 0.09), so the two scores should be close here.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "full text, PMC6729865 HTML (read through a page-extraction service because PMC blocks scripted fetches)",
+   "kind": "measured",
+   "location": "Results, paragraph on similarity scores (Fig. 4a)",
+   "quote": "Exploring two very different environments during epoch 1 and epoch 2 (A/B group), in contrast, activated two statistically independent CA3 neuronal ensembles, as evidenced by a similarity score close to 0 (mean ± SEM, 0.02 ± 0.06; p = 0.61). Like CA3, the similarity score for CA1 of the A/B group was dramatically lower than that of the A/A group (mean ± SEM, 0.18 ± 0.08), although this value was significantly >0 (p = 0.02).",
+   "value": {
+    "CA3": 0.02,
+    "CA3_sem": 0.06,
+    "CA1": 0.18,
+    "CA1_sem": 0.08
+   },
+   "units": "similarity score",
+   "denominator": "all counted neuronal nuclei",
+   "input_change": "different environment: B, a 75 cm cylinder in a different room (different shape, local cues, distal cues), vs A, a 61 x 61 cm box",
+   "notes": "Same score definition as the A/A entry.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "full text, PMC6729865 HTML (read through a page-extraction service because PMC blocks scripted fetches)",
+   "kind": "measured",
+   "location": "Results (Fig. 4a) and Fig. 4 legend",
+   "quote": "the similarity scores of the A/Aobj, A/Aconf, and A/Ab groups combined (collectively termed A/A′) were significantly greater for CA3 than those for CA1 (ANOVA: F(1,22) = 14.16; p = 0.001)",
+   "value": "CA3 > CA1 for altered environments; group means for A/A′ are shown only in Fig. 4a bars and are not printed in the text",
+   "units": "similarity score",
+   "denominator": "all counted neuronal nuclei",
+   "input_change": "altered environment A′: Aobj = the four balls replaced by four cubes (local cue identity, all 4 objects changed); Aconf = same four balls moved to a different configuration; Ab = box A moved to a different room (distal cues changed). Text: the three groups 'were not different from each other (p > 0.82 for all three comparisons)'",
+   "notes": "Fig. 4a A/A′ bar values not read (figure images could not be retrieved). See not_found.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "full text, PMC6729865 HTML (read through a page-extraction service because PMC blocks scripted fetches)",
+   "kind": "measured",
+   "location": "Abstract; Results (Fig. 3c)",
+   "quote": "the context representation was more sparse in CA3 (approximately 18%) than in CA1 (approximately 35%)",
+   "value": {
+    "CA3": 0.18,
+    "CA1": 0.35
+   },
+   "units": "fraction of counted neurons active in one epoch (Arc or H1a foci)",
+   "denominator": "all counted neuronal nuclei",
+   "input_change": "n/a (activity level per 6-min exploration epoch, all exploration groups)",
+   "notes": "Abstract wording quoted from PubMed abstract (uses '∼'); caged controls ~5% H1a+ (Results).",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "full text, PMC6729865 HTML (read through a page-extraction service because PMC blocks scripted fetches)",
+   "kind": "computed_here",
+   "location": "derived from the A/A and A/B similarity scores and the ~18%/~35% active fractions above",
+   "quote": null,
+   "value": {
+    "A/A": {
+     "CA3": 0.844,
+     "CA1": 0.844
+    },
+    "A/B": {
+     "CA3": 0.196,
+     "CA1": 0.467
+    }
+   },
+   "units": "share of epoch-1-active cells also active in epoch 2, P(both)/p",
+   "denominator": "cells active in epoch 1",
+   "input_change": "A/A (none) and A/B (different environment)",
+   "notes": "Assumes pE1 = pE2 = p (p = 0.18 CA3, 0.35 CA1, the abstract's rounded values). Then P(both) = p^2 + s*p(1-p) and P(both)/p = p + s(1-p). CA3 A/A: 0.18 + 0.81*0.82 = 0.844; CA3 A/B: 0.18 + 0.02*0.82 = 0.196; CA1 A/A: 0.35 + 0.76*0.65 = 0.844; CA1 A/B: 0.35 + 0.18*0.65 = 0.467. The paper's score already is the model's overlap score under pE1 = pE2, so no conversion of s itself is needed. The paper warns catFISH 'may slightly overestimate the actual ensemble similarity' because it cannot see place-field changes within active cells.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Lee I, Yoganarasimha D, Rao G, Knierim JJ (2004) Nature 430:456-459. Comparison of population coherence of place cells in hippocampal subfields CA1 and CA3.",
+   "doi": "10.1038/nature02739",
+   "pmid": "15229614",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume 430, pages 456-9 match PubMed metadata (2026-11-24)",
+   "species": "rat (5 rats)",
+   "preparation": "tetrode recordings, CA3 (middle/distal) and CA1 (middle/proximal), circular track, double rotation: local track cues rotated anticlockwise and distal cues clockwise by equal amounts",
+   "window": "whole session rate maps (STD vs following MIS session); 1 degree bins",
+   "read_from": "full text, author-lab PDF (Knierim lab website, sites.krieger.jhu.edu) read through a page-extraction service; OCR renders degree signs as '8' (e.g. '458' = 45 degrees) and '=' as '¼'",
+   "kind": "measured",
+   "location": "Main text, paragraph 3 (Fig. 2c)",
+   "quote": "The majority of CA3 place fields (,60%) rotated on the track (ACW, n ¼ 221/429; CW, n ¼ 33/429), whereas only ,27% of CA1 cells responded similarly (ACW, n ¼ 50/349; CW, n ¼ 45/349). In contrast, most CA1 cells altered their place fields (,73%), either showing ambiguous responses (n ¼ 128/349) to the changed environments or having a robust place field in only one of the two sessions (Disappear, 98/349; Appear, 28/349). Only ,40% of CA3 cells altered their place fields in these ways.",
+   "value": {
+    "CA3": {
+     "ACW_local": 221,
+     "CW_distal": 33,
+     "total": 429,
+     "rotated_share": 0.592,
+     "local_share": 0.515,
+     "distal_share": 0.077
+    },
+    "CA1": {
+     "ACW_local": 50,
+     "CW_distal": 45,
+     "ambiguous": 128,
+     "disappear": 98,
+     "appear": 28,
+     "total": 349,
+     "rotated_share": 0.272,
+     "local_share": 0.143,
+     "distal_share": 0.129
+    }
+   },
+   "units": "counts of place-field responses (cell x session) and shares",
+   "denominator": "place-field responses in STD/MIS pairs, pooled over all mismatch angles (45, 90, 135, 180 degrees) and 5 rats",
+   "input_change": "double rotation, total local-distal mismatch 45, 90, 135 or 180 degrees, pooled",
+   "notes": "'~' printed as ',' and '=' as '¼' in the PDF text layer. Shares computed here from printed counts: CA3 rotated (221+33)/429 = 0.592; CA1 (50+45)/349 = 0.272. Per-angle counts are in Fig. 2c / Supplementary Fig. 1, not read. CA3 remaining categories (ambiguous/appear/disappear) not printed individually in text.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Lee I, Yoganarasimha D, Rao G, Knierim JJ (2004) Nature 430:456-459. Comparison of population coherence of place cells in hippocampal subfields CA1 and CA3.",
+   "doi": "10.1038/nature02739",
+   "pmid": "15229614",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume 430, pages 456-9 match PubMed metadata (2026-11-24)",
+   "species": "rat (5 rats)",
+   "preparation": "tetrode recordings, CA3 (middle/distal) and CA1 (middle/proximal), circular track, double rotation: local track cues rotated anticlockwise and distal cues clockwise by equal amounts",
+   "window": "whole session rate maps (STD vs following MIS session); 1 degree bins",
+   "read_from": "full text, author-lab PDF (Knierim lab website, sites.krieger.jhu.edu) read through a page-extraction service; OCR renders degree signs as '8' (e.g. '458' = 45 degrees) and '=' as '¼'",
+   "kind": "measured",
+   "location": "Main text, paragraph 2",
+   "quote": "Approximately 36% of the complex spike cells in CA1 (range 26– 62%) and 26% of the complex spike cells in CA3 (range 22–33%) had place fields in the first standard session of the day",
+   "value": {
+    "CA1": 0.36,
+    "CA1_range": [
+     0.26,
+     0.62
+    ],
+    "CA3": 0.26,
+    "CA3_range": [
+     0.22,
+     0.33
+    ]
+   },
+   "units": "fraction of complex-spike cells with place fields",
+   "denominator": "complex-spike cells isolated in pre-session sleep",
+   "input_change": "none (first standard session)",
+   "notes": "Active fraction on a familiar track; relevant as the p for any overlap conversion.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Lee I, Yoganarasimha D, Rao G, Knierim JJ (2004) Nature 430:456-459. Comparison of population coherence of place cells in hippocampal subfields CA1 and CA3.",
+   "doi": "10.1038/nature02739",
+   "pmid": "15229614",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume 430, pages 456-9 match PubMed metadata (2026-11-24)",
+   "species": "rat (5 rats)",
+   "preparation": "tetrode recordings, CA3 (middle/distal) and CA1 (middle/proximal), circular track, double rotation: local track cues rotated anticlockwise and distal cues clockwise by equal amounts",
+   "window": "whole session rate maps (STD vs following MIS session); 1 degree bins",
+   "read_from": "full text, author-lab PDF (Knierim lab website, sites.krieger.jhu.edu) read through a page-extraction service; OCR renders degree signs as '8' (e.g. '458' = 45 degrees) and '=' as '¼'",
+   "kind": "measured",
+   "location": "Main text, paragraph 4 (Fig. 3; Supplementary Fig. 3a)",
+   "quote": "For the 458 mismatch sessions, the STD versus MIS matrices for both CA1 and CA3 showed a large correlation on the diagonal, indicating that both regions maintained strong coherence in their representations between the standard and mismatch ses- sions with the smallest mismatch angle tested ... When the mismatch angles were greater than 458, the CA1 representations lost their coherence between the standard and mismatch sessions, as the diagonal band of high correlation dis- appeared. In contrast, CA3 maintained a structured, diagonal band of highly correlated activity in all mismatch types.",
+   "value": "qualitative: CA3 coherent at 45, 90, 135, 180 degrees; CA1 coherent only at 45 degrees",
+   "units": "population-vector correlation matrix (360 one-degree bins)",
+   "denominator": "all cells in the pooled sample, firing rate per bin",
+   "input_change": "45 vs >45 degrees local-distal mismatch",
+   "notes": "'458' = 45 degrees (OCR). No numeric correlation values are printed in the text; numbers would be in Fig. 3 / Supplementary Fig. 3a (not read).",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Lee I, Yoganarasimha D, Rao G, Knierim JJ (2004) Nature 430:456-459. Comparison of population coherence of place cells in hippocampal subfields CA1 and CA3.",
+   "doi": "10.1038/nature02739",
+   "pmid": "15229614",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume 430, pages 456-9 match PubMed metadata (2026-11-24)",
+   "species": "rat (5 rats)",
+   "preparation": "tetrode recordings, CA3 (middle/distal) and CA1 (middle/proximal), circular track, double rotation: local track cues rotated anticlockwise and distal cues clockwise by equal amounts",
+   "window": "whole session rate maps (STD vs following MIS session); 1 degree bins",
+   "read_from": "full text, author-lab PDF (Knierim lab website, sites.krieger.jhu.edu) read through a page-extraction service; OCR renders degree signs as '8' (e.g. '458' = 45 degrees) and '=' as '¼'",
+   "kind": "measured",
+   "location": "Main text, paragraphs 5-6 (Fig. 4a, 4c)",
+   "quote": "For CA3, all mis- match amounts produced a significant vector length ... (Fig. 4a, Supplementary Fig. 3b; Rayleigh test, P , 0.0001). For CA1, in contrast, only the 458 and 908 mismatch sessions produced a significant vector length",
+   "value": "CA3 rotation angles clustered at every mismatch; CA1 only at 45 and 90 degrees; CA3 mean vector length > simultaneously recorded CA1 (Wilcoxon P < 0.02)",
+   "units": "mean vector length of single-cell rotation angles (circular statistics)",
+   "denominator": "cells with place fields in both STD and MIS (spatial information >= 0.5, >= 50 spikes)",
+   "input_change": "45, 90, 135, 180 degrees mismatch",
+   "notes": "Vector lengths themselves are in Fig. 4a/4c, not printed.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Neunuebel JP, Knierim JJ (2014) Neuron 81(2):416-427. CA3 retrieves coherent representations from degraded input: direct evidence for CA3 pattern completion and dentate gyrus pattern separation.",
+   "doi": "10.1016/j.neuron.2013.11.017",
+   "pmid": "24462102",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC3904133, title, authors, volume 81, pages 416-27 match PubMed metadata (2026-11-24)",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "tetrodes in CA3 (CA3a/b pyramidal layer) and DG (granule layer or hilus) in the same rats, circular track, double rotation of local (CCW) and global (CW) cues",
+   "window": "whole session; Std1 vs next Mis or Std2; 1 degree bins, Gaussian smoothing sigma 5.34 degrees",
+   "read_from": "full text, PMC3904133 author manuscript XML (NCBI efetch)",
+   "kind": "measured",
+   "location": "Results, paragraph 5",
+   "quote": "In agreement with Lee et al. (2004), the local-cue-dominated firing fields (n = 101) far outnumbered the global-cue-dominated fields (n = 40).",
+   "value": {
+    "CA3_local_CCW": 101,
+    "CA3_global_CW": 40,
+    "CA3_ambiguous": 60,
+    "CA3_appear": 64,
+    "CA3_disappear": 64
+   },
+   "units": "counts of CA3 place-field responses (cell x mismatch session)",
+   "denominator": "CA3 cells meeting criteria (>= 20 spikes, mean rate < 10 Hz) in Std1 and/or Mis, pooled over 45-180 degrees; total of listed categories 329",
+   "input_change": "double rotation, 45, 90, 135, 180 degrees, pooled",
+   "notes": "Ambiguous n = 60, appear n = 64, disappear n = 64 from Results paragraph 6. Shares computed here: local 101/329 = 0.307, global 40/329 = 0.122, rotated 141/329 = 0.429. Rotation required peak rotational correlation > 0.6.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Neunuebel JP, Knierim JJ (2014) Neuron 81(2):416-427. CA3 retrieves coherent representations from degraded input: direct evidence for CA3 pattern completion and dentate gyrus pattern separation.",
+   "doi": "10.1016/j.neuron.2013.11.017",
+   "pmid": "24462102",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC3904133, title, authors, volume 81, pages 416-27 match PubMed metadata (2026-11-24)",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "tetrodes in CA3 (CA3a/b pyramidal layer) and DG (granule layer or hilus) in the same rats, circular track, double rotation of local (CCW) and global (CW) cues",
+   "window": "whole session; Std1 vs next Mis or Std2; 1 degree bins, Gaussian smoothing sigma 5.34 degrees",
+   "read_from": "full text, PMC3904133 author manuscript XML (NCBI efetch)",
+   "kind": "measured",
+   "location": "Results, paragraph 7",
+   "quote": "Unlike CA3, there was not a large difference between the number of rate maps that rotated CCW (n = 36) or CW (n = 23). Similar to CA3, some of the cells were classified as appear (n = 49; e.g., cells 8–10) or disappear (n = 29; e.g., cells 11–12b).",
+   "value": {
+    "DG_local_CCW": 36,
+    "DG_global_CW": 23,
+    "DG_ambiguous": 49,
+    "DG_appear": 49,
+    "DG_disappear": 29
+   },
+   "units": "counts of DG response categories",
+   "denominator": "DG cells meeting criteria (>= 20 spikes, < 10 Hz), pooled over mismatch angles; total 186",
+   "input_change": "double rotation, 45-180 degrees pooled",
+   "notes": "Ambiguous n = 49 ('Cells 2 and 3 are other examples of cells that met activity criteria in both sessions and could not be described as simple rotations (n = 49)'). Shares computed here: rotated (36+23)/186 = 0.317, local 0.194, global 0.124.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Neunuebel JP, Knierim JJ (2014) Neuron 81(2):416-427. CA3 retrieves coherent representations from degraded input: direct evidence for CA3 pattern completion and dentate gyrus pattern separation.",
+   "doi": "10.1016/j.neuron.2013.11.017",
+   "pmid": "24462102",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC3904133, title, authors, volume 81, pages 416-27 match PubMed metadata (2026-11-24)",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "tetrodes in CA3 (CA3a/b pyramidal layer) and DG (granule layer or hilus) in the same rats, circular track, double rotation of local (CCW) and global (CW) cues",
+   "window": "whole session; Std1 vs next Mis or Std2; 1 degree bins, Gaussian smoothing sigma 5.34 degrees",
+   "read_from": "full text, PMC3904133 author manuscript XML (NCBI efetch)",
+   "kind": "measured",
+   "location": "Results, paragraphs 11-12 (Fig. 5A, 5B)",
+   "quote": "Collapsed across the four mismatch angles, CA3 mean vectors were significantly greater than DG mean vectors (p < 0.001) (Fig. 5B). When comparing individual mismatch angles, the CA3 mean vectors were significantly greater than DG for the 45° (p < 0.002), 90° (p < 0.001), and 135° (p < 0.001) mismatch angles. The mean vectors were not significantly different for the 180° mismatch (p = 0.166)",
+   "value": "CA3 > DG at 45, 90, 135 degrees; n.s. at 180 degrees; mean vector values only in Fig. 5B",
+   "units": "mean vector length of the polar plot of diagonal-averaged population-vector correlation (Std vs Mis)",
+   "denominator": "all cells with >= 20 spikes and < 10 Hz in the pooled sample",
+   "input_change": "45, 90, 135, 180 degrees mismatch",
+   "notes": "Text also says DG Std-vs-45 degree correlation 'maintained a peak centered near 0°' but 'the distributions became much more circular with the larger mismatch angles'. Numeric mean vectors per angle not printed; Fig. 5B not read (see not_found).",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Neunuebel JP, Knierim JJ (2014) Neuron 81(2):416-427. CA3 retrieves coherent representations from degraded input: direct evidence for CA3 pattern completion and dentate gyrus pattern separation.",
+   "doi": "10.1016/j.neuron.2013.11.017",
+   "pmid": "24462102",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC3904133, title, authors, volume 81, pages 416-27 match PubMed metadata (2026-11-24)",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "tetrodes in CA3 (CA3a/b pyramidal layer) and DG (granule layer or hilus) in the same rats, circular track, double rotation of local (CCW) and global (CW) cues",
+   "window": "whole session; Std1 vs next Mis or Std2; 1 degree bins, Gaussian smoothing sigma 5.34 degrees",
+   "read_from": "full text, PMC3904133 author manuscript XML (NCBI efetch)",
+   "kind": "measured",
+   "location": "Results, paragraph 14 (Fig. 7D)",
+   "quote": "CA3 had a larger proportion of significantly clustered data sets than its DG input (CA3 [11/40], DG [1/29]; χ2(1) = 6.77, p < 0.01).",
+   "value": {
+    "CA3": 0.275,
+    "DG": 0.034
+   },
+   "units": "share of simultaneously recorded ensembles (>= 2 cells) whose rotation angles cluster significantly",
+   "denominator": "data sets with >= 2 simultaneously recorded cells active in Std and Mis",
+   "input_change": "pooled 45-180 degrees",
+   "notes": "Restricted to sets with both regions: CA3 5/19, DG 1/23 (p = 0.08).",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Neunuebel JP, Knierim JJ (2014) Neuron 81(2):416-427. CA3 retrieves coherent representations from degraded input: direct evidence for CA3 pattern completion and dentate gyrus pattern separation.",
+   "doi": "10.1016/j.neuron.2013.11.017",
+   "pmid": "24462102",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC3904133, title, authors, volume 81, pages 416-27 match PubMed metadata (2026-11-24)",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "tetrodes in CA3 (CA3a/b pyramidal layer) and DG (granule layer or hilus) in the same rats, circular track, double rotation of local (CCW) and global (CW) cues",
+   "window": "whole session; Std1 vs next Mis or Std2; 1 degree bins, Gaussian smoothing sigma 5.34 degrees",
+   "read_from": "full text, PMC3904133 author manuscript XML (NCBI efetch)",
+   "kind": "measured",
+   "location": "Results, paragraph 4",
+   "quote": "Approximately 37% of CA3 (146) and 28% of DG (96) units met these inclusion criteria during the first standard session of the day",
+   "value": {
+    "CA3": 0.37,
+    "DG": 0.28
+   },
+   "units": "fraction of units recorded in baseline that were active (>= 20 spikes, < 10 Hz) in Std1",
+   "denominator": "units recorded in baseline rest (399 CA3, 341 DG)",
+   "input_change": "none",
+   "notes": "Active fraction on the track; DG sample includes hilar sites.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "figure image from PMC6729865 (Fig. 4), by eye; ±0.03 per point",
+   "kind": "measured",
+   "location": "Fig. 4a (per-rat points, by eye)",
+   "quote": "Notably, the similarity score of the A/A′ rats was greater in CA3 compared with CA1 (**p = 0.001).",
+   "value": {
+    "CA3": {
+     "A/Aobj": [
+      0.7,
+      0.66,
+      0.6,
+      0.52
+     ],
+     "A/Aconf": [
+      0.71,
+      0.63,
+      0.62,
+      0.5
+     ],
+     "A/Ab": [
+      0.61,
+      0.58,
+      0.57,
+      0.56
+     ],
+     "A/A_prime_mean": 0.6
+    },
+    "CA1": {
+     "A/Aobj": [
+      0.6,
+      0.5,
+      0.46,
+      0.38
+     ],
+     "A/Aconf": [
+      0.59,
+      0.55,
+      0.5,
+      0.35
+     ],
+     "A/Ab": [
+      0.59,
+      0.5,
+      0.45,
+      0.38
+     ],
+     "A/A_prime_mean": 0.48
+    }
+   },
+   "units": "similarity score (= model overlap score when epoch-1 and epoch-2 active fractions are equal)",
+   "denominator": "all counted neuronal nuclei per rat",
+   "input_change": "A/Aobj: all 4 local objects swapped (balls to cubes); A/Aconf: same 4 balls rearranged; A/Ab: same box in a different room (distal cues changed)",
+   "notes": "Quote is from the Fig. 4 legend. By eye, the dotted line joining the A/A′ group means runs from about 0.62 (CA3) to about 0.46 (CA1); means of the read points are 0.60 and 0.48. Ordering of scores: CA3 A/A 0.81 > A/A′ ~0.60 > A/B 0.02; CA1 A/A 0.76 > A/A′ ~0.47 > A/B 0.18.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "figure image from PMC6729865 (Fig. 3b), by eye; ±0.5 percentage point (CA3), ±1 point (CA1)",
+   "kind": "measured",
+   "location": "Fig. 3b (bar heights, by eye)",
+   "quote": "Staining profiles of CA3 and CA1 neuronal ensembles of the different behavioral groups expressed as percentages of total counted neurons.",
+   "value": {
+    "CA3": {
+     "A/A": {
+      "H1a_only_pct": 4.5,
+      "Arc_only_pct": 2.8,
+      "both_pct": 14.0
+     },
+     "A/Aobj": {
+      "H1a_only_pct": 5.5,
+      "Arc_only_pct": 5.5,
+      "both_pct": 11.0
+     },
+     "A/Aconf": {
+      "H1a_only_pct": 5.5,
+      "Arc_only_pct": 5.8,
+      "both_pct": 9.5
+     },
+     "A/Ab": {
+      "H1a_only_pct": 6.0,
+      "Arc_only_pct": 6.8,
+      "both_pct": 10.5
+     },
+     "A/B": {
+      "H1a_only_pct": 13.5,
+      "Arc_only_pct": 12.0,
+      "both_pct": 2.5
+     }
+    },
+    "CA1": {
+     "A/A": {
+      "H1a_only_pct": 10.0,
+      "Arc_only_pct": 5.5,
+      "both_pct": 31.0
+     },
+     "A/Aobj": {
+      "H1a_only_pct": 14.0,
+      "Arc_only_pct": 10.5,
+      "both_pct": 19.0
+     },
+     "A/Aconf": {
+      "H1a_only_pct": 12.0,
+      "Arc_only_pct": 12.0,
+      "both_pct": 22.5
+     },
+     "A/Ab": {
+      "H1a_only_pct": 12.5,
+      "Arc_only_pct": 13.0,
+      "both_pct": 20.5
+     },
+     "A/B": {
+      "H1a_only_pct": 21.0,
+      "Arc_only_pct": 16.0,
+      "both_pct": 14.0
+     }
+    }
+   },
+   "units": "percent of all counted neuronal nuclei",
+   "denominator": "all counted neuronal nuclei",
+   "input_change": "A/A same; A/Aobj, A/Aconf, A/Ab altered; A/B different (see Methods entries)",
+   "notes": "Quote is the Fig. 3b legend. Used for the computed_here overlap entry below.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Vazdarjanova A, Guzowski JF (2004) J Neurosci 24(29):6489-6496. Differences in hippocampal neuronal population responses to modifications of an environmental context.",
+   "doi": "10.1523/JNEUROSCI.0350-04.2004",
+   "pmid": "15269259",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (efetch via PubMed tool, 2026-11-24)",
+   "species": "rat (male Sprague Dawley, 3 months)",
+   "preparation": "Arc/Homer1a catFISH, dorsal CA3 and CA1 pyramidal layer, two 6-min exploration epochs separated by 20 min, n = 4 rats per group",
+   "window": "epoch 1 (6 min, ~30 min before death, H1a foci) vs epoch 2 (6 min, ~10 min before death, Arc foci)",
+   "read_from": "computed here from by-eye bar heights",
+   "kind": "computed_here",
+   "location": "computed from Fig. 3b by-eye shares",
+   "quote": null,
+   "value": {
+    "CA3": {
+     "A/A": {
+      "pE1": 0.185,
+      "pE2": 0.168,
+      "P_both": 0.14,
+      "model_overlap": 0.75,
+      "paper_similarity": 0.8,
+      "share_E1_cells_reactive": 0.76
+     },
+     "A/Aobj": {
+      "pE1": 0.165,
+      "pE2": 0.165,
+      "P_both": 0.11,
+      "model_overlap": 0.6,
+      "paper_similarity": 0.6,
+      "share_E1_cells_reactive": 0.67
+     },
+     "A/Aconf": {
+      "pE1": 0.15,
+      "pE2": 0.153,
+      "P_both": 0.095,
+      "model_overlap": 0.56,
+      "paper_similarity": 0.57,
+      "share_E1_cells_reactive": 0.63
+     },
+     "A/Ab": {
+      "pE1": 0.165,
+      "pE2": 0.173,
+      "P_both": 0.105,
+      "model_overlap": 0.54,
+      "paper_similarity": 0.56,
+      "share_E1_cells_reactive": 0.64
+     },
+     "A/B": {
+      "pE1": 0.16,
+      "pE2": 0.145,
+      "P_both": 0.025,
+      "model_overlap": 0.01,
+      "paper_similarity": 0.01,
+      "share_E1_cells_reactive": 0.16
+     }
+    },
+    "CA1": {
+     "A/A": {
+      "pE1": 0.41,
+      "pE2": 0.365,
+      "P_both": 0.31,
+      "model_overlap": 0.68,
+      "paper_similarity": 0.74,
+      "share_E1_cells_reactive": 0.76
+     },
+     "A/Aobj": {
+      "pE1": 0.33,
+      "pE2": 0.295,
+      "P_both": 0.19,
+      "model_overlap": 0.43,
+      "paper_similarity": 0.47,
+      "share_E1_cells_reactive": 0.58
+     },
+     "A/Aconf": {
+      "pE1": 0.345,
+      "pE2": 0.345,
+      "P_both": 0.225,
+      "model_overlap": 0.47,
+      "paper_similarity": 0.47,
+      "share_E1_cells_reactive": 0.65
+     },
+     "A/Ab": {
+      "pE1": 0.33,
+      "pE2": 0.335,
+      "P_both": 0.205,
+      "model_overlap": 0.43,
+      "paper_similarity": 0.43,
+      "share_E1_cells_reactive": 0.62
+     },
+     "A/B": {
+      "pE1": 0.35,
+      "pE2": 0.3,
+      "P_both": 0.14,
+      "model_overlap": 0.16,
+      "paper_similarity": 0.18,
+      "share_E1_cells_reactive": 0.4
+     }
+    }
+   },
+   "units": "overlap score (P(both) − pE1·pE2)/(p(1−p)) with p = mean of pE1 and pE2; also the paper's score and the share of epoch-1-active cells active again",
+   "denominator": "all counted neuronal nuclei (shares); epoch-1-active cells (reactivation share)",
+   "input_change": "same / altered / different environment",
+   "notes": "Group means of by-eye bars, not per-rat values, so the score of means differs slightly from the paper's mean of per-rat scores (paper: CA3 A/A 0.81, A/B 0.02; CA1 A/A 0.76, A/B 0.18). Check: computed values land within about 0.05 of the printed ones, which supports the by-eye reading. Paper's formula on by-eye means gives CA3 A/A 0.80, A/B 0.01; CA1 A/A 0.74, A/B 0.18 (printed: 0.81, 0.02, 0.76, 0.18). The model's formula (p = mean of pE1, pE2) gives lower values where the two epochs differ in size, e.g. CA1 A/A 0.68 vs 0.74, because the paper divides by the smaller ensemble.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Neunuebel JP, Knierim JJ (2014) Neuron 81(2):416-427. CA3 retrieves coherent representations from degraded input: direct evidence for CA3 pattern completion and dentate gyrus pattern separation.",
+   "doi": "10.1016/j.neuron.2013.11.017",
+   "pmid": "24462102",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC3904133, title, authors, volume 81, pages 416-27 match PubMed metadata (2026-11-24)",
+   "species": "rat (Long-Evans, male)",
+   "preparation": "tetrodes in CA3 (CA3a/b pyramidal layer) and DG (granule layer or hilus) in the same rats, circular track, double rotation of local (CCW) and global (CW) cues",
+   "window": "whole session; Std1 vs next Mis or Std2; 1 degree bins, Gaussian smoothing sigma 5.34 degrees",
+   "read_from": "figure image from PMC3904133 (Fig. 5B), by eye; ±0.01",
+   "kind": "measured",
+   "location": "Fig. 5B (bar heights, by eye)",
+   "quote": "Collapsed across mismatch angles, CA3 had significantly larger mean vectors than its DG input. With respect to individual mismatch angles, the CA3 mean vectors were significantly larger than the DG mean vectors for the 45°. 90°, and 135° angles.",
+   "value": {
+    "CA3": {
+     "45": 0.09,
+     "90": 0.065,
+     "135": 0.06,
+     "180": 0.04
+    },
+    "DG": {
+     "45": 0.045,
+     "90": 0.02,
+     "135": 0.02,
+     "180": 0.02
+    }
+   },
+   "units": "mean vector length of the polar plot of diagonal-averaged Std-vs-Mis population-vector correlations (axis ticks .02/.08/.14)",
+   "denominator": "all CA3 or DG cells with >= 20 spikes and < 10 Hz, pooled across rats and sessions",
+   "input_change": "local-global cue mismatch 45, 90, 135, 180 degrees",
+   "notes": "Quote is the Fig. 5B legend. This is a coherence index, not a population-vector correlation in the model's units; no Std-vs-Mis peak correlation values are printed. Fig. 5A polar plots (rings 0.2/0.4/0.6) show Std1-vs-Std2 peaks near 0.6 for both regions; not read further because the polar traces are too small to read reliably.",
+   "group": "ca3_completion"
+  },
+  {
+   "kind": "measured",
+   "source": "Leutgeb S, Leutgeb JK, Treves A, Moser MB, Moser EI (2004) Science 305:1295-1298. Distinct ensemble codes in hippocampal areas CA3 and CA1.",
+   "doi": "10.1126/science.1100265",
+   "pmid": "15272123",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (2026-11-24)",
+   "location": "Abstract only",
+   "quote": "In CA3, distinct subsets of pyramidal cells were activated in each room, regardless of the similarity of the testing enclosure. In CA1, the activated populations overlapped, and the overlap increased in similar enclosures.",
+   "value": "qualitative only (no number in abstract)",
+   "units": null,
+   "species": "rat",
+   "preparation": "tetrode recordings (abstract)",
+   "denominator": null,
+   "window": null,
+   "input_change": "different rooms, with similar or different enclosures",
+   "read_from": "abstract only (PubMed); full text paywalled, no legally open copy found",
+   "notes": "ABSTRACT ONLY. The population-vector and rate correlations per condition are in the figures/supplement, which were not read.",
+   "group": "ca3_completion"
+  },
+  {
+   "kind": "measured",
+   "source": "Leutgeb S, Leutgeb JK, Barnes CA, Moser EI, McNaughton BL, Moser MB (2005) Science 309:619-623. Independent codes for spatial and episodic memory in hippocampal neuronal ensembles.",
+   "doi": "10.1126/science.1114037",
+   "pmid": "16040709",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (2026-11-24)",
+   "location": "Abstract only",
+   "quote": "In the variable cue-constant place condition, the firing rates of active cells varied, often over more than an order of magnitude, whereas the location of firing remained constant. In the variable place-constant cue condition, both location and rates changed, so that population vectors for a given location in the chamber were statistically independent.",
+   "value": "qualitative only (no number in abstract)",
+   "units": null,
+   "species": "rat",
+   "preparation": "tetrode recordings (abstract)",
+   "denominator": null,
+   "window": null,
+   "input_change": "same place, different box colour/shape (variable cue-constant place) vs identical box in different rooms (variable place-constant cue)",
+   "read_from": "abstract only (PubMed); full text paywalled, no legally open copy found",
+   "notes": "ABSTRACT ONLY. The population-vector and rate correlations per condition are in the figures/supplement, which were not read.",
+   "group": "ca3_completion"
+  },
+  {
+   "kind": "measured",
+   "source": "Leutgeb JK, Leutgeb S, Moser MB, Moser EI (2007) Science 315:961-966. Pattern separation in the dentate gyrus and CA3 of the hippocampus.",
+   "doi": "10.1126/science.1135801",
+   "pmid": "17303747",
+   "doi_checked": "yes: DOI, PMID, title, authors, volume and pages match PubMed metadata (2026-11-24)",
+   "location": "Abstract only",
+   "quote": "minimal changes in the shape of the environment in which rats are exploring can substantially alter correlated activity patterns among place-modulated granule cells in the dentate gyrus. When the environments are made more different, new cell populations are recruited in CA3 but not in the dentate gyrus.",
+   "value": "qualitative only (no number in abstract)",
+   "units": null,
+   "species": "rat",
+   "preparation": "tetrode recordings (abstract)",
+   "denominator": null,
+   "window": null,
+   "input_change": "morphed enclosure shapes between square and circle (small changes) and different rooms (large changes)",
+   "read_from": "abstract only (PubMed); full text paywalled, no legally open copy found",
+   "notes": "ABSTRACT ONLY. The population-vector and rate correlations per condition are in the figures/supplement, which were not read.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Sakon JJ, Suzuki WA (2019) PNAS 116(19):9634-9643. A neural signature of pattern separation in the monkey hippocampus.",
+   "doi": "10.1073/pnas.1900804116",
+   "pmid": "31010929",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC6511004, title, authors, volume, pages match PubMed metadata (2026-11-24)",
+   "species": "macaque (2 rhesus, 1 bonnet)",
+   "preparation": "single units in CA3/DG (not separated), free-viewing novel / repeat / lure images",
+   "window": "200-700 ms after image onset",
+   "read_from": "full text, PMC6511004 HTML (via page-extraction service)",
+   "kind": "measured",
+   "location": "Results, Neurophysiology (Fig. 3A)",
+   "quote": "The response rate above baseline of these 12 neurons was 154 ± 52% during novel trials, 110 ± 39% during lure trials, and 67 ± 33% during repeat trials, each for the 200–700 ms after image presentation.",
+   "value": {
+    "novel": 1.54,
+    "lure": 1.1,
+    "repeat": 0.67
+   },
+   "units": "firing above baseline (fraction)",
+   "denominator": "12 CA3/DG neurons with the most positive classifier weights (out of 110)",
+   "input_change": "lure = image similar to a recently seen novel image; repeat = same image; shown within 1-4 trials",
+   "notes": "Lure response sits between novel and repeat, closer to novel. Selected neurons, not a random sample.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Sakon JJ, Suzuki WA (2019) PNAS 116(19):9634-9643. A neural signature of pattern separation in the monkey hippocampus.",
+   "doi": "10.1073/pnas.1900804116",
+   "pmid": "31010929",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC6511004, title, authors, volume, pages match PubMed metadata (2026-11-24)",
+   "species": "macaque (2 rhesus, 1 bonnet)",
+   "preparation": "single units in CA3/DG (not separated), free-viewing novel / repeat / lure images",
+   "window": "200-700 ms after image onset",
+   "read_from": "full text, PMC6511004 HTML (via page-extraction service)",
+   "kind": "measured",
+   "location": "Results, Neurophysiology (Fig. 3B)",
+   "quote": "The response rate of this second group of 12 neurons was 18 ± 12% below baseline on novel trials, 8 ± 14% above baseline on lure trials, and 13 ± 11% above baseline on repeat trials, each for the 200–700 ms after image presentation.",
+   "value": {
+    "novel": -0.18,
+    "lure": 0.08,
+    "repeat": 0.13
+   },
+   "units": "firing relative to baseline (fraction)",
+   "denominator": "12 CA3/DG neurons with the most negative classifier weights",
+   "input_change": "lure vs repeat vs novel images",
+   "notes": "Here the lure response is closer to repeat.",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Sakon JJ, Suzuki WA (2019) PNAS 116(19):9634-9643. A neural signature of pattern separation in the monkey hippocampus.",
+   "doi": "10.1073/pnas.1900804116",
+   "pmid": "31010929",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC6511004, title, authors, volume, pages match PubMed metadata (2026-11-24)",
+   "species": "macaque (2 rhesus, 1 bonnet)",
+   "preparation": "single units in CA3/DG (not separated), free-viewing novel / repeat / lure images",
+   "window": "200-500 ms after image onset",
+   "read_from": "full text, PMC6511004 HTML (via page-extraction service)",
+   "kind": "measured",
+   "location": "Results, Neurophysiology (Fig. 5)",
+   "quote": "Indeed, the lure and novel QQ distributions do not show a significant difference (P = 0.47, K-S test). ... the novel and repeat QQ distributions are significantly different (P = 9.3E-4, K-S test), and notably, the lure and repeat QQ distributions also show a significant difference (P = 0.021, K-S test).",
+   "value": "population firing to lures not different from novel; repeats lower",
+   "units": "distribution of baseline-normalized firing rates across pooled trials",
+   "denominator": "110 neurons; 26,396 novel, 9,080 lure, 9,056 repeat trials",
+   "input_change": "lure vs novel vs repeat",
+   "notes": "Classifier accuracy lure vs repeat and novel vs lure ~60% at peak; novel vs repeat ~80% (Results). Population sparseness a_p = 0.37 (158 neurons < 10 Hz, mean 2.2 ± 2.3 Hz).",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Suthana NA, Parikshak NN, Ekstrom AD, Ison MJ, Knowlton BJ, Bookheimer SY, Fried I (2015) PNAS 112(33):10503-10508. Specific responses of human hippocampal neurons are associated with better memory.",
+   "doi": "10.1073/pnas.1423036112",
+   "pmid": "26240357",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC4547223, title, authors, volume, pages match PubMed metadata (2026-11-24)",
+   "species": "human (25 epilepsy patients, 40 sessions)",
+   "preparation": "depth-electrode single and multi-units; study famous-face photos, then recognize targets vs 3 graded lures (other photos of the same person) vs foils",
+   "window": "recognition trial response window (Methods)",
+   "read_from": "full text, PMC4547223 HTML (via page-extraction service)",
+   "kind": "measured",
+   "location": "Results, paragraph 3",
+   "quote": "In total, approximately one-third of MTL units recorded (417/1,176, 35.6%) showed significantly altered activity during the recognition of the original target image ... Of these 417 target-responsive units, 110 were localized to the hippocampus; 62 of these 110 were in the CA3DG region (LP: 30 units, HP: 32 units)",
+   "value": {
+    "MTL_target_responsive": 0.356,
+    "hippocampal_target_responsive": 110,
+    "CA3DG_target_responsive": 62
+   },
+   "units": "units",
+   "denominator": "1,176 MTL units (285 hippocampal)",
+   "input_change": "lure 1 (most similar) to lure 3 (least similar) photographs of the same person",
+   "notes": "Share of target-responsive CA3DG units that are target-selective (respond to target but to no lure) is only in Fig. 4A, not printed; higher in high performers (chi2 = 7.07, P = 0.008).",
+   "group": "ca3_completion"
+  },
+  {
+   "source": "Suthana NA, Parikshak NN, Ekstrom AD, Ison MJ, Knowlton BJ, Bookheimer SY, Fried I (2015) PNAS 112(33):10503-10508. Specific responses of human hippocampal neurons are associated with better memory.",
+   "doi": "10.1073/pnas.1423036112",
+   "pmid": "26240357",
+   "doi_checked": "yes: DOI, PMID, PMCID PMC4547223, title, authors, volume, pages match PubMed metadata (2026-11-24)",
+   "species": "human (25 epilepsy patients, 40 sessions)",
+   "preparation": "depth-electrode single and multi-units; study famous-face photos, then recognize targets vs 3 graded lures (other photos of the same person) vs foils",
+   "window": "recognition trials",
+   "read_from": "full text, PMC4547223 HTML (via page-extraction service)",
+   "kind": "measured",
+   "location": "Results, paragraph 5 (Fig. 4B)",
+   "quote": "only in the hippocampus (CA3DG and subiculum) did the percentage reduction of the average firing rate from the target to the lure 1 image significantly correlate with memory performance across all subjects (Fig. 4B; Hippocampus: ρ = 0.49, P = 0.01; CA3DG: ρ = 0.65, P = 0.029)",
+   "value": {
+    "hippocampus_rho": 0.49,
+    "CA3DG_rho": 0.65
+   },
+   "units": "Spearman rho, behaviour vs % firing drop target to lure 1",
+   "denominator": "subjects (per-subject average over target-responsive units)",
+   "input_change": "lure 1 = most similar photo of the same person",
+   "notes": "No printed share of units that keep their response to the lure.",
+   "group": "ca3_completion"
   }
  ],
  "treg_spend": {
@@ -2930,7 +3707,11 @@
    "note": "Balance is shared by the team; the drop beyond 0.00297 is from other concurrent use, not from this collection."
   },
   "novel_response_session": "USD 0.00199 (tinyfish.web.search.publications 0.00099; treg.web.extract via parallel 0.001, Li 1993 publisher page, abstract only)",
-  "similarity_preservation": "about $0.017 of the $0.50 cap: 11 Google Scholar searches (serper, $0.001 each = $0.011), 5 linkup page fetches ($0.004; one returned a browser check and was not charged), 4 routed web.extract calls ($0.00175)"
+  "similarity_preservation": "about $0.017 of the $0.50 cap: 11 Google Scholar searches (serper, $0.001 each = $0.011), 5 linkup page fetches ($0.004; one returned a browser check and was not charged), 4 routed web.extract calls ($0.00175)",
+  "ca3_completion": {
+   "usd": 0.0077,
+   "calls": "3 page extractions at $0.00025 (PMC HTML), 1 at $0.001 (Lee 2004 lab PDF), 1 timed-out figure-page extraction billed $0.00099, 5 publication searches at $0.00099; one ResearchGate extraction failed unbilled"
+  }
  },
  "not_found": {
   "lec_cells_inhibition": [
@@ -3050,6 +3831,32 @@
    "Ross et al. 2026: shares active in epoch 1, epoch 2 and both are not printed (only bar plots of % Arc+ and the similarity score), so the requested (P(both) - pA*pB)/(p(1-p)) could not be computed here.",
    "Rodent LEC object morphs or partially changed object sets with population or Arc overlap: not found (Huang et al. 2023 moves an object and swaps contexts; Keene et al. 2016 uses distinct odour pots; Maurer et al. 2017 already recorded).",
    "Human fMRI lure-vs-target pattern similarity in perirhinal or anterolateral EC with numbers: Reagh & Yassa 2014 and Reagh et al. 2018 report univariate activity, not pattern similarity (from abstracts/snippets); Ferko et al. 2022 eLife and Nemecz et al. 2026 Imaging Neuroscience (PMC12813878) not read in time."
+  ],
+  "ca3_completion": [
+   {
+    "item": "Lee et al. 2004: numeric STD-vs-MIS population-vector correlation per mismatch angle",
+    "searched": "main text (author PDF); values only in Fig. 3 / Supplementary Fig. 3a, not read (Nature supplement not fetched)"
+   },
+   {
+    "item": "Lee et al. 2004: per-angle shares of CA3 cells following local vs distal cues",
+    "searched": "main text gives pooled counts only (Fig. 2c, Supplementary Fig. 1 hold per-rat/per-angle)"
+   },
+   {
+    "item": "Neunuebel & Knierim 2014: Std-vs-Mis population-vector correlation values per angle for CA3 and DG",
+    "searched": "full text XML, figure legends; only mean vector lengths (Fig. 5B, read by eye) and qualitative polar plots"
+   },
+   {
+    "item": "Leutgeb 2004, 2005, 2007 Science: population-vector / rate correlations and share of cells active in both conditions",
+    "searched": "PubMed (no PMC copy); publication search for author-posted PDFs (Knierim/Moser/UCSD/NTNU domains); ResearchGate link failed; academia.edu copy not used (uploader unknown). Abstract-only entries recorded."
+   },
+   {
+    "item": "Vazdarjanova & Guzowski 2004: printed A/A′ similarity means",
+    "searched": "full text; A/A′ values exist only in Fig. 4a (read by eye)"
+   },
+   {
+    "item": "Rutishauser / Kreiman human single-unit responses to similar images",
+    "searched": "PubMed 'human hippocampus single neurons lure similar images pattern separation' (1 hit: Sakon & Suzuki 2019, monkey); Suthana 2015 used instead; Kirwan & Stark lure studies are fMRI and not recorded here"
+   }
   ]
  },
  "corrections": {

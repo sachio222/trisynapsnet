@@ -24,3 +24,17 @@ Built by `scripts/e12_completion_solve.py` from the scored evaluation files (see
 
 **Decision rule against signal.** Lowering E10's old threshold to 0.689 would call 40% of lures old. It would also call 8.8% of foils old (people 2.6%) and 99.9% of repeats (people 81.2%). So a level change goes part of the way and overshoots on foils and repeats. People's pair of rates, 0.40 for lures and 0.026 for foils, means lure and foil answers sit z(0.40) − z(0.026) = 1.69 sd apart at the old criterion. E10's R1 puts lures 0.87 lure sd above foils. The rest of the gap is in the signal: lures do not return the studied drawing's code. Only 1.7% of E10's lures complete in CA3 as well as the 18.8th-percentile repeat (C1 completion averages 0.31, against a median repeat of 0.55). E12's layer II code lowers lure completion further (C1 0.15).
 
+## Recorded CA3 completion for a changed input
+
+Arc catFISH in rats, in the model's overlap score (Vazdarjanova and Guzowski 2004, full text; `e12_sources.json`, group ca3_completion):
+
+| Epoch pair | CA3 | CA1 |
+|---|---|---|
+| same box twice (A/A) | 0.81 ± 0.03 | 0.76 ± 0.10 |
+| altered box (A/A′: objects swapped, rearranged, or the box moved to a new room) | about 0.60, by eye | about 0.47, by eye |
+| different room and box (A/B) | 0.02 ± 0.06 | 0.18 ± 0.08 |
+
+So CA3 keeps about 0.60 / 0.81 = 0.74 of its same-input overlap after a moderate change. CA1 keeps about 0.62 of its own. Lee and colleagues 2004 and Neunuebel and Knierim 2014 point the same way: CA3 stays coherent with the original arrangement at cue mismatches where CA1 or DG do not (their correlation values are in figures only).
+
+In E10 a C1 lure's CA3 state overlaps the studied pattern by 0.31, against a median repeat of 0.55, so CA3 keeps 0.57 of a repeat's completion. Recorded CA3 keeps about 0.74. With 2% of CA3 active, the symmetric overlap is close to the overlap score, so the two are on about the same scale. The input changes are not matched: an altered box and a distorted drawing are not the same size of change, and no source gives the entorhinal overlap of A/A′. So the comparison says only this: recorded CA3 completes a moderately changed input more fully than the model completes its most similar lure. The candidate cause is the completion signal, and its size is close to the gap found above (lures 0.87 sd above foils, people's rates imply 1.69). By the cheapest-check rule the next step is arithmetic on a CA3 completion parameter with a source-stated basis. None is in hand yet, so nothing is run.
+

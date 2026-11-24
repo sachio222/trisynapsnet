@@ -95,3 +95,23 @@ Every other item stays as written. That covers the wiring and seeds (both chains
 - The share of perforant synapses potentiated lies within a factor of 2 of E10's 0.041.
 
 Intact, P3 as written. E11c's band does not apply directly here: the module's per-event input overlaps by only 0.029 to 0.049, below the 0.09 to 0.16 it needed. So p(old | lure) may lie above people's in the foil-anchored cells.
+
+## Addition, 2026-11-24 (second): runs stopped, and the cheapest check first
+
+**Stopped at 07:37, before they finished.** The scheduler that queued the event jobs was stopped too.
+- The module on evaluation lists at picture_hi (seed 300 list 1 reached).
+- The module on background lists at picture_hi (seed 7 reached).
+
+The hippocampus at picture_hi is at chance on evaluation lists: REC 0.130, p(old | foil) 0.733. R1 cannot meet the young-adult targets there (`results/e12_backward_solve.md`, section 4). No module result can bring that end near people's. **The predictions for the intact model at picture_hi (P3 to P5) are not tested by any run.** Only the hippocampus-alone result (P2) exists for that end.
+
+**Not started.**
+- The module runs for event_lo and event_hi, on background and evaluation lists, together with their η runs.
+
+The written arithmetic (`results/e12_lure_overlap_solve.md`, sections 2 and 5) predicts p(old | lure) below 0.10 in the foil-anchored cells at both event conditions. That holds with shared depression, as in the module, and also with picture-specific depression (0.06 and 0.09). **That prediction is on record and untested by a run.**
+
+**The hippocampus event runs become a probe.**
+- Lists: two background lists (seed 0, lists 0 and 1) set the R1 thresholds by the young-adult targets, and two evaluation lists (seed 300, lists 0 and 1) give REC, LDI and p(old | lure) for the hippocampus alone, on closer lures. Runner: `scripts/run_e12_probe.sh`; scorer: `scripts/e12_event_probe_score.py`.
+- Stop rule: if the probe LDI on closer lures is below 0.25 (people 0.360, E10 0.336), that condition stops and is reported. Only at 0.25 or above do the full evaluation seeds 300 to 309, with their background calibration, run.
+- The gains are those of the main protocol (item 6).
+
+**From now on.** Every new condition gets the cheapest check first: arithmetic, then one or two lists, then a few seeds. Each step has a written stop rule. A full run happens only when the cheap check puts the candidate close to people's band.

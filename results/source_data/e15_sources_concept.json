@@ -1,0 +1,888 @@
+{
+ "title": "Source values for E15: share, trial reliability and exemplar invariance of concept and category responses in human MTL and primate ventral stream",
+ "built": "2026-11-24",
+ "adds_to": "results/source_data/e14_sources_concept.json (not repeated here)",
+ "rules": "Every entry was read in the text named in read_from; abstract_only entries were read as abstracts only. Quotes in full-text entries were checked by script against the fetched text. DOIs and PMIDs checked against PubMed metadata as stated in doi_checked. No Sci-Hub, pirate or archived copies. No values read by eye from figures.",
+ "entries": [
+  {
+   "source": "Valdez AB, Papesh MH, Treiman DM, Smith KA, Goldinger SD, Steinmetz PN 2015 J Neurosci 35(13):5180-5186",
+   "doi": "10.1523/JNEUROSCI.1958-14.2015",
+   "pmid": "25834044",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC4380994 via ID converter",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus and amygdala, single session",
+   "read_from": "full_text",
+   "group": "share",
+   "stimulus_type": "categories",
+   "presentation_ms": 1000,
+   "location": "Methods, Experimental stimuli and task",
+   "quote": "we showed four representations (three color pictures and the printed name) of each object six times each, for a total of 792 trials per experimental session",
+   "value": {
+    "objects_per_session": 33,
+    "categories": [
+     "animals",
+     "landmarks",
+     "people"
+    ],
+    "objects_per_category": 11,
+    "representations_per_object": {
+     "color_pictures": 3,
+     "printed_name": 1
+    },
+    "presentations_per_representation": 6,
+    "trials_per_session": 792
+   },
+   "denominator": null,
+   "units": "stimulus design",
+   "notes": "The four representations are three colour photographs from the web and the printed English name. 33 objects x 4 representations x 6 presentations = 792 trials, which matches the paper. The 'objects' are animals, landmarks and people (for example bird, Eiffel Tower, a television host), so none of them is an everyday man-made object."
+  },
+  {
+   "source": "Valdez AB, Papesh MH, Treiman DM, Smith KA, Goldinger SD, Steinmetz PN 2015 J Neurosci 35(13):5180-5186",
+   "doi": "10.1523/JNEUROSCI.1958-14.2015",
+   "pmid": "25834044",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC4380994 via ID converter",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus and amygdala, single session",
+   "read_from": "full_text",
+   "group": "share",
+   "stimulus_type": "categories",
+   "presentation_ms": 1000,
+   "location": "Results, Table 4 (changes-from-background test, single units)",
+   "quote": "a substantial proportion of neurons in both the hippocampus and amygdala (20–30%) responded to the presentation of objects at a rate that differed reliably from background, and ∼3/4 of those also had responses that differed depending on the particular objects shown",
+   "value": {
+    "single_units_tested": 432,
+    "responsive_to_objects_vs_background": 122,
+    "responsive_share": 0.282,
+    "responsive_and_object_selective": 87,
+    "object_selective_share_of_responsive": 0.713,
+    "by_area": {
+     "left_amygdala": [
+      44,
+      134,
+      28
+     ],
+     "right_amygdala": [
+      28,
+      100,
+      21
+     ],
+     "left_hippocampus": [
+      20,
+      103,
+      15
+     ],
+     "right_hippocampus": [
+      30,
+      95,
+      23
+     ]
+    }
+   },
+   "denominator": "432 single units (SUA) in hippocampus and amygdala",
+   "units": "count; by_area lists [responsive, tested, responsive and object selective]",
+   "notes": "Responsive count is the sum of Table 4 column 'Number of p values <0.05': 44 + 28 + 20 + 30 = 122; 122/432 = 0.282. Object-selective responsive units: 28 + 21 + 15 + 23 = 87; 87/122 = 0.713. The test pools all four representations of an object into one response, so this is a count of units that responded to any representation. The paper prints no count of units responding to two or more representations of one object."
+  },
+  {
+   "source": "Valdez AB, Papesh MH, Treiman DM, Smith KA, Goldinger SD, Steinmetz PN 2015 J Neurosci 35(13):5180-5186",
+   "doi": "10.1523/JNEUROSCI.1958-14.2015",
+   "pmid": "25834044",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC4380994 via ID converter",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus and amygdala, single session",
+   "read_from": "full_text",
+   "group": "share",
+   "stimulus_type": "categories",
+   "presentation_ms": 1000,
+   "location": "Discussion, paragraph on invariant representations; Table 1",
+   "quote": "we found one cluster of multi-unit activity (from a grand total of 1573, or 0.06%) that met the criteria for invariant single-neuron representations",
+   "value": {
+    "invariant_units": 1,
+    "invariant_unit_type": "multi-unit",
+    "all_units_SUA_plus_MUA": 1573,
+    "s_all_units": 0.00064,
+    "invariant_single_units": 0,
+    "responsive_single_units": 122,
+    "s_responsive_single_units": 0.0,
+    "SUA": 432,
+    "MUA": 1141
+   },
+   "denominator": "1573 units (432 SUA + 1141 MUA) for the all-unit share; 122 responsive SUA for the responsive share",
+   "units": "share",
+   "notes": "All-unit share: 1/1573 = 0.00064. Table 1 gives 812 amygdala + 761 hippocampus = 1573 units, of which 234 + 198 = 432 are single units and 578 + 563 = 1141 are multi-units. The one invariant cluster was multi-unit, so among single units the invariant count is 0, and s among the 122 responsive single units is 0/122 = 0. The paper prints no responsive count for multi-units, so s among responsive SUA plus MUA cannot be formed from printed numbers. The invariance criterion was the earlier one (response far above baseline to the pictures of one object), applied here after six presentations in one session."
+  },
+  {
+   "source": "Valdez AB, Papesh MH, Treiman DM, Smith KA, Goldinger SD, Steinmetz PN 2015 J Neurosci 35(13):5180-5186",
+   "doi": "10.1523/JNEUROSCI.1958-14.2015",
+   "pmid": "25834044",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC4380994 via ID converter",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus and amygdala, single session",
+   "read_from": "full_text",
+   "group": "share",
+   "stimulus_type": "categories",
+   "presentation_ms": 1000,
+   "location": "Results, Table 3 (multinomial logistic regression)",
+   "quote": "more neurons encoded several objects versus only one object in the hippocampus (28 vs 18%, p < 0.001) and in the amygdala (30 vs 19%, p < 0.001)",
+   "value": {
+    "left_amygdala": {
+     "mean_fraction_objects_encoded": 0.25,
+     "one_object": 0.19,
+     "more_than_one": 0.33
+    },
+    "right_amygdala": {
+     "mean_fraction_objects_encoded": 0.28,
+     "one_object": 0.19,
+     "more_than_one": 0.3
+    },
+    "left_hippocampus": {
+     "mean_fraction_objects_encoded": 0.22,
+     "one_object": 0.2,
+     "more_than_one": 0.28
+    },
+    "right_hippocampus": {
+     "mean_fraction_objects_encoded": 0.27,
+     "one_object": 0.17,
+     "more_than_one": 0.28
+    },
+    "multi_object_units_coding_two_or_three_categories": 0.49
+   },
+   "denominator": "432 single units, split by area and side (134, 100, 103, 95)",
+   "units": "share of units",
+   "notes": "'Encoding one object' means the firing rate predicted that object, with the four representations pooled. This says how many objects a unit codes, not whether it treats the representations of one object alike."
+  },
+  {
+   "source": "Reber TP, Bausch M, Mackay S, Bostrom J, Elger CE, Mormann F 2019 PLoS Biol 17(6):e3000290",
+   "doi": "10.1371/journal.pbio.3000290",
+   "pmid": "31158216",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC6564037",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in amygdala, hippocampus, entorhinal and parahippocampal cortex",
+   "read_from": "full_text",
+   "group": "object_invariance",
+   "stimulus_type": "objects",
+   "presentation_ms": null,
+   "location": "Results, first two paragraphs; Methods, Task and stimuli",
+   "quote": "Subjects were presented with visual stimuli depicting objects from 10 semantic categories consisting of 10 exemplars each (100 images, 10 trials each).",
+   "value": {
+    "units_recorded": 4917,
+    "single_units": 2009,
+    "responsive_units": 785,
+    "responsive_share_all_units": 0.16,
+    "categories": 10,
+    "exemplars_per_category": 10,
+    "trials_per_image": 10,
+    "man_made_categories": 5,
+    "natural_categories": 5,
+    "median_reaction_time_ms": 669
+   },
+   "denominator": "4917 units (single and multi) in amygdala, hippocampus, entorhinal and parahippocampal cortex",
+   "units": "count",
+   "notes": "785/4917 = 0.160. Each image stayed on screen until the button press (man-made or natural), so presentation time varied; the median reaction time of 669 ms is the best printed guide. A responsive unit had at least one image with a significant rise in 0 to 1000 ms (alpha 0.001 after Simes correction), spikes on more than 5 of 10 trials and a mean rate above 2 Hz."
+  },
+  {
+   "source": "Reber TP, Bausch M, Mackay S, Bostrom J, Elger CE, Mormann F 2019 PLoS Biol 17(6):e3000290",
+   "doi": "10.1371/journal.pbio.3000290",
+   "pmid": "31158216",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC6564037",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in amygdala, hippocampus, entorhinal and parahippocampal cortex",
+   "read_from": "full_text",
+   "group": "object_invariance",
+   "stimulus_type": "objects",
+   "presentation_ms": null,
+   "location": "Results, second paragraph",
+   "quote": "Some units responded very selectively, sometimes to only one of the stimuli in the set ... In the amygdala, this was the case in 43% of the responsive units, in the hippocampus 57%, and in the entorhinal cortex 54%. This number was markedly lower in the parahippocampal cortex, namely, 35%.",
+   "value": {
+    "share_responsive_units_with_one_response": {
+     "amygdala": 0.43,
+     "hippocampus": 0.57,
+     "entorhinal": 0.54,
+     "parahippocampal": 0.35
+    },
+    "share_responsive_units_with_two_or_more": {
+     "amygdala": 0.57,
+     "hippocampus": 0.43,
+     "entorhinal": 0.46,
+     "parahippocampal": 0.65
+    }
+   },
+   "denominator": "responsive units per region (regional responsive counts are in Fig 2B only, not in the text)",
+   "units": "share of responsive units",
+   "notes": "Two-or-more shares are 1 minus the printed one-response shares. The paper says that when units responded to several images 'the response-eliciting stimuli were often from the same semantic category' but prints no count of units responding to two or more exemplars of one category, and no response to a second exemplar as a share of the preferred one. In the text's example, a jean jacket was the fifth-strongest image for a clothing unit and fell below the response criterion."
+  },
+  {
+   "source": "Reber TP, Bausch M, Mackay S, Bostrom J, Elger CE, Mormann F 2019 PLoS Biol 17(6):e3000290",
+   "doi": "10.1371/journal.pbio.3000290",
+   "pmid": "31158216",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC6564037",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in amygdala, hippocampus, entorhinal and parahippocampal cortex",
+   "read_from": "full_text",
+   "group": "object_invariance",
+   "stimulus_type": "objects",
+   "presentation_ms": null,
+   "location": "Discussion, paragraph on all-or-nothing responses",
+   "quote": "these results suggest that neurons do not encode the identity of a concept in an all-or-none fashion but rather that firing patterns may be best described as graded",
+   "value": {
+    "category_decoder_generalises_to_unseen_exemplars": true,
+    "identity_decoder_confuses_same_category_more": true,
+    "confusion_test_p": "< 1e-5 all regions (permutation)"
+   },
+   "denominator": null,
+   "units": "qualitative with test result",
+   "notes": "A classifier trained on half the exemplars of each category named the category of the other half above chance in every region; the per-region kappa values are in Fig 4 only and were not read. Identity decoders confused exemplars of the same category more often than exemplars of different categories."
+  },
+  {
+   "source": "Cao R, Brunner P, Chakravarthula PN, Wahlstrom KL, Inman C, Smith EH, Li X, Mamelak AN, Brandmeir NJ, Rutishauser U, Willie JT, Wang S 2025 Nat Commun 16(1):1510",
+   "doi": "10.1038/s41467-025-56793-y",
+   "pmid": "39929825",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC11811184",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in amygdala and hippocampus",
+   "read_from": "full_text",
+   "group": "object_invariance",
+   "stimulus_type": "objects",
+   "presentation_ms": 1000,
+   "location": "Results, Region-based encoding of visual objects; Methods, one-back task and ImageNet stimuli",
+   "quote": "Participants viewed 500 natural object pictures of 50 categories from the ImageNet dataset (10 different pictures per object category).",
+   "value": {
+    "neurons_recorded": 1204,
+    "neurons_analysed_rate_gt_0.15Hz": 874,
+    "category_selective": 121,
+    "category_selective_share": 0.1384,
+    "single_category": 39,
+    "multiple_category": 82,
+    "categories_per_MC_neuron_mean": 5.37,
+    "categories_per_MC_neuron_sd": 4.21,
+    "MC_neurons_with_categories_close_in_feature_space": 45,
+    "presentations_per_image": 1
+   },
+   "denominator": "874 amygdala and hippocampal neurons with mean rate above 0.15 Hz",
+   "units": "count",
+   "notes": "121/874 = 0.1384, as printed. A category-selective neuron passed a one-way ANOVA over 50 categories (p < 0.05, 250 to 1250 ms) and had a category response at least 1.5 SD above baseline. Each image was shown once for 1 s, so no per-unit hit rate exists in this design. The text says some neurons 'might not respond to all objects from the same category' but prints no share of exemplars that drive a category neuron and no response to other exemplars relative to the best one; Fig 2d shows the ordered category curve, normalised to the best category, as a figure only."
+  },
+  {
+   "source": "Mormann F, Dubois J, Kornblith S, Milosavljevic M, Cerf M, Ison M, Tsuchiya N, Kraskov A, Quian Quiroga R, Adolphs R, Fried I, Koch C 2011 Nat Neurosci 14(10):1247-1249",
+   "doi": "10.1038/nn.2899",
+   "pmid": "21874014",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC3505687 (author manuscript)",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in amygdala, hippocampus, entorhinal cortex",
+   "read_from": "full_text",
+   "group": "share",
+   "stimulus_type": "categories",
+   "presentation_ms": 1000,
+   "location": "Main text, second paragraph",
+   "quote": "Of these, 183 single units (57 in amygdala, 86 in hippocampus and 40 in entorhinal cortex) responded significantly to one or more of the presented stimuli",
+   "value": {
+    "single_units": 1445,
+    "responsive": 183,
+    "responsive_share": 0.127,
+    "amygdala": [
+     57,
+     489
+    ],
+    "hippocampus": [
+     86,
+     549
+    ],
+    "entorhinal": [
+     40,
+     407
+    ],
+    "stimulus_categories": [
+     "persons",
+     "animals",
+     "landmarks",
+     "objects"
+    ],
+    "presentations_per_image": 6
+   },
+   "denominator": "1445 single units in 111 sessions",
+   "units": "count; region lists are [responsive, recorded]",
+   "notes": "183/1445 = 0.127; amygdala 57/489 = 0.117, hippocampus 86/549 = 0.157, entorhinal 40/407 = 0.098. About 100 images per session, 1 s each, six repetitions. The main text prints no response to a second exemplar of the same object or category; the animal preference is reported as response probability per category (Fig 1, near 1% for animals in amygdala, read from the legend text not the plot)."
+  },
+  {
+   "source": "Bausch M, Niediek J, Reber TP, Mackay S, Bostrom J, Elger CE, Mormann F 2021 Nat Commun 12(1):6164",
+   "doi": "10.1038/s41467-021-26327-3",
+   "pmid": "34697305",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match; PMCID PMC8545952. Published in Nat Commun, not Nat Hum Behav",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in amygdala, hippocampus, entorhinal and parahippocampal cortex",
+   "read_from": "full_text",
+   "group": "share",
+   "stimulus_type": "words",
+   "presentation_ms": 1000,
+   "location": "Results, Concept neurons indicate the presence of a relation; Methods, Experimental design",
+   "quote": "Overall we identified 128 visually selective units. Of these, 61 units qualified as concept neurons",
+   "value": {
+    "visually_selective_units": 128,
+    "concept_neurons_picture_and_name": 61,
+    "share": 0.477,
+    "relational_responders": 33,
+    "pictures_per_session": 4
+   },
+   "denominator": "128 visually selective units chosen after a screening run",
+   "units": "count",
+   "notes": "61/128 = 0.477. A concept neuron here is a visually selective unit that also fired more to a written question containing its preferred concept's name (Hedges g > 0.3), so the share measures picture-to-name invariance, not picture-to-picture. Screening pictures (persons, animals, scenes, objects) were shown for 1 s, 6 or 10 trials each; the four pictures were then chosen to maximise selective responders, which inflates the share relative to an unscreened sample."
+  },
+  {
+   "source": "Quian Quiroga R, Reddy L, Koch C, Fried I 2007 J Neurophysiol 98(4):1997-2007",
+   "doi": "10.1152/jn.00125.2007",
+   "pmid": "17671106",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus, amygdala, entorhinal cortex, parahippocampal gyrus",
+   "read_from": "full_text",
+   "group": "hit_rate",
+   "stimulus_type": "people",
+   "presentation_ms": 1000,
+   "location": "Methods, Data analysis; Results, first paragraph",
+   "quote": "Of these units, 265 (17.1%; 131 single units and 134 multiunits) had a significant response (see methods) to at least one picture.",
+   "value": {
+    "units": 1547,
+    "single_units": 552,
+    "multi_units": 995,
+    "responsive": 265,
+    "responsive_share": 0.171,
+    "responsive_single": 131,
+    "responsive_multi": 134,
+    "share_pictures_driving_response_mean": 0.033,
+    "presentations_per_picture": 6,
+    "responsive_units_per_session_mean": 7.79
+   },
+   "denominator": "1547 MTL units in 34 sessions",
+   "units": "count",
+   "notes": "265/1547 = 0.171. A response is a median spike count over 6 trials (300 to 1000 ms) above baseline plus 5 SD and at least 2 spikes, so it is defined on the median trial, not per trial. Stimuli were animals, landmarks, celebrities and unknown people and places; stimulus_type is set to people because most invariance tests used persons."
+  },
+  {
+   "source": "Quian Quiroga R, Reddy L, Koch C, Fried I 2007 J Neurophysiol 98(4):1997-2007",
+   "doi": "10.1152/jn.00125.2007",
+   "pmid": "17671106",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus, amygdala, entorhinal cortex, parahippocampal gyrus",
+   "read_from": "full_text",
+   "group": "hit_rate",
+   "stimulus_type": "people",
+   "presentation_ms": 1000,
+   "location": "Results, Decoding: example session (Fig 6A text)",
+   "quote": "for the four pictures shown in Fig. 6A (top), four of six presentations of each picture were correctly decoded (66% performance)",
+   "value": {
+    "best_pictures_trials_decoded": 4,
+    "of_trials": 6,
+    "share": 0.667,
+    "session_mean_hits_32_pictures": 0.354,
+    "chance_32": 0.031,
+    "all_114_pictures_hits": 0.1,
+    "chance_114": 0.009,
+    "units_in_session": 53,
+    "responsive_units_in_session": 19
+   },
+   "denominator": "6 presentations per picture, one session with 19 responsive units",
+   "units": "share of single trials decoded correctly",
+   "notes": "4/6 = 0.667 for the best-decoded pictures, each mostly driven by one sparse unit, so it is the closest printed stand-in for a per-unit single-trial hit rate. It is a leave-one-out population decode, not a count of trials on which a unit fired."
+  },
+  {
+   "source": "Quian Quiroga R, Reddy L, Koch C, Fried I 2007 J Neurophysiol 98(4):1997-2007",
+   "doi": "10.1152/jn.00125.2007",
+   "pmid": "17671106",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus, amygdala, entorhinal cortex, parahippocampal gyrus",
+   "read_from": "full_text",
+   "group": "hit_rate",
+   "stimulus_type": "people",
+   "presentation_ms": 1000,
+   "location": "Results, Results for all sessions and Discussion",
+   "quote": "in this 300-ms-long interval an average of 4.14 spikes (SD: 4.47 ...) were sufficient to specify which image was present",
+   "value": {
+    "spikes_300_600ms_mean": 4.14,
+    "spikes_300_600ms_sd": 4.47,
+    "sessions_above_chance_300_1000ms": 33,
+    "sessions": 34,
+    "bits_per_responsive_neuron": 0.25,
+    "shuffle_gain": "none in any session"
+   },
+   "denominator": "265 responsive units, 34 sessions",
+   "units": "spikes per trial; sessions",
+   "notes": "SD 4.47 against mean 4.14 gives a count variance of about 4.47^2 = 20.0 against a mean of 4.14, but this SD pools units and pictures, so it is not a Fano factor. Shuffling trials across units within a picture never lowered decoding, so the paper finds no sign that misses are shared across units. The Discussion repeats the mean as 4.47 spikes, a mismatch inside the paper."
+  },
+  {
+   "source": "Quian Quiroga R, Reddy L, Koch C, Fried I 2007 J Neurophysiol 98(4):1997-2007",
+   "doi": "10.1152/jn.00125.2007",
+   "pmid": "17671106",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus, amygdala, entorhinal cortex, parahippocampal gyrus",
+   "read_from": "full_text",
+   "group": "object_invariance",
+   "stimulus_type": "people",
+   "presentation_ms": 1000,
+   "location": "Results, invariance and generalisation paragraphs",
+   "quote": "Out of the 41 individuals or objects showing invariance, presentations of 21 of them were correctly predicted based on the unit responses to the other pictures of the same person or object",
+   "value": {
+    "invariant_concepts": 41,
+    "pictures_distinguishable_p05": 8,
+    "indistinguishable_share": 0.805,
+    "generalised_to_held_out_picture": 21,
+    "generalisation_share": 0.512,
+    "views_per_concept_mean": 3.95,
+    "sessions_with_multiple_views": 15
+   },
+   "denominator": "41 individuals or objects with an invariant representation, 15 sessions",
+   "units": "count of concepts",
+   "notes": "(41 - 8)/41 = 0.805 of invariant concepts whose pictures the decoder could not tell apart; 21/41 = 0.512 whose held-out picture was decoded as the same concept. The text does not split persons from objects, so this is not an everyday-object value."
+  },
+  {
+   "source": "Kreiman G, Koch C, Fried I 2000 Nat Neurosci 3(9):946-953",
+   "doi": "10.1038/78868",
+   "pmid": "10966627",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus, entorhinal cortex, amygdala",
+   "read_from": "abstract_only",
+   "group": "share",
+   "stimulus_type": "categories",
+   "presentation_ms": null,
+   "location": "Abstract",
+   "quote": "Of the recorded neurons, 14% responded selectively to visual stimuli from different categories, including faces, natural scenes and houses, famous people and animals.",
+   "value": {
+    "recorded": 427,
+    "category_selective_share": 0.14,
+    "category_error": 0.24
+   },
+   "denominator": "427 single neurons",
+   "units": "share",
+   "notes": "Full text is paywalled at the publisher. The abstract prints no within-category response to different exemplars and no presentation time. Already held; repeated only to mark that the within-category numbers were not reachable."
+  },
+  {
+   "source": "Kreiman G, Koch C, Fried I 2000 Nature 408(6810):357-361",
+   "doi": "10.1038/35042575",
+   "pmid": "11099042",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in hippocampus, amygdala, entorhinal cortex, parahippocampal gyrus",
+   "read_from": "abstract_only",
+   "group": "hit_rate",
+   "stimulus_type": "categories",
+   "presentation_ms": null,
+   "location": "Abstract",
+   "quote": "Of the neurons that fired selectively during both vision and imagery, the majority (88%) had identical selectivity.",
+   "value": {
+    "same_selectivity_vision_and_imagery": 0.88
+   },
+   "denominator": "neurons selective in both vision and imagery (count not in abstract)",
+   "units": "share",
+   "notes": "Full text is paywalled. The abstract prints no per-trial hit rate, no Fano factor and no presentation time."
+  },
+  {
+   "source": "Reddy L, Quian Quiroga R, Wilken P, Koch C, Fried I 2006 Curr Biol 16(20):2066-2072",
+   "doi": "10.1016/j.cub.2006.08.064",
+   "pmid": "17055988",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, microwires in the medial temporal lobe",
+   "read_from": "abstract_only",
+   "group": "hit_rate",
+   "stimulus_type": "categories",
+   "presentation_ms": null,
+   "location": "Summary (abstract)",
+   "quote": "On correct trials, the firing activity of individual units allowed us to predict the occurrence of a change, on a trial-by-trial basis, with 67% accuracy.",
+   "value": {
+    "single_unit_single_trial_accuracy_correct_trials": 0.67,
+    "incorrect_unattended_trials": "chance"
+   },
+   "denominator": "visually responsive units, correct trials (counts not in summary)",
+   "units": "share of trials",
+   "notes": "The article sits in the publisher's open archive, but the full-text page did not render through the fetch service, so only the summary was read. 0.67 is a per-unit ROC-style prediction of change versus no change, not a hit rate to the preferred picture; a binary decode has chance 0.5."
+  },
+  {
+   "source": "Fried I, MacDonald KA, Wilson CL 1997 Neuron 18(5):753-765",
+   "doi": "10.1016/s0896-6273(00)80315-3",
+   "pmid": "9182800",
+   "doi_checked": "PubMed esummary via the PubMed tool (get_article_metadata); DOI, PMID, title, journal, volume and pages match",
+   "species": "human",
+   "preparation": "epilepsy patients, depth electrodes in hippocampus, amygdala, entorhinal cortex",
+   "read_from": "abstract_only",
+   "group": "object_invariance",
+   "stimulus_type": "objects",
+   "presentation_ms": null,
+   "location": "Abstract",
+   "quote": "during encoding and recognition, single neurons in the medial temporal lobe discriminated faces from inanimate objects",
+   "value": {
+    "faces_vs_objects_discrimination": "reported, no numbers in abstract"
+   },
+   "denominator": null,
+   "units": "qualitative",
+   "notes": "The full text could not be fetched (publisher site refused the fetch service). The abstract prints no counts and no response to different exemplars of one object."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Vogels R (1999) Categorization of complex visual images by rhesus monkeys. Part 2: single-cell study. Eur J Neurosci 11(4):1239-55",
+   "doi": "10.1046/j.1460-9568.1999.00531.x",
+   "pmid": "10103119",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper",
+   "species": "rhesus macaque (2 monkeys)",
+   "region": "anterior temporal cortex (anterior IT)",
+   "preparation": "single-unit recording during tree versus non-tree categorization task",
+   "stimulus_type": "colour photographs of trees and of other objects",
+   "read_from": "abstract_only",
+   "location": "Abstract",
+   "quote": "about a quarter responded in a category-specific manner, e.g. to trees but not non-trees, and about one-tenth responded almost exclusively to exemplars of the trained category",
+   "value": {
+    "share_category_specific_approx": 0.25,
+    "share_almost_exclusive_to_trained_category_approx": 0.1
+   },
+   "denominator": "recorded neurons; the count is not given in the abstract",
+   "units": "fraction of neurons",
+   "notes": "Full text is behind the Wiley paywall and was not read, so the neuron count, response window and any per-exemplar response ratios are missing. The abstract also states that single neurons were not invariant enough to cover the variability among exemplars of one category, and that each neuron was selective for a limited set of exemplars. The fish category named in the brief does not appear in this abstract; it appears in Thomas et al. 2001, which analysed data from the same tree categorization task."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Vogels R (1999) Eur J Neurosci 11:1239-55",
+   "doi": "10.1046/j.1460-9568.1999.00531.x",
+   "pmid": "10103119",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper",
+   "species": "rhesus macaque",
+   "region": "anterior IT",
+   "preparation": "single-unit recording",
+   "stimulus_type": "colour photographs of trees and other objects",
+   "read_from": "abstract_only",
+   "location": "Abstract",
+   "quote": "the responses of single neurons were insufficiently stimulus invariant to accommodate the entire range of variability present in the features of exemplars within the same category",
+   "value": null,
+   "denominator": "not stated",
+   "units": "qualitative",
+   "notes": "Qualitative statement only. It argues against a single IT neuron that responds equally to every exemplar of an everyday category."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Thomas E, Van Hulle MM, Vogels R (2001) Encoding of categories by noncategory-specific neurons in the inferior temporal cortex. J Cogn Neurosci 13(2):190-200",
+   "doi": "10.1162/089892901564252",
+   "pmid": "11244545",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper",
+   "species": "macaque",
+   "region": "anterior IT",
+   "preparation": "reanalysis of single-cell spike counts recorded during tree versus non-tree categorization",
+   "stimulus_type": "200 images of trees and non-trees",
+   "read_from": "abstract_only",
+   "location": "Abstract",
+   "quote": "Most single cells responded to exemplars of more than one category while other neurons responded only to a restricted set of exemplars of a given category",
+   "value": {
+    "categorization_success_population_model": 0.83,
+    "images": 200,
+    "broad_cell_preference_margin_images": 7
+   },
+   "denominator": "200 tree and non-tree images; neuron count not given in the abstract",
+   "units": "fraction correct; images",
+   "notes": "The 83% is a classification score from a self-organizing map fed with the recorded spike counts, not a single-neuron property. The neurons that carried the category were broadly tuned cells that responded to both categories and favoured one by seven or more images. Full text not read (paywalled)."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Freedman DJ, Riesenhuber M, Poggio T, Miller EK (2003) A comparison of primate prefrontal and inferior temporal cortices during visual categorization. J Neurosci 23(12):5235-46",
+   "doi": "10.1523/JNEUROSCI.23-12-05235.2003",
+   "pmid": "12832548",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper; full text read from PMC6741148 web page",
+   "species": "rhesus macaque (2 monkeys)",
+   "region": "ITC and lateral PFC",
+   "preparation": "single-unit recording during delayed match-to-category task",
+   "stimulus_type": "computer-generated morphs between 3 cat and 3 dog prototypes (54 samples); not photographs of everyday objects",
+   "read_from": "full_text",
+   "location": "Results, category index paragraphs and Table 1",
+   "quote": "ITC: mean index = 0.025 ... (PFC: mean index = 0.072",
+   "value": {
+    "ITC_sample_index": 0.025,
+    "ITC_delay_index": 0.047,
+    "ITC_test_index": 0.161,
+    "PFC_sample_index": 0.072,
+    "PFC_delay_index": 0.141,
+    "PFC_test_index": 0.217,
+    "ITC_sample_BCD_over_WCD": 1.051,
+    "ITC_delay_BCD_over_WCD": 1.099,
+    "ITC_test_BCD_over_WCD": 1.384,
+    "PFC_sample_BCD_over_WCD": 1.155,
+    "model_shape_tuned_units_index": 0.03
+   },
+   "denominator": "stimulus-selective neurons (one-way ANOVA over 54 samples, p<0.01): ITC 213 of 443 (sample), 29 of 443 (delay), 19 of 443 (test); PFC 102 of 525, 58 of 525, 33 of 525",
+   "units": "contrast index (BCD - WCD)/(BCD + WCD), range -1 to 1",
+   "notes": "BCD is the mean response difference between two stimuli on opposite sides of the cat/dog boundary and WCD is the difference within one category, at equal morph distance. Index I converts to BCD/WCD = (1 + I)/(1 - I): ITC sample 1.025/0.975 = 1.051, delay 1.047/0.953 = 1.099, test 1.161/0.839 = 1.384. So in the sample epoch an ITC neuron's responses to two cats differed almost as much as its responses to a cat and a dog. The ITC sample value did not differ from 144 shape-tuned model units with no category training (0.03, p = 0.61). Sample epoch window: 600 ms starting 100 ms after sample onset; delay: 800 ms starting 300 ms after sample offset. The index measures differences, so it does not give a lure-to-target response ratio directly."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Freedman et al. (2003) J Neurosci 23:5235-46",
+   "doi": "10.1523/JNEUROSCI.23-12-05235.2003",
+   "pmid": "12832548",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper",
+   "species": "rhesus macaque",
+   "region": "ITC and PFC",
+   "preparation": "single-unit recording",
+   "stimulus_type": "cat/dog morphs",
+   "read_from": "full_text",
+   "location": "Results, paragraph on category-sensitive neurons and index",
+   "quote": "ITC: mean index value = 0.062, t test: p = 4.6 x 10-7",
+   "value": {
+    "ITC_category_sensitive_sample_n": 119,
+    "ITC_recorded_n": 443,
+    "ITC_category_sensitive_sample_share": 0.269,
+    "ITC_sample_index_category_sensitive": 0.062,
+    "ITC_delay_index_category_sensitive": 0.081,
+    "PFC_sample_index_category_sensitive": 0.105,
+    "PFC_delay_index_category_sensitive": 0.136,
+    "ITC_sample_BCD_over_WCD": 1.132,
+    "ITC_delay_BCD_over_WCD": 1.176
+   },
+   "denominator": "category-sensitive neurons (all cats versus all dogs, t test p<0.01): ITC 119 of 443 sample, 39 of 443 delay; PFC 90 of 525 sample, 94 of 525 delay",
+   "units": "contrast index; neuron counts",
+   "notes": "Even among ITC neurons chosen because they told cats from dogs, the index stayed small: 0.062 gives BCD/WCD = 1.062/0.938 = 1.132. 119/443 = 0.269 of recorded ITC neurons were category sensitive in the sample epoch."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Kiani R, Esteky H, Mirpour K, Tanaka K (2007) Object category structure in response patterns of neuronal population in monkey inferior temporal cortex. J Neurophysiol 97(6):4296-309",
+   "doi": "10.1152/jn.00024.2007",
+   "pmid": "17428910",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper; full text read from the publisher page (journals.physiology.org) via treg crawl4ai",
+   "species": "rhesus macaque (2 monkeys recorded)",
+   "region": "anterior IT",
+   "preparation": "single-unit recording, passive fixation, rapid serial presentation",
+   "stimulus_type": "colour photographs of natural and artificial objects on gray background, median 1,084 stimuli",
+   "read_from": "full_text",
+   "location": "Results, single-cell category selectivity and Table 3",
+   "quote": "Some cells (184/674) discriminated stimuli in one of the categories from those in any of the other categories",
+   "value": {
+    "recorded": 674,
+    "selective_single_category": 184,
+    "selective_combination": 145,
+    "selective_any": 255,
+    "selective_any_share": 0.378,
+    "cells_selective_car": 8,
+    "cells_selective_other_inanimate": 0,
+    "cells_selective_human_face": 54
+   },
+   "denominator": "674 well-isolated neurons, all recorded cells regardless of selectivity",
+   "units": "neuron counts",
+   "notes": "Response window 71 to 210 ms after stimulus onset. 184/674 = 0.273 preferred one of 13 lowest-level categories; 255/674 = 0.378 preferred a category or a combination. Among inanimate categories only cars had selective cells (8/674 = 0.012); the category 'other inanimate objects' had none. The authors report that even for category-selective cells, responses to members of the preferred category overlapped widely with responses to other categories, and the overlap largely went away only after averaging 10 to 20 cells with the same preference."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Kiani et al. (2007) J Neurophysiol 97:4296-309",
+   "doi": "10.1152/jn.00024.2007",
+   "pmid": "17428910",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper",
+   "species": "rhesus macaque",
+   "region": "anterior IT",
+   "preparation": "population analysis of 674 single units (cluster tree of response-pattern correlations)",
+   "stimulus_type": "photographs of everyday objects among 1,084 stimuli",
+   "read_from": "full_text",
+   "location": "Table 1",
+   "quote": "ratio 1 = (number of category members under the node)/(total members of the category)",
+   "value": {
+    "ratio1": {
+     "car": 0.87,
+     "furniture": 0.16,
+     "lamp": 0.19,
+     "common_tool": 0.11,
+     "kitchen_utensil": 1.0,
+     "home_appliance": 0.15,
+     "fruit": 0.12,
+     "vegetable": 0.11,
+     "food": 0.07,
+     "tree": 0.15,
+     "human_face": 0.97,
+     "fish": 0.87
+    },
+    "ratio2": {
+     "car": 0.83,
+     "kitchen_utensil": 0.03
+    },
+    "n_stimuli": {
+     "car": 23,
+     "furniture": 25,
+     "lamp": 21,
+     "common_tool": 27,
+     "kitchen_utensil": 19,
+     "home_appliance": 13,
+     "fruit": 17,
+     "vegetable": 18,
+     "food": 44,
+     "tree": 13
+    }
+   },
+   "denominator": "category members in the stimulus set (n_stimuli per category); population of 674 cells",
+   "units": "fraction of category members grouped under the best-matching node",
+   "notes": "For most everyday-object categories the best node held only 11 to 19% of the category's members, so IT population patterns did not group different exemplars of a household category together. The kitchen utensil value of 1.00 comes with ratio 2 = 0.03, meaning the node was the whole inanimate branch rather than a utensil cluster. Cars (0.87) and faces were the exceptions. These are population-pattern scores, not per-neuron response ratios."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Hung CP, Kreiman G, Poggio T, DiCarlo JJ (2005) Fast readout of object identity from macaque inferior temporal cortex. Science 310(5749):863-6",
+   "doi": "10.1126/science.1117593",
+   "pmid": "16272124",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper; publisher page science.org shows same DOI",
+   "species": "macaque",
+   "region": "IT",
+   "preparation": "multi-site recordings read out with linear classifiers",
+   "stimulus_type": "objects in 8 groups (toys, foods, human faces, monkey faces, hand/body parts, vehicles, box outlines, cats/dogs) per reference note 29",
+   "read_from": "abstract_only",
+   "location": "Abstract; reference notes 29 and 36 on the publisher page",
+   "quote": "The activity of small neuronal populations (approximately 100 randomly selected cells) over very short time intervals (as small as 12.5 milliseconds) contained unexpectedly accurate and robust information about both object \"identity\" and \"category.\"",
+   "value": {
+    "population_size_cells_approx": 100,
+    "shortest_bin_ms": 12.5,
+    "category_groups": 8,
+    "train_fraction_pictures": 0.7,
+    "test_fraction_pictures": 0.3
+   },
+   "denominator": "about 100 randomly selected sites per readout",
+   "units": "cells; ms; fraction of pictures",
+   "notes": "Main text is behind a free-registration wall and the supplement download failed, so accuracy numbers were not read. Note 36 states that a category classifier trained on 70% of the pictures and tested on the other 30% performed only slightly below the main results, which is generalization to unseen exemplars at the population level. No per-neuron exemplar invariance is reported in what was read."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Pagan M, Urban LS, Wohl MP, Rust NC (2013) Signals in inferotemporal and perirhinal cortex suggest an untangling of visual target information. Nat Neurosci 16(8):1132-9",
+   "doi": "10.1038/nn.3433",
+   "pmid": "23792943",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper; full text read from PMC3725208",
+   "species": "rhesus macaque (2 monkeys)",
+   "region": "IT and perirhinal cortex (PRH)",
+   "preparation": "single units, delayed match-to-sample target search",
+   "stimulus_type": "the same 4 images in all sessions",
+   "read_from": "full_text",
+   "location": "Methods, recordings and screening",
+   "quote": "resulted in 167 and 164 units in IT and PRH, respectively",
+   "value": {
+    "IT_units": 167,
+    "PRH_units": 164,
+    "images": 4,
+    "window_ms": [
+     80,
+     270
+    ]
+   },
+   "denominator": "units passing one-way ANOVA p<0.05 and SNR>2",
+   "units": "units; ms",
+   "notes": "This study used one exemplar per object, so it gives no measure of response to a second exemplar or to a similar lure. Its main finding is that whether a sought target is in view is read out more easily by a linear decoder in PRH than in IT."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Erickson CA, Desimone R (1999) Responses of macaque perirhinal neurons during and after visual stimulus association learning. J Neurosci 19(23):10404-16",
+   "doi": "10.1523/JNEUROSCI.19-23-10404.1999",
+   "pmid": "10575038",
+   "doi_checked": "PubMed idconv PMID to DOI and PMC6782407; title, authors and journal match the PMC page read",
+   "species": "macaque",
+   "region": "perirhinal cortex",
+   "preparation": "single units (tetrodes and tungsten electrodes) during predictor-choice GO/NO-GO task",
+   "stimulus_type": "colour pictures from photographs, artwork or diagrams, some recognizable objects, randomly paired",
+   "read_from": "full_text",
+   "location": "Results, response similarity to paired stimuli",
+   "quote": "the distribution of r values for the familiar stimuli was positive (mean r = 0.145)",
+   "value": {
+    "recorded": 386,
+    "familiar_selective_n": 121,
+    "novel_selective_n": 66,
+    "mean_r_familiar_pairs": 0.145,
+    "mean_r_novel_pairs": -0.002,
+    "R2_familiar": 0.184,
+    "R2_novel": 0.131,
+    "cells_sig_z_familiar": 17,
+    "cells_sig_z_novel": 4
+   },
+   "denominator": "stimulus-selective cells: 121 tested with familiar pairs, 66 with novel pairs, out of 386 recorded",
+   "units": "Pearson r between a cell's mean responses to the two stimuli of each pair, across 8 pairs",
+   "notes": "Window 75 to 250 ms after stimulus onset. The paired pictures were unrelated images made to go together by training, not two exemplars of one object, so this is the closest perirhinal measure of learned response similarity rather than of exemplar invariance. 17/121 = 0.14 of familiar-pair cells had a significant correlation. A correlation near 0.15 means a cell's response to one picture says little about its response to the partner."
+  },
+  {
+   "group": "object_invariance",
+   "source": "Quian Quiroga R, Reddy L, Kreiman G, Koch C, Fried I (2005) Invariant visual representation by single neurons in the human brain. Nature 435(7045):1102-7",
+   "doi": "10.1038/nature03687",
+   "pmid": "15973409",
+   "doi_checked": "PubMed esummary via get_article_metadata: DOI, title, authors, journal, year, volume and pages match the cited paper; nature.com page shows same DOI",
+   "species": "human (epilepsy patients with depth electrodes)",
+   "region": "medial temporal lobe (hippocampus, amygdala, entorhinal and parahippocampal cortex)",
+   "preparation": "single and multi-units, screening then testing sessions",
+   "stimulus_type": "3 to 8 different pictures of each person, landmark or object; mostly famous people",
+   "read_from": "abstract_only",
+   "location": "Abstract; Figure 4 legend on the publisher page; supplementary notes PDF",
+   "quote": "Distribution of the area under the ROC curves for the 51 units (out of 132 responsive units) showing an invariant representation.",
+   "value": {
+    "invariant_units": 51,
+    "responsive_units": 132,
+    "invariant_share": 0.386,
+    "pictures_per_item": [
+     3,
+     8
+    ]
+   },
+   "denominator": "132 responsive units",
+   "units": "units",
+   "notes": "51/132 = 0.386 of responsive units responded to several different pictures of the same item. The split by region and by item type (people versus landmarks or objects) was not available in what was read. Supplementary examples of non-face items are a unit for the Sydney Opera House and Baha'i Temple and a unit for the Tower of Pisa, both in hippocampus. Main text is paywalled."
+  }
+ ],
+ "not_found": {
+  "human_mtl": [
+   "Valdez 2015: count of units responding to two or more representations of one object. Responses were pooled over the four representations of each object, and only one multi-unit met the invariance criterion.",
+   "Valdez 2015: responsive count for multi-units, so s over responsive SUA plus MUA cannot be formed.",
+   "Any human study printing the response to a second exemplar of an everyday object as a share of the response to the preferred picture. Reber 2019 and Cao 2025 test 10 exemplars per everyday-object category but show within-category curves only in figures.",
+   "Per-unit share of preferred-picture presentations with a response, as a printed number, in Quian Quiroga 2007, Reber 2019, Mormann 2011, Bausch 2021 or Cao 2025.",
+   "A Fano factor for human MTL concept-cell responses in any paper read here.",
+   "Kreiman, Koch, Fried 2000 Nat Neurosci and Nature: full text paywalled; within-category exemplar responses, trial counts and presentation times not reachable.",
+   "Fried, MacDonald, Wilson 1997 Neuron and Reddy et al. 2006 Curr Biol: open-archive full text not retrievable through the fetch service; abstracts only.",
+   "Quian Quiroga 2005 Nature: no new object or landmark numbers sought beyond the held entry."
+  ],
+  "ventral": [
+   "Vogels 1999 full text: Wiley paywall; neuron count, response window, per-exemplar response ratios and the share of neurons responding similarly to all exemplars were not read.",
+   "Hung et al. 2005 main text and supplement: science.org requires free registration and the supplement PDF fetch failed (provider busy, then timeout); classifier accuracies for category and identity were not read.",
+   "No source read gives, per neuron, the response to a second exemplar of the same everyday object as a share of the response to the best exemplar. Freedman 2003 gives a difference index on morphs and Kiani 2007 gives response distributions only in figures, which were not read by eye.",
+   "Miyashita, Naya and Sakai perirhinal/TE pair-association papers (e.g. Sakai and Miyashita 1991 Nature) were not fetched; Erickson and Desimone 1999 report that Sakai and Miyashita found a pair-response correlation of similar size, but that value was not read from the source.",
+   "Meyer and Rust perirhinal or IT recordings with multiple exemplars per object: none found in the searches run; the Rust-lab study read (Pagan 2013) used four images only.",
+   "Primate entorhinal single-unit data on different exemplars of the same everyday object: none found.",
+   "Human perirhinal single units with object stimuli: none found. Human microwire studies found (Quian Quiroga 2005; Kreiman, Koch, Fried 2000, PMID 10966627; Mormann et al. 2008, PMID 18768680) sample hippocampus, amygdala, entorhinal and parahippocampal cortex; their per-region invariance values for objects were not read.",
+   "TEO-specific values: none found in the sources read."
+  ]
+ },
+ "treg_spend": {
+  "human_mtl": {
+   "balance_before_usd": 20.20885,
+   "balance_after_usd": 19.20074,
+   "this_task_calls_usd": 0.00325,
+   "calls": [
+    {
+     "endpoint": "crawl4ai.web.scrape",
+     "pages": 8,
+     "usd_each": 0.00025,
+     "note": "Valdez, Reber, Mormann 2011, Quiroga 2007, Kreiman Nat Neurosci, Kreiman Nature, Bausch 2021, Cao 2025"
+    },
+    {
+     "endpoint": "treg.web.extract (served by crawl4ai)",
+     "pages": 1,
+     "usd_each": 0.00025,
+     "note": "Reddy 2006 open-archive page, summary only"
+    },
+    {
+     "endpoint": "serper.google.serp.scholar",
+     "calls": 1,
+     "usd_each": 0.001
+    },
+    {
+     "endpoint": "crawl4ai and linkup failures (jneurosci.org, cell.com x2, cell.com via linkup)",
+     "usd": 0.0
+    }
+   ],
+   "note": "The team balance fell by 1.00811 USD during the task, far more than the 0.00325 USD these calls cost; other sessions share the balance. The task total is the sum of per-call cost_usd values returned by treg."
+  },
+  "ventral": {
+   "balance_before_usd": 20.20885,
+   "balance_after_usd": 19.20074,
+   "team_balance_change_usd": 1.00811,
+   "this_task_calls_usd": 0.00486,
+   "calls": {
+    "crawl4ai.web.scrape_charged": 6,
+    "crawl4ai.web.scrape_free_failures": 4,
+    "serper.google.serp.scholar": 1,
+    "treg.google.serp.organic": 1,
+    "tinyfish.web.search.publications": 2,
+    "treg.web.extract_timeout_uncharged": 1
+   },
+   "note": "The balance is shared by the team. call_result lists other sessions' calls in the same minutes, so most of the 1.008 USD drop is other work. This task's charged calls sum to 6 x 0.00025 + 0.001 + 0.00038 + 2 x 0.00099 = 0.00486 USD."
+  }
+ }
+}

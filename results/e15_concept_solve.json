@@ -1,0 +1,227 @@
+{
+ "what": "E14 concept grid's needed values beside recorded ranges (E15 step 2)",
+ "grid_cells_passing": [
+  {
+   "g": 0.6,
+   "iota": 0.75,
+   "sigma": 0.5
+  },
+  {
+   "g": 0.6,
+   "iota": 1.0,
+   "sigma": 0.5
+  }
+ ],
+ "g": {
+  "rows": {
+   "screened_pictures_of_people": {
+    "values": {
+     "Quian Quiroga 2005, all MTL, 51 of 132": 0.386,
+     "Quian Quiroga 2009, hippocampus and EC, visual": 0.75,
+     "Rey 2020, identities, 36 of 47": 0.77,
+     "Bausch 2021, picture and name, 61 of 128": 0.477
+    },
+    "range": [
+     0.386,
+     0.77
+    ],
+    "note": "pictures chosen in a screening session because they drove a unit"
+   },
+   "unscreened_animals_landmarks_people": {
+    "values": {
+     "Valdez 2015, responsive single units": "0 of 122",
+     "Valdez 2015, all units": "1 of 1573"
+    },
+    "range": [
+     0.0,
+     0.00064
+    ],
+    "note": "three web photographs and the printed name per item, no screening; the one invariant cluster was a multi-unit"
+   },
+   "everyday_objects_upper_bound": {
+    "values": {
+     "Reber 2019, responsive units with more than one response, amygdala": 0.57,
+     "Reber 2019, responsive units with more than one response, hippocampus": 0.43,
+     "Reber 2019, responsive units with more than one response, entorhinal": 0.46,
+     "Reber 2019, responsive units with more than one response, parahippocampal": 0.65
+    },
+    "range_hippocampus_EC": [
+     0.0,
+     0.46
+    ],
+    "note": "a unit counted here responds to two or more of 100 everyday-object pictures, of any category, so the share bounds the invariant share from above; the lower end 0 is Valdez's unscreened count"
+   },
+   "inferior_temporal_everyday_objects": {
+    "values": {
+     "Kiani 2007, cells selective for other inanimate objects": "0 of 674"
+    },
+    "note": "monkey anterior IT, about 1,084 photographs"
+   }
+  },
+  "verdict": {
+   "needed": 0.6,
+   "inside_screened_people": true,
+   "inside_objects_hippocampus_EC": false,
+   "stop_rule_2_met": false,
+   "text": "0.6 lies inside the screened range for pictures of people (0.39 to 0.77) and above every bound for objects in hippocampus and EC (0 to 0.46, a loose upper bound). The upper end is not below 0.3, so stop rule 2 alone does not rule the lead out. The object class includes Valdez's animals and landmarks, a choice made with the data in view (addition 1)."
+  }
+ },
+ "sigma": {
+  "needed": 0.5,
+  "needed_q": {
+   "sigma_0.25": 0.941,
+   "sigma_0.5": 0.8,
+   "sigma_1": 0.5
+  },
+  "recorded_shared": {
+   "q at 33 ms": 0.47,
+   "sigma at 33 ms": 1.062,
+   "q at 264 ms": 0.96,
+   "sigma at 264 ms or longer, upper end": 0.204
+  },
+  "recorded_independent": {
+   "cells per concept needed for sigma 0.5 from independent misses": {
+    "p_0.5": 4.0,
+    "p_0.667": 2.0,
+    "p_0.8": 1.0
+   },
+   "cells active per stimulus, Waydo 2006 estimate (their assumption of 1e9 MTL neurons)": 5000000.0,
+   "cross-unit trial correlations": "minor (Quian Quiroga 2007: trial shuffling never lowered decoding)"
+  },
+  "grid_rows_at_sigma_0.25": [
+   {
+    "g": 0.2,
+    "iota": 0.5,
+    "rec": 0.797,
+    "ldi": 0.493,
+    "old_lure": 0.004,
+    "passes": false
+   },
+   {
+    "g": 0.2,
+    "iota": 0.75,
+    "rec": 0.797,
+    "ldi": 0.555,
+    "old_lure": 0.012,
+    "passes": false
+   },
+   {
+    "g": 0.2,
+    "iota": 1.0,
+    "rec": 0.797,
+    "ldi": 0.605,
+    "old_lure": 0.024,
+    "passes": false
+   },
+   {
+    "g": 0.4,
+    "iota": 0.5,
+    "rec": 0.811,
+    "ldi": 0.632,
+    "old_lure": 0.005,
+    "passes": false
+   },
+   {
+    "g": 0.4,
+    "iota": 0.75,
+    "rec": 0.811,
+    "ldi": 0.716,
+    "old_lure": 0.021,
+    "passes": false
+   },
+   {
+    "g": 0.4,
+    "iota": 1.0,
+    "rec": 0.811,
+    "ldi": 0.725,
+    "old_lure": 0.059,
+    "passes": false
+   },
+   {
+    "g": 0.6,
+    "iota": 0.5,
+    "rec": 0.806,
+    "ldi": 0.701,
+    "old_lure": 0.009,
+    "passes": false
+   },
+   {
+    "g": 0.6,
+    "iota": 0.75,
+    "rec": 0.806,
+    "ldi": 0.739,
+    "old_lure": 0.058,
+    "passes": false
+   },
+   {
+    "g": 0.6,
+    "iota": 1.0,
+    "rec": 0.806,
+    "ldi": 0.608,
+    "old_lure": 0.206,
+    "passes": false
+   },
+   {
+    "g": 0.8,
+    "iota": 0.5,
+    "rec": 0.81,
+    "ldi": 0.674,
+    "old_lure": 0.039,
+    "passes": false
+   },
+   {
+    "g": 0.8,
+    "iota": 0.75,
+    "rec": 0.81,
+    "ldi": 0.595,
+    "old_lure": 0.207,
+    "passes": false
+   },
+   {
+    "g": 0.8,
+    "iota": 1.0,
+    "rec": 0.81,
+    "ldi": 0.26,
+    "old_lure": 0.553,
+    "passes": false
+   }
+  ],
+  "stop_rule_2b_met": true,
+  "text": "Recognition is the only recorded factor shared across the population. At 264 ms or longer it is present on 0.96 of trials, which caps the shared spread at sigma 0.20, below 0.25, where no grid cell passes. Independent misses reach sigma 0.5 only with 2 to 4 cells per concept, against millions estimated.",
+  "nearest_cell_at_sigma_0.25": {
+   "g": 0.8,
+   "iota": 1.0,
+   "ldi": 0.259609375,
+   "ldi_sd_over_seeds": 0.021953294903454833,
+   "ldi_bar": 0.26,
+   "old_lure": 0.5530859375,
+   "text": "fails the LDI bar by 0.0004, within the sd over seeds (0.022); it needs g 0.8 and iota 1.0, above the screened range for people (top 0.77) and every object bound"
+  }
+ },
+ "iota": {
+  "needed": [
+   0.75,
+   1.0
+  ],
+  "recorded_people": {
+   "Rey 2020, P(respond to another picture)": 0.78
+  },
+  "nearest_for_objects": {
+   "Kiani 2007, share of a category's members in its best IT cluster": {
+    "furniture": 0.16,
+    "lamp": 0.19,
+    "common_tool": 0.11,
+    "home_appliance": 0.15,
+    "fruit": 0.12,
+    "vegetable": 0.11,
+    "food": 0.07
+   },
+   "Freedman 2003, ITC category index, sample epoch": 0.025,
+   "Freedman 2003, between / within response difference": 1.051
+  },
+  "text": "unmeasured for objects: no source gives a unit's response to another exemplar of an everyday object as a share of its preferred response. In monkey IT, two exemplars of one category differ almost as much as two categories (ratio 1.05), and the IT population groups only 0.07 to 0.19 of an everyday category's members together."
+ },
+ "stimulus_mapping": "the model's test items are handwritten characters from unfamiliar alphabets, seen once; concept responses are recorded only for items the person already knows",
+ "lead_ruled_out": true,
+ "step_3": "not written: sigma lies outside its recorded range, iota is unmeasured for objects and no stimulus set is usable"
+}

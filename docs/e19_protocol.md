@@ -48,3 +48,17 @@ Order: treg (Google Scholar through it, at most $0.50 in total), then PubMed and
 ## What is never fitted
 
 No exponent, threshold or margin is set from p(old | lure), the lure excess or any recognition answer, and none is set at the value the solve needs.
+
+## Addition before any model run (2026-11-24): the candidate whose need lies inside its range, its ends and the run
+
+The arithmetic (`results/e19_arithmetic.json`, `results/e19_gauss_rect.json`) and the sources (`results/source_data/e19_sources.json`) are set side by side in `results/e19_needed_vs_recorded.md`. One candidate was added after the sources were read, because the one perirhinal-adjacent in-vivo intracellular description of the input-to-firing rule found in full text is neither of the three rules above:
+
+4. **Gaussian rectification** (Carandini 2004, cat V1, anaesthetized, 22 cells). Firing follows the instantaneous potential, R = k [V − V_thresh]+^n, and the potential is Gaussian around its stimulus mean with sd σ. Its values are recorded: V_thresh − V_rest = 8.0 ± 4.2 mV and n = 1.1 ± 0.6 over the population; for one example cell, 5.1 mV, n = 1.2, σ 2.8 to 4.0 mV (3.3 mV at rest), and stimulus mean potentials 6.4 and 10.4 mV above rest. With those values the drop after a 13% to 21% depression is 0.22 to 0.44, and over the population ends 0.15 to 0.74, against δ_cell 0.44 (0.29 to 0.69 over E11's f ends). The need lies inside the recorded range, so this candidate is run. Rules 1 to 3 are not run: rule 1's need lies far outside what the module can reach, and rules 2 and 3 have no recorded range for an exponent of rate on synaptic drive.
+
+**How the rule enters the module.** For picture x and cell i, the evoked depolarization is ΔV_i = ΔV_end × E_i / Ē(x), with Ē(x) the mean drive of all cells with initial weights, and the rate is E[(V − D)+^n] with V ~ N(ΔV_i, σ). D = 5.1 mV, n = 1.2, σ = 3.3 mV, all from the example cell, so the values come from one recorded cell together. The module's subtractive threshold is dropped. Depression is E18's: every synapse from an active input onto a familiarity cell whose rate is above zero is multiplied by 1 − d. Under Gaussian noise every cell has a rate above zero, so every familiarity cell's active synapses are depressed at every viewing; that is the E18 rule applied as written, not a choice made for this run.
+
+**Ends.** ΔV_end = 6.4 mV and 10.4 mV, the example cell's two stimulus mean potentials stated in the source, each at d = 0.13 and 0.21. No value between them is run.
+
+**Run.** `scripts/e19_run.py`, E18's pipeline otherwise unchanged: background seed 0 (lists 0 to 7, criterion only) and evaluation seed 300 list 0, four settings, at most 3 processes at once. Stop rule as above: hippocampus-removed lure excess below 0.10 at both ends of ΔV, on every readout and both values of d, means stop.
+
+**Prediction Q4.** Each depressed cell keeps responding at an immediate repeat (δ_cell 0.25 to 0.40, from the arithmetic), so the silencing E18 found is gone. Because every familiarity cell responds to every drawing and the layer II code is dense (share 0.356), each synapse is depressed about 45 times over a 128-drawing list; foils keep under 1% of their response, and the lure excess stays below 0.10, so the stop rule is met. The synthetic list probe in `results/e19_arithmetic.json` (power-law and pool rules, every cell responding) gave foils keeping 1.4% or less and a lure excess of 0 to 0.10.

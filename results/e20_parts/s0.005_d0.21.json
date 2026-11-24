@@ -1,0 +1,93 @@
+{
+ "s": 0.005,
+ "d": 0.21,
+ "cells": 40000,
+ "familiarity_cells": 10000,
+ "measures_all_cells": {
+  "lifetime_share_mean": 0.004468359375,
+  "lifetime_share_median": 0.001953125,
+  "lifetime_share_responsive_cells_median": 0.00390625,
+  "cells_never_responding": 0.367925,
+  "population_share_mean": 0.004468359375,
+  "a_lifetime_mean_responsive": 0.005209016318103568,
+  "S_lifetime_mean_responsive": 0.9967377370746203,
+  "a_population_mean": 0.0026797547480265265,
+  "S_population_mean": 0.9973451788814456,
+  "responder_overlap_unrelated_mean": 0.013803817501323907,
+  "centred_population_r_mean": -0.0019497523661310189,
+  "centred_population_r_range": [
+   -0.006554168249865428,
+   0.03835975987889473
+  ],
+  "n_pictures": 512
+ },
+ "measures_familiarity_cells": {
+  "lifetime_share_mean": 0.00453359375,
+  "lifetime_share_median": 0.001953125,
+  "lifetime_share_responsive_cells_median": 0.00390625,
+  "cells_never_responding": 0.369,
+  "population_share_mean": 0.004533593749999999,
+  "a_lifetime_mean_responsive": 0.005284451227592675,
+  "S_lifetime_mean_responsive": 0.9966621545429992,
+  "a_population_mean": 0.00275718744856503,
+  "S_population_mean": 0.9973425468061157,
+  "responder_overlap_unrelated_mean": 0.015097675122026194,
+  "centred_population_r_mean": -0.0019273740504212212,
+  "centred_population_r_range": [
+   -0.008538908009298999,
+   0.08959357999105591
+  ],
+  "n_pictures": 512
+ },
+ "lure_responder_overlap": [
+  0.035727725444037316,
+  0.02608798687765453,
+  0.0321676296349847,
+  0.021660352266437942,
+  0.021698158463407346
+ ],
+ "delta_cell": 1.0,
+ "T": {
+  "C1": 0.03353000431716794,
+  "C2": 0.022593178874658223,
+  "C3": 0.04043747301770039,
+  "C4": 0.02647863001870773,
+  "C5": 0.024320046049791336,
+  "foil": 0.012519787019715067
+ },
+ "kept_after_list": {
+  "repeat": 0.0,
+  "C1": 0.30682077408562086,
+  "foil": 0.3208454810495627
+ },
+ "excess": {
+  "p2": {
+   "p_old": {
+    "repeat": 1.0,
+    "foil": 0.015625,
+    "C1": 0.0,
+    "C2": 0.015625,
+    "C3": 0.0,
+    "C4": 0.0,
+    "C5": 0.03125
+   },
+   "p_old_lure": 0.009375,
+   "lure_minus_foil": -0.00625,
+   "ties_at_theta": 5
+  },
+  "p3": {
+   "p_old": {
+    "repeat": 1.0,
+    "foil": 0.015625,
+    "C1": 0.0,
+    "C2": 0.03125,
+    "C3": 0.015625,
+    "C4": 0.0,
+    "C5": 0.03125
+   },
+   "p_old_lure": 0.015625,
+   "lure_minus_foil": 0.0,
+   "ties_at_theta": 1
+  }
+ }
+}

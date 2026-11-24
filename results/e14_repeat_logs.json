@@ -1,0 +1,152 @@
+{
+ "intact": {
+  "final_cells": {
+   "mean": 66.077734375,
+   "median": 65.0
+  },
+  "cue_cells": {
+   "mean": 16.2546875,
+   "median": 16.0
+  },
+  "paired_overlap": {
+   "mean": 0.5449855066406251,
+   "median": 0.546875
+  },
+  "rounds": {
+   "mean": 27.5404296875,
+   "median": 28.0
+  },
+  "fixed": {
+   "mean": 0.0,
+   "median": 0.0
+  },
+  "dg_follow": {
+   "mean": 0.5968100765625,
+   "median": 0.596154
+  },
+  "w_final_mean": {
+   "mean": 1.327636059765625,
+   "median": 1.327504
+  },
+  "sustained_cells": {
+   "mean": 0.105859375,
+   "median": 0.0
+  },
+  "after_fixed": {
+   "mean": 0.8818359375,
+   "median": 1.0
+  },
+  "n_repeats": 5120,
+  "share_last_change_in_last_2_steps": 0.9025390625,
+  "corr_with_completion": {
+   "rounds": -0.014988282211259411,
+   "dg_follow": 0.15612173688581713,
+   "w_final_mean": 0.3157679274246312,
+   "final_cells": 0.3083530715677559,
+   "cue_cells": 0.10934093556679474
+  }
+ },
+ "no_recurrent": {
+  "final_cells": {
+   "mean": 47.9453125,
+   "median": 47.0
+  },
+  "cue_cells": {
+   "mean": 16.2546875,
+   "median": 16.0
+  },
+  "paired_overlap": {
+   "mean": 0.43341244472656254,
+   "median": 0.433333
+  },
+  "rounds": {
+   "mean": 27.297265625,
+   "median": 28.0
+  },
+  "fixed": {
+   "mean": 0.0,
+   "median": 0.0
+  },
+  "dg_follow": {
+   "mean": 0.690992047265625,
+   "median": 0.690909
+  },
+  "w_final_mean": {
+   "mean": 1.30350377421875,
+   "median": 1.303138
+  },
+  "sustained_cells": {
+   "mean": 0.02734375,
+   "median": 0.0
+  },
+  "after_fixed": {
+   "mean": 0.969921875,
+   "median": 1.0
+  },
+  "n_repeats": 5120,
+  "share_last_change_in_last_2_steps": 0.8234375,
+  "corr_with_completion": {
+   "rounds": 0.00794362723026348,
+   "dg_follow": 0.10764838014759985,
+   "w_final_mean": 0.17747142572144564,
+   "final_cells": 0.5095335556500198,
+   "cue_cells": 0.11087310004184918
+  }
+ },
+ "no_dg": {
+  "final_cells": {
+   "mean": 2.6232421875,
+   "median": 3.0
+  },
+  "cue_cells": {
+   "mean": 17.4126953125,
+   "median": 17.0
+  },
+  "paired_overlap": {
+   "mean": 0.019798512499999997,
+   "median": 0.014706
+  },
+  "rounds": {
+   "mean": 26.6283203125,
+   "median": 27.0
+  },
+  "fixed": {
+   "mean": 0.0,
+   "median": 0.0
+  },
+  "dg_follow": {
+   "mean": -1.0,
+   "median": -1.0
+  },
+  "w_final_mean": {
+   "mean": 0.9713007041015624,
+   "median": 1.014711
+  },
+  "sustained_cells": {
+   "mean": 0.0,
+   "median": 0.0
+  },
+  "after_fixed": {
+   "mean": 1.0,
+   "median": 1.0
+  },
+  "n_repeats": 5120,
+  "share_last_change_in_last_2_steps": 0.657421875,
+  "corr_with_completion": {
+   "rounds": -0.02674864552548883,
+   "w_final_mean": 0.30203239934162446,
+   "final_cells": 0.7024262831926349,
+   "cue_cells": -0.03650753277476362
+  }
+ },
+ "granule_burst_redraw": {
+  "active_granule_cells_median_repeat": 554.0,
+  "top68_kept_mossy_only": {
+   "mean": 0.4705882668495178,
+   "sd": 0.06713699549436569,
+   "inputs_per_thorny_cell": 5.1706666666666665
+  },
+  "top68_kept_mossy_only_no_redraw_check": 1.0,
+  "top68_kept_if_every_cell_bursts_or_fires_singly_alike": "1 by construction"
+ }
+}

@@ -58,3 +58,9 @@ Jannuzi and colleagues 2026: per IT unit, for the mnemonic similarity task's lur
 ## Outputs
 
 Script `scripts/e25_recorded_it.py` (data paths passed as arguments; data never committed), output `results/e25_recorded_it.json`, write-up `results/e25.md`.
+
+## Addition, 2026-11-24 (after steps 1 and 2 ran)
+
+- The stop rule did not end E25: on the main unit set, repeats at L = 30 reach 2.79 foil sd at d = 0.385 (0.82 at d = 0.0011), so step 3 is due.
+- Step 3 could not be run. The Jannuzi and colleagues figshare files (doi 10.6084/m9.figshare.30813176) return HTTP 403 on the storage redirect and HTTP 202 with no content from the alternate download address, for an automated client. The folder made for them is empty. Step 3 waits until the IT lure files (`procData_Lure_FR_IT_Final.mat`, `procData_Lure_FV_IT_Final.mat`, `procData_Lure_VE_IT_Final.mat`, with `README_procData.txt` and `count_spikes.m`) are downloaded by hand into that folder.
+- One check added before writing up, not in the method above: the half-peak share with the peak taken over random 300-image subsets (Rust and DiCarlo's image count), because a peak over 1,000 images is higher and lowers every share. Script `scripts/e25_share_300.py`, output `results/e25_share_300.json`.

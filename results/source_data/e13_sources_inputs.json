@@ -1,0 +1,772 @@
+{
+ "title": "Source values for the input side of CA3 completion experiments: entorhinal change under double rotation, rate remapping and morphing, LEC Arc overlap, and what the reviews claim about CA1/CA3 input-output curves",
+ "built": "2026-11-24",
+ "rules": "Every entry was read in the text named in read_from; 'abstract_only' entries could be read only as abstracts; 'secondary' entries report a study as described by the paper read; 'computed_here' entries show their arithmetic in notes. DOIs and PMIDs checked against PubMed metadata (get_article_metadata or the PubMed ID converter) on 2026-11-24. Author-posted PDFs on the Leutgeb lab publications page and journal open-archive pages were used; no Sci-Hub, pirate, ResearchGate/academia.edu or archived copies. No value was read from a figure image (none could be retrieved). Extends e12_sources.json group ca3_completion; Vazdarjanova & Guzowski 2004, Lee et al. 2004 and Neunuebel & Knierim 2014 values are not repeated here.",
+ "groups": {
+  "input_change_arc": "Arc/catFISH or unit measures of entorhinal or perirhinal input change for same-environment-altered (A/A'), A/A and A/B manipulations",
+  "input_change_double_rotation": "Entorhinal (MEC, LEC) and head-direction input change in the local/global double-rotation paradigm (Lee et al. 2004; Neunuebel & Knierim 2014)",
+  "input_change_morph": "Leutgeb rate-remapping, room and morph experiments (CA3/CA1 population-vector correlation and rate overlap) and MEC grid change under the same manipulations",
+  "review_claim": "What Guzowski, Knierim & Moser 2004 (and Knierim & Neunuebel 2016) say about CA1 and CA3 output change as a function of input change"
+ },
+ "entries": [
+  {
+   "source": "Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ (2013) Conflicts between local and global spatial frameworks dissociate neural representations of the lateral and medial entorhinal cortex. J Neurosci 33(22):9246-9258",
+   "doi": "10.1523/JNEUROSCI.0946-13.2013",
+   "pmid": "23719794",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23719794): title, authors Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ, J Neurosci 2013 33(22):9246-58, DOI matches; PMC3747988.",
+   "read_from": "full text, PMC3747988 article HTML (pmc.ncbi.nlm.nih.gov) read through a page-extraction service; figures (images) not retrievable",
+   "species": "rat (Long-Evans, male, 5-6 months)",
+   "preparation": "freely moving, multi-tetrode recording of superficial LEC (3 rats) and MEC (4 rats); circular track (76/56 cm outer/inner diameter), 4 textured local-cue quadrants, 6 global cues on curtain; 3 STD sessions interleaved with 2 MIS (double-rotation) sessions per day; spikes off-track and <1 cm/s excluded",
+   "group": "input_change_double_rotation",
+   "question": 2,
+   "kind": "measured",
+   "location": "Results, paragraph on Figure 6, and Figure 6 legend",
+   "quote": "The numbers of cells in each category are as follows: LEC: total (87), CW (1), CCW (8), appear (4), disappear (5), ambiguous (69); MEC: total (148), CW (46), CCW (14), appear(4), disappear (7), ambiguous (77).",
+   "value": {
+    "LEC": {
+     "total": 87,
+     "CW_global": 1,
+     "CCW_local": 8,
+     "appear": 4,
+     "disappear": 5,
+     "ambiguous": 69
+    },
+    "MEC": {
+     "total": 148,
+     "CW_global": 46,
+     "CCW_local": 14,
+     "appear": 4,
+     "disappear": 7,
+     "ambiguous": 77
+    }
+   },
+   "units": "cell counts (cell-session comparisons STD1 vs MIS, pooled over 45/90/135/180 degree mismatches)",
+   "denominator": "cells meeting activity criteria (>=20 spikes, mean rate <10 Hz) in the preceding STD or the MIS session; pooled across all mismatch angles",
+   "window": "whole track session; on-track, velocity >=1 cm/s",
+   "notes": "Classification rule (Methods): rate map of MIS rotated in 5-degree steps and correlated with STD; peak r >= 0.6 at a CW angle = CW (global cue control), at a CCW angle = CCW (local cue control); peak < 0.6 = ambiguous; appear/disappear by >=20 spikes in only one session. Counts are not broken down by mismatch angle in the text (by-angle rotation angles only in Fig. 10, not read). Same categories as Lee et al. 2004 and Neunuebel & Knierim 2014 CA3/DG counts already in e12_sources.json. Text: 'the most common response was ambiguous, accounting for ~80% of the LEC cells and ~50% of the MEC cells.'"
+  },
+  {
+   "source": "Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ (2013) Conflicts between local and global spatial frameworks dissociate neural representations of the lateral and medial entorhinal cortex. J Neurosci 33(22):9246-9258",
+   "doi": "10.1523/JNEUROSCI.0946-13.2013",
+   "pmid": "23719794",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23719794): title, authors Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ, J Neurosci 2013 33(22):9246-58, DOI matches; PMC3747988.",
+   "read_from": "full text, PMC3747988 article HTML (pmc.ncbi.nlm.nih.gov) read through a page-extraction service; figures (images) not retrievable",
+   "species": "rat (Long-Evans, male, 5-6 months)",
+   "preparation": "freely moving, multi-tetrode recording of superficial LEC (3 rats) and MEC (4 rats); circular track (76/56 cm outer/inner diameter), 4 textured local-cue quadrants, 6 global cues on curtain; 3 STD sessions interleaved with 2 MIS (double-rotation) sessions per day; spikes off-track and <1 cm/s excluded",
+   "group": "input_change_double_rotation",
+   "question": 2,
+   "kind": "computed_here",
+   "location": "computed from the Figure 6 legend counts (entry above)",
+   "quote": null,
+   "value": {
+    "LEC": {
+     "CW_share": 0.011,
+     "CCW_share": 0.092,
+     "ambiguous_share": 0.793,
+     "appear_share": 0.046,
+     "disappear_share": 0.057,
+     "active_both_sessions_share": 0.897,
+     "rotated_coherently_share": 0.103
+    },
+    "MEC": {
+     "CW_share": 0.311,
+     "CCW_share": 0.095,
+     "ambiguous_share": 0.52,
+     "appear_share": 0.027,
+     "disappear_share": 0.047,
+     "active_both_sessions_share": 0.926,
+     "rotated_coherently_share": 0.405
+    }
+   },
+   "units": "fraction of classified cells",
+   "denominator": "LEC 87, MEC 148",
+   "notes": "LEC: 1/87 = 0.0115; 8/87 = 0.092; 69/87 = 0.793; 4/87 = 0.046; 5/87 = 0.057; active in both = (87-4-5)/87 = 78/87 = 0.897; CW+CCW = 9/87 = 0.103. MEC: 46/148 = 0.311; 14/148 = 0.095; 77/148 = 0.520; 4/148 = 0.027; 7/148 = 0.047; active in both = (148-11)/148 = 137/148 = 0.926; CW+CCW = 60/148 = 0.405. Same arithmetic as the e12 CA3/CA1 'rotated_share' values for Lee 2004 (CA3 0.592, CA1 0.272), so the input and output shares can be set side by side. 'Active in both sessions' is high in both EC areas: EC changes which locations cells fire at, not which cells fire.",
+   "window": null
+  },
+  {
+   "source": "Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ (2013) Conflicts between local and global spatial frameworks dissociate neural representations of the lateral and medial entorhinal cortex. J Neurosci 33(22):9246-9258",
+   "doi": "10.1523/JNEUROSCI.0946-13.2013",
+   "pmid": "23719794",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23719794): title, authors Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ, J Neurosci 2013 33(22):9246-58, DOI matches; PMC3747988.",
+   "read_from": "full text, PMC3747988 article HTML (pmc.ncbi.nlm.nih.gov) read through a page-extraction service; figures (images) not retrievable",
+   "species": "rat (Long-Evans, male, 5-6 months)",
+   "preparation": "freely moving, multi-tetrode recording of superficial LEC (3 rats) and MEC (4 rats); circular track (76/56 cm outer/inner diameter), 4 textured local-cue quadrants, 6 global cues on curtain; 3 STD sessions interleaved with 2 MIS (double-rotation) sessions per day; spikes off-track and <1 cm/s excluded",
+   "group": "input_change_double_rotation",
+   "question": 2,
+   "kind": "measured",
+   "location": "Results, paragraph on Figure 8 (polar plots of population correlation)",
+   "quote": "For both MEC and LEC populations, the highest correlations corresponded to the rotation (±9°) of one of the cue sets (LEC 45° = 26; LEC 90° = 44; LEC 135° = 76; LEC 180° = 90; MEC 45° = 342; MEC 90° = 317; MEC 135° = 290; MEC 180° = 274).",
+   "value": {
+    "LEC_peak_angle_deg": {
+     "45": 26,
+     "90": 44,
+     "135": 76,
+     "180": 90
+    },
+    "MEC_peak_angle_deg": {
+     "45": 342,
+     "90": 317,
+     "135": 290,
+     "180": 274
+    },
+    "expected_local_rotation_deg": {
+     "45": 22.5,
+     "90": 45,
+     "135": 67.5,
+     "180": 90
+    },
+    "expected_global_rotation_deg_as_CW": {
+     "45": 337.5,
+     "90": 315,
+     "135": 292.5,
+     "180": 270
+    }
+   },
+   "units": "degrees (angle of the peak of the STD1-vs-MIS population-vector correlation polar plot; CCW = local, values near 360 minus half-mismatch = global)",
+   "denominator": "population vectors from all cells meeting criteria in either session, 360 one-degree bins",
+   "notes": "Expected angles computed here: each cue set rotates by half the net mismatch (e.g. 180 = 90 CCW local + 90 CW global, per Methods). LEC peaks follow local cues, MEC peaks follow global cues. The PEAK CORRELATION MAGNITUDES (the number needed for an input-overlap value) are printed only in Figure 8 polar plots, which could not be retrieved (see not_found). Text on magnitude: MEC 'band of high correlation was maintained for the 45°, 90°, and 135° mismatches, but the band was primarily degraded in the 180° mismatch'; LEC 'every LEC correlation matrix appeared unstructured', STD-STD peak correlations 'near 0'.",
+   "window": null
+  },
+  {
+   "source": "Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ (2013) Conflicts between local and global spatial frameworks dissociate neural representations of the lateral and medial entorhinal cortex. J Neurosci 33(22):9246-9258",
+   "doi": "10.1523/JNEUROSCI.0946-13.2013",
+   "pmid": "23719794",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23719794): title, authors Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ, J Neurosci 2013 33(22):9246-58, DOI matches; PMC3747988.",
+   "read_from": "full text, PMC3747988 article HTML (pmc.ncbi.nlm.nih.gov) read through a page-extraction service; figures (images) not retrievable",
+   "species": "rat (Long-Evans, male, 5-6 months)",
+   "preparation": "freely moving, multi-tetrode recording of superficial LEC (3 rats) and MEC (4 rats); circular track (76/56 cm outer/inner diameter), 4 textured local-cue quadrants, 6 global cues on curtain; 3 STD sessions interleaved with 2 MIS (double-rotation) sessions per day; spikes off-track and <1 cm/s excluded",
+   "group": "input_change_double_rotation",
+   "question": 2,
+   "kind": "measured",
+   "location": "Results, paragraphs on Figures 7 and 8",
+   "quote": "The peak correlations for the STD–STD plots (gray lines) were near 0, and for every mismatch angle, the amount that the peak (green lines) shifted was within 9° of the local cue rotation (although the LEC 135° graph had a second peak that under-rotated the local cues).",
+   "value": "LEC STD-STD population correlation peak 'near 0' (qualitative; exact values only in Fig. 8B, not read); MEC STD-STD band of high correlation on the diagonal; MEC STD-MIS band kept at 45, 90, 135 degrees, 'primarily degraded' at 180 degrees",
+   "units": "Pearson r of population vectors (qualitative)",
+   "denominator": "as above",
+   "notes": "Also from the Results: 'In contrast to MEC, every LEC correlation matrix appeared unstructured (Fig. 7B), suggesting that the spatially nonspecific LEC representations ... showed considerable variability from one session to the next, even in the STD 1 versus STD 2 comparisons.' So the LEC baseline (STD-STD) similarity is itself low on this track; an input-overlap calculation should take LEC STD-STD as its ceiling, not 1. Reading caution: the sentence can mean either that the STD-STD peaks sat near the 0-degree angle (the reading the parallel MEC sentence suggests) or that the peak correlation values were near 0; Figure 8 is needed to settle it. Knierim & Neunuebel 2016 (separate entry) describes LEC STD-STD as 'poorly tuned', consistent with low magnitude.",
+   "window": null
+  },
+  {
+   "source": "Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ (2013) Conflicts between local and global spatial frameworks dissociate neural representations of the lateral and medial entorhinal cortex. J Neurosci 33(22):9246-9258",
+   "doi": "10.1523/JNEUROSCI.0946-13.2013",
+   "pmid": "23719794",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23719794): title, authors Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ, J Neurosci 2013 33(22):9246-58, DOI matches; PMC3747988.",
+   "read_from": "full text, PMC3747988 article HTML (pmc.ncbi.nlm.nih.gov) read through a page-extraction service; figures (images) not retrievable",
+   "species": "rat (Long-Evans, male, 5-6 months)",
+   "preparation": "freely moving, multi-tetrode recording of superficial LEC (3 rats) and MEC (4 rats); circular track (76/56 cm outer/inner diameter), 4 textured local-cue quadrants, 6 global cues on curtain; 3 STD sessions interleaved with 2 MIS (double-rotation) sessions per day; spikes off-track and <1 cm/s excluded",
+   "group": "input_change_double_rotation",
+   "question": 2,
+   "kind": "measured",
+   "location": "Results, paragraph on Figure 10 (individual cell rotation angles)",
+   "quote": "The mean vector length for MEC cells was significant for all mismatch angles <180° (denoted by an asterisk; Rayleigh's test, p < 0.002). Furthermore, the direction of the mean vector in all mismatch sessions corresponded to a global cue rotation. LEC responses were more variable and only the mean vectors of the smallest and largest mismatch angles were significant (Rayleigh's test, 45° and 180°, p < 0.03).",
+   "value": {
+    "MEC_mean_vector_significant_at_deg": [
+     45,
+     90,
+     135
+    ],
+    "LEC_mean_vector_significant_at_deg": [
+     45,
+     180
+    ]
+   },
+   "units": "Rayleigh test outcome",
+   "denominator": "cells classified CW, CCW or ambiguous at each angle",
+   "notes": "Mean vector lengths themselves only in Fig. 10 (not read). Per-rat angular deviations are in Table 1 (read; LEC rats mean deviation from local 24.77, 36.79, 26.35 deg vs from global 91.07, 86.96, 103.61 deg; MEC rat 159 mean deviation from local 100.46 vs global 26.64 deg; remaining MEC rows truncated in the extracted table).",
+   "window": null
+  },
+  {
+   "source": "Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ (2013) Conflicts between local and global spatial frameworks dissociate neural representations of the lateral and medial entorhinal cortex. J Neurosci 33(22):9246-9258",
+   "doi": "10.1523/JNEUROSCI.0946-13.2013",
+   "pmid": "23719794",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 23719794): title, authors Neunuebel JP, Yoganarasimha D, Rao G, Knierim JJ, J Neurosci 2013 33(22):9246-58, DOI matches; PMC3747988.",
+   "read_from": "full text, PMC3747988 article HTML (pmc.ncbi.nlm.nih.gov) read through a page-extraction service; figures (images) not retrievable",
+   "species": "rat (Long-Evans, male, 5-6 months)",
+   "preparation": "freely moving, multi-tetrode recording of superficial LEC (3 rats) and MEC (4 rats); circular track (76/56 cm outer/inner diameter), 4 textured local-cue quadrants, 6 global cues on curtain; 3 STD sessions interleaved with 2 MIS (double-rotation) sessions per day; spikes off-track and <1 cm/s excluded",
+   "group": "input_change_double_rotation",
+   "question": 2,
+   "kind": "measured",
+   "location": "Materials and Methods, Data analyses",
+   "quote": "The linearized firing rate maps were smoothed using a Gaussian smoothing algorithm (σ = 5.34°).",
+   "value": {
+    "smoothing_sigma_deg": 5.34,
+    "rotation_step_deg": 5,
+    "classification_r_threshold": 0.6,
+    "track_outer_diameter_cm": 76,
+    "track_inner_diameter_cm": 56
+   },
+   "units": "degrees of track; cm",
+   "notes": "No field width, field size or spatial autocorrelation width for MEC or LEC is printed in the text. Spatial information scores (2D) are in Fig. 3E,F only (not read); text: LEC spatially nonspecific vs MEC 'significantly more spatial modulation' (Mann-Whitney). Inclusion in first STD session: '77% of LEC (44 of 57) and 80% of MEC (77 of 96) units met inclusion criteria.' Discussion: MEC cells often had multiple fields on the track; apparent MEC 'remapping' attributed to grid shifts moving fields on/off the track.",
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Knierim JJ, Neunuebel JP (2016) Tracking the flow of hippocampal computation: Pattern separation, pattern completion, and attractor dynamics. Neurobiol Learn Mem 129:38-49",
+   "doi": "10.1016/j.nlm.2015.10.008",
+   "pmid": "26514299",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 26514299): title, authors Knierim JJ, Neunuebel JP, Neurobiol Learn Mem 2016 129:38-49, DOI matches; author manuscript PMC4792674.",
+   "read_from": "full text, PMC4792674 author manuscript XML (NCBI efetch); Figure 6 image not retrievable (only caption)",
+   "species": "rat",
+   "group": "input_change_double_rotation",
+   "question": 2,
+   "kind": "secondary",
+   "location": "Section 'DG performs pattern separation on its EC inputs' and 'CA3 performs pattern completion...'; Figure 6 caption",
+   "quote": "The MEC maintains a high degree of correlation between the standard and mismatch sessions, but the representation is controlled by the global cues ( Figure 6A ). Thus, the MEC representation cannot explain the local-cue-controlled, coherent representations retrieved by the CA3 network. The LEC has weakly correlated representations between all standard and mismatch sessions ( Figure 6B ), and the DG has weakly correlated representations between standard sessions and mismatch sessions > 45° ( Figure 6C ).",
+   "value": "qualitative: MEC STD-MIS correlation high but global-cue-rotated, degrading gracefully with mismatch; LEC weak at all angles (and in STD-STD); DG well-formed at 45 degrees, almost decorrelated > 90 degrees; CA3 well-formed at all angles and local-cue controlled",
+   "units": "population-vector correlation (qualitative)",
+   "preparation": "review of Neunuebel et al. 2013 (MEC, LEC), Neunuebel & Knierim 2014 (DG, CA3 with significant spatial information), Lee et al. 2004 (CA1, CA3), Yoganarasimha et al. 2006 (thalamic head-direction cells)",
+   "notes": "Figure 6 puts MEC, LEC, DG and CA3 STD-vs-MIS polar plots side by side (the one figure that would give input and output correlations on one scale), but the image could not be retrieved (see not_found). Key statement for the calculation: because the CA3 representation follows the LOCAL cues, the relevant input overlap for CA3 is the local-cue-aligned overlap, which in MEC is not significantly above shuffle (Neunuebel 2013: 'the correlation value of the unshuffled MEC data corresponding to the local cues was never significantly larger than the shuffled distribution (p > 0.52)'), and in LEC is weak. In the authors' words, 'Since the only cues that CA3 receives about the local cues appear to come from these weakly correlated inputs, this provides strong evidence for pattern completion in CA3 (i.e., a large Δinput results in a smaller Δoutput).' Also: head-direction cells 'changed their preferred firing directions to follow the global cues'; 'Whenever more than one head direction cell was recorded simultaneously (range 2-7 cells), all of the head direction cells rotated by the same amount.'",
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Knierim JJ, Neunuebel JP (2016) Tracking the flow of hippocampal computation: Pattern separation, pattern completion, and attractor dynamics. Neurobiol Learn Mem 129:38-49",
+   "doi": "10.1016/j.nlm.2015.10.008",
+   "pmid": "26514299",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 26514299): title, authors Knierim JJ, Neunuebel JP, Neurobiol Learn Mem 2016 129:38-49, DOI matches; author manuscript PMC4792674.",
+   "read_from": "full text, PMC4792674 author manuscript XML (NCBI efetch); Figure 6 image not retrievable (only caption)",
+   "species": "rat",
+   "group": "review_claim",
+   "question": 4,
+   "kind": "secondary",
+   "location": "Section 'Classic theories of DG function' (Figure 2C text) and section 'CA1 representations reflect a (linear?) combination of CA3 and EC inputs'",
+   "quote": "Lacking both the numerical expansion between the input and output layers of DG and the strong, recurrent collateral system of CA3, CA1 is thought to show a more linear relationship between its inputs and outputs (as Δinput increases, Δoutput increases by approximately the same amount).",
+   "value": "CA1 described as approximately linear (delta-output ~ delta-input) in a hypothesised input-output curve (Fig. 2C); CA3 as sigmoidal (Fig. 2B); DG as saturating above the diagonal (Fig. 2A). All three curves are presented as hypothetical.",
+   "units": "qualitative",
+   "notes": "The review says the CA1 curve is a hypothesis taken from Guzowski et al. 2004: 'Figure 2C shows the hypothesized relationship between input changes and output changes for CA1 ( Guzowski et al., 2004 ).' It adds that linearity refers to CA1's own inputs (EC plus CA3), not to the environmental manipulation: 'if one could measure precisely the changes in the CA1 inputs and the changes in the CA1 outputs, the input-output curve might show a linear change as in Fig 2C , even if the output of CA1 plotted relative to changes in the experimental manipulations is highly nonlinear.' The x-axis of Fig. 2A is defined as the difference in the combined MEC+LEC representations, 'quantified by the correlation of neural population activity between the representations of each event (a high Δinput corresponds to a low correlation between the two representations).'",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Guzowski JF, Knierim JJ, Moser EI (2004) Ensemble dynamics of hippocampal regions CA3 and CA1. Neuron 44(4):581-584",
+   "doi": "10.1016/j.neuron.2004.11.003",
+   "pmid": "15541306",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 15541306): title, authors Guzowski JF, Knierim JJ, Moser EI, Neuron 2004 44(4):581-4, Review, DOI matches.",
+   "read_from": "full text, cell.com article page (www.cell.com/neuron/fulltext/S0896-6273(04)00717-2; Elsevier open-archive user license shown on the page) read through a page-extraction service; the Figure 1 image and its full caption were not in the extracted text",
+   "species": "rat (review)",
+   "group": "review_claim",
+   "question": 4,
+   "kind": "secondary",
+   "location": "Abstract",
+   "quote": "The results provide converging evidence that CA3 is capable of performing nonlinear transformations of sensory input patterns, whereas CA1 may represent changes in input in a more linear fashion.",
+   "value": "CA1 'more linear' (hedged: 'may'); CA3 nonlinear",
+   "units": "qualitative",
+   "notes": "The word 'linear' for CA1 appears in the abstract and the figure title; the main text phrases it as CA1 'reacted to the altered input patterns by creating similarly altered output representations' (Lee et al. 2004a) and 'CA1 neurons remain more faithful to their inputs' (Leutgeb et al. 2004).",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Guzowski JF, Knierim JJ, Moser EI (2004) Ensemble dynamics of hippocampal regions CA3 and CA1. Neuron 44(4):581-584",
+   "doi": "10.1016/j.neuron.2004.11.003",
+   "pmid": "15541306",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 15541306): title, authors Guzowski JF, Knierim JJ, Moser EI, Neuron 2004 44(4):581-4, Review, DOI matches.",
+   "read_from": "full text, cell.com article page (www.cell.com/neuron/fulltext/S0896-6273(04)00717-2; Elsevier open-archive user license shown on the page) read through a page-extraction service; the Figure 1 image and its full caption were not in the extracted text",
+   "species": "rat (review)",
+   "group": "review_claim",
+   "question": 4,
+   "kind": "secondary",
+   "location": "Main text, Figure 1 title and the paragraph that cites it",
+   "quote": "Figure 1 Hypothetical Nonlinear Transformation of Input Patterns in CA3 but Not CA1",
+   "value": "Figure 1 is a schematic (titled 'Hypothetical'), not data; it draws the McClelland & Goddard 1996 sigmoid for CA3",
+   "units": "qualitative",
+   "notes": "Text introducing it: 'This competition between pattern completion (or generalization) and pattern separation has been modeled as a sigmoidal function (McClelland and Goddard, 1996) . Small changes to the input cause the hippocampus to perform a pattern completion operation, resulting in an output representation that is more similar than its inputs; as the inputs become increasingly dissimilar, the hippocampus switches to a pattern separation mode, and its outputs become even more dissimilar than its inputs (Figure 1) .' The full caption was not retrieved (only the title).",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Guzowski JF, Knierim JJ, Moser EI (2004) Ensemble dynamics of hippocampal regions CA3 and CA1. Neuron 44(4):581-584",
+   "doi": "10.1016/j.neuron.2004.11.003",
+   "pmid": "15541306",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 15541306): title, authors Guzowski JF, Knierim JJ, Moser EI, Neuron 2004 44(4):581-4, Review, DOI matches.",
+   "read_from": "full text, cell.com article page (www.cell.com/neuron/fulltext/S0896-6273(04)00717-2; Elsevier open-archive user license shown on the page) read through a page-extraction service; the Figure 1 image and its full caption were not in the extracted text",
+   "species": "rat (review)",
+   "group": "review_claim",
+   "question": 4,
+   "kind": "secondary",
+   "location": "Main text, paragraph on assumptions (caveat)",
+   "quote": "One important caveat regarding all of these studies is that they rely on assumptions about the nature of the input representations to the hippocampus.",
+   "value": "The review states that no entorhinal input change was measured in any of the three studies; the input axis is assumed",
+   "units": "qualitative",
+   "notes": "Continues: '(1) when there are small changes to the environment, the CA3 representations of the standard and probe trials are more coherent than the input from the entorhinal cortex; and (2) when there are larger changes to the environment, the CA3 representations are more orthogonal than the entorhinal inputs. These assumptions must be tested directly in future experiments by measuring the ensemble properties of entorhinal cortex under these conditions'. Data cited: Lee et al. 2004a Nature 430:456 (double rotation, CA3 vs CA1); Leutgeb et al. 2004 Science 305:1295 (rooms and enclosures); Vazdarjanova & Guzowski 2004 J Neurosci 24:6489 (Arc/Homer1a catFISH, A/A, A/A', A/B); also Lee et al. 2004b Neuron 42:803, Brun et al. 2002, a J.K. Leutgeb et al. 2004 SfN abstract (shape morph, preliminary). It quotes no numbers from these studies.",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Guzowski JF, Knierim JJ, Moser EI (2004) Ensemble dynamics of hippocampal regions CA3 and CA1. Neuron 44(4):581-584",
+   "doi": "10.1016/j.neuron.2004.11.003",
+   "pmid": "15541306",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 15541306): title, authors Guzowski JF, Knierim JJ, Moser EI, Neuron 2004 44(4):581-4, Review, DOI matches.",
+   "read_from": "full text, cell.com article page (www.cell.com/neuron/fulltext/S0896-6273(04)00717-2; Elsevier open-archive user license shown on the page) read through a page-extraction service; the Figure 1 image and its full caption were not in the extracted text",
+   "species": "rat (review)",
+   "group": "review_claim",
+   "question": 4,
+   "kind": "secondary",
+   "location": "Main text, paragraph after Leutgeb et al. 2004 summary",
+   "quote": "These results show that overlapping input patterns are orthogonalized in ensembles of CA3 neurons whereas CA1 neurons remain more faithful to their inputs.",
+   "value": "qualitative",
+   "units": "qualitative",
+   "notes": "Also: 'Like the two neurophysiological studies, the gene imaging study thus points to a discontinuous distribution of ensemble overlap in CA3, in contrast to a more continuous distribution in CA1.' And on Lee et al. 2004a: 'it appears that even a 180° mismatch in that study was not a strong enough environmental change to trigger complete pattern separation in CA3.'",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Leutgeb S, Leutgeb JK, Treves A, Moser MB, Moser EI (2004) Distinct ensemble codes in hippocampal areas CA3 and CA1. Science 305(5688):1295-1298",
+   "doi": "10.1126/science.1100265",
+   "pmid": "15272123",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 15272123): title, authors, Science 2004 305(5688):1295-8, DOI matches; PDF itself prints DOI 10.1126/science.1100265.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/Leutgeb-2004.pdf), converted with pdftotext; supplementary material not read",
+   "species": "rat (Long-Evans)",
+   "preparation": "tetrode recordings in CA3 and CA1 (146 CA3, 244 CA1 cells compared across rooms, 10 rats); foraging in enclosures (large square, small square, small circle) in three rooms A, B, C; 10-min trials",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "measured",
+   "location": "Results, paragraphs on Fig. 2B and 2C",
+   "quote": "With identical square boxes in A and B (high similarity), the overlap in CA1 was almost as large as with repeated testing in the same room (0.55 for AB versus 0.63 for AA′ and 0.66 for BB′). With squares of different size (medium similarity), the overlap decreased to 0.43.",
+   "value": {
+    "CA1": {
+     "AA_prime": 0.63,
+     "BB_prime": 0.66,
+     "AB_identical_boxes": 0.55,
+     "AB_different_size": 0.43,
+     "AB_different_size_and_shape": 0.32,
+     "expected_independent_low_similarity": 0.28
+    }
+   },
+   "units": "rate overlap (mean over cells of lower rate / higher rate between two trials)",
+   "denominator": "CA1 pyramidal cells active in at least one of the two trials",
+   "window": "10-min trials",
+   "notes": "Next sentence: 'With boxes that differed both in size and shape (low similarity), the overlap was no longer distinguishable from the expected value obtained with random permutations (0.32 versus 0.28).' Per-animal: 'high similarity values were 0.56 and 0.54; medium similarity, 0.53, 0.45, and 0.32; low similarity, 0.41, 0.34, and 0.27'. The overlap measure is defined in the Fig. 2 legend: 'Overlap was measured by averaging across cells the ratio between the lower and higher rates in a pair of trials'. It is a rate ratio, not the Arc P(both) score. The 'expected' value is for independent firing (permutation)."
+  },
+  {
+   "source": "Leutgeb S, Leutgeb JK, Treves A, Moser MB, Moser EI (2004) Distinct ensemble codes in hippocampal areas CA3 and CA1. Science 305(5688):1295-1298",
+   "doi": "10.1126/science.1100265",
+   "pmid": "15272123",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 15272123): title, authors, Science 2004 305(5688):1295-8, DOI matches; PDF itself prints DOI 10.1126/science.1100265.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/Leutgeb-2004.pdf), converted with pdftotext; supplementary material not read",
+   "species": "rat (Long-Evans)",
+   "preparation": "tetrode recordings in CA3 and CA1 (146 CA3, 244 CA1 cells compared across rooms, 10 rats); foraging in enclosures (large square, small square, small circle) in three rooms A, B, C; 10-min trials",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "measured",
+   "location": "Results, paragraph on Fig. 2B (CA3) and following",
+   "quote": "In CA3, representations for A and B were nearly independent. The measured overlap ranged from 0.11 to 0.14 for the four possible comparisons of A and B (AB, AB′, A′B, and A′B′, where A and B are the first 10-min blocks in each room and A′ and B′ the second). These values were not significantly different from the expected overlap for independent firing, which ranged from 0.12 to 0.14",
+   "value": {
+    "CA3_AB_overlap_range": [
+     0.11,
+     0.14
+    ],
+    "CA3_expected_independent_range": [
+     0.12,
+     0.14
+    ],
+    "CA1_AB_overlap_range": [
+     0.36,
+     0.42
+    ],
+    "CA1_expected_range": [
+     0.26,
+     0.28
+    ],
+    "CA3_info_bits_tau150ms": 0.54,
+    "CA3_info_sem": 0.06,
+    "CA1_info_bits_tau150ms": 0.3,
+    "CA1_info_sem": 0.05,
+    "active_fraction_CA3_range": [
+     0.17,
+     0.32
+    ],
+    "active_fraction_CA1_range": [
+     0.48,
+     0.66
+    ]
+   },
+   "units": "rate overlap; bits; fraction of cells active above 0.25 Hz",
+   "denominator": "CA3 / CA1 cells compared across rooms (146 CA3, 244 CA1, 10 rats)",
+   "window": "10-min blocks",
+   "notes": "CA1 quote: 'In CA1, however, there was significant overlap between the representations for A and B. Observed values ranged from 0.36 to 0.42, whereas expected values were between 0.26 and 0.28'. Active fraction: 'With a rate threshold of 0.25 Hz, the proportion of active cells ranged from 0.17 (B) to 0.32 (A) in CA3 and from 0.48 (C) to 0.66 (A) in CA1'. 'Shared features had no effect in CA3 (Fig. 2C).' Novel room C: CA3 overlap with A or B 0.16 vs expected 0.14; CA1 0.38 vs expected 0.24. No entorhinal recording in this paper; the input change between rooms is not measured."
+  },
+  {
+   "source": "Leutgeb S, Leutgeb JK, Barnes CA, Moser EI, McNaughton BL, Moser MB (2005) Independent codes for spatial and episodic memory in hippocampal neuronal ensembles. Science 309(5734):619-623",
+   "doi": "10.1126/science.1114037",
+   "pmid": "16040709",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16040709): title, authors, Science 2005 309(5734):619-23, DOI matches.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/S-Leutgeb-and-Moser-2005.pdf), converted with pdftotext; Table 1 read from the text layer (column order CA3, CA1 confirmed against the Results text); supplement not read",
+   "species": "rat",
+   "preparation": "330 CA3 and 487 CA1 cells, dorsal hippocampus, 10 rats, 12-tetrode arrays; variable cue-constant place (black vs white box, or circle vs square, same room) and variable place-constant cue (identical black square boxes in two rooms)",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "measured",
+   "location": "Table 1 (Spatial firing rate statistics), median population vector correlation rows",
+   "quote": "Median population vector correlation Constant cue and place 0.91 0.83 Color 0.91 0.85 Shape 0.94 0.85 Room 0.91 0.75 Black-white 0.58 0.73 Circle-square 0.24 0.57 Room1-room2 –0.03 0.25",
+   "value": {
+    "CA3": {
+     "constant_cue_and_place": 0.91,
+     "control_color_set": 0.91,
+     "control_shape_set": 0.94,
+     "control_room_set": 0.91,
+     "black_vs_white": 0.58,
+     "circle_vs_square": 0.24,
+     "room1_vs_room2": -0.03
+    },
+    "CA1": {
+     "constant_cue_and_place": 0.83,
+     "control_color_set": 0.85,
+     "control_shape_set": 0.85,
+     "control_room_set": 0.75,
+     "black_vs_white": 0.73,
+     "circle_vs_square": 0.57,
+     "room1_vs_room2": 0.25
+    }
+   },
+   "units": "median Pearson r of spatial population vectors (rate maps of all cells, including silent ones, stacked per x-y bin)",
+   "denominator": "all recorded cells (330 CA3, 487 CA1) per condition",
+   "notes": "Quote reproduces the text layer of the table (column order CA3 then CA1; checked against Results text, e.g. place-field correlation 'In CA3, the median spatial correlations in the black-white and square-circle conditions were 0.82 and 0.83 ... In CA1 ... (black-white: 0.78 ...) or slightly lower (square-circle: 0.65'). Rows 'Color', 'Shape', 'Room' are the repeated-same-condition controls within each protocol. Same-room rate remapping (colour, shape) changes CA3 PV correlation to 0.58 and 0.24 while CA1 keeps 0.73 and 0.57; different rooms give CA3 -0.03, CA1 0.25.",
+   "window": null
+  },
+  {
+   "source": "Leutgeb S, Leutgeb JK, Barnes CA, Moser EI, McNaughton BL, Moser MB (2005) Independent codes for spatial and episodic memory in hippocampal neuronal ensembles. Science 309(5734):619-623",
+   "doi": "10.1126/science.1114037",
+   "pmid": "16040709",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16040709): title, authors, Science 2005 309(5734):619-23, DOI matches.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/S-Leutgeb-and-Moser-2005.pdf), converted with pdftotext; Table 1 read from the text layer (column order CA3, CA1 confirmed against the Results text); supplement not read",
+   "species": "rat",
+   "preparation": "330 CA3 and 487 CA1 cells, dorsal hippocampus, 10 rats, 12-tetrode arrays; variable cue-constant place (black vs white box, or circle vs square, same room) and variable place-constant cue (identical black square boxes in two rooms)",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "measured",
+   "location": "Table 1, median place-field correlation and median relative rate change rows",
+   "quote": "Median relative firing rate change (unsigned rate difference divided by rate sum) Constant cue and place 0.12 (1.3-fold) 0.14 (1.3-fold) Color 0.10 (1.2-fold) 0.13 (1.3-fold) Shape 0.12 (1.3-fold) 0.13 (1.3-fold) Room 0.14 (1.3-fold) 0.16 (1.4-fold) Black-white 0.59 (3.9-fold) 0.19 (1.5-fold) Circle-square 0.74 (6.9-fold) 0.30 (1.9-fold) Room1-room2 0.97 (61.6-fold) 0.42 (2.4-fold)",
+   "value": {
+    "median_place_field_correlation": {
+     "CA3": {
+      "constant": 0.94,
+      "color_ctrl": 0.93,
+      "shape_ctrl": 0.97,
+      "room_ctrl": 0.92,
+      "black_white": 0.82,
+      "circle_square": 0.83,
+      "room1_room2": -0.1
+     },
+     "CA1": {
+      "constant": 0.88,
+      "color_ctrl": 0.87,
+      "shape_ctrl": 0.93,
+      "room_ctrl": 0.84,
+      "black_white": 0.78,
+      "circle_square": 0.65,
+      "room1_room2": 0.0
+     }
+    },
+    "median_rate_change_diff_over_sum": {
+     "CA3": {
+      "constant": 0.12,
+      "color_ctrl": 0.1,
+      "shape_ctrl": 0.12,
+      "room_ctrl": 0.14,
+      "black_white": 0.59,
+      "circle_square": 0.74,
+      "room1_room2": 0.97
+     },
+     "CA1": {
+      "constant": 0.14,
+      "color_ctrl": 0.13,
+      "shape_ctrl": 0.13,
+      "room_ctrl": 0.16,
+      "black_white": 0.19,
+      "circle_square": 0.3,
+      "room1_room2": 0.42
+     }
+    }
+   },
+   "units": "median Pearson r (place fields of active cells); |r1-r2|/(r1+r2)",
+   "denominator": "cells active in at least one condition",
+   "notes": "Place-field correlation values were read from the table text layer as 14 numbers in row order (constant, color, shape, room, black-white, circle-square, room1-room2) x (CA3, CA1); the black-white and circle-square values match the Results text exactly, which confirms the order. No entorhinal data in this paper.",
+   "window": null
+  },
+  {
+   "source": "Leutgeb JK, Leutgeb S, Treves A, Meyer R, Barnes CA, McNaughton BL, Moser MB, Moser EI (2005) Progressive transformation of hippocampal neuronal representations in 'morphed' environments. Neuron 48(2):345-358",
+   "doi": "10.1016/j.neuron.2005.09.007",
+   "pmid": "16242413",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16242413): title, authors, Neuron 2005 48(2):345-58, DOI matches; PDF prints DOI 10.1016/j.neuron.2005.09.007.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/1-s20-S0896627305007737-main-bfc3.pdf), converted with pdftotext",
+   "species": "rat (Long-Evans, male, 7 rats)",
+   "preparation": "simultaneous CA3 and CA1 tetrode recordings; familiar square and circle enclosures (pretraining 16-19 days, direct transitions), then a 7-step morph box from square to circle in one room; PVs from 256 shared 5x5 cm bins",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "measured",
+   "location": "Results, 'Rate remapping' paragraph on Figure 2E (pretraining, direct square/circle transitions)",
+   "quote": "In CA3, population vectors from corresponding locations in the square and circular box were only weakly correlated at the end of pretraining (0.26 ± 0.01; mean correlation ± SEM), indicating strong pattern separation between the two shapes of the box (Figure 2E). Recordings from identical boxes remained highly correlated (0.87 ± 0.01). A similar but less extensive difference was observed in CA1 (different shapes: 0.44 ± 0.01; same shape: 0.70 ± 0.01",
+   "value": {
+    "CA3": {
+     "square_vs_circle": 0.26,
+     "sem": 0.01,
+     "same_shape": 0.87,
+     "same_shape_sem": 0.01
+    },
+    "CA1": {
+     "square_vs_circle": 0.44,
+     "sem": 0.01,
+     "same_shape": 0.7,
+     "same_shape_sem": 0.01
+    }
+   },
+   "units": "mean Pearson r of composite population vectors over 256 shared bins",
+   "denominator": "all recorded CA3 or CA1 cells",
+   "notes": "PDF renders ± as '6'; restored here. Spatial correlation of individual cells square vs circle: CA3 0.74 ± 0.05 vs 0.89 ± 0.02 same shape; CA1 0.46 ± 0.03 vs 0.73 ± 0.02 (rate remapping, not global remapping).",
+   "window": null
+  },
+  {
+   "source": "Leutgeb JK, Leutgeb S, Treves A, Meyer R, Barnes CA, McNaughton BL, Moser MB, Moser EI (2005) Progressive transformation of hippocampal neuronal representations in 'morphed' environments. Neuron 48(2):345-358",
+   "doi": "10.1016/j.neuron.2005.09.007",
+   "pmid": "16242413",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16242413): title, authors, Neuron 2005 48(2):345-58, DOI matches; PDF prints DOI 10.1016/j.neuron.2005.09.007.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/1-s20-S0896627305007737-main-bfc3.pdf), converted with pdftotext",
+   "species": "rat (Long-Evans, male, 7 rats)",
+   "preparation": "simultaneous CA3 and CA1 tetrode recordings; familiar square and circle enclosures (pretraining 16-19 days, direct transitions), then a 7-step morph box from square to circle in one room; PVs from 256 shared 5x5 cm bins",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "measured",
+   "location": "Results, 'Progressive Transformation in CA3 Ensembles during Morphing' (Figure 4) and CA1 section (Figure 6)",
+   "quote": "During the first morph sequence in each direction, the mean correlation with the initial set of population vectors decreased in approximately equal steps, from 0.91 ± 0.004 (shape 1 versus 2 in Figure 1C) to 0.50 ± 0.02 (shape 1 versus 7, i.e., square and circle).",
+   "value": {
+    "CA3": {
+     "PV_shape1_vs_2_first_morph": 0.91,
+     "PV_shape1_vs_7_first_morph": 0.5,
+     "PV_shape1_vs_7_repeated_morph": 0.37,
+     "PV_square_circle_pretraining": 0.26,
+     "rate_overlap_square_circle_pretraining": 0.1,
+     "rate_overlap_first_morph": 0.24,
+     "rate_overlap_repeated_morph": 0.19
+    },
+    "CA1": {
+     "PV_square_circle_morph": 0.38,
+     "PV_square_circle_pretraining": 0.44,
+     "rate_overlap_morph": 0.18,
+     "rate_overlap_pretraining": 0.26
+    },
+    "CA3_scrambled_order": {
+     "PV_shape1_vs_2": 0.88,
+     "PV_shape1_vs_7": 0.46,
+     "rate_overlap": 0.32
+    },
+    "CA1_scrambled_order": {
+     "PV_shape1_vs_2": 0.77,
+     "PV_shape1_vs_7": 0.51,
+     "rate_overlap": 0.3
+    },
+    "CA3_curtains_experiment": {
+     "PV_shape1_vs_2": 0.91,
+     "PV_shape1_vs_7": 0.46
+    }
+   },
+   "units": "mean Pearson r of population vectors; rate overlap",
+   "denominator": "all recorded cells",
+   "notes": "CA3 'decreased in approximately equal steps' across the 7 morph shapes; intermediate step values only in Figure 4C/E (not read). CA1: 'The decrease in population vector correlations, overlap, and individual spatial correlations was approximately linear (Figure 6).' and 'population vector correlations were even lower during morphing than during pretraining (0.38 ± 0.01 versus 0.44 ± 0.01'. Hysteresis: 'Repetition of the morph sequence reduced the hysteresis ... Overlap values decreased from 0.24 ± 0.05 to 0.19 ± 0.03; population vector correlations decreased from 0.50 ± 0.02 to 0.37 ± 0.01.' Single cells: only 83 of 341 CA1 cells (24.3%) fit a sigmoid. No entorhinal recording; the input change per morph step is geometric only (the box shape).",
+   "window": null
+  },
+  {
+   "source": "Leutgeb JK, Leutgeb S, Treves A, Meyer R, Barnes CA, McNaughton BL, Moser MB, Moser EI (2005) Progressive transformation of hippocampal neuronal representations in 'morphed' environments. Neuron 48(2):345-358",
+   "doi": "10.1016/j.neuron.2005.09.007",
+   "pmid": "16242413",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 16242413): title, authors, Neuron 2005 48(2):345-58, DOI matches; PDF prints DOI 10.1016/j.neuron.2005.09.007.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/1-s20-S0896627305007737-main-bfc3.pdf), converted with pdftotext",
+   "species": "rat (Long-Evans, male, 7 rats)",
+   "preparation": "simultaneous CA3 and CA1 tetrode recordings; familiar square and circle enclosures (pretraining 16-19 days, direct transitions), then a 7-step morph box from square to circle in one room; PVs from 256 shared 5x5 cm bins",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "secondary",
+   "location": "Discussion",
+   "quote": "The apparent lack of remapping in superficial layers of the entorhinal cortex (Quirk et al., 1992; M. Fyhn, T. Hafting, A. Treves, M.-B. Moser, and E.I. Moser, 2004, Soc. Neuroci., abstract) speaks against a neocortical origin for any type of hippocampal remapping, but the conditions and the extent of remapping in this area are far from established.",
+   "value": "qualitative: no remapping in superficial EC under these manipulations (cited, unpublished abstract)",
+   "units": "qualitative",
+   "notes": "Secondary statement on the input side; no number.",
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Leutgeb JK, Moser EI (2007) Enigmas of the dentate gyrus. Neuron 55(2):176-178 (Preview)",
+   "doi": "10.1016/j.neuron.2007.07.002",
+   "pmid": "17640520",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 17640520): title 'Enigmas of the dentate gyrus.', authors Leutgeb JK, Moser EI, Neuron 2007 55(2):176-8, DOI matches; PDF prints DOI 10.1016/j.neuron.2007.07.002.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (file leutgeblabs.com/s/Leutgeb-and-Moser_2007.pdf, linked there as the 2007 Science paper but holding this Neuron preview)",
+   "species": "rat (review)",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "secondary",
+   "location": "Main text, paragraph 3",
+   "quote": "The fact that there is no detectable change in simultaneous recordings from the medial entorhinal cortex under these circumstances (Fyhn et al., 2007; Leutgeb et al., 2007) raises the possibility that rate-based pattern-separation mechanisms originate in the dentate gyrus.",
+   "value": "MEC change during CA3 rate remapping: 'no detectable change' (qualitative, as reported by the authors of the primary studies)",
+   "units": "qualitative",
+   "notes": "'These circumstances' = small changes in sensory input that cause rate remapping in CA3. Also: global remapping 'is invariably associated with a shift in the spatial inputs from the entorhinal cortex (Fyhn et al., 2007)'. Best available statement of the input change for the rate-remapping manipulations; the primary numbers (Fyhn 2007, Leutgeb 2007 Science) were not read (abstract only).",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Leutgeb S, Leutgeb JK (2007) Pattern separation, pattern completion, and new neuronal codes within a continuous CA3 map. Learn Mem 14(11):745-757",
+   "doi": "10.1101/lm.703907",
+   "pmid": "18007018",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 18007018): title, authors Leutgeb S, Leutgeb JK, Learn Mem 2007 14(11):745-57, DOI matches; PDF prints doi:10.1101/lm.703907.",
+   "read_from": "full text, author-posted PDF on the Leutgeb lab publications page (leutgeblabs.com/s/Leutgeb_2007.pdf)",
+   "species": "rat (review)",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "secondary",
+   "location": "Section 'A second form of remapping occurs within a coordinate system'",
+   "quote": "In accordance with such a mechanism, it was found that medial entorhinal grid cells showed unchanged firing patterns (Fyhn et al. 2007; Leutgeb et al. 2007) and that most place fields in CA3 and CA1 retained their firing location when animals were tested in a task that altered visual cues without ambiguity about the animals' current location (Leutgeb et al. 2005a,b).",
+   "value": "MEC grid firing 'unchanged' under rate-remapping manipulations (qualitative)",
+   "units": "qualitative",
+   "notes": "Also in the same section: rate remapping 'can result in differences in hippocampal population coding that reaches approximately the same degree of dissimilarity as observed with global remapping'. No grid-map correlation numbers printed in the review.",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Fyhn M, Hafting T, Treves A, Moser MB, Moser EI (2007) Hippocampal remapping and grid realignment in entorhinal cortex. Nature 446(7132):190-194",
+   "doi": "10.1038/nature05601",
+   "pmid": "17322902",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 17322902): title, authors, Nature 2007 446(7132):190-4, DOI matches; SISSA IRIS record lists the same DOI.",
+   "read_from": "abstract only (PubMed); full text paywalled; SISSA IRIS repository file marked 'non disponibili' (not available)",
+   "species": "rat",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "Whereas rate remapping is associated with stable grid fields, global remapping is always accompanied by a coordinate shift in the firing vertices of the grid cells.",
+   "value": "qualitative: grid fields stable under rate remapping; shifted/rotated in concert under global remapping",
+   "units": "qualitative",
+   "notes": "ABSTRACT ONLY. Spatial correlations of MEC grid maps across colour/shape conditions are in the figures and supplement, not read.",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Leutgeb JK, Leutgeb S, Moser MB, Moser EI (2007) Pattern separation in the dentate gyrus and CA3 of the hippocampus. Science 315(5814):961-966",
+   "doi": "10.1126/science.1135801",
+   "pmid": "17303747",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 17303747): title, authors, Science 2007 315(5814):961-6, DOI matches.",
+   "read_from": "abstract only (PubMed); the lab-page link labelled with this paper serves a different article (Leutgeb & Moser 2007 Neuron preview); no other legal open copy found",
+   "species": "rat",
+   "group": "input_change_morph",
+   "question": 3,
+   "kind": "abstract_only",
+   "location": "Abstract",
+   "quote": "we show that minimal changes in the shape of the environment in which rats are exploring can substantially alter correlated activity patterns among place-modulated granule cells in the dentate gyrus. When the environments are made more different, new cell populations are recruited in CA3 but not in the dentate gyrus.",
+   "value": "qualitative only (no number in abstract)",
+   "units": "qualitative",
+   "notes": "ABSTRACT ONLY. DG/CA3 PV correlations by morph step, and the simultaneous MEC recordings cited by Leutgeb & Moser 2007 ('no detectable change'), are in the figures/supplement, not read.",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  },
+  {
+   "source": "Cooper TL, Thompson JJ, Turner SM, Watson C, Lubke KN, Logan CN, Maurer AP, Burke SN (2022) Unilateral perforant path transection does not alter lateral entorhinal cortical or hippocampal CA3 Arc expression. Front Syst Neurosci 16:920713",
+   "doi": "10.3389/fnsys.2022.920713",
+   "pmid": "35844245",
+   "doi_checked": "PubMed metadata (get_article_metadata PMID 35844245): title, authors Cooper TL ... Burke SN, Front Syst Neurosci 2022 16:920713, DOI matches; PMC9279555.",
+   "read_from": "full text, PMC9279555 XML (NCBI efetch); Figure 6 image not read",
+   "species": "rat (F344 x Brown Norway F1, 4-6 months, male and female)",
+   "preparation": "Arc catFISH; two epochs of a LEGO-object mnemonic similarity task in the same L-shaped track, target-lure feature overlap 70% in one epoch and 90% in the other (order counterbalanced), 20-min rest; LEC layer II and proximal/distal CA3; sham vs unilateral perforant-path transection",
+   "group": "input_change_arc",
+   "question": 1,
+   "kind": "measured",
+   "location": "Discussion, paragraph on similarity score",
+   "quote": "For the LEC, the similarity of population activity between the 70% and 90% overlap condition was around 0.4 for all conditions and did not differ by hemisphere, sex, or surgical condition.",
+   "value": {
+    "LEC_layerII_similarity_70_vs_90": 0.4
+   },
+   "units": "similarity score (Vazdarjanova & Guzowski 2004 family; 0 = independent, 1 = identical)",
+   "denominator": "LEC layer II neurons, per rat",
+   "window": "two task epochs separated by 20 min",
+   "notes": "Approximate value as printed ('around 0.4'); per-group means only in Figure 6E (not read). This is a same-environment, same-task, changed-objects (70% vs 90% feature-overlap object pairs) comparison: the closest LEC Arc 'A/A-prime' value found. The printed formula in Results has an operator lost in typesetting: as printed it reads (pB - pE1 x pE2)/((pE1 x pE2)/2 - pE1 x pE2); the authors say it follows Vazdarjanova & Guzowski 2004, so the denominator is presumably (pE1 + pE2)/2 - pE1 pE2 or the least-epoch form. CA3 similarity in the same rats is in Fig. 6A-D only; Introduction (summary of results): 'across both experimental groups there was not a difference in the population overlap between the LEC and CA3' and a sex x surgery interaction. Also: more LEC cells were Arc+ in the 90% than 70% condition (F[1,55] = 5.8482, p = 0.019)."
+  },
+  {
+   "source": "Maurer AP, Johnson SA, Hernandez AR, Reasor J, Cossio DM, Fertal KE, Mizell JM, Lubke KN, Clark BJ, Burke SN (2017) Age-related changes in lateral entorhinal and CA3 neuron allocation predict poor performance on object discrimination. Front Syst Neurosci 11:49",
+   "doi": "10.3389/fnsys.2017.00049",
+   "pmid": "28713251",
+   "doi_checked": "PubMed ID converter (PMID 28713251 -> PMC5491840, DOI 10.3389/fnsys.2017.00049); PMID already checked against PubMed by the e12 collection.",
+   "read_from": "full text, PMC5491840 XML (NCBI efetch)",
+   "species": "rat (young and aged)",
+   "group": "input_change_arc",
+   "question": 1,
+   "kind": "measured",
+   "location": "Results, catFISH section (epoch design)",
+   "quote": "After discrimination testing, rats randomly foraged in two different novel environments for 5 min each, separated by 20 min.",
+   "value": "design: A/B only (two different novel environments); no A/A or A/A' condition in this study",
+   "units": "n/a",
+   "notes": "Answers the request for a Maurer 2017 LEC A/A value: there is none. The e12 'LEC similarity 0 to 0.1' value is therefore an A/B (different novel arenas) value: 'One difficulty with examining correlations between CA3 and LEC similarity scores is that they cluster between 0 and 0.1'.",
+   "preparation": null,
+   "denominator": null,
+   "window": null
+  }
+ ],
+ "treg_spend": {
+  "balance_before_usd": 20.27736,
+  "balance_after_usd": 19.25409,
+  "this_task_calls": 8,
+  "this_task_charged_usd": 0.0032,
+  "how": "5 page extractions via treg.web.extract (PMC3747988 article $0.00025; PMC3747988 Fig. 8 page $0.001; PMC4792674 Fig. 6 page $0.00025; cell.com Guzowski 2004 $0.001; SISSA IRIS record $0.00025) and 3 web searches via treg.web.search at $0.00015 (one more search call refused for a wrong parameter, not billed). The team balance fell $1.02 in the same window because other sessions on the shared team account were calling treg; those charges are not this task's.",
+  "cap_usd": 0.5
+ },
+ "not_found": [
+  {
+   "group": "input_change_double_rotation",
+   "item": "Peak STD-vs-MIS population-vector correlation magnitudes for MEC and LEC at 45/90/135/180 degrees, and STD-STD magnitudes (Neunuebel et al. 2013 Fig. 8; Knierim & Neunuebel 2016 Fig. 6, which also shows DG and CA3 on the same axes)",
+   "searched": "PMC3747988 HTML text and figure page (via page extraction: text only, image stripped); PMC4792674 figure page (same); direct image fetches from jneurosci.org and europepmc.org refused (HTTP 403); PMC pages behind a browser check; Chrome extension not connected, so the figures could not be viewed",
+   "status": "not read; magnitudes exist only in figures. Reading Fig. 6 of PMC4792674 by eye in a browser would give MEC, LEC, DG and CA3 on one scale."
+  },
+  {
+   "group": "input_change_double_rotation",
+   "item": "MEC/LEC response-type counts broken down by mismatch angle; mean vector lengths by angle",
+   "searched": "Neunuebel et al. 2013 full text (counts pooled over angles in text; by-angle only in Fig. 10)",
+   "status": "not in text"
+  },
+  {
+   "group": "input_change_double_rotation",
+   "item": "MEC/LEC field width or spatial autocorrelation width on the track",
+   "searched": "Neunuebel et al. 2013 full text (only smoothing sigma 5.34 deg and 2D spatial information histograms in Fig. 3E,F)",
+   "status": "not printed"
+  },
+  {
+   "group": "input_change_morph",
+   "item": "Leutgeb JK et al. 2007 Science 315:961 full text (DG/CA3 PV correlations by morph step; simultaneous MEC recordings)",
+   "searched": "Leutgeb lab publications page (link labelled for this paper serves the 2007 Neuron preview instead); web search for open PDF (science.org, ResearchGate, academia.edu listings only; not used)",
+   "status": "abstract only"
+  },
+  {
+   "group": "input_change_morph",
+   "item": "Fyhn et al. 2007 Nature 446:190 full text (MEC grid-map spatial correlations across colour/shape vs room conditions)",
+   "searched": "PubMed (no PMC); SISSA IRIS repository record (file restricted, 'non disponibili'); web search (ResearchGate/academia.edu listings only; not used)",
+   "status": "abstract only"
+  },
+  {
+   "group": "input_change_morph",
+   "item": "Supplementary material of Leutgeb 2004 and 2005 Science (per-condition distributions, SOM text)",
+   "searched": "not attempted beyond main PDFs (supplements are on science.org)",
+   "status": "not read"
+  },
+  {
+   "group": "input_change_arc",
+   "item": "EC (LEC or MEC) or perirhinal Arc catFISH A/A (same environment twice) similarity or overlap",
+   "searched": "PubMed '(Arc OR Homer1a) AND (entorhinal OR perirhinal) AND (epoch OR environments OR objects) AND (fluorescence in situ)' (7 hits) and 'Burke SN[Author] AND Arc AND entorhinal' (5 hits); Maurer 2017 (A/B only); Cooper 2022 (70% vs 90% object overlap, same track; ~0.4); Burke 2012 perirhinal AA vs AB similarity already in e12 (Fig. 8B, not read); Takehara-Nishiuchi 2013 Cereb Cortex has an A/A group for neocortex (parietal), not EC, not read",
+   "status": "no printed EC A/A similarity found"
+  },
+  {
+   "group": "input_change_arc",
+   "item": "Unit recordings of LEC/MEC/perirhinal for objects swapped or same box in a new room (A/A')",
+   "searched": "Keene et al. 2016 J Neurosci (PMC4812128) identified (object-in-place task, PRC/LEC/MEC representational similarity) but not read in this pass; Deshmukh & Knierim 2011 and Tsao et al. 2013 object-trace papers cited by Neunuebel 2013 not searched",
+   "status": "not read (time); Keene 2016 is open in PMC and is the next candidate"
+  },
+  {
+   "group": "review_claim",
+   "item": "Full caption of Guzowski, Knierim & Moser 2004 Figure 1",
+   "searched": "cell.com article page via page extraction (caption collapsed, only the title captured)",
+   "status": "title only"
+  }
+ ]
+}

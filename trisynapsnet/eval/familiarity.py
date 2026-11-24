@@ -55,7 +55,15 @@ SETTINGS = {
     "rat": dict(_ANCHOR, ratio=0.47),
     "f9.7": dict(_ANCHOR, share=0.097),
     "d22": dict(_ANCHOR, delta=0.22),
+    # E11b (docs/e11b_protocol.md): threshold set so a share s of cells
+    # respond to each picture (Mruczek and Sheinberg 2012: 0.20 and 0.24).
+    "s20": dict(_ANCHOR, response_share=0.20),
+    "s24": dict(_ANCHOR, response_share=0.24),
+    "s20_d22": dict(_ANCHOR, response_share=0.20, delta=0.22),
 }
+E11B = ("s20", "s24", "s20_d22")
+S1_RANGE = (0.17, 0.47)       # Sawamura, Orban and Vogels 2006, computed
+S1_PAIRS, S1_RD_MAX = 25, 0.2
 # Physiology pass range for C1 (pre-run addition): share of responsive cells.
 SUPPRESSED_RANGE = (0.097, 0.25)
 SIGN_P = 0.05
@@ -134,7 +142,8 @@ def module_for(setting, n_in, list_seed):
     s = SETTINGS[setting]
     return pr.Perirhinal(n_in, pr.cell_count(n_in, s["ratio"]), s["share"],
                          pr.half_up(s["k_share"] * n_in),
-                         seed=rc.derive("e11 perirhinal", list_seed))
+                         seed=rc.derive("e11 perirhinal", list_seed),
+                         response_share=s.get("response_share"))
 
 
 def build(split, seed, i, codes):
@@ -164,6 +173,38 @@ def test_signals(m, test):
     return out
 
 
+def specificity(m, study, eta, list_seed, pairs=S1_PAIRS, rd_max=S1_RD_MAX):
+    """E11b check S1 on the module's initial weights: pooled cross-adaptation
+    ratio over random pairs of study drawings (Sawamura and colleagues'
+    paradigm, trisynapsnet.model.perirhinal.cross_adaptation)."""
+    g = torch.Generator().manual_seed(rc.derive("e11b pairs", list_seed))
+    same = cross = 0.0
+    for _ in range(pairs):
+        i, j = torch.randperm(len(study), generator=g)[:2].tolist()
+        r = pr.cross_adaptation(m, study[i], study[j], eta, rd_max)
+        same += r["same_loss"]
+        cross += r["cross_loss"]
+    return {"s1_same_loss": same, "s1_cross_loss": cross}
+
+
+def extra_loss_by_quartile(m, test, types, paired):
+    """E11b check S2: repeats' loss over foils' loss of familiarity-cell rate
+    from initial weights after study, by quartile of study position (first
+    studied first); and the foils' loss."""
+    def loss(rows):
+        a = sum(m.respond(test[j])[m.plastic].sum().item() for j in rows)
+        n = sum(m.respond(test[j], naive=True)[m.plastic].sum().item() for j in rows)
+        return 1.0 - a / n if n > 0 else float("nan")
+    foils = (types == 2).nonzero().flatten().tolist()
+    fl = loss(foils)
+    rep = (types == 0).nonzero().flatten()
+    out = []
+    for q in range(4):
+        rows = [int(j) for j in rep if 32 * q <= int(paired[j]) < 32 * (q + 1)]
+        out.append(loss(rows) - fl if rows else float("nan"))
+    return {"s2_extra_loss_by_quartile": out, "foil_loss_after_list": fl}
+
+
 def physiology(m, r_study, test, types, paired, list_seed, tail):
     """Protocol items 17 to 19 for one list."""
     rep = (types == 0).nonzero().flatten()
@@ -191,7 +232,8 @@ def physiology(m, r_study, test, types, paired, list_seed, tail):
     C = torch.corrcoef(X[:, keep].T)
     off = C[~torch.eye(C.shape[0], dtype=torch.bool)]
     pw = m.w[m.plastic]
-    return {"suppressed_share": sup[responsive].double().mean().item(),
+    return dict(extra_loss_by_quartile(m, test, types, paired), **{
+            "suppressed_share": sup[responsive].double().mean().item(),
             "suppressed_share_of_all_cells": sup.double().mean().item(),
             "responsive_share": responsive.double().mean().item(),
             "suppressed_share_of_familiarity_cells": sup[m.plastic].double().mean().item(),
@@ -203,7 +245,7 @@ def physiology(m, r_study, test, types, paired, list_seed, tail):
             "pairwise_correlation_mean": off.mean().item(),
             "pairwise_correlation_sd": off.std().item(),
             "largest_single_viewing_depression": 1.0 - m.min_factor,
-            "mean_plastic_weight_after_study": pw.mean().item()}
+            "mean_plastic_weight_after_study": pw.mean().item()})
 
 
 # ---------------------------------------------------------------- commands
@@ -292,8 +334,10 @@ def cmd_physiology(args):
                 t0 = time.time()
                 lst, study, test = build("background", seed, i, codes)
                 m = module_for(setting, codes.dim, seed * 1000 + i)
+                s1 = specificity(m, study, cal["eta"], seed * 1000 + i)
                 r_study = study_list(m, study, cal["eta"])
                 row = physiology(m, r_study, test, lst["types"], lst["paired"], seed * 1000 + i, tail)
+                row.update(s1)
                 row.update(seed=seed, list=i)
                 rows.append(row)
                 del m, r_study

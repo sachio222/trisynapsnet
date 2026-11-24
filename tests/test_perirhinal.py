@@ -193,7 +193,9 @@ def test_settings_declared():
     s = fm.SETTINGS
     assert s["anchor"] == {"ratio": 1.66, "share": 0.25, "k_share": pytest.approx(3750 / 108000),
                            "delta": 0.44}
-    assert set(s) == {"anchor", "rat", "f9.7", "d22"}
+    assert set(s) == {"anchor", "rat", "f9.7", "d22", "s20", "s24", "s20_d22"}
+    assert s["s20"]["response_share"] == 0.20 and s["s24"]["response_share"] == 0.24
+    assert s["s20_d22"]["delta"] == 0.22 and "response_share" not in s["anchor"]
     assert s["rat"]["ratio"] == 0.47 and s["f9.7"]["share"] == 0.097
     assert s["d22"]["delta"] == 0.22
     assert fm.SUPPRESSED_RANGE == (0.097, 0.25)
@@ -250,3 +252,14 @@ def test_module_for_settings():
     assert m.n_cells == pr.cell_count(2000, 1.66) and m.k_in == pr.half_up(3750 / 108000 * 2000)
     m2 = fm.module_for("anchor", 2000, 0)
     assert torch.equal(m.idx, m2.idx)
+
+
+def test_e11b_checks_on_a_toy_list():
+    m = pr.Perirhinal(200, 300, 0.25, 40, seed=3, response_share=0.2)
+    study, test, types, paired = toy_list(n_study=128)
+    s1 = fm.specificity(m, study, 2.0, 1, pairs=5)
+    assert s1["s1_same_loss"] >= 0 and torch.all(m.w == 1.0)
+    fm.study_list(m, study, 2.0)
+    s2 = fm.extra_loss_by_quartile(m, test, types, paired)
+    assert len(s2["s2_extra_loss_by_quartile"]) == 4
+    assert 0.0 <= s2["foil_loss_after_list"] <= 1.0

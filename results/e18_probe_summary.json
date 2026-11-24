@@ -1,0 +1,256 @@
+{
+ "d0.13": {
+  "T": {
+   "C1": 0.35450319848164225,
+   "C2": 0.3327758926222596,
+   "C3": 0.314037239380118,
+   "C4": 0.3049225096381431,
+   "C5": 0.29233583192753226,
+   "foil": 0.26514682016003316
+  },
+  "delta_cell": 0.9999092489925252,
+  "kept_after_list": {
+   "repeat": 0.0,
+   "foil": 0.0046496002536515445,
+   "closer lure": 0.005827885275325315
+  },
+  "silent_share_after_list": {
+   "repeat": 1.0,
+   "foil": 0.0,
+   "closer lure": 0.0
+  },
+  "study_log": [
+   {
+    "seed": 300,
+    "list": 0,
+    "study_active_familiarity_share": 0.012708431534291775,
+    "study_active_by_quartile": [
+     0.03883602403959463,
+     0.005866279754890407,
+     0.0036272979024275275,
+     0.0025041244402545368
+    ],
+    "mean_plastic_weight": 0.9198431372642517
+   }
+  ],
+  "hippocampus_alone": {
+   "rec": 0.921875,
+   "ldi": 0.078125,
+   "lure old": 0.009375,
+   "foil old": 0.0
+  },
+  "cells": {
+   "rule A, foil anchor, P1": {
+    "no_hippocampus": {
+     "lure_old": 0.015625,
+     "foil_old": 0.015625,
+     "repeat_old": 0.0625,
+     "lure_excess": 0.0
+    },
+    "intact": {
+     "rec": 0.90625,
+     "ldi": 0.06562499999999999,
+     "lure_old": 0.025,
+     "foil_old": 0.015625
+    }
+   },
+   "rule A, foil anchor, P2": {
+    "no_hippocampus": {
+     "lure_old": 0.00625,
+     "foil_old": 0.046875,
+     "repeat_old": 1.0,
+     "lure_excess": -0.040625
+    },
+    "intact": {
+     "rec": 0.953125,
+     "ldi": 0.12187500000000001,
+     "lure_old": 0.015625,
+     "foil_old": 0.046875
+    }
+   },
+   "rule A, foil anchor, P3": {
+    "no_hippocampus": {
+     "lure_old": 0.00625,
+     "foil_old": 0.0625,
+     "repeat_old": 1.0,
+     "lure_excess": -0.05625
+    },
+    "intact": {
+     "rec": 0.9375,
+     "ldi": 0.1375,
+     "lure_old": 0.015625,
+     "foil_old": 0.0625
+    }
+   },
+   "rule B, foil anchor, P1": {
+    "no_hippocampus": {
+     "lure_old": 0.015625,
+     "foil_old": 0.015625,
+     "repeat_old": 0.0625,
+     "lure_excess": 0.0
+    },
+    "intact": {
+     "rec": 0.90625,
+     "ldi": 0.078125,
+     "lure_old": 0.0125,
+     "foil_old": 0.015625
+    }
+   },
+   "rule B, foil anchor, P2": {
+    "no_hippocampus": {
+     "lure_old": 0.00625,
+     "foil_old": 0.046875,
+     "repeat_old": 1.0,
+     "lure_excess": -0.040625
+    },
+    "intact": {
+     "rec": 0.921875,
+     "ldi": 0.078125,
+     "lure_old": 0.0125,
+     "foil_old": 0.0
+    }
+   },
+   "rule B, foil anchor, P3": {
+    "no_hippocampus": {
+     "lure_old": 0.00625,
+     "foil_old": 0.0625,
+     "repeat_old": 1.0,
+     "lure_excess": -0.05625
+    },
+    "intact": {
+     "rec": 0.921875,
+     "ldi": 0.078125,
+     "lure_old": 0.0125,
+     "foil_old": 0.0
+    }
+   }
+  }
+ },
+ "d0.21": {
+  "T": {
+   "C1": 0.3646460252470686,
+   "C2": 0.34298919310686726,
+   "C3": 0.32497496318695496,
+   "C4": 0.31716302408962305,
+   "C5": 0.3039543098245463,
+   "foil": 0.2784103726668034
+  },
+  "delta_cell": 1.0,
+  "kept_after_list": {
+   "repeat": 0.0,
+   "foil": 0.0014298457136341309,
+   "closer lure": 0.0017670841408875643
+  },
+  "silent_share_after_list": {
+   "repeat": 1.0,
+   "foil": 0.015625,
+   "closer lure": 0.003125
+  },
+  "study_log": [
+   {
+    "seed": 300,
+    "list": 0,
+    "study_active_familiarity_share": 0.00864383248880509,
+    "study_active_by_quartile": [
+     0.031095333490454867,
+     0.0016019031345745934,
+     0.0010642528871081783,
+     0.0008138404430827245
+    ],
+    "mean_plastic_weight": 0.9116755127906799
+   }
+  ],
+  "hippocampus_alone": {
+   "rec": 0.921875,
+   "ldi": 0.078125,
+   "lure old": 0.009375,
+   "foil old": 0.0
+  },
+  "cells": {
+   "rule A, foil anchor, P1": {
+    "no_hippocampus": {
+     "lure_old": 0.01875,
+     "foil_old": 0.015625,
+     "repeat_old": 0.0625,
+     "lure_excess": 0.0031249999999999993
+    },
+    "intact": {
+     "rec": 0.90625,
+     "ldi": 0.06562499999999999,
+     "lure_old": 0.028125,
+     "foil_old": 0.015625
+    }
+   },
+   "rule A, foil anchor, P2": {
+    "no_hippocampus": {
+     "lure_old": 0.009375,
+     "foil_old": 0.015625,
+     "repeat_old": 1.0,
+     "lure_excess": -0.00625
+    },
+    "intact": {
+     "rec": 0.984375,
+     "ldi": 0.09375,
+     "lure_old": 0.01875,
+     "foil_old": 0.015625
+    }
+   },
+   "rule A, foil anchor, P3": {
+    "no_hippocampus": {
+     "lure_old": 0.009375,
+     "foil_old": 0.015625,
+     "repeat_old": 1.0,
+     "lure_excess": -0.00625
+    },
+    "intact": {
+     "rec": 0.984375,
+     "ldi": 0.09375,
+     "lure_old": 0.01875,
+     "foil_old": 0.015625
+    }
+   },
+   "rule B, foil anchor, P1": {
+    "no_hippocampus": {
+     "lure_old": 0.01875,
+     "foil_old": 0.015625,
+     "repeat_old": 0.0625,
+     "lure_excess": 0.0031249999999999993
+    },
+    "intact": {
+     "rec": 0.90625,
+     "ldi": 0.078125,
+     "lure_old": 0.015625,
+     "foil_old": 0.015625
+    }
+   },
+   "rule B, foil anchor, P2": {
+    "no_hippocampus": {
+     "lure_old": 0.009375,
+     "foil_old": 0.015625,
+     "repeat_old": 1.0,
+     "lure_excess": -0.00625
+    },
+    "intact": {
+     "rec": 0.921875,
+     "ldi": 0.078125,
+     "lure_old": 0.01875,
+     "foil_old": 0.0
+    }
+   },
+   "rule B, foil anchor, P3": {
+    "no_hippocampus": {
+     "lure_old": 0.009375,
+     "foil_old": 0.015625,
+     "repeat_old": 1.0,
+     "lure_excess": -0.00625
+    },
+    "intact": {
+     "rec": 0.921875,
+     "ldi": 0.078125,
+     "lure_old": 0.01875,
+     "foil_old": 0.0
+    }
+   }
+  }
+ }
+}

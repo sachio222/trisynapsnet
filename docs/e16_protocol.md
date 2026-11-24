@@ -44,3 +44,12 @@ In the mnemonic similarity task (MST), people study pictures of everyday objects
 - E10's own hippocampus reads the vision code without layer II; the need computed here is for E12's path, the one with a solved need.
 - Web photographs picked by eye are not the MST's pictures, whose licence does not cover reuse (`results/e15.md`).
 - An ImageNet network is a stand-in for object-selective cortex, not a recording of it.
+
+## Addition 1 (2026-11-24, after step 2, before any image search)
+
+Step 2 gave a need of 0.967 to 0.971 (`results/e16_needed_input_overlap.md`), below the 0.98 bound, so step 3 runs.
+
+- **Search.** Google Images through treg's Serper endpoint, $0.002 per query, one query per object kind (30 lure kinds, 30 foil kinds), about $0.12 in all. Queries name only the object and "white background".
+- **Web pairs.** For each lure kind, the first two results that download and decode form the pair: two photographs of one kind of object, which differ in colour, shape detail or orientation by however much the two products differ. Each foil kind gives one image.
+- **Edited pairs, added as the end most favourable to photographs.** Each lure kind's first image is also paired with its own mirror image (orientation change) and with a copy whose hue is rotated by 60 degrees (colour change). These are closer than most MST lures, so they bound the measured range from above.
+- Predictions 2 and stop rule 2 apply to the web pairs. Prediction 3, for the edited pairs: mirror and hue pairs give higher overlap than web pairs, and their median still lies below the need in every layer.

@@ -102,3 +102,26 @@ So with shared depression removed, the current layer II lure overlap (0.30) woul
 Every recorded bound puts a never-seen picture's loss over a session at under about half. Most put it far lower. The module's 89% lies outside all of them, so this cause is real. But no source gives a mechanism or two stated ends for the shared part. And at the most favourable end, fully picture-specific depression with δ 0.44, the arithmetic gives p(old | lure) 0.23 at the current overlap. That is below 0.253, the lower edge of E11's H1 band, and any δ below 0.44 lowers it further. By the cheapest-check rule this candidate is not run: even its best case falls short at the current overlap. It would need the lure overlap raised as well, to 0.35 at δ 0.44.
 
 <!-- shared depression: end -->
+
+<!-- similarity rows: begin -->
+
+## 6. Recorded similarity preservation against the need
+
+Values from `results/source_data/e12_sources.json`, group similarity_preservation. No paper read prints, for the same monkey perirhinal or TE cells, a population similarity for similar pairs beside one for different pairs.
+
+| Recording | Measure and window | Similar pair | Different pair |
+|---|---|---|---|
+| Rat perirhinal cortex, Arc catFISH; two distinct images in one 5-min epoch, morphs 75% the same in the other (Ross and colleagues 2026) | similarity score (Vazdarjanova and Guzowski), cells active in each epoch | "mean < 0.4" in every group; by eye 0.20 to 0.29 (young), 0.14 to 0.32 (aged) | no same-image or unrelated control in this experiment |
+| Rat perirhinal and LEC units (Keene and colleagues 2016) | z-scored population-vector r, by eye | same object, odd against even trials: PRC 0.59, LEC 0.48 | different object, same position: PRC −0.03, LEC −0.05 |
+| Rat perirhinal units, object morphs (Ahn and Lee 2015) | r between population rastergrams with timing, by eye | 0.49 to 0.67 across ambiguity levels | not given |
+| Mouse LEC (Huang and colleagues 2023) | population-vector r, context-selective cells only | within context 0.60 to 0.73 | across contexts 0.23 to 0.38 |
+
+The model's layer II code at picture_lo gives a C1 lure (the most similar) an overlap of 0.30 with its source and unrelated drawings 0.16. The one recorded ensemble overlap in the model's units is Ross and colleagues' perirhinal Arc score for images 75% alike: 0.14 to 0.32. That range contains the model's lure overlap and lies far below the 0.64 the module would need with its shared depression.
+
+Two limits:
+- A 75% morph and a distorted Omniglot drawing are not matched in similarity.
+- The correlation measures (Keene, Ahn and Lee, Huang) are on another scale: they subtract each cell's mean and include timing, so they cannot be compared with the overlap score directly.
+
+**Reading.** On the one recording in the same units, perirhinal cortex keeps similar images about as similar as the model's layer II does. So raising the lure overlap toward 0.64 has no recorded basis, and neither the vision code's lure overlap nor the wiring of the relay stages is the cause to change. The candidate left is the module's shared depression (section 5). Its most favourable version gives p(old | lure) 0.23 at the current overlap, just below E11's H1 band, and nothing recorded yet gives two ends for it.
+
+<!-- similarity rows: end -->

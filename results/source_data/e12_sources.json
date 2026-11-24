@@ -6,7 +6,8 @@
   "lec_cells_inhibition": "LEC layer II cell numbers, cell types, local inhibition and fan-cell intrinsic properties",
   "prh_te_to_lec": "Inputs to LEC layer II from perirhinal cortex and TE, and TE to perirhinal",
   "lec_prh_active_share": "Share of LEC and perirhinal cells active per stimulus, and overlap between stimuli",
-  "novel_response_session": "Response to never-seen images over a session and the stimulus specificity of the repetition decrement (TE, perirhinal)"
+  "novel_response_session": "Response to never-seen images over a session and the stimulus specificity of the repetition decrement (TE, perirhinal)",
+  "similarity_preservation": "Population similarity for similar against different stimuli in perirhinal cortex, TE and LEC"
  },
  "entries": [
   {
@@ -2606,6 +2607,299 @@
    "read_from": "abstract (full text 403 at publisher and ScienceDirect; not read)",
    "notes": "Absolute cross-image adaptation size not obtained. The 17-47% of same-image adaptation figure supplied in the brief was not re-verified here.",
    "group": "novel_response_session"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Ahn JR, Lee I (2015) Neural correlates of object-associated choice behavior in the perirhinal cortex of rats. J Neurosci 35(4):1692-1705",
+   "doi": "10.1523/JNEUROSCI.3160-14.2015",
+   "pmid": "25632144",
+   "doi_checked": "yes: PubMed ID converter maps PMID 25632144 to this DOI and PMC4308609; author list confirmed in PubMed metadata",
+   "location": "Results, 'Neuronal population activity in the PRC is influenced by perceptual ambiguity of object'; Figure 8B; Methods, 'Population rastergram analysis'",
+   "quote": "The similarity between the population rastergrams was measured by calculating a Pearson's correlation coefficient between the STD object (ambiguity level 0) and its associated four AMB objects (ambiguity levels 1–4) (Fig. 8B). ... the similarity in the population activity decreased gradually for the toy object (Fig. 8B, blue line), whereas the similarity for the egg object decreased abruptly at the ambiguity level 2 and remained at similar levels afterward ... The correlation coefficients for both object categories then converged to a similar level when the ambiguity levels were maximal.",
+   "value": {
+    "toy_object_r_by_ambiguity_level": {
+     "1": 0.6,
+     "2": 0.585,
+     "3": 0.55,
+     "4": 0.53
+    },
+    "egg_object_r_by_ambiguity_level": {
+     "1": 0.665,
+     "2": 0.515,
+     "3": 0.49,
+     "4": 0.515
+    },
+    "different_object_r": "not reported (no toy-standard versus egg-standard correlation is given)"
+   },
+   "units": "Pearson r between two population rastergrams (cells x 200-ms time bins)",
+   "species": "rat (Long-Evans, 4 males)",
+   "preparation": "chronic tetrode single units, PRC, during an object-cued spatial choice task on a touchscreen; correct trials only",
+   "denominator": "all PRC neurons active in the pre-choice period (n = 64); each neuron's rate normalized to its own maximum",
+   "window": "pre-choice period, 12 bins of 200 ms (2.4 s before the choice touch); rastergram smoothed with a 5-bin moving average",
+   "stimulus_similarity": "two 2D object images (toy, egg) morphed into one another (Morpheus Photo Animator) into 10 images; ambiguity level 0 = standard image, 1-4 = increasing morph toward the other object; level 4 is the most ambiguous image still on the same side of the category boundary",
+   "read_from": "Figure 8B line plot, values read by eye (y-axis 0.4-0.7, ticks every 0.1); precision about +/-0.01",
+   "notes": "The correlation runs over cell x time-bin matrices, so it mixes which cells fire with when they fire; cells were ordered by peak time under the standard image, and time-locked firing alone could hold r well above zero. The paper gives no correlation for two different objects or for standard versus itself (split halves), so there is no 'different' or ceiling reference in the same cells. Usable as a shape: r falls from about 0.60-0.67 at the nearest morph to about 0.49-0.53 at the most ambiguous morph.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Jannuzi BGL, Hacker CM, Bohn S, Meyer T, Hay ML, Rust NC (2026) Sharpened visual memory representations are reflected in inferotemporal cortex. J Neurosci 46(3)",
+   "doi": "10.1523/JNEUROSCI.0833-25.2025",
+   "pmid": "41326244",
+   "doi_checked": "yes: PubMed metadata for PMID 41326244 gives this DOI, PMC12828887",
+   "location": "Materials and Methods, 'Defining visual dissimilarity'; Results, final paragraph before Discussion (refers to Fig. S3)",
+   "quote": "the single-trial neural data we collect are insufficient to yield robust predictions of image dissimilarity for individual image pairs. To address these challenges, we turned to representational dissimilarity as defined by the dissimilarity of image representations in the brain-like artificial neural network CORnet_S-IT. ... While our experiment was not optimized to estimate neural similarity (as each image was presented at most twice), the data do have some power to make these estimates. To test for nonlinearities, we thus compared CORnet_S-IT and neural estimates of dissimilarity for novel–lure pairs at different time points following stimulus onset. At all times, these were well-described as linear with no indication of a nonlinear relationship (Fig. S3).",
+   "value": "no number in the main text; ITC neural dissimilarity of novel-lure pairs is reported only as linear in model (CORnet_S-IT) dissimilarity, in supplementary Fig. S3 (not read)",
+   "units": "1 minus Pearson r of population responses",
+   "species": "rhesus macaque (2)",
+   "preparation": "single units, anterior ITC (and HC: CA3/DG), pseudopopulations of 504 + 595 ITC units, during a mnemonic similarity (novel/repeat/lure) task",
+   "denominator": "pseudopopulation of recorded ITC units (combined 1,024 units for the joint analysis)",
+   "window": "spike counts in 200-ms sliding windows; main viewing window 200-500 ms",
+   "stimulus_similarity": "lure pairs chosen from >400,000 same-category natural image pairs, spread across CORnet_S-IT dissimilarity (1 - r); unrelated novel images sit near dissimilarity 1",
+   "read_from": "full text (PMC12828887)",
+   "notes": "Lure similarity is defined by a network model of IT, not by the recorded cells; the recorded ITC dissimilarity tracks the model linearly. This supports using a model-IT similarity as a stand-in for TE input similarity, but gives no measured r for similar versus different pairs. Supplementary Fig. S3 holds the comparison and was not accessible here.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Ross A, Logan CN, Thompson JJ, et al. (2026) An operant-based touchscreen morph discrimination task does not detect age-related mnemonic similarity deficits in rats. Oxford Open Neuroscience (published version of bioRxiv 10.64898/2026.04.30.722044, PMID 42146632)",
+   "doi": "10.1093/oons/kvag015",
+   "pmid": "42852134",
+   "doi_checked": "yes: PubMed ID converter maps PMID 42852134 to DOI 10.1093/oons/kvag015 and PMC13647288; full text read from PMC",
+   "location": "Results, Arc catFISH paragraph (similarity score formula); Discussion; Figure 10G",
+   "quote": "there was only a modest degree of neuronal ensemble overlap in the PRC between the epoch with no overlap and the epoch in which the morphed images had 25% feature overlap as quantified with by the similarity score measure (mean < 0.4 for all regions, sexes and age groups) ... This degree of orthogonalization in the active PRC neuronal populations across two different experiences is comparable to what is observed with the environment changes (Burke et al. 2012) or the cognitive load is altered (Hernandez et al. 2018) between epochs.",
+   "value": {
+    "text": "mean < 0.4 in every region, layer, sex and age group",
+    "fig10G_by_eye_young": {
+     "A35_superficial": 0.29,
+     "A35_deep": 0.28,
+     "A36_superficial": 0.2,
+     "A36_deep": 0.27
+    },
+    "fig10G_by_eye_aged": {
+     "A35_superficial": 0.17,
+     "A35_deep": 0.32,
+     "A36_superficial": 0.14,
+     "A36_deep": 0.28
+    },
+    "share_Arc_positive_by_eye_young_fig10E": "about 33-37% (0% overlap epoch) and 40-43% (25% overlap epoch); the figure does not say whether this is per epoch or any-epoch",
+    "layer_effect": "deep layers > superficial layers, F[1,20] = 6.36, P = 0.020"
+   },
+   "units": "Arc similarity score: (pBoth - pE1*pE2) / ((pE1+pE2)/2 - pE1*pE2); 0 = independent ensembles, 1 = identical",
+   "species": "rat (Fischer 344 x Brown Norway hybrid, male and female; Arc subset: young 4 months n = 9 (5 female, 4 male), aged 21 months n = 5 (3 female, 2 male))",
+   "preparation": "Arc catFISH on perirhinal areas 35 and 36, superficial and deep layers, principal cells; two 5-min touchscreen epochs separated by 20 min, order counterbalanced",
+   "denominator": "all DAPI-identified principal-cell nuclei in the imaged frame (median 20% of optical planes)",
+   "window": "two 5-min behavioural epochs (Arc cytoplasm = epoch 1, Arc foci = epoch 2), 20-min gap",
+   "stimulus_similarity": "epoch with original bulldog and owl images (0% feature overlap with each other) versus epoch with morphs sharing 25% features (each morph is 75% bulldog / 25% owl or the reverse, i.e. each epoch-2 image is a 75% version of an epoch-1 image)",
+   "read_from": "text (formula, 'mean < 0.4', layer statistic); Figure 10G bar heights read by eye (y-axis -0.5 to 1.0), precision about +/-0.02",
+   "notes": "This is the closest measured 'similar stimulus' ensemble overlap found for PRC: images that are 75% the same give an Arc similarity score of about 0.15-0.30, about the same as the authors' cited environment-change values, so PRC ensembles do not keep 75%-similar images strongly overlapping. The score's denominator is (pE1+pE2)/2 - pE1*pE2, not p(1-p); with pE1 about equal to pE2 the two differ little but are not identical. Task differs between epochs in difficulty (accuracy 85% vs 60-70%), so task load as well as image similarity changed. No same-image control (A-A) in this experiment, so there is no ceiling value in the same rats.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Burke SN, Hartzell AL, Lister JP, Hoang LT, Barnes CA (2012) Layer V perirhinal cortical ensemble activity during object exploration: a comparison between young and aged rats. Hippocampus 22(10):2080-2093",
+   "doi": "10.1002/hipo.22066",
+   "pmid": "22987683",
+   "doi_checked": "yes: PubMed metadata for PMID 22987683 gives DOI 10.1002/hipo.22066 and PMC3523702",
+   "location": "Results, similarity score paragraph; Figure 8B; Discussion",
+   "quote": "There was no significant effect of behavioral condition (AA versus AB; F[1,20] = 1.85, p = 0.19), or region (36 versus 35; F[1,20] = 0.02, p = 0.89; repeated-measures ANOVA) on similarity score. This indicates that the ensemble overlap in layer V of the PRC was similar between two epochs of exploring the same objects even when the environment changed ... Age group, however, did have a significant effect on similarity score (F[1,20] = 5.77, p < 0.05), with the aged rats having significantly less ensemble overlap between epochs of object exploration compared to the young animals. ... Following the free exploration of 5 objects ~23% of layer V PRC neurons were positive for Arc mRNA in the young rats ... in the aged rats only ~15%",
+   "value": {
+    "similarity_score_numbers": "only in Figure 8B, which could not be retrieved (not read)",
+    "share_Arc_positive_young": 0.23,
+    "share_Arc_positive_aged": 0.15
+   },
+   "units": "Arc similarity score diff(E1E2)/(least epoch - p(E1E2)) (Vazdarjanova and Guzowski 2004 form); share of neurons",
+   "species": "rat (Fischer 344; Arc groups per the abstract: AA 6 young / 6 aged, AB 6 young / 6 aged; methods list 24 young and 23 aged in the whole study)",
+   "preparation": "Arc catFISH, perirhinal areas 35 and 36, layer V only",
+   "denominator": "all counted layer V neurons in a 0.45 x 0.45 mm frame",
+   "window": "two 5-min object-exploration epochs, 20-min rest between",
+   "stimulus_similarity": "same 5 objects in both epochs; AA = same arena and room, AB = different arena in a different room",
+   "read_from": "full text (PMC3523702); figure values not available in the retrieved page",
+   "notes": "This is a same-object control, not a similar-object test: PRC layer V overlap for the same objects does not fall when the room changes. The similarity score here divides by the smaller epoch's share ('least epoch'), a different normalisation from p(1-p). Numbers for the score sit only in Fig. 8B.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Keene CS, Bladon J, McKenzie S, Liu CD, O'Keefe J, Eichenbaum H (2016) Complementary functional organization of neuronal activity patterns in the perirhinal, lateral entorhinal, and medial entorhinal cortices. J Neurosci 36(13):3660-3675",
+   "doi": "10.1523/JNEUROSCI.4368-15.2016",
+   "pmid": "27030753",
+   "doi_checked": "yes: PubMed ID converter maps PMID 27030753 to this DOI and PMC4812128; author list confirmed in PubMed metadata",
+   "location": "Results, 'Ensemble representations in PRC, MEC, and LEC organize information distinctly'; Figure 5C; Methods, RSA",
+   "quote": "PRC and LEC ensembles have independent representations for different objects in the same position (correlation not significantly different from 0, p values >0.3). Conversely, whereas PRC and LEC ensembles have similar representations for the same object at different positions (p values = 0.002), MEC ensembles do not (p > 0.5). ... in all areas, representations of different objects in different positions and comparisons between contexts were negatively correlated (all p values < 0.005)",
+   "value": {
+    "PRC_by_eye": {
+     "same_object_same_position_odd_vs_even": 0.59,
+     "different_object_same_position": -0.03,
+     "same_object_different_position": 0.21,
+     "different_object_different_position": -0.19,
+     "same_object_other_context": -0.26,
+     "different_object_other_context": -0.08
+    },
+    "LEC_by_eye": {
+     "same_object_same_position_odd_vs_even": 0.48,
+     "different_object_same_position": -0.05,
+     "same_object_different_position": 0.17,
+     "different_object_different_position": -0.2,
+     "same_object_other_context": -0.21,
+     "different_object_other_context": -0.09
+    },
+    "MEC_by_eye_for_reference": {
+     "same_object_same_position_odd_vs_even": 0.61,
+     "different_object_same_position": 0.25
+    }
+   },
+   "units": "mean Pearson r between population vectors of z-normalised firing rates (odd-numbered vs even-numbered events)",
+   "species": "rat (Long-Evans; PRC n = 5, LEC n = 4, MEC n = 4)",
+   "preparation": "tetrode single units during a context-guided object (odour/digging-medium pot) association task; overtrained sessions (14 PRC, 17 LEC, 30 MEC)",
+   "denominator": "all putative principal neurons (<10 Hz session rate): 164 PRC, 164 LEC, 236 MEC; vectors built per session",
+   "window": "object-sampling period, from the nose crossing the pot rim (exact end not stated in the part read)",
+   "stimulus_similarity": "'same' = identical event type (same pot, position, context), split odd/even trials; 'different' = the other pot (different odour and digging medium), so the 'different' pair is clearly dissimilar, not a near-morph",
+   "read_from": "Figure 5C bar heights read by eye (y-axis -0.3 to 0.7, ticks 0.1), precision about +/-0.02; statements from text",
+   "notes": "Gives a same-cells ceiling and floor for PRC and LEC: identical events r about 0.5-0.6 (split-half), different objects about 0. No intermediate-similarity stimuli. z-scoring each neuron across events centres the vectors, so 'unrelated' sits near 0 and can go negative.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 2,
+   "kind": "measured",
+   "source": "Huang X, Schlesiger MI, Barriuso-Ortega I, Leibold C, MacLaren DAA, Bieber N, Monyer H (2023) Distinct spatial maps and multiple object codes in the lateral entorhinal cortex. Neuron 111(19):3068-3083.e7",
+   "doi": "10.1016/j.neuron.2023.06.020",
+   "pmid": "37478849",
+   "doi_checked": "yes: PubMed metadata for PMID 37478849 gives this DOI",
+   "location": "Results, 'Local and distal context changes trigger partial remapping in the LEC and CA1' (PV values, Figure S5A); Results on object-location change (Figure 7B); STAR Methods, 'Population vector analysis'",
+   "quote": "In line with the reported partial remapping, we observed a decrease in the population vector correlation (two-box: W1, W2, and W3: 0.70, 0.71, and 0.60; A1 and A2: 0.23 and 0.27; two-room: W1, W2, and W3: 0.70, 0.73, and 0.61; A1 and A2: 0.38 and 0.36) ... LEC neurons that remapped to the change of the box color did not exhibit remapping upon changing the object location (median map stability: sCsO, 0.46; sCdO, 0.42; dCsO, 0.11; dCdO, 0.07; sCsO', 0.39; n = 93 neurons)",
+   "value": {
+    "LEC_PV_r_same_context_two_box": [
+     0.7,
+     0.71,
+     0.6
+    ],
+    "LEC_PV_r_different_context_two_box_black_vs_white": [
+     0.23,
+     0.27
+    ],
+    "LEC_PV_r_same_context_two_room": [
+     0.7,
+     0.73,
+     0.61
+    ],
+    "LEC_PV_r_different_room_identical_boxes": [
+     0.38,
+     0.36
+    ],
+    "CA1_PV_r_for_comparison_two_box": {
+     "same": [
+      0.78,
+      0.8,
+      0.59
+     ],
+     "different": [
+      0.18,
+      0.23
+     ]
+    },
+    "LEC_single_cell_map_stability_object_moved": {
+     "same_context_same_object_place": 0.46,
+     "same_context_object_moved": 0.42,
+     "different_context_same_object_place": 0.11,
+     "different_context_object_moved": 0.07
+    }
+   },
+   "units": "Pearson r of population vectors per spatial bin, averaged over bins (PV); single-cell median rate-map correlation (map stability)",
+   "species": "mouse (C57BL/6N background; two-box n = 12 LEC mice, two-room n = 5)",
+   "preparation": "tetrode recordings, superficial and deep layers of anterior/intermediate LEC, open-field foraging",
+   "denominator": "PV analysis: only 'discriminating' neurons (map stability > 0.42 within context and < 0.40 across contexts), peak bin rate >= 1 Hz; map-stability values: context-coding spatially modulated neurons (n = 93)",
+   "window": "whole open-field trials (rate maps per trial)",
+   "stimulus_similarity": "two-box: same box shape and position, wall and floor colour reversed (black vs white) with cue card colour reversed = local context change; two-room: identical black boxes in two different rooms = distal context change; object experiment: same object moved to a new place within a box",
+   "read_from": "text (all numbers printed in Results)",
+   "notes": "The PV values are biased low across contexts because only neurons selected for discriminating between contexts enter the PV; they are not a population-wide similarity. W3 (0.60-0.61) is the repeat of the first context after the other context, so it is the fairest 'same' value. The object-move result shows LEC context-coding cells keep their maps (0.46 vs 0.42) when only an object's place changes. These are contexts, not object morphs.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 1,
+   "kind": "measured",
+   "source": "Akrami A, Liu Y, Treves A, Jagadeesh B (2009) Converging neuronal activity in inferior temporal cortex during the classification of morphed stimuli. Cereb Cortex 19(4):760-776",
+   "doi": "10.1093/cercor/bhn125",
+   "pmid": "18669590",
+   "doi_checked": "yes: PubMed metadata for PMID 18669590 gives this DOI and PMC2651479",
+   "location": "Results (morph-level dependence, Fig. 2-4); Methods, 'Chamber Placement'",
+   "quote": "Immediately after stimulus onset (100–200 ms), 124/128 cells had bigger responses to the Eff image (level 10) than the Ineff image (level 0) ... In the epoch immediately after the stimulus onset, 99/128 cells had smaller responses to the middle morph image (level 5) than to the Eff image (level 10); 106/124 cells had bigger responses to the middle morph image (level 5) than to the Ineff image (level 0) The responses of a smaller number (n = 35) of individual cells to the intermediate morphs, on the other hand, did not vary linearly along the morphing dimensions ... The trend is linear in the central region, morph levels 2 to 8, but levels off at the extremes ... In the time bin 380–480 ms after stimulus onset, Eff responses no longer depend on the morph level of the individual stimulus",
+   "value": {
+    "cells_graded_between_ends_at_100_200ms": "99/128 below Eff and 106/124 above Ineff for the 50% morph",
+    "cells_not_graded": 35,
+    "linear_range": "morph levels 2-8 of 0-10",
+    "late_convergence": "Eff-side morphs (levels 6-10) converge to one response by 380-480 ms"
+   },
+   "units": "counts of cells; firing-rate dependence on morph level (no population-vector correlation reported)",
+   "species": "rhesus macaque (2)",
+   "preparation": "single units, anterior IT between the perirhinal sulcus and anterior middle temporal sulcus ('might include samples from both TE and perirhinal cortex'), during a two-image morph classification task",
+   "denominator": "128 selective experiments (Eff response >= 110% of Ineff) out of 154 recorded",
+   "window": "100-200 ms early epoch; 100-ms epochs to 500 ms; first peak about 120 ms",
+   "stimulus_similarity": "pairs of familiar photographs morphed in 11 steps (levels 0-10, 10% steps); level 5 is the 50/50 morph",
+   "read_from": "full text (PMC2651479)",
+   "notes": "Gives single-cell rate grading, not a similarity of population vectors. Early TE/PRC responses scale about linearly with morph distance (so similar images give similar responses in proportion to their similarity); later, responses to images on the trained side of the boundary converge, i.e. similarity is increased, not reduced, for same-category morphs. Cells were pre-selected for preferring one image of the pair.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 1,
+   "kind": "abstract_only",
+   "source": "Op de Beeck H, Wagemans J, Vogels R (2001) Inferotemporal neurons represent low-dimensional configurations of parameterized shapes. Nat Neurosci 4(12):1244-1252",
+   "doi": "10.1038/nn767",
+   "pmid": "11713468",
+   "doi_checked": "yes: PubMed metadata for PMID 11713468 gives this DOI",
+   "location": "Abstract (full text not in PMC; not read)",
+   "quote": "we found an agreement between low-dimensional parametric configurations of shapes and the representation of shape similarity at the behavioral and neuronal level. The shape configurations, computed from both the perceived and neuron-based similarities, revealed a low number of dimensions and contained the same stimulus order as the parametric configurations. However, at a metric level, the behavioral and neural representations deviated consistently from the parametric configurations.",
+   "value": "no number in the abstract",
+   "units": "n/a",
+   "species": "rhesus macaque",
+   "preparation": "IT single units, parameterized shapes",
+   "denominator": "not read",
+   "window": "not read",
+   "stimulus_similarity": "parametric shape spaces (shape-parameter distance)",
+   "read_from": "PubMed abstract",
+   "notes": "Supports ordinal preservation of shape similarity in IT (neural distance rises with parametric distance) but gives no correlation values here.",
+   "group": "similarity_preservation"
+  },
+  {
+   "question": 3,
+   "kind": "secondary",
+   "source": "Berron D, Schütze H, Maass A, Cardenas-Blanco A, Kuijf HJ, Kumaran D, Düzel E (2016) Strong evidence for pattern separation in human dentate gyrus. J Neurosci 36(29):7569-7579",
+   "doi": "10.1523/JNEUROSCI.0518-16.2016",
+   "pmid": "27445136",
+   "doi_checked": "yes: PubMed metadata for PMID 27445136 gives this DOI, PMC6705559 and the author list as written",
+   "location": "Results, Table 2 ('Mean classifier accuracies for firsts, repetitions, and lures in MTL structures and hippocampal subfields')",
+   "quote": "Classifier accuracies derived from lure trials were significantly different from chance level (50%) only in DG (M = 57.[2]) ... Table 2: Lures, Mean: PHC 49.6, PRC 51.7, EC 52.2, SUB 51, CA1 48.8, CA2-3 51.7, DG 57.2",
+   "value": {
+    "lure_trials_A_vs_B_decoding_percent": {
+     "PRC": 51.7,
+     "EC": 52.2,
+     "PHC": 49.6,
+     "DG": 57.2,
+     "CA2_3": 51.7
+    },
+    "first_presentations": {
+     "PRC": 49.5,
+     "EC": 49.6
+    },
+    "repetitions": {
+     "PRC": 53.4,
+     "EC": 49.0
+    },
+    "chance": 50
+   },
+   "units": "percent correct, linear classifier decoding scene A vs scene B (leave-one-run-out)",
+   "species": "human (n = 19; n = 15 for PRC/EC/PHC because of anterior temporal dropout)",
+   "preparation": "7 T fMRI, multivoxel pattern analysis, ROI = whole PRC, whole EC (not split into anterolateral/posteromedial)",
+   "denominator": "all voxels in each ROI",
+   "window": "single-trial beta estimates (fMRI, seconds)",
+   "stimulus_similarity": "two very similar versions of the same virtual spatial scene (A, B), highly familiarized, in A-B-B-A-type sequences",
+   "read_from": "Table 2 (text values)",
+   "notes": "Second-source human evidence: two near-identical scenes cannot be told apart from PRC or EC voxel patterns (decoding at chance, 49-53%), while DG can (57%). Consistent with PRC/EC keeping similar inputs similar, but fMRI voxels pool thousands of neurons and the stimuli are scenes, not objects.",
+   "group": "similarity_preservation"
   }
  ],
  "treg_spend": {
@@ -2635,7 +2929,8 @@
    "balance_drop_usd": 0.012556,
    "note": "Balance is shared by the team; the drop beyond 0.00297 is from other concurrent use, not from this collection."
   },
-  "novel_response_session": "USD 0.00199 (tinyfish.web.search.publications 0.00099; treg.web.extract via parallel 0.001, Li 1993 publisher page, abstract only)"
+  "novel_response_session": "USD 0.00199 (tinyfish.web.search.publications 0.00099; treg.web.extract via parallel 0.001, Li 1993 publisher page, abstract only)",
+  "similarity_preservation": "about $0.017 of the $0.50 cap: 11 Google Scholar searches (serper, $0.001 each = $0.011), 5 linkup page fetches ($0.004; one returned a browser check and was not charged), 4 routed web.extract calls ($0.00175)"
  },
  "not_found": {
   "lec_cells_inhibition": [
@@ -2741,6 +3036,20 @@
    "Sawamura, Orban and Vogels 2006: full text blocked (HTTP 403); absolute size of adaptation to a different image not obtained.",
    "Xiang and Brown 1998 and Fahy, Riches and Brown 1993: abstracts only; no novel-late vs novel-early value.",
    "Mohan et al. 2026 Nat Commun (published version, DOI 10.1038/s41467-026-74791-6, found by search): not read (redirect to login); DOI not checked against Crossref."
+  ],
+  "similarity_preservation": [
+   "Monkey perirhinal or TE population-vector correlation (or shared-active-cell share) for a similar pair set beside a different pair in the same cells and window: not found as printed numbers. Searched Google Scholar (via treg) for perirhinal/IT morph population similarity, IT lure similarity (Rust lab), Lehky/Kiani/Tanaka IT and PRh population papers, Eradath/Mogami/Richmond PRh; PubMed for Op de Beeck 2001, Akrami 2009, Lehky & Tanaka 2007.",
+   "Jannuzi et al. 2026 (IT lures): neural novel-lure dissimilarity is only in supplementary Fig. S3 (not accessible); the main text defines lure similarity by a CORnet-S model, not by recorded cells.",
+   "Baldassi et al. 2013 PLoS Comput Biol (94 anterior IT units, 213 objects): population-vector correlation matrix shown only as a colour map (Fig. 3A); no pairwise r values in text (first 100k characters read).",
+   "Op de Beeck, Wagemans, Vogels 2001: full text not open; abstract only (ordinal preservation, no numbers).",
+   "Lehky & Tanaka 2007 (PRh vs TE): abstract is about task enhancement, not stimulus similarity; full text not read.",
+   "Kiani et al. 2007 / Kriegeskorte et al. 2008 IT RDMs: no similar-pair split beyond what is already recorded.",
+   "Ahn & Lee 2017 Cereb Cortex (rat PRC, morphed objects, perception and memory): not in PMC; full text not read. Lim & Lee 2024 PLoS Biol (PRC, visual vs auditory) not read (modality, not similarity).",
+   "Ahn & Lee 2015: no different-object (toy vs egg) population correlation printed, so no 'different' reference in the same cells.",
+   "Burke et al. 2012: similarity scores only in Fig. 8B, which could not be retrieved; no shares of cells active in epoch 1, epoch 2 and both printed in text, so no Arc similarity score computed here.",
+   "Ross et al. 2026: shares active in epoch 1, epoch 2 and both are not printed (only bar plots of % Arc+ and the similarity score), so the requested (P(both) - pA*pB)/(p(1-p)) could not be computed here.",
+   "Rodent LEC object morphs or partially changed object sets with population or Arc overlap: not found (Huang et al. 2023 moves an object and swaps contexts; Keene et al. 2016 uses distinct odour pots; Maurer et al. 2017 already recorded).",
+   "Human fMRI lure-vs-target pattern similarity in perirhinal or anterolateral EC with numbers: Reagh & Yassa 2014 and Reagh et al. 2018 report univariate activity, not pattern similarity (from abstracts/snippets); Ferko et al. 2022 eLife and Nemecz et al. 2026 Imaging Neuroscience (PMC12813878) not read in time."
   ]
  },
  "corrections": {

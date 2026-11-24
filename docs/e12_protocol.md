@@ -67,3 +67,31 @@ Each prediction is scored at each scored end, and the two ends are reported side
 ## Order
 
 Probe → stop rule → per passing end: gains, background hippocampus, R1 calibration, η, background module, evaluation hippocampus, evaluation module → tables (`scripts/make_e12_table.py`) → `results/e12.md`, with each prediction beside its outcome.
+
+## Addition, 2026-11-24: one theta cycle per study event, checked against the whole picture
+
+Written after the background runs at both picture ends and the evaluation run at picture_lo. It was not written before E12's first runs. It is written before any run of the two conditions it adds. The work-backwards solve that led to it is in `results/e12_backward_solve.md` (section "After the first scored lists", `scripts/e12_window_solve.py`).
+
+**What the solve found.** The model hands DG and CA3 one layer II pattern per drawing and stores it in one study window, a theta half-cycle. At the picture ends that pattern is the union of every cell active in 2 s, about 16 theta cycles, so one event carries 12.9 times (picture_lo against cycle_lo) and 9.3 times (picture_hi against cycle_hi) the share that one cycle's rates give. On picture_lo evaluation lists the hippocampus alone scored REC 0.785, LDI 0.106 and p(old | lure) 0.004. The LDI fell by 0.230 from E10's 0.336. Of that fall, 0.040 came from foils drawing more "similar" answers (level) and 0.190 from lures drawing fewer (signal). R1's separation of closer lures from foils fell from d′ 0.94 to 0.34. At picture_hi, R1 cannot meet the young-adult targets at all: the repeats' 18.8th percentile, 0.496, lies below the foils' 82nd, 0.604. The input share that keeps the potentiated share of perforant synapses at E10's level is about 4.6% by the clipped-synapse arithmetic, which lies inside the per-cycle range.
+
+**Basis.** Item 7 holds for the overlap check: Arc labels every cell active over minutes, so the check compares Arc with the union of a picture's cells. DG and CA3 receive their drive per event. E10's study and recall windows are a theta half-cycle, and the share firing within one cycle follows from the same rates: rate × 0.125 s (Deshmukh, Johnson and Knierim 2012; Latuske and colleagues 2015). Both windows have a source-stated basis. The two quantities answer different questions: per event, what DG and CA3 receive; over the picture, what Arc would count.
+
+**Two conditions added, both ends run.**
+
+| Condition | Code DG, CA3 and the module receive per event | Union for check K1 |
+|---|---|---|
+| `event_lo` | `cycle_lo` chain: perirhinal 3.375%, layer II 2.75% | `picture_lo` chain: 41.7%, 35.6% |
+| `event_hi` | `cycle_hi` chain: perirhinal 3.375%, layer II 7.5% | `picture_hi` chain: 41.7%, 69.9% |
+
+Every other item stays as written. That covers the wiring and seeds (both chains of a list share the list seed), the gains and η set again for each condition, the criteria and the scored cells. K1 for these conditions is the union's overlap on each list, already measured at 0.149 to 0.156 on the probe list. The per-event code's own overlap (0.029 and 0.049 on the probe list) is reported beside it. The stop rule is met for these conditions by the union's overlap.
+
+**Limits, stated before the run.**
+- The per-event code is each cell's top drive in one cycle, the same cells every cycle. Real cells take turns across cycles, and no source read gives how the active set changes from cycle to cycle. So the cycle code is not nested inside the picture union, and the model does not form the union from its cycles.
+- The shares remain upper bounds (item 9).
+
+**Predictions for `event_lo` and `event_hi`.** With the module removed:
+- REC and LDI lie within 0.10 of E10's (0.753 and 0.336), since the per-event share brackets E10's 6.2%.
+- p(old | lure) stays below 0.253.
+- The share of perforant synapses potentiated lies within a factor of 2 of E10's 0.041.
+
+Intact, P3 as written. E11c's band does not apply directly here: the module's per-event input overlaps by only 0.029 to 0.049, below the 0.09 to 0.16 it needed. So p(old | lure) may lie above people's in the foil-anchored cells.

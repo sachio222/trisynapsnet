@@ -92,3 +92,58 @@ Closer lures are distorted copies of a studied drawing at five levels, C1 the mo
 - The picture-window ends give 0.148 to 0.155, inside the range and above the human 0.04 to 0.07. This overlap is a result of the recorded shares; it was not chosen to hit the range.
 - At those ends, layer II is 36% to 70% active per drawing. E10's entorhinal code was 6.2% active. A CA3 cell then receives 253 to 496 active inputs out of 710, against 44 in E10, so the clipped perforant synapses will fill much sooner within a list. The protocol predicts what that does to recall without dentate input.
 - The familiarity module of E11c needed its input to overlap by about 0.09 to 0.16. Layer II at picture shares is 0.148 to 0.155. The E11c band was measured on a permuted vision code at 6.2% active, not on a binary code at 36% to 70% active, so whether it carries over is a prediction, not a result.
+
+<!-- window solve: begin -->
+
+## After the first scored lists: drive per event, perforant saturation, level against signal
+
+Built by `scripts/e12_window_solve.py` from result files already written; no model run. Added 2026-11-24, after the background runs and the picture_lo evaluation run, while the other runs went on.
+
+### 1. One study event receives a whole picture's union
+
+The model hands DG and CA3 one layer II pattern per drawing and stores it in one study window, a theta half-cycle (E10's `STUDY_WINDOW_MS`). At the picture ends that pattern is every cell active at any time in 2 s, so one event carries the union of about 16 theta cycles.
+
+| Input | Share active | Active inputs per CA3 cell (of 710) |
+|---|---|---|
+| vision (E10) | 6.20% | 44 |
+| cycle_lo | 2.75% | 20 |
+| cycle_hi | 7.50% | 53 |
+| picture_lo | 35.60% | 253 |
+| picture_hi | 69.88% | 496 |
+
+At picture_lo an event carries 12.9 times the cycle_lo share, and at picture_hi 9.3 times the cycle_hi share. The share that matches Arc's window is not the share one event delivers.
+
+### 2. Perforant saturation
+
+Clipped synapses switch once and stay on. If each of 128 drawings has presynaptic share a, stored share c = 68/3400 = 2% and potentiation probability f = 0.30 + 0.70 × 0.0785 = 0.355 per pair (plateau share 0.30 at f 1, other stored cells at E10's 0.0785), the share potentiated is 1 − (1 − a c f)^128.
+
+| Input | a | Measured share potentiated per list (background lists) | Arithmetic |
+|---|---|---|---|
+| E10 | 0.062 | 0.041 | 0.055 |
+| picture_lo | 0.356 | 0.174 | 0.277 |
+| picture_hi | 0.699 | 0.096 | 0.471 |
+
+The arithmetic overstates the measured shares (0.055 against 0.041 for E10), and it does not predict that picture_hi potentiates fewer synapses than picture_lo. So the clipped-synapse count does not by itself explain the measured shares. Solved with the same arithmetic, the input share that keeps the share potentiated at E10's measured level is 4.6%. E10's own 6.2% input gave that level. Both lie inside the per-cycle range from Deshmukh's rates (2.75% to 7.5%) and far below the per-picture shares (35.6% and 69.9%).
+
+### 3. Level against signal (closer lures, hippocampus alone)
+
+| Input | p(similar \| lure) | p(similar \| foil) | LDI | REC | R1 lure − foil, d' | AUC lure > foil |
+|---|---|---|---|---|---|---|
+| E10 | 0.584 | 0.247 | 0.336 | 0.753 | 0.942 | 0.743 |
+| picture_lo | 0.394 | 0.287 | 0.106 | 0.785 | 0.339 | 0.591 |
+
+picture_lo: LDI falls by 0.230. A rise in p(similar | foil) gives 0.040 of that, which is level; a fall in p(similar | lure) gives 0.190. The signal, R1's separation of lures from foils, goes from d' 0.94 (AUC 0.743) in E10 to d' 0.34 (AUC 0.591).
+
+### 4. Why picture_hi cannot meet both young-adult targets
+
+The R1 thresholds must call 81.2% of repeats old and 82.0% of foils new. That needs the 18.8th percentile of repeats' R1 to lie above the 82nd percentile of foils'.
+
+| Background R1 | 18.8th percentile of repeats | 82nd percentile of foils | AUC repeat > foil |
+|---|---|---|---|
+| e10 | 0.914 | 0.640 | 0.999 |
+| picture_lo | 0.752 | 0.608 | 0.990 |
+| picture_hi | 0.496 | 0.604 | 0.651 |
+
+At picture_hi the repeats' 18.8th percentile (0.496) lies below the foils' 82nd (0.604). No pair of thresholds gives both rates.
+
+<!-- window solve: end -->

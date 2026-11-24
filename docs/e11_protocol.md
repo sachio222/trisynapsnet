@@ -113,3 +113,32 @@ Every prediction is reported for every range setting of item 13, and for other-d
 - No learning in the vision network, and no feedback from perirhinal cortex to the vision code or to EC: the module's output joins the answer only, not the hippocampus's input. Perirhinal cortex projects to lateral EC layers II and III (Doan and colleagues 2019), so a module whose output changes the EC code the hippocampus receives is a later test.
 - No perirhinal responses to lures are measured; the module's lure responses follow from its inputs.
 - No ageing arm.
+
+## Addition before any run (2026-11-24): denominators, withdrawn range ends and a backward solve
+
+No module run had been made when this was written. Each source of a declared range was checked for what it counts (all recorded cells or visually responsive cells; one viewing or many) and whether it states the end it is used for. Three ends used numbers with the wrong denominator or no source, so they are withdrawn and not run; one gets a source-based basis; the check C1 used a mixed range and is corrected. Everything else in the protocol stands.
+
+**Share of cells that change after one viewing (item 3, check C1).** The model's cells all receive visual input and respond to some drawings, so they correspond to visually responsive cells, and the share must count changes after one viewing.
+
+| Source | Reported | Denominator and exposure | Share of responsive cells after one viewing |
+|---|---|---|---|
+| Bogacz and Brown 2003 (secondary) | about 25% respond strongly to novel objects and weakly when seen again | "neurons", not stated whether all or responsive; seen again | 25% (denominator not stated) |
+| Fahy, Riches and Brown 1993 (abstract only) | 120 cells, 9.7% of visually responsive, smaller on the second presentation; 120 of 2,705 recorded is 4.4% | responsive; second presentation | 9.7% |
+| Xiang and Brown 1998 (abstract only) | 454 of 1,162 responsive (38%) differential; of these 19% recency and 38% novelty type (change after one presentation), the rest familiarity type, whose decrement takes 4 to 8 min of repeated exposure | 38% is of responsive and includes multi-exposure cells | (0.19 + 0.38) × 454 / 1,162 = 22.3%, computed here, pooled over TE, perirhinal and entorhinal cortex |
+| von Linstow Roloff and colleagues 2016 | 19 of 120 (16%) changed with familiarity; 19 of 30 responsive (63%) | 16% is of all recorded cells; exposure history per type not in the text read | range unknown per viewing |
+
+So the run ends are 25% (anchor) and 9.7% (Fahy and colleagues), and C1's pass range becomes 9.7% to 25% of cells that respond to at least one studied drawing, replacing 16% to 38%. The 16% end (all recorded cells) and the 38% end (includes multi-exposure cells) are withdrawn.
+
+**Size of one viewing's drop (item 8).** Meyer and Rust 2018 report 11% as the drop of the grand mean rate over all 799 TE units at an immediate repeat after one exposure, with about half the units carrying the signal. Two readings of that number for perirhinal cortex follow from its own figures: the perirhinal population drops as much as TE's (11% grand mean, so with 25% of cells changing, each familiarity cell's summed rate drops 0.11 / 0.25 = 44%), or each changing perirhinal cell drops as much as a signal-carrying TE unit (0.11 / 0.5 = 22%, a grand mean of 5.5% at 25%). Item 8's δ is therefore set on the familiarity cells' summed rate: δ_cell = 44% (anchor, the grand mean 11% as before) and 22% (end), both from Meyer and Rust's numbers. The 5.5% end keeps its value at the anchor share but now rests on this computation instead of "half TE's value". The 20.5% end is withdrawn: it multiplied a share of responsive cells that includes multi-exposure cells (38%) by a synaptic depression after 200 stimuli in a slice (54%), neither a one-viewing response drop. Warburton and colleagues' 10% is a count of Fos-labelled nuclei after a session of viewing, a share of active cells and not a rate per viewing, so it is not compared. Griffiths and colleagues' 54% bounds one viewing's depression of a synapse from above (item 7), not a cell's response.
+
+**Connections from TE (item 4).** The 25% end is a model choice of Norman and O'Reilly 2003, not a recording, so it is withdrawn. The anchor's 3.47% stays as the model's stand-in, labelled as such; TE-to-perirhinal connectivity is range unknown.
+
+**Cell number (item 2).** Both ratios come from counts in the same table (Villard and colleagues 2024); both stay.
+
+**Run settings after this addition**: `anchor` (33,945 cells, f 25%, 710 inputs, δ_cell 44%), `rat` (9,611 cells), `f9.7` (f 9.7%, δ_cell 44%) and `d22` (δ_cell 22%). Item 13's 12 scored cells are unchanged; the range settings are these three.
+
+**Backward solve, before any scored run** (a diagnostic, committed as its own script and result file, on background lists of seeds 400 and 401 with closer lures, never on evaluation lists):
+
+- (a) **The drop needed.** From familiarity alone, p(old | lure) about 0.40 with p(old | foil) about 0.03 needs, under equal-variance signal detection, a lure-against-foil separation d′ = z(0.97) − z(0.60) = 1.881 − 0.253 = 1.63 foil standard deviations, with the criterion 1.88 foil standard deviations above the foil mean (nearly the foil anchor). The diagnostic measures, for each readout, how the module's closer-lure d′ and the foil-anchor p(old | lure) grow with δ_cell, solves for the δ_cell that gives p(old | lure) = 0.40 at p(old | foil) = 0.03, and sets it, the per-synapse depression it implies, and the grand mean drop beside the recorded values: TE's 11% grand mean and 22% per carrying unit, the 54% synaptic bound, and the per-viewing perirhinal value (range unknown). Each comparison is marked inside, outside or range unknown.
+- (b) **What each combination rule needs.** From the hippocampus's background answers to closer lures (R1 with E10's thresholds), the arithmetic gives the share of lures familiarity must pass under rule A and rule B for p(old | lure) = 0.40, the share of R1's "new" lures it must pass under rule B, and the p(similar | lure) and LDI that follow.
+- A needed value that falls inside a declared range is shown beside the ends and is not run; choosing it because it reaches people's answer would be tuning. The needed-against-recorded table is appended to this protocol as a dated paragraph before the scored run.

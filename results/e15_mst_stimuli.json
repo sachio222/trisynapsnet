@@ -1,0 +1,265 @@
+{
+ "repos": {
+  "MST": {
+   "url": "https://github.com/celstark/MST",
+   "pushed_at": "2025-03-05T19:58:50Z",
+   "licence": null,
+   "licence_file": null,
+   "image_sets": {
+    "Set 1": 384,
+    "Set 2": 384,
+    "Set 3": 384,
+    "Set 4": 384,
+    "Set 5": 384,
+    "Set 6": 384,
+    "Set C": 384,
+    "Set D": 384,
+    "Set E": 384,
+    "Set F": 384,
+    "Set ScC": 384
+   },
+   "bins": {
+    "Set1 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set2 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set3 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set4 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set5 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set6 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "SetC bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "SetD bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "SetE bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 40,
+      "4": 38,
+      "5": 37
+     }
+    },
+    "SetF bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "SetScC bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    }
+   }
+  },
+  "oMST": {
+   "url": "https://github.com/celstark/oMST",
+   "pushed_at": "2026-03-04T00:29:37Z",
+   "licence": null,
+   "licence_file": null,
+   "image_sets": {
+    "Set1_rs": 384,
+    "Set2_rs": 384,
+    "Set3_rs": 384,
+    "Set4_rs": 384,
+    "Set5_rs": 384,
+    "Set6_rs": 384
+   },
+   "bins": {
+    "Set1 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set2 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set3 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set4 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set5 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    },
+    "Set6 bins.txt": {
+     "pairs": 192,
+     "per_bin": {
+      "1": 39,
+      "2": 38,
+      "3": 39,
+      "4": 38,
+      "5": 38
+     }
+    }
+   }
+  },
+  "MSTonline": {
+   "url": "https://github.com/celstark/MSTonline",
+   "pushed_at": "2023-03-07T22:46:35Z",
+   "licence": "MIT",
+   "licence_file": "LICENSE",
+   "image_sets": {
+    "Set1_rs": 384,
+    "Set2_rs": 384,
+    "Set3_rs": 384,
+    "Set4_rs": 384,
+    "Set5_rs": 384,
+    "Set6_rs": 384
+   },
+   "bins": {},
+   "licence_text_head": [
+    "MIT License",
+    "",
+    "Copyright (c) 2020 Craig Stark",
+    "",
+    "Permission is hereby granted, free of charge, to any person obtaining a copy",
+    "of this software and associated documentation files (the \"Software\"), to deal"
+   ]
+  }
+ },
+ "lab_page": {
+  "url": "https://faculty.sites.uci.edu/starklab/mnemonic-similarity-task-mst/",
+  "quotes": [
+   "The MST (BPSO) has always been available to researchers who have asked for our stimuli.",
+   "Want the stimuli? Sets 1-6 are in the generic directory.",
+   "We shuffled these stimuli based on behavioral work (Joyce Lacy) to create matched sets C and D.",
+   "shuffled them again based on p(\u201cOld\u201d|Lure) data from young participants."
+  ],
+  "finding": "no licence or terms of use for the stimuli; footer '\u00a9 2013 UC Regents' with no statement that it covers the images; the origin of the photographs is not stated"
+ },
+ "licence_verdict": "not clearly usable. The repository that releases the stimuli and lure bins (MST) has no licence file, so its images carry no grant of reuse or adaptation. MSTonline, which ships resized copies of Sets 1 to 6, has an MIT licence (Copyright 2020 Craig Stark) that grants rights to 'this software and associated documentation files'; it does not name the photographs, and neither the repositories nor the lab page say who took them or who holds their copyright. The lab page offers the stimuli to researchers who ask. Written permission from the authors would settle it; until then no image is downloaded.",
+ "bins_note": "Lure bins 1 to 5 are 'mnemonic similarity', set from young participants' p(old | lure) on each pair, not from perceptual similarity ratings; the per-pair rating data are not in the repositories. Scoring a model against people by bin uses people's own false-alarm rates to group the lures, which is fine for grouping but makes any by-bin fit to p(old | lure) not independent.",
+ "cost": {
+  "e10_front_end": "AHA single-layer sparse convolution, 121 filters 10x10 pretrained on Omniglot, 52x52 binary input, 20,449-number code (modules.EC)",
+  "e10_seconds_per_list": 72.2,
+  "e10_lists_scored": 160,
+  "e10_peak_rss_gb": 4.571611136,
+  "mst_pairs_per_set": 192,
+  "mst_independent_sets": 6,
+  "mst_lists_possible": 6,
+  "mst_compute_seconds_all_sets": 433,
+  "parts_to_redo": [
+   "a front end for photographs: a pretrained object network standing in for object-selective cortex (torchvision is not installed in the checked interpreters; adding it and its weights is a new dependency)",
+   "a binarised, sparse code from that network at E10's EC sparseness, with a code size other than 20,449, so the perforant fan-in and EC3 plateau calibration are set again",
+   "study and recall gains set again to 2% activity on background lists",
+   "old and new thresholds set again on background lists",
+   "lure levels: MST bins 1 to 5 in place of E10's five distortion levels"
+  ],
+  "list_shortfall": "E10 sets gains and thresholds on 80 background lists and scores 80 evaluation lists; Sets 1 to 6 give 6 lists of 64 repeats, 64 lures and 64 foils, so background and evaluation must split six lists or share items",
+  "verdict": "compute is small (minutes per pass over all sets); the cost is a rebuild and fresh calibration of E10's input stage on six lists, with every E1 to E10 check that depends on code statistics run again"
+ }
+}

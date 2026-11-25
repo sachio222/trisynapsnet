@@ -1,0 +1,166 @@
+{
+ "0.07": {
+  "intact": {
+   "repeat_median": 0.982966,
+   "repeat_p05": 0.96830375,
+   "foil_median": 0.1784095,
+   "foil_p95": 0.2168014499999999,
+   "lure_median_by_keep": [
+    0.185999,
+    0.203311,
+    0.2424825,
+    0.350268,
+    0.502339
+   ],
+   "auc_repeat_over_lure": 0.9999999618530273,
+   "auc_lure_over_foil": 0.878902997970581,
+   "corr_signal_keep": 0.7503364651584508
+  },
+  "no_ca3": {
+   "repeat_median": 0.9885055,
+   "repeat_p05": 0.98478755,
+   "foil_median": 0.18744,
+   "foil_p95": 0.2374857499999998,
+   "lure_median_by_keep": [
+    0.198125,
+    0.22162,
+    0.2696895,
+    0.371743,
+    0.502293
+   ],
+   "auc_repeat_over_lure": 1.0,
+   "auc_lure_over_foil": 0.9093523502349854,
+   "corr_signal_keep": 0.7867560260283392
+  },
+  "no_dg": {
+   "repeat_median": 0.982047,
+   "repeat_p05": 0.96682285,
+   "foil_median": 0.1688845,
+   "foil_p95": 0.21111634999999998,
+   "lure_median_by_keep": [
+    0.184661,
+    0.223023,
+    0.3110395,
+    0.445716,
+    0.576855
+   ],
+   "auc_repeat_over_lure": 1.0,
+   "auc_lure_over_foil": 0.933472547531128,
+   "corr_signal_keep": 0.8294440611056917
+  },
+  "no_recurrent": {
+   "repeat_median": 0.980406,
+   "repeat_p05": 0.96524075,
+   "foil_median": 0.17127550000000002,
+   "foil_p95": 0.21130274999999998,
+   "lure_median_by_keep": [
+    0.17724,
+    0.192587,
+    0.2296135,
+    0.334687,
+    0.483502
+   ],
+   "auc_repeat_over_lure": 1.0,
+   "auc_lure_over_foil": 0.8520666694641114,
+   "corr_signal_keep": 0.734333768210306
+  },
+  "ca1_partial": {
+   "repeat_median": 0.9730814999999999,
+   "repeat_p05": 0.935994,
+   "foil_median": 0.17595650000000002,
+   "foil_p95": 0.21530699999999994,
+   "lure_median_by_keep": [
+    0.185145,
+    0.199403,
+    0.23647849999999998,
+    0.335595,
+    0.474211
+   ],
+   "auc_repeat_over_lure": 0.9999999618530273,
+   "auc_lure_over_foil": 0.8673980903625488,
+   "corr_signal_keep": 0.735544615669644
+  }
+ },
+ "0.19": {
+  "intact": {
+   "repeat_median": 0.9476825,
+   "repeat_p05": 0.89101255,
+   "foil_median": 0.35222299999999995,
+   "foil_p95": 0.4412401,
+   "lure_median_by_keep": [
+    0.353508,
+    0.362229,
+    0.3771545,
+    0.410785,
+    0.471887
+   ],
+   "auc_repeat_over_lure": 0.9999987411499024,
+   "auc_lure_over_foil": 0.6676365947723388,
+   "corr_signal_keep": 0.46471522757098027
+  },
+  "no_ca3": {
+   "repeat_median": 0.977317,
+   "repeat_p05": 0.9697709000000001,
+   "foil_median": 0.374359,
+   "foil_p95": 0.47669229999999974,
+   "lure_median_by_keep": [
+    0.383573,
+    0.404851,
+    0.443621,
+    0.515386,
+    0.604607
+   ],
+   "auc_repeat_over_lure": 1.0,
+   "auc_lure_over_foil": 0.7926293087005615,
+   "corr_signal_keep": 0.657654987302315
+  },
+  "no_dg": {
+   "repeat_median": 0.8506055,
+   "repeat_p05": 0.604386,
+   "foil_median": 0.3452385,
+   "foil_p95": 0.4505736499999996,
+   "lure_median_by_keep": [
+    0.349259,
+    0.356268,
+    0.369643,
+    0.399986,
+    0.448151
+   ],
+   "auc_repeat_over_lure": 0.9960217380523682,
+   "auc_lure_over_foil": 0.6515185451507568,
+   "corr_signal_keep": 0.3858334392415303
+  },
+  "no_recurrent": {
+   "repeat_median": 0.942464,
+   "repeat_p05": 0.8811257,
+   "foil_median": 0.347431,
+   "foil_p95": 0.43711524999999996,
+   "lure_median_by_keep": [
+    0.350101,
+    0.357733,
+    0.37276299999999996,
+    0.404917,
+    0.465184
+   ],
+   "auc_repeat_over_lure": 0.9999976921081543,
+   "auc_lure_over_foil": 0.6644843578338623,
+   "corr_signal_keep": 0.4526131656942502
+  },
+  "ca1_partial": {
+   "repeat_median": 0.9277880000000001,
+   "repeat_p05": 0.8481498,
+   "foil_median": 0.35058,
+   "foil_p95": 0.43938689999999986,
+   "lure_median_by_keep": [
+    0.352827,
+    0.359737,
+    0.37327350000000004,
+    0.403363,
+    0.455436
+   ],
+   "auc_repeat_over_lure": 0.9999951934814453,
+   "auc_lure_over_foil": 0.6586603546142578,
+   "corr_signal_keep": 0.4381973554809099
+  }
+ }
+}

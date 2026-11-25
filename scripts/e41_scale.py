@@ -37,6 +37,7 @@ def main():
     ap.add_argument("--lists", type=int, default=2)
     ap.add_argument("--threads", type=int, default=3)
     ap.add_argument("--window", type=float, default=None)
+    ap.add_argument("--target", type=float, default=None)
     a = ap.parse_args()
     rc.DENOMINATOR = a.denominator
     if a.window:
@@ -46,7 +47,7 @@ def main():
     pr.e34.ARMS[:] = ["intact", "no_dg"]
     cd = sc.cd
     t0 = time.time()
-    out = {"denominator": a.denominator, "recall_window_ms": fd.RECALL_WINDOW_MS, "cond": COND, "cells": {k: cfg[k] for k in ("dg_units", "ca3_units", "ca1_units")}}
+    out = {"denominator": a.denominator, "recall_window_ms": fd.RECALL_WINDOW_MS, "ca3_target": a.target, "cond": COND, "cells": {k: cfg[k] for k in ("dg_units", "ca3_units", "ca1_units")}}
     # DG gain, as e34_run cmd_gains
     n_dg = cfg["dg_units"]
     dg_k = fd.target_count(fd.DG_TARGET, n_dg)
@@ -65,6 +66,8 @@ def main():
     gin = cd.sw.list_inputs([(sd, inp.ListInputs("u0.07_T0.29", "background", sd, 0).study) for sd in range(4)], cfg)
     with pr.patched(r37.V), cd.candidate(0.30) as s:
         s.update(r37.OVER)
+        if a.target:
+            s["target"] = a.target
         gs = cd.sw.set_gain(s, cfg, gin, base2)
         ci.STATE["phase"] = "recall"
         sr = dict(s, ach=None, ach_recall=False)
@@ -76,6 +79,8 @@ def main():
     pairs = inp.mst_pairs()
     with pr.patched(r37.V), sc.registered(pr.e34.ARM_INDEX) as (name, s):
         s.update(r37.OVER)
+        if a.target:
+            s["target"] = a.target
         g = sc.gains_for(name, base)
         g["dg"]["gain"] = g_dg
         for key in (name, ci.NAME, fd.gain_name(name)):
@@ -106,7 +111,7 @@ def main():
             arm, r["final_cells"], [round(v, 2) for v in r["B_median"]], [round(v, 2) for v in r["above_old"]],
             [round(v, 2) for v in r["above_new"]], [round(v, 2) for v in r["own_phi"]]), flush=True)
     out["seconds"] = time.time() - t0
-    (RES / ("e41_scale_d{}.json".format(a.denominator) if not a.window else "e41_scale_d{}_w{:g}.json".format(a.denominator, a.window))).write_text(json.dumps(out, indent=1, default=str))
+    (RES / ("e41_scale_d{}{}{}.json".format(a.denominator, "_w{:g}".format(a.window) if a.window else "", "_t{:g}".format(a.target) if a.target else ""))).write_text(json.dumps(out, indent=1, default=str))
 
 
 if __name__ == "__main__":

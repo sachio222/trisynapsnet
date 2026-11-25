@@ -37,7 +37,7 @@ def install():
     rec0 = pr.ci._recall
 
     def recall(mem, codes, condition, study, arm, W, block=128, pp_codes=None):
-        if arm == "no_dg" and Q["q"] > 0:
+        if arm in Q.get("arms", ("no_dg",)) and Q["q"] > 0:
             S = (mem.stored > 0).float()
             n = W.shape[0]
             within = torch.zeros(n, n, dtype=torch.bool)

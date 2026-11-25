@@ -112,6 +112,65 @@ def setup(threads):
     return rc.scaled_model(rc.DENOMINATOR), base
 
 
+def gains_path(cond):
+    return RESULTS / "e34_gains_u{}.json".format(inp.parse(cond)[0])
+
+
+def cmd_gains(args):
+    """Protocol stop rule S2: E10's gains reset on synthetic background lists to E10's own
+    physiology targets. DG: 2% of granule cells per studied item (every list of background
+    seeds 0 to 4, E10's calibrate_gain on each item's most driven cells). CA3 study and
+    recall gains: mean stored pattern 68 cells, on list 0 of background seeds 0 to 3, by
+    E10's candidate rule (scripts/e10_candidate.py probe). Study codes depend only on u."""
+    cfg, base = setup(args.threads)
+    cd = sc.cd
+    t0 = time.time()
+    n_dg = cfg["dg_units"]
+    dg_k = fd.target_count(fd.DG_TARGET, n_dg)
+    keep_n = min(n_dg, 10 * dg_k)
+    tops = []
+    for seed in range(5):
+        for i in range(inp.LISTS_PER_SEED):
+            g = inp.ListInputs(args.cond, "background", seed, i)
+            dg = rc.StreamDG(g.study.shape[1], n_dg, cfg["dg_k"], cfg["dg_gamma"], cfg["dg_knockout"],
+                             seed=seed * 1000 + i)
+            tops.append(dg.drive(g.study).float().topk(keep_n, dim=1).values)
+    tops = torch.cat(tops)
+    g_dg, act_dg, ok_dg = fd.calibrate_gain(tops, dg_k, fd.DG_THETA, cap=fd.dg_cap(n_dg))
+    del tops
+    print("DG gain {:.4g} (E10 {:.4g}), cells {:.1f}, reached {} ({:.0f} s)".format(
+        g_dg, base["dg"]["gain"], act_dg, ok_dg, time.time() - t0), flush=True)
+    base2 = json.loads(json.dumps(base))
+    base2["dg"]["gain"] = g_dg
+    gin = cd.sw.list_inputs([(sd, inp.ListInputs(args.cond, "background", sd, 0).study)
+                             for sd in range(4)], cfg)
+    with cd.candidate(0.30) as s:
+        gs = cd.sw.set_gain(s, cfg, gin, base2)
+        ci.STATE["phase"] = "recall"
+        gr = cd.sw.set_gain(dict(s, ach=None, ach_recall=False), cfg, gin, base2)
+        ci.STATE["phase"] = "study"
+    out = {"u": inp.parse(args.cond)[0], "dg": {"gain": g_dg, "cells": act_dg, "reached": ok_dg,
+                                                "target_cells": dg_k, "e10_gain": base["dg"]["gain"]},
+           "study": gs, "recall": gr, "e10": dict(zip(("study", "recall"), sc.arm_gains("cand_p0.30"))),
+           "seconds": time.time() - t0}
+    gains_path(args.cond).write_text(json.dumps(out, indent=1, default=str))
+    print(json.dumps(out, default=str), flush=True)
+
+
+def gains_for(name, base, cond):
+    p = gains_path(cond)
+    if not p.is_file():
+        return sc.gains_for(name, base)
+    r = json.loads(p.read_text())
+    g = sc.gains_for(name, base)
+    g["dg"]["gain"] = r["dg"]["gain"]
+    for key in (name, ci.NAME, fd.gain_name(name)):
+        g["ca3"][key] = {"gain": r["study"]["gain"]}
+    for key in (name, ci.NAME, fd.recall_name(name)):
+        g.setdefault("ca3_recall", {})[key] = {"gain": r["recall"]["gain"]}
+    return g
+
+
 def cmd_run(args):
     cfg, base = setup(args.threads)
     path = Path(args.out) if args.out else RESULTS / "e34_{}_{}.json".format(args.split, args.cond)
@@ -123,7 +182,8 @@ def cmd_run(args):
     pairs = inp.mst_pairs()
     n_lists = args.lists or inp.LISTS_PER_SEED
     with sc.registered(ARM_INDEX) as (name, s):
-        gains = sc.gains_for(name, base)
+        gains = gains_for(name, base, args.cond)
+        rec["gains_file"] = gains_path(args.cond).name if gains_path(args.cond).is_file() else "e10"
         for seed in range(args.first_seed, args.first_seed + args.seeds):
             for i in range(n_lists):
                 if (seed, i) in done:
@@ -155,8 +215,11 @@ def main():
     r.add_argument("--lists", type=int, default=None)
     r.add_argument("--threads", type=int, default=2)
     r.add_argument("--out", default=None)
+    gp = sub.add_parser("gains")
+    gp.add_argument("--cond", required=True, choices=inp.CONDITIONS)
+    gp.add_argument("--threads", type=int, default=3)
     args = ap.parse_args()
-    cmd_run(args)
+    cmd_gains(args) if args.cmd == "gains" else cmd_run(args)
 
 
 if __name__ == "__main__":

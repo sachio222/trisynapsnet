@@ -72,3 +72,7 @@ The relay stages (E12), the familiarity module and any combination rule (E30 to 
 ## Files
 
 `scripts/e34_inputs.py`, `scripts/e34_arithmetic.py`, `scripts/e34_run.py`, `scripts/e34_score.py`; `results/e34_arithmetic.json`, `results/e34_value_quantiles.json`, `results/e33_mst_lure_overlap.json` (from branch e33-mst-pictures), `results/e34_{background,evaluation}_<condition>.json`, `results/e34_scores.json`, `results/e34.md`.
+
+## Addition 1 (2026-11-25): probe outcome, stop rule S2 applied
+
+On background seed 0, list 0, E10's gains gave DG 749.7 and 750.1 active granule cells per studied item (2.499% and 2.500% of 30,000) and stored CA3 patterns of 77.7 and 77.1 cells at u = 0.07 and 0.19, against E10's own 572 cells (1.91%) and 66.7 cells on the vision code. The u = 0.19 end crosses the 2.5% bound, and both ends sit 25% above the DG target and 13% above the CA3 target, so E10's gains do not carry over to this input. As S2 states, the gains are reset for both u ends (study codes do not depend on T) to E10's targets with E10's own rules: the DG gain to 2% of granule cells on every list of background seeds 0 to 4, then the candidate's CA3 study and recall gains to 68 cells on list 0 of background seeds 0 to 3 (`scripts/e34_run.py gains`, `results/e34_gains_u{0.07,0.19}.json`). Nothing else changes. The earlier probe files stay in `results/logs/` and are not scored.

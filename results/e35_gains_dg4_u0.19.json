@@ -1,0 +1,21 @@
+{
+ "variant": "dg4",
+ "u": "0.19",
+ "dg": {
+  "gain": 1.798273387976224e-05,
+  "cells": 1200.0,
+  "reached": true,
+  "target_cells": 1200
+ },
+ "study": {
+  "gain": 2.921875,
+  "cells": 68.171875,
+  "reached": true
+ },
+ "recall": {
+  "gain": 5.75,
+  "cells": 67.970703125,
+  "reached": true
+ },
+ "seconds": 424.7392828464508
+}

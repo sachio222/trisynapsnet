@@ -1,0 +1,108 @@
+{
+ "cells": 3400,
+ "thorny_cells": 2584,
+ "patterns": 128,
+ "pattern_size_mean": 67.9765625,
+ "stored_cells_thorny_share": 1.0,
+ "weights": {
+  "0.0": 5864193,
+  "1.5": 703211,
+  "2.0": 3234878,
+  "2.375": 1220154,
+  "2.875": 433297,
+  "3.56": 104267
+ },
+ "connected_share": 0.49271687865257263,
+ "potentiated_share_within_patterns_connected": 0.3721163454675232,
+ "potentiated_share_within_patterns_tt": 0.3721163454675232,
+ "potentiated_share_other_tt_pairs": 0.0,
+ "cells_in_no_pattern": 999,
+ "max_patterns_per_cell": 16,
+ "full_pattern_advantage_all_cells": {
+  "stored_mean": 89.0977783203125,
+  "other_mean": 75.65975952148438,
+  "other_sd": 13.586078643798828,
+  "advantage_sd": 0.9887055158615112
+ },
+ "full_pattern_advantage_thorny_only": {
+  "stored_mean": 89.0977783203125,
+  "other_mean": 69.88871765136719,
+  "other_sd": 8.840591430664062,
+  "advantage_sd": 2.1725757122039795
+ },
+ "solve": [
+  {
+   "within": 0.3721163454675232,
+   "other": 0.0,
+   "factor": 1.78,
+   "advantage_sd": 2.3930564829433765
+  },
+  {
+   "within": 0.3721163454675232,
+   "other": 0.0,
+   "factor": 2.5,
+   "advantage_sd": 4.602031697968033
+  },
+  {
+   "within": 0.3721163454675232,
+   "other": 0.0,
+   "factor": 3.3,
+   "advantage_sd": 7.056448603550983
+  },
+  {
+   "within": 0.5,
+   "other": 0.0,
+   "factor": 1.78,
+   "advantage_sd": 3.2154681084174985
+  },
+  {
+   "within": 0.5,
+   "other": 0.0,
+   "factor": 2.5,
+   "advantage_sd": 6.183592516187495
+  },
+  {
+   "within": 0.5,
+   "other": 0.0,
+   "factor": 3.3,
+   "advantage_sd": 9.481508524820825
+  },
+  {
+   "within": 0.8,
+   "other": 0.0,
+   "factor": 1.78,
+   "advantage_sd": 5.144748973467997
+  },
+  {
+   "within": 0.8,
+   "other": 0.0,
+   "factor": 2.5,
+   "advantage_sd": 9.893748025899994
+  },
+  {
+   "within": 0.8,
+   "other": 0.0,
+   "factor": 3.3,
+   "advantage_sd": 15.170413639713322
+  },
+  {
+   "within": 1.0,
+   "other": 0.0,
+   "factor": 1.78,
+   "advantage_sd": 6.430936216834996
+  },
+  {
+   "within": 1.0,
+   "other": 0.0,
+   "factor": 2.5,
+   "advantage_sd": 12.36718503237499
+  },
+  {
+   "within": 1.0,
+   "other": 0.0,
+   "factor": 3.3,
+   "advantage_sd": 18.963017049641653
+  }
+ ],
+ "needed_advantage_sd": 2.9317875984093837
+}

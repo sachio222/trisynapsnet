@@ -71,3 +71,38 @@ Signal medians at 0.36: intact repeat 0.26, lure 0.18, foil 0.18; no CA3 0.29, 0
 - The direct route does not thin out the signal as the Gaussian arithmetic in section 3 said it would. That arithmetic is for CA1 cells; the signal is read after CA1's return synapses, which recover the stored code from few cells.
 
 Three faults now stand, in the order found: a repeat shown as an exact copy; CA3 that loses half of a repeat's pattern instead of completing it; and a direct entorhinal input that fires CA1 without CA3 as sharply as CA3 does, against slice and silencing recordings (`docs/sources/ca1_direct_route.md`).
+
+## 5. Why CA3 brings back half of an exact repeat (arithmetic, no protocol run)
+
+`scripts/e39_ca3.py`, `scripts/e39_ca3_w.py`, `scripts/e39_ca3_q.py`: one list of E37's model, with the inputs CA3 receives at the start of recall captured, and a static stand-in for the dynamics (the 68 most driven cells fire, the recurrent input is recomputed, five rounds). The stand-in gives 0.51 of a repeat's stored pattern and 0.19 of a lure's source pattern; the model gives 0.52 and 0.17.
+
+What each input gives the stored cells of an exact repeat, in sd of the other cells' input:
+
+| Input at recall | Advantage of stored cells | Stored cells recalled with this input alone |
+|---|---|---|
+| Entorhinal (perforant), potentiated × 3 | 2.41 sd | 0.33 |
+| Dentate (mossy), at 0.2 of its study strength | 2.56 sd | with entorhinal: 0.59 |
+| Recurrent, from the cells the entorhinal input starts | 0.50 sd | all three: 0.51 |
+| Recurrent, if the whole stored pattern were firing | 0.99 sd among all cells, 2.17 sd among thorny cells | |
+
+Recalling 0.81 of 68 cells out of 3,400 needs an advantage of about 2.9 sd.
+
+- **The recurrent input lowers recall.** Adding it takes 0.59 to 0.51, and multiplying it makes recall fall further (0.43 at × 2, 0.33 at × 4, thorny cells only). From a partial cue, the cells that fire wrongly recruit their own partners.
+- **Reason: 37% of a stored pattern's own connected pairs are potentiated.** The study rule gives a stored cell a plateau with probability 0.30, and a plateau cell potentiates all its active inputs; other stored cells potentiate 7.85% of theirs. The recorded share of CA3 cells with a plateau in one experience is 0.05 to 0.09 (E10 protocol, change 27), so 0.30 is already above the recordings.
+- **Solving for the share.** With further within-pattern pairs potentiated at random and everything else unchanged, an exact repeat recalls 0.57, 0.68, 0.80 and 0.91 of its pattern at shares 0.50, 0.65, 0.80 and 1.00. Lures stay near their input: 0.14 to 0.40 by keep at share 1.00, none completed. So a share of about 0.8 would make CA3 complete repeats and leave lures apart.
+
+Set beside recordings:
+
+| Quantity | Needed | Recorded | Verdict |
+|---|---|---|---|
+| Share of a pattern's recurrent pairs potentiated in one viewing | about 0.8, for a repeat to recall 0.81 | follows from the plateau share, 0.05 to 0.09 per experience (Li and colleagues 2024; Balind and colleagues 2026; Dong and colleagues 2021), which gives about 0.12 to 0.16 | Outside, by about five times |
+| CA3 cells reactivated by a repeat | used as the target: 0.81 | 0.81 ± 0.03 is the overlap of the cells active at any time in two 6-minute explorations of one box (Vazdarjanova and Guzowski 2004) | Wrong unit for one 2 s picture. Six minutes hold many passes through each place, so both the potentiated share and the cells counted are sums over many events. No recording in hand gives CA3 reactivation for a picture seen once |
+
+So the arithmetic does not show that CA3 must complete a once-seen picture. It shows that with recorded one-shot plasticity it cannot, in this model, and that the 0.81 I set as the target belongs to repeated experience.
+
+What the behaviour adds. A person with dentate gyrus damage and an intact CA1 called lures "old" about five times as often as "similar" (Baker and colleagues 2016, `docs/sources/ca1_direct_route.md`). For lures to be taken for repeats when the dentate gyrus is missing, something downstream must turn a lure's input into the stored item's output, which is completion, and the dentate gyrus must be what stops it. A model whose CA3 completes nothing has nothing for the dentate gyrus to stop, which is why removing it costs nothing here. That argues for completion after one viewing by some route. It does not say the route is recurrent potentiation of 0.8 of the pairs.
+
+Open, in order:
+1. A recorded value for hippocampal reactivation of a once-seen item (single units in people or monkeys, repeat against first viewing), to replace the 0.81.
+2. Which mechanism could give completion after one viewing at the recorded plateau share: more than one retrieval cycle per 2 s viewing (theta cycles within a viewing each give a chance of a plateau), replay between study and test, or a rule other than plateaus at recurrent synapses (pairing without a plateau potentiates CA3 to CA3 synapses in slices; Mishra and colleagues 2016).
+3. The static stand-in is not the model's dynamics; any value taken from it needs a model probe before a protocol.

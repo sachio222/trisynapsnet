@@ -1,0 +1,25 @@
+{
+ "u": 0.19,
+ "dg": {
+  "gain": 4.189673381915782e-05,
+  "cells": 600.0,
+  "reached": true,
+  "target_cells": 600,
+  "e10_gain": 3.1980491257854744e-05
+ },
+ "study": {
+  "gain": 2.15625,
+  "cells": 68.111328125,
+  "reached": true
+ },
+ "recall": {
+  "gain": 3.6875,
+  "cells": 68.09375,
+  "reached": true
+ },
+ "e10": {
+  "study": 2.140625,
+  "recall": 3.6875
+ },
+ "seconds": 365.3613669872284
+}

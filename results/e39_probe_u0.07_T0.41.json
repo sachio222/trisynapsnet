@@ -1,0 +1,253 @@
+{
+ "condition": "u0.07_T0.41",
+ "by_r": {
+  "1.0": {
+   "input_phi": {
+    "repeat": 1.0,
+    "lure": 0.45424625634738486
+   },
+   "ca3_phi": {
+    "intact": {
+     "repeat": 0.5152148150919579,
+     "lure": 0.16543690526827448
+    },
+    "no_dg": {
+     "repeat": 0.590897498174205,
+     "lure": 0.2945641964979444
+    },
+    "no_recurrent": {
+     "repeat": 0.5778144615465689,
+     "lure": 0.17335142624432046
+    }
+   },
+   "arms": {
+    "intact": {
+     "repeat": 0.982663,
+     "lure": 0.3017355,
+     "foil": 0.17897849999999998,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.9322645399305556
+    },
+    "no_recurrent": {
+     "repeat": 0.9797009999999999,
+     "lure": 0.2841015,
+     "foil": 0.170846,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.9140625
+    },
+    "no_ca3": {
+     "repeat": 0.9880735,
+     "lure": 0.348726,
+     "foil": 0.19032349999999998,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.9591471354166666
+    },
+    "no_dg": {
+     "repeat": 0.9815075,
+     "lure": 0.398816,
+     "foil": 0.1700795,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.9746636284722222
+    },
+    "ca1_partial": {
+     "repeat": 0.9723845,
+     "lure": 0.2807585,
+     "foil": 0.175852,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.9384765625
+    }
+   }
+  },
+  "0.8": {
+   "input_phi": {
+    "repeat": 0.8133751490295031,
+    "lure": 0.37664963081666153
+   },
+   "ca3_phi": {
+    "intact": {
+     "repeat": 0.40629014688966275,
+     "lure": 0.12368687710046022
+    },
+    "no_dg": {
+     "repeat": 0.544159774429977,
+     "lure": 0.21680917053009977
+    },
+    "no_recurrent": {
+     "repeat": 0.4640353891527502,
+     "lure": 0.12033878907965823
+    }
+   },
+   "arms": {
+    "intact": {
+     "repeat": 0.8661535,
+     "lure": 0.2312005,
+     "foil": 0.17897849999999998,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.8632269965277778
+    },
+    "no_recurrent": {
+     "repeat": 0.86304,
+     "lure": 0.219773,
+     "foil": 0.170846,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.8326009114583334
+    },
+    "no_ca3": {
+     "repeat": 0.8699655,
+     "lure": 0.253935,
+     "foil": 0.19032349999999998,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.8875868055555556
+    },
+    "no_dg": {
+     "repeat": 0.8821485,
+     "lure": 0.2858395,
+     "foil": 0.1700795,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.94580078125
+    },
+    "ca1_partial": {
+     "repeat": 0.8503590000000001,
+     "lure": 0.22712549999999998,
+     "foil": 0.175852,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.8564453125
+    }
+   }
+  },
+  "0.6": {
+   "input_phi": {
+    "repeat": 0.6277479877122517,
+    "lure": 0.2986022946092525
+   },
+   "ca3_phi": {
+    "intact": {
+     "repeat": 0.28799677819555053,
+     "lure": 0.08338463283424291
+    },
+    "no_dg": {
+     "repeat": 0.4479234659425984,
+     "lure": 0.1446428579746377
+    },
+    "no_recurrent": {
+     "repeat": 0.31601489039043185,
+     "lure": 0.08083229431858181
+    }
+   },
+   "arms": {
+    "intact": {
+     "repeat": 0.6180935,
+     "lure": 0.19751950000000001,
+     "foil": 0.17897849999999998,
+     "auc_repeat_over_lure": 0.9999186197916666,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.7025010850694444
+    },
+    "no_recurrent": {
+     "repeat": 0.604946,
+     "lure": 0.187392,
+     "foil": 0.170846,
+     "auc_repeat_over_lure": 0.9999186197916666,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.6880967881944444
+    },
+    "no_ca3": {
+     "repeat": 0.6185145000000001,
+     "lure": 0.219522,
+     "foil": 0.19032349999999998,
+     "auc_repeat_over_lure": 0.9999186197916666,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.7482096354166666
+    },
+    "no_dg": {
+     "repeat": 0.6662455,
+     "lure": 0.2188585,
+     "foil": 0.1700795,
+     "auc_repeat_over_lure": 1.0,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.8421495225694444
+    },
+    "ca1_partial": {
+     "repeat": 0.592733,
+     "lure": 0.19549,
+     "foil": 0.175852,
+     "auc_repeat_over_lure": 0.9996744791666666,
+     "auc_repeat_over_foil": 1.0,
+     "auc_lure_over_foil": 0.7037217881944444
+    }
+   }
+  },
+  "0.36": {
+   "input_phi": {
+    "repeat": 0.40513629591591194,
+    "lure": 0.20698112811952787
+   },
+   "ca3_phi": {
+    "intact": {
+     "repeat": 0.13898685371311478,
+     "lure": 0.05074968533544851
+    },
+    "no_dg": {
+     "repeat": 0.2542555644542092,
+     "lure": 0.06694818702382214
+    },
+    "no_recurrent": {
+     "repeat": 0.1471795614400848,
+     "lure": 0.04620432050628653
+    }
+   },
+   "arms": {
+    "intact": {
+     "repeat": 0.261884,
+     "lure": 0.184299,
+     "foil": 0.17897849999999998,
+     "auc_repeat_over_lure": 0.9365776909722222,
+     "auc_repeat_over_foil": 0.9424641927083334,
+     "auc_lure_over_foil": 0.5332573784722222
+    },
+    "no_recurrent": {
+     "repeat": 0.24737350000000002,
+     "lure": 0.174672,
+     "foil": 0.170846,
+     "auc_repeat_over_lure": 0.9024522569444444,
+     "auc_repeat_over_foil": 0.904541015625,
+     "auc_lure_over_foil": 0.5146484375
+    },
+    "no_ca3": {
+     "repeat": 0.28755949999999997,
+     "lure": 0.195336,
+     "foil": 0.19032349999999998,
+     "auc_repeat_over_lure": 0.9536675347222222,
+     "auc_repeat_over_foil": 0.95556640625,
+     "auc_lure_over_foil": 0.5401475694444444
+    },
+    "no_dg": {
+     "repeat": 0.3419315,
+     "lure": 0.17984,
+     "foil": 0.1700795,
+     "auc_repeat_over_lure": 0.98828125,
+     "auc_repeat_over_foil": 0.9927300347222222,
+     "auc_lure_over_foil": 0.6092393663194444
+    },
+    "ca1_partial": {
+     "repeat": 0.25506799999999996,
+     "lure": 0.18135099999999998,
+     "foil": 0.175852,
+     "auc_repeat_over_lure": 0.9324544270833334,
+     "auc_repeat_over_foil": 0.939453125,
+     "auc_lure_over_foil": 0.5399305555555556
+    }
+   }
+  }
+ }
+}

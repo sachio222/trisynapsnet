@@ -51,3 +51,23 @@ Predictions for `scripts/e39_probe.py` (repeat keep r of 1.0, 0.8, 0.6 and 0.36 
 | Repeat keep 0.34 to 0.39 | Estimated from IT single units on single trials under Poisson noise. An entorhinal population over a 2 s viewing would be less noisy, so this is a low end |
 | Repeat keep about 0.8 | Recorded in CA3 and CA1 (reactivated cells), not in entorhinal cortex |
 | Direct entorhinal drive firing CA1 without CA3 | Assumed as modelled. Recordings on it are being collected in `docs/sources/ca1_direct_route.md` |
+
+## 4. Probe result (2026-11-25, after the prediction above)
+
+`scripts/e39_probe.py`, overlap 0.07, lure keep 0.41 of a repeat's, three lists per level (`results/e39_probe_u0.07_T0.41.json`). Overlap of a test item's CA3 pattern with its stored pattern, and each arm's AUC:
+
+| Repeat keeps | Input overlap, repeat / lure | CA3 overlap, repeat / lure | Repeats above lures: intact | No CA3 | No DG | No recurrent |
+|---|---|---|---|---|---|---|
+| 1.0 | 1.00 / 0.45 | 0.52 / 0.17 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.8 | 0.81 / 0.38 | 0.41 / 0.12 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.6 | 0.63 / 0.30 | 0.29 / 0.08 | 1.000 | 1.000 | 1.000 | 1.000 |
+| 0.36 | 0.41 / 0.21 | 0.14 / 0.05 | 0.937 | 0.954 | 0.988 | 0.902 |
+
+Signal medians at 0.36: intact repeat 0.26, lure 0.18, foil 0.18; no CA3 0.29, 0.20, 0.19; no DG 0.34, 0.18, 0.17.
+
+- Prediction 1 held.
+- Prediction 2 failed. At every level the arm without CA3 does as well as the intact model or better, and the arm without the dentate gyrus does best.
+- So prediction 3 applies: CA3 in this model does not complete. An exact repeat brings back 0.52 of its stored CA3 pattern, about half of what the input carries, and a noisy repeat proportionally less (0.41, 0.29, 0.14). Recurrent synapses add little (0.937 against 0.902 without them at 0.36). Recorded CA3 reactivates 0.81 of its cells when the same box is visited twice (Vazdarjanova and Guzowski 2004).
+- The direct route does not thin out the signal as the Gaussian arithmetic in section 3 said it would. That arithmetic is for CA1 cells; the signal is read after CA1's return synapses, which recover the stored code from few cells.
+
+Three faults now stand, in the order found: a repeat shown as an exact copy; CA3 that loses half of a repeat's pattern instead of completing it; and a direct entorhinal input that fires CA1 without CA3 as sharply as CA3 does, against slice and silencing recordings (`docs/sources/ca1_direct_route.md`).

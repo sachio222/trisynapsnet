@@ -31,12 +31,23 @@ def fmt(lo, hi, d=3):
     return f.format(lo) if abs(hi - lo) < 0.5 * 10 ** -d else "{} to {}".format(f.format(lo), f.format(hi))
 
 
-def direction(lo, hi):
-    if lo > 0.05:
-        return "falls as similarity falls (people's)"
-    if hi < -0.05:
-        return "rises as similarity falls"
-    return "flat or mixed"
+def verdict(q):
+    """Quintile verdict (protocol addition of 2026-11-24): q = p(old) for Q1 (most similar) to Q5."""
+    d = [q[i + 1] - q[i] for i in range(4)]
+    if max(d) <= 0.005 and q[0] - q[4] > 0.02:
+        return "falls"
+    if min(d[1:]) >= -0.005 and q[4] - q[1] > 0.02:
+        return "falls at Q1, then rises" if q[0] - q[1] > 0.02 else "rises"
+    return "flat"
+
+
+def direction(cells, ks, r, rc):
+    v = [verdict([cells[k][r][rc]["lure old Q{}".format(j)]["mean"] for j in range(1, 6)]) for k in ks]
+    out = []
+    for name in ("falls", "rises", "falls at Q1, then rises", "flat"):
+        if v.count(name):
+            out.append("{} {}/{}".format(name, v.count(name), len(v)))
+    return ", ".join(out)
 
 
 def main():
@@ -56,11 +67,11 @@ def main():
     L += ["## Intact model against people", "",
           "| Noise end, window | Readout | Rule | REC | LDI | p(old \\| lure) | p(old \\| foil) | slope | direction |",
           "|---|---|---|---|---|---|---|---|---|",
-          "| People (Stark 2013) | | | 0.786 | 0.360 | 0.403 | 0.026 | positive | falls |"]
+          "| People (Stark 2013) | | | 0.786 | 0.360 | 0.403 | 0.026 | | falls |"]
     first = next(iter(cells.values()))["p1"]["hippocampus alone"]
     L.append("| Perirhinal stage removed | | | {:.3f} | {:.3f} | {:.3f} | {:.3f} | {:.3f} | {} |".format(
         first["rec"]["mean"], first["ldi"]["mean"], first["lure old"]["mean"], first["foil old"]["mean"],
-        first["slope"]["mean"], direction(first["slope"]["mean"], first["slope"]["mean"])))
+        first["slope"]["mean"], verdict([first["lure old Q{}".format(j)]["mean"] for j in range(1, 6)])))
     for n, w, name in ENDS:
         ks = keys_of(cells, n, w)
         for r in READOUTS:
@@ -73,7 +84,7 @@ def main():
                 out.setdefault(name, {}).setdefault(r, {})[rc] = row
                 L.append("| {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
                     name, r.upper(), label, fmt(*row["rec"]), fmt(*row["ldi"]), fmt(*row["lure old"]),
-                    fmt(*row["foil old"]), fmt(*row["slope"], d=2), direction(*row["slope"])))
+                    fmt(*row["foil old"]), fmt(*row["slope"], d=2), direction(cells, ks, r, rc)))
     L += ["", "## p(old | lure) by similarity quintile, intact", "",
           "| Noise end, window | Readout | Rule | Q1 (most similar) | Q2 | Q3 | Q4 | Q5 (least) | slope within lure level |",
           "|---|---|---|---|---|---|---|---|---|"]
@@ -99,7 +110,7 @@ def main():
                                                                 fmt(*row["lure old"]), fmt(*row["foil old"])))
     L += ["", "## Lesion contrast: intact minus hippocampus removed, p(old | lure), familiarity anchor 0.026", "",
           "Kirwan 2012 (objects): controls 0.46, patients 0.54, so removing the hippocampus raises p(old | lure) "
-          "(intact minus removed negative).", "",
+          "(intact minus removed negative); on both stimulus types 0.37 and 0.38, no difference. Consistent: within 0.08.", "",
           "| Noise end, window | Readout | a1 | a2 | b | B | A = c |", "|---|---|---|---|---|---|---|"]
     for n, w, name in ENDS:
         ks = keys_of(cells, n, w)
@@ -108,7 +119,9 @@ def main():
             for rc in ("a1", "a2", "b fam", "B fam", "A fam"):
                 d = [cells[k][r][rc]["lure old"]["mean"] - cells[k][r]["removed 0.026"]["lure old"]["mean"] for k in ks]
                 out[name][r]["contrast " + rc] = (min(d), max(d))
-                vals.append("{:+.3f} to {:+.3f}".format(min(d), max(d)) if max(d) - min(d) >= 0.0005 else "{:+.3f}".format(min(d)))
+                txt = "{:+.3f} to {:+.3f}".format(min(d), max(d)) if max(d) - min(d) >= 0.0005 else "{:+.3f}".format(min(d))
+                band = sum(abs(x) <= 0.08 for x in d)
+                vals.append("{} ({}/{} within 0.08)".format(txt, band, len(d)))
             L.append("| {} | {} | {} |".format(name, r.upper(), " | ".join(vals)))
     (RESULTS / "e31_tables.md").write_text("\n".join(L) + "\n")
     (RESULTS / "e31_tables.json").write_text(json.dumps(out, indent=1))

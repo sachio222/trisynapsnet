@@ -8,104 +8,104 @@ Rule B at the familiarity anchor and the hippocampus-removed arm reproduce E30's
 
 | Noise end, window | Readout | Rule | REC | LDI | p(old \| lure) | p(old \| foil) | slope | direction |
 |---|---|---|---|---|---|---|---|---|
-| People (Stark 2013) | | | 0.786 | 0.360 | 0.403 | 0.026 | positive | falls |
-| Perirhinal stage removed | | | 0.753 | 0.336 | 0.014 | 0.000 | 0.176 | falls as similarity falls (people's) |
-| Low, 200 ms | P1 | a1 summed strength | 0.866 to 0.915 | 0.095 to 0.117 | 0.183 to 0.215 | 0.035 to 0.037 | 1.31 to 1.46 | falls as similarity falls (people's) |
-| Low, 200 ms | P1 | a2 summed strength, hippocampus for similar | 0.866 to 0.915 | 0.173 to 0.201 | 0.183 to 0.215 | 0.035 to 0.037 | 1.31 to 1.46 | falls as similarity falls (people's) |
-| Low, 200 ms | P1 | b recall-to-reject veto, fam anchor | 0.003 to 0.026 | 0.336 | 0.012 to 0.017 | 0.018 to 0.024 | -0.07 to -0.05 | rises as similarity falls |
-| Low, 200 ms | P1 | b, combined anchor | 0.005 to 0.028 | 0.336 | 0.014 to 0.020 | 0.021 to 0.029 | -0.09 to -0.06 | rises as similarity falls |
-| Low, 200 ms | P1 | B recall first, fam anchor | 0.728 to 0.735 | 0.336 | 0.026 to 0.030 | 0.018 to 0.024 | 0.09 to 0.12 | falls as similarity falls (people's) |
-| Low, 200 ms | P1 | B, combined anchor | 0.724 to 0.732 | 0.336 | 0.028 to 0.033 | 0.021 to 0.029 | 0.08 to 0.11 | falls as similarity falls (people's) |
-| Low, 200 ms | P1 | A = c, fam anchor | 0.732 to 0.743 | 0.321 to 0.327 | 0.042 to 0.053 | 0.023 to 0.033 | 0.17 to 0.18 | falls as similarity falls (people's) |
-| Low, 200 ms | P1 | A = c, combined anchor | 0.732 to 0.743 | 0.321 to 0.327 | 0.042 to 0.053 | 0.023 to 0.033 | 0.17 to 0.18 | falls as similarity falls (people's) |
-| Low, 200 ms | P2 | a1 summed strength | 0.963 to 0.967 | 0.095 to 0.167 | 0.415 to 0.574 | 0.033 to 0.037 | 1.73 to 1.83 | falls as similarity falls (people's) |
-| Low, 200 ms | P2 | a2 summed strength, hippocampus for similar | 0.963 to 0.967 | -0.100 to 0.005 | 0.415 to 0.574 | 0.033 to 0.037 | 1.73 to 1.83 | falls as similarity falls (people's) |
-| Low, 200 ms | P2 | b recall-to-reject veto, fam anchor | 0.730 to 0.734 | 0.336 | 0.088 to 0.177 | 0.018 to 0.022 | -0.82 to -0.39 | rises as similarity falls |
-| Low, 200 ms | P2 | b, combined anchor | 0.722 to 0.730 | 0.336 | 0.099 to 0.197 | 0.023 to 0.030 | -0.89 to -0.45 | rises as similarity falls |
-| Low, 200 ms | P2 | B recall first, fam anchor | 0.731 to 0.735 | 0.336 | 0.099 to 0.185 | 0.018 to 0.022 | -0.72 to -0.25 | rises as similarity falls |
-| Low, 200 ms | P2 | B, combined anchor | 0.723 to 0.730 | 0.336 | 0.110 to 0.204 | 0.023 to 0.030 | -0.80 to -0.31 | rises as similarity falls |
-| Low, 200 ms | P2 | A = c, fam anchor | 0.970 to 0.977 | 0.094 to 0.223 | 0.220 to 0.434 | 0.023 to 0.030 | 0.07 to 0.16 | falls as similarity falls (people's) |
-| Low, 200 ms | P2 | A = c, combined anchor | 0.970 to 0.977 | 0.094 to 0.223 | 0.220 to 0.434 | 0.023 to 0.030 | 0.07 to 0.16 | falls as similarity falls (people's) |
-| Low, 200 ms | P3 | a1 summed strength | 0.962 to 0.970 | -0.205 to -0.183 | 0.987 to 1.000 | 0.030 to 0.038 | -0.00 to 0.11 | flat or mixed |
-| Low, 200 ms | P3 | a2 summed strength, hippocampus for similar | 0.962 to 0.970 | -0.222 to -0.215 | 0.987 to 1.000 | 0.030 to 0.038 | -0.00 to 0.11 | flat or mixed |
-| Low, 200 ms | P3 | b recall-to-reject veto, fam anchor | 0.733 to 0.737 | 0.336 | 0.416 to 0.416 | 0.016 to 0.021 | -1.94 | rises as similarity falls |
-| Low, 200 ms | P3 | b, combined anchor | 0.727 to 0.734 | 0.336 | 0.416 to 0.416 | 0.019 to 0.026 | -1.94 | rises as similarity falls |
-| Low, 200 ms | P3 | B recall first, fam anchor | 0.733 to 0.737 | 0.336 | 0.416 to 0.416 | 0.016 to 0.021 | -1.94 | rises as similarity falls |
-| Low, 200 ms | P3 | B, combined anchor | 0.727 to 0.734 | 0.336 | 0.416 to 0.416 | 0.019 to 0.026 | -1.94 | rises as similarity falls |
-| Low, 200 ms | P3 | A = c, fam anchor | 0.973 to 0.977 | -0.241 to -0.240 | 0.999 to 1.000 | 0.023 to 0.027 | -0.00 | flat or mixed |
-| Low, 200 ms | P3 | A = c, combined anchor | 0.973 to 0.977 | -0.241 to -0.240 | 0.999 to 1.000 | 0.023 to 0.027 | -0.00 | flat or mixed |
-| Low, 2 s | P1 | a1 summed strength | 0.889 to 0.933 | 0.101 to 0.140 | 0.170 to 0.220 | 0.029 to 0.034 | 1.28 to 1.48 | falls as similarity falls (people's) |
-| Low, 2 s | P1 | a2 summed strength, hippocampus for similar | 0.889 to 0.933 | 0.166 to 0.210 | 0.170 to 0.220 | 0.029 to 0.034 | 1.28 to 1.48 | falls as similarity falls (people's) |
-| Low, 2 s | P1 | b recall-to-reject veto, fam anchor | 0.014 to 0.054 | 0.336 | 0.009 to 0.021 | 0.013 to 0.024 | -0.11 to -0.05 | flat or mixed |
-| Low, 2 s | P1 | b, combined anchor | 0.014 to 0.061 | 0.336 | 0.010 to 0.024 | 0.016 to 0.028 | -0.13 to -0.05 | rises as similarity falls |
-| Low, 2 s | P1 | B recall first, fam anchor | 0.729 to 0.739 | 0.336 | 0.023 to 0.034 | 0.013 to 0.024 | 0.06 to 0.12 | falls as similarity falls (people's) |
-| Low, 2 s | P1 | B, combined anchor | 0.725 to 0.737 | 0.336 | 0.024 to 0.037 | 0.016 to 0.028 | 0.04 to 0.12 | flat or mixed |
-| Low, 2 s | P1 | A = c, fam anchor | 0.737 to 0.749 | 0.311 to 0.328 | 0.037 to 0.065 | 0.019 to 0.029 | 0.16 to 0.18 | falls as similarity falls (people's) |
-| Low, 2 s | P1 | A = c, combined anchor | 0.737 to 0.749 | 0.311 to 0.328 | 0.037 to 0.065 | 0.019 to 0.029 | 0.16 to 0.18 | falls as similarity falls (people's) |
-| Low, 2 s | P2 | a1 summed strength | 0.966 to 0.970 | -0.062 to 0.092 | 0.624 to 0.844 | 0.030 to 0.034 | 0.92 to 1.67 | falls as similarity falls (people's) |
-| Low, 2 s | P2 | a2 summed strength, hippocampus for similar | 0.966 to 0.970 | -0.206 to -0.132 | 0.624 to 0.844 | 0.030 to 0.034 | 0.92 to 1.67 | falls as similarity falls (people's) |
-| Low, 2 s | P2 | b recall-to-reject veto, fam anchor | 0.728 to 0.739 | 0.336 | 0.197 to 0.365 | 0.014 to 0.025 | -1.70 to -0.93 | rises as similarity falls |
-| Low, 2 s | P2 | b, combined anchor | 0.721 to 0.737 | 0.336 | 0.207 to 0.374 | 0.016 to 0.032 | -1.74 to -0.97 | rises as similarity falls |
-| Low, 2 s | P2 | B recall first, fam anchor | 0.728 to 0.739 | 0.336 | 0.205 to 0.366 | 0.014 to 0.025 | -1.68 to -0.82 | rises as similarity falls |
-| Low, 2 s | P2 | B, combined anchor | 0.721 to 0.737 | 0.336 | 0.215 to 0.375 | 0.016 to 0.032 | -1.73 to -0.87 | rises as similarity falls |
-| Low, 2 s | P2 | A = c, fam anchor | 0.969 to 0.980 | -0.171 to 0.063 | 0.484 to 0.879 | 0.020 to 0.031 | -0.00 to 0.08 | flat or mixed |
-| Low, 2 s | P2 | A = c, combined anchor | 0.969 to 0.980 | -0.171 to 0.063 | 0.484 to 0.879 | 0.020 to 0.031 | -0.00 to 0.08 | flat or mixed |
-| Low, 2 s | P3 | a1 summed strength | 0.955 to 0.966 | -0.200 to -0.187 | 1.000 | 0.034 to 0.045 | 0.00 | flat or mixed |
-| Low, 2 s | P3 | a2 summed strength, hippocampus for similar | 0.955 to 0.966 | -0.218 to -0.210 | 1.000 | 0.034 to 0.045 | 0.00 | flat or mixed |
-| Low, 2 s | P3 | b recall-to-reject veto, fam anchor | 0.730 to 0.738 | 0.336 | 0.416 | 0.015 to 0.023 | -1.94 | rises as similarity falls |
-| Low, 2 s | P3 | b, combined anchor | 0.727 to 0.733 | 0.336 | 0.416 | 0.020 to 0.027 | -1.94 | rises as similarity falls |
-| Low, 2 s | P3 | B recall first, fam anchor | 0.730 to 0.738 | 0.336 | 0.416 | 0.015 to 0.023 | -1.94 | rises as similarity falls |
-| Low, 2 s | P3 | B, combined anchor | 0.727 to 0.733 | 0.336 | 0.416 | 0.020 to 0.027 | -1.94 | rises as similarity falls |
-| Low, 2 s | P3 | A = c, fam anchor | 0.968 to 0.979 | -0.241 to -0.237 | 1.000 | 0.021 to 0.032 | 0.00 | flat or mixed |
-| Low, 2 s | P3 | A = c, combined anchor | 0.968 to 0.979 | -0.241 to -0.237 | 1.000 | 0.021 to 0.032 | 0.00 | flat or mixed |
-| High, 200 ms | P1 | a1 summed strength | 0.851 to 0.892 | 0.095 to 0.122 | 0.174 to 0.197 | 0.033 to 0.039 | 1.28 to 1.38 | falls as similarity falls (people's) |
-| High, 200 ms | P1 | a2 summed strength, hippocampus for similar | 0.851 to 0.892 | 0.188 to 0.209 | 0.174 to 0.197 | 0.033 to 0.039 | 1.28 to 1.38 | falls as similarity falls (people's) |
-| High, 200 ms | P1 | b recall-to-reject veto, fam anchor | -0.002 to 0.006 | 0.336 | 0.011 to 0.013 | 0.020 to 0.024 | -0.06 to -0.04 | flat or mixed |
-| High, 200 ms | P1 | b, combined anchor | -0.001 to 0.009 | 0.336 | 0.013 to 0.018 | 0.026 to 0.029 | -0.08 to -0.05 | rises as similarity falls |
-| High, 200 ms | P1 | B recall first, fam anchor | 0.729 to 0.733 | 0.336 | 0.024 to 0.027 | 0.020 to 0.024 | 0.11 to 0.13 | falls as similarity falls (people's) |
-| High, 200 ms | P1 | B, combined anchor | 0.723 to 0.727 | 0.336 | 0.026 to 0.031 | 0.026 to 0.029 | 0.09 to 0.12 | falls as similarity falls (people's) |
-| High, 200 ms | P1 | A = c, fam anchor | 0.729 to 0.734 | 0.325 to 0.326 | 0.040 to 0.046 | 0.025 to 0.032 | 0.16 to 0.19 | falls as similarity falls (people's) |
-| High, 200 ms | P1 | A = c, combined anchor | 0.729 to 0.734 | 0.325 to 0.326 | 0.040 to 0.046 | 0.025 to 0.032 | 0.16 to 0.19 | falls as similarity falls (people's) |
-| High, 200 ms | P2 | a1 summed strength | 0.957 to 0.964 | 0.126 to 0.172 | 0.223 to 0.270 | 0.034 to 0.040 | 1.52 to 1.67 | falls as similarity falls (people's) |
-| High, 200 ms | P2 | a2 summed strength, hippocampus for similar | 0.957 to 0.964 | 0.120 to 0.163 | 0.223 to 0.270 | 0.034 to 0.040 | 1.52 to 1.67 | falls as similarity falls (people's) |
-| High, 200 ms | P2 | b recall-to-reject veto, fam anchor | 0.090 to 0.102 | 0.336 | 0.017 to 0.026 | 0.022 to 0.024 | -0.12 to -0.07 | rises as similarity falls |
-| High, 200 ms | P2 | b, combined anchor | 0.105 to 0.125 | 0.336 | 0.019 to 0.032 | 0.023 to 0.029 | -0.15 to -0.08 | rises as similarity falls |
-| High, 200 ms | P2 | B recall first, fam anchor | 0.729 to 0.731 | 0.336 | 0.030 to 0.039 | 0.022 to 0.024 | 0.05 to 0.09 | flat or mixed |
-| High, 200 ms | P2 | B, combined anchor | 0.723 to 0.729 | 0.336 | 0.032 to 0.045 | 0.023 to 0.029 | 0.01 to 0.08 | flat or mixed |
-| High, 200 ms | P2 | A = c, fam anchor | 0.760 to 0.768 | 0.309 to 0.318 | 0.054 to 0.075 | 0.027 to 0.032 | 0.15 to 0.18 | falls as similarity falls (people's) |
-| High, 200 ms | P2 | A = c, combined anchor | 0.760 to 0.768 | 0.309 to 0.318 | 0.054 to 0.075 | 0.027 to 0.032 | 0.15 to 0.18 | falls as similarity falls (people's) |
-| High, 200 ms | P3 | a1 summed strength | 0.964 to 0.971 | 0.193 to 0.228 | 0.280 to 0.356 | 0.028 to 0.035 | 1.86 to 2.10 | falls as similarity falls (people's) |
-| High, 200 ms | P3 | a2 summed strength, hippocampus for similar | 0.964 to 0.971 | 0.038 to 0.105 | 0.280 to 0.356 | 0.028 to 0.035 | 1.86 to 2.10 | falls as similarity falls (people's) |
-| High, 200 ms | P3 | b recall-to-reject veto, fam anchor | 0.232 to 0.279 | 0.336 | 0.021 to 0.035 | 0.021 to 0.023 | -0.16 to -0.09 | rises as similarity falls |
-| High, 200 ms | P3 | b, combined anchor | 0.282 to 0.410 | 0.336 | 0.024 to 0.048 | 0.023 to 0.032 | -0.22 to -0.11 | rises as similarity falls |
-| High, 200 ms | P3 | B recall first, fam anchor | 0.729 to 0.732 | 0.336 | 0.034 to 0.048 | 0.021 to 0.023 | 0.00 to 0.07 | flat or mixed |
-| High, 200 ms | P3 | B, combined anchor | 0.721 to 0.730 | 0.336 | 0.037 to 0.060 | 0.023 to 0.032 | -0.07 to 0.06 | flat or mixed |
-| High, 200 ms | P3 | A = c, fam anchor | 0.815 to 0.825 | 0.296 to 0.311 | 0.064 to 0.094 | 0.026 to 0.030 | 0.15 to 0.17 | falls as similarity falls (people's) |
-| High, 200 ms | P3 | A = c, combined anchor | 0.815 to 0.825 | 0.296 to 0.311 | 0.064 to 0.094 | 0.026 to 0.030 | 0.15 to 0.17 | falls as similarity falls (people's) |
-| High, 2 s | P1 | a1 summed strength | 0.881 to 0.916 | 0.100 to 0.123 | 0.176 to 0.214 | 0.030 to 0.040 | 1.32 to 1.45 | falls as similarity falls (people's) |
-| High, 2 s | P1 | a2 summed strength, hippocampus for similar | 0.881 to 0.916 | 0.173 to 0.205 | 0.176 to 0.214 | 0.030 to 0.040 | 1.32 to 1.45 | falls as similarity falls (people's) |
-| High, 2 s | P1 | b recall-to-reject veto, fam anchor | 0.005 to 0.024 | 0.336 | 0.009 to 0.016 | 0.016 to 0.025 | -0.07 to -0.04 | flat or mixed |
-| High, 2 s | P1 | b, combined anchor | 0.007 to 0.026 | 0.336 | 0.012 to 0.018 | 0.020 to 0.028 | -0.09 to -0.06 | rises as similarity falls |
-| High, 2 s | P1 | B recall first, fam anchor | 0.728 to 0.736 | 0.336 | 0.023 to 0.029 | 0.016 to 0.025 | 0.10 to 0.13 | falls as similarity falls (people's) |
-| High, 2 s | P1 | B, combined anchor | 0.725 to 0.733 | 0.336 | 0.025 to 0.031 | 0.020 to 0.028 | 0.08 to 0.11 | falls as similarity falls (people's) |
-| High, 2 s | P1 | A = c, fam anchor | 0.733 to 0.742 | 0.320 to 0.327 | 0.039 to 0.051 | 0.021 to 0.030 | 0.17 to 0.19 | falls as similarity falls (people's) |
-| High, 2 s | P1 | A = c, combined anchor | 0.733 to 0.742 | 0.320 to 0.327 | 0.039 to 0.051 | 0.021 to 0.030 | 0.17 to 0.19 | falls as similarity falls (people's) |
-| High, 2 s | P2 | a1 summed strength | 0.955 to 0.970 | 0.119 to 0.164 | 0.374 to 0.518 | 0.030 to 0.045 | 1.81 to 1.89 | falls as similarity falls (people's) |
-| High, 2 s | P2 | a2 summed strength, hippocampus for similar | 0.955 to 0.970 | -0.062 to 0.030 | 0.374 to 0.518 | 0.030 to 0.045 | 1.81 to 1.89 | falls as similarity falls (people's) |
-| High, 2 s | P2 | b recall-to-reject veto, fam anchor | 0.717 to 0.721 | 0.336 | 0.058 to 0.128 | 0.015 to 0.025 | -0.59 to -0.29 | rises as similarity falls |
-| High, 2 s | P2 | b, combined anchor | 0.715 to 0.721 | 0.336 | 0.071 to 0.135 | 0.021 to 0.028 | -0.63 to -0.32 | rises as similarity falls |
-| High, 2 s | P2 | B recall first, fam anchor | 0.729 to 0.738 | 0.336 | 0.070 to 0.138 | 0.015 to 0.025 | -0.47 to -0.15 | rises as similarity falls |
-| High, 2 s | P2 | B, combined anchor | 0.725 to 0.732 | 0.336 | 0.082 to 0.144 | 0.021 to 0.028 | -0.51 to -0.18 | rises as similarity falls |
-| High, 2 s | P2 | A = c, fam anchor | 0.965 to 0.975 | 0.162 to 0.263 | 0.148 to 0.319 | 0.020 to 0.030 | 0.07 to 0.16 | falls as similarity falls (people's) |
-| High, 2 s | P2 | A = c, combined anchor | 0.965 to 0.975 | 0.162 to 0.263 | 0.148 to 0.319 | 0.020 to 0.030 | 0.07 to 0.16 | falls as similarity falls (people's) |
-| High, 2 s | P3 | a1 summed strength | 0.954 to 0.972 | -0.195 to -0.088 | 0.879 to 0.989 | 0.028 to 0.046 | 0.09 to 0.73 | falls as similarity falls (people's) |
-| High, 2 s | P3 | a2 summed strength, hippocampus for similar | 0.954 to 0.972 | -0.228 to -0.209 | 0.879 to 0.989 | 0.028 to 0.046 | 0.09 to 0.73 | falls as similarity falls (people's) |
-| High, 2 s | P3 | b recall-to-reject veto, fam anchor | 0.729 to 0.737 | 0.336 | 0.358 to 0.416 | 0.016 to 0.024 | -1.94 to -1.68 | rises as similarity falls |
-| High, 2 s | P3 | b, combined anchor | 0.725 to 0.734 | 0.336 | 0.368 to 0.416 | 0.019 to 0.028 | -1.94 to -1.71 | rises as similarity falls |
-| High, 2 s | P3 | B recall first, fam anchor | 0.729 to 0.737 | 0.336 | 0.360 to 0.416 | 0.016 to 0.024 | -1.94 to -1.65 | rises as similarity falls |
-| High, 2 s | P3 | B, combined anchor | 0.725 to 0.734 | 0.336 | 0.369 to 0.416 | 0.019 to 0.028 | -1.94 to -1.69 | rises as similarity falls |
-| High, 2 s | P3 | A = c, fam anchor | 0.969 to 0.977 | -0.240 to -0.163 | 0.867 to 0.999 | 0.023 to 0.031 | -0.00 to 0.02 | flat or mixed |
-| High, 2 s | P3 | A = c, combined anchor | 0.969 to 0.977 | -0.240 to -0.163 | 0.867 to 0.999 | 0.023 to 0.031 | -0.00 to 0.02 | flat or mixed |
+| People (Stark 2013) | | | 0.786 | 0.360 | 0.403 | 0.026 | | falls |
+| Perirhinal stage removed | | | 0.753 | 0.336 | 0.014 | 0.000 | 0.176 | falls |
+| Low, 200 ms | P1 | a1 summed strength | 0.866 to 0.915 | 0.095 to 0.117 | 0.183 to 0.215 | 0.035 to 0.037 | 1.31 to 1.46 | falls 8/8 |
+| Low, 200 ms | P1 | a2 summed strength, hippocampus for similar | 0.866 to 0.915 | 0.173 to 0.201 | 0.183 to 0.215 | 0.035 to 0.037 | 1.31 to 1.46 | falls 8/8 |
+| Low, 200 ms | P1 | b recall-to-reject veto, fam anchor | 0.003 to 0.026 | 0.336 | 0.012 to 0.017 | 0.018 to 0.024 | -0.07 to -0.05 | rises 1/8, flat 7/8 |
+| Low, 200 ms | P1 | b, combined anchor | 0.005 to 0.028 | 0.336 | 0.014 to 0.020 | 0.021 to 0.029 | -0.09 to -0.06 | rises 4/8, flat 4/8 |
+| Low, 200 ms | P1 | B recall first, fam anchor | 0.728 to 0.735 | 0.336 | 0.026 to 0.030 | 0.018 to 0.024 | 0.09 to 0.12 | falls at Q1, then rises 1/8, flat 7/8 |
+| Low, 200 ms | P1 | B, combined anchor | 0.724 to 0.732 | 0.336 | 0.028 to 0.033 | 0.021 to 0.029 | 0.08 to 0.11 | falls at Q1, then rises 4/8, flat 4/8 |
+| Low, 200 ms | P1 | A = c, fam anchor | 0.732 to 0.743 | 0.321 to 0.327 | 0.042 to 0.053 | 0.023 to 0.033 | 0.17 to 0.18 | falls 8/8 |
+| Low, 200 ms | P1 | A = c, combined anchor | 0.732 to 0.743 | 0.321 to 0.327 | 0.042 to 0.053 | 0.023 to 0.033 | 0.17 to 0.18 | falls 8/8 |
+| Low, 200 ms | P2 | a1 summed strength | 0.963 to 0.967 | 0.095 to 0.167 | 0.415 to 0.574 | 0.033 to 0.037 | 1.73 to 1.83 | falls 8/8 |
+| Low, 200 ms | P2 | a2 summed strength, hippocampus for similar | 0.963 to 0.967 | -0.100 to 0.005 | 0.415 to 0.574 | 0.033 to 0.037 | 1.73 to 1.83 | falls 8/8 |
+| Low, 200 ms | P2 | b recall-to-reject veto, fam anchor | 0.730 to 0.734 | 0.336 | 0.088 to 0.177 | 0.018 to 0.022 | -0.82 to -0.39 | rises 8/8 |
+| Low, 200 ms | P2 | b, combined anchor | 0.722 to 0.730 | 0.336 | 0.099 to 0.197 | 0.023 to 0.030 | -0.89 to -0.45 | rises 8/8 |
+| Low, 200 ms | P2 | B recall first, fam anchor | 0.731 to 0.735 | 0.336 | 0.099 to 0.185 | 0.018 to 0.022 | -0.72 to -0.25 | rises 4/8, falls at Q1, then rises 4/8 |
+| Low, 200 ms | P2 | B, combined anchor | 0.723 to 0.730 | 0.336 | 0.110 to 0.204 | 0.023 to 0.030 | -0.80 to -0.31 | rises 7/8, falls at Q1, then rises 1/8 |
+| Low, 200 ms | P2 | A = c, fam anchor | 0.970 to 0.977 | 0.094 to 0.223 | 0.220 to 0.434 | 0.023 to 0.030 | 0.07 to 0.16 | falls 1/8, flat 7/8 |
+| Low, 200 ms | P2 | A = c, combined anchor | 0.970 to 0.977 | 0.094 to 0.223 | 0.220 to 0.434 | 0.023 to 0.030 | 0.07 to 0.16 | falls 1/8, flat 7/8 |
+| Low, 200 ms | P3 | a1 summed strength | 0.962 to 0.970 | -0.205 to -0.183 | 0.987 to 1.000 | 0.030 to 0.038 | -0.00 to 0.11 | falls 2/8, flat 6/8 |
+| Low, 200 ms | P3 | a2 summed strength, hippocampus for similar | 0.962 to 0.970 | -0.222 to -0.215 | 0.987 to 1.000 | 0.030 to 0.038 | -0.00 to 0.11 | falls 2/8, flat 6/8 |
+| Low, 200 ms | P3 | b recall-to-reject veto, fam anchor | 0.733 to 0.737 | 0.336 | 0.416 to 0.416 | 0.016 to 0.021 | -1.94 | rises 8/8 |
+| Low, 200 ms | P3 | b, combined anchor | 0.727 to 0.734 | 0.336 | 0.416 to 0.416 | 0.019 to 0.026 | -1.94 | rises 8/8 |
+| Low, 200 ms | P3 | B recall first, fam anchor | 0.733 to 0.737 | 0.336 | 0.416 to 0.416 | 0.016 to 0.021 | -1.94 | rises 8/8 |
+| Low, 200 ms | P3 | B, combined anchor | 0.727 to 0.734 | 0.336 | 0.416 to 0.416 | 0.019 to 0.026 | -1.94 | rises 8/8 |
+| Low, 200 ms | P3 | A = c, fam anchor | 0.973 to 0.977 | -0.241 to -0.240 | 0.999 to 1.000 | 0.023 to 0.027 | -0.00 | flat 8/8 |
+| Low, 200 ms | P3 | A = c, combined anchor | 0.973 to 0.977 | -0.241 to -0.240 | 0.999 to 1.000 | 0.023 to 0.027 | -0.00 | flat 8/8 |
+| Low, 2 s | P1 | a1 summed strength | 0.889 to 0.933 | 0.101 to 0.140 | 0.170 to 0.220 | 0.029 to 0.034 | 1.28 to 1.48 | falls 8/8 |
+| Low, 2 s | P1 | a2 summed strength, hippocampus for similar | 0.889 to 0.933 | 0.166 to 0.210 | 0.170 to 0.220 | 0.029 to 0.034 | 1.28 to 1.48 | falls 8/8 |
+| Low, 2 s | P1 | b recall-to-reject veto, fam anchor | 0.014 to 0.054 | 0.336 | 0.009 to 0.021 | 0.013 to 0.024 | -0.11 to -0.05 | rises 4/8, flat 4/8 |
+| Low, 2 s | P1 | b, combined anchor | 0.014 to 0.061 | 0.336 | 0.010 to 0.024 | 0.016 to 0.028 | -0.13 to -0.05 | rises 6/8, flat 2/8 |
+| Low, 2 s | P1 | B recall first, fam anchor | 0.729 to 0.739 | 0.336 | 0.023 to 0.034 | 0.013 to 0.024 | 0.06 to 0.12 | falls at Q1, then rises 4/8, flat 4/8 |
+| Low, 2 s | P1 | B, combined anchor | 0.725 to 0.737 | 0.336 | 0.024 to 0.037 | 0.016 to 0.028 | 0.04 to 0.12 | falls at Q1, then rises 6/8, flat 2/8 |
+| Low, 2 s | P1 | A = c, fam anchor | 0.737 to 0.749 | 0.311 to 0.328 | 0.037 to 0.065 | 0.019 to 0.029 | 0.16 to 0.18 | falls 4/8, flat 4/8 |
+| Low, 2 s | P1 | A = c, combined anchor | 0.737 to 0.749 | 0.311 to 0.328 | 0.037 to 0.065 | 0.019 to 0.029 | 0.16 to 0.18 | falls 4/8, flat 4/8 |
+| Low, 2 s | P2 | a1 summed strength | 0.966 to 0.970 | -0.062 to 0.092 | 0.624 to 0.844 | 0.030 to 0.034 | 0.92 to 1.67 | falls 8/8 |
+| Low, 2 s | P2 | a2 summed strength, hippocampus for similar | 0.966 to 0.970 | -0.206 to -0.132 | 0.624 to 0.844 | 0.030 to 0.034 | 0.92 to 1.67 | falls 8/8 |
+| Low, 2 s | P2 | b recall-to-reject veto, fam anchor | 0.728 to 0.739 | 0.336 | 0.197 to 0.365 | 0.014 to 0.025 | -1.70 to -0.93 | rises 8/8 |
+| Low, 2 s | P2 | b, combined anchor | 0.721 to 0.737 | 0.336 | 0.207 to 0.374 | 0.016 to 0.032 | -1.74 to -0.97 | rises 8/8 |
+| Low, 2 s | P2 | B recall first, fam anchor | 0.728 to 0.739 | 0.336 | 0.205 to 0.366 | 0.014 to 0.025 | -1.68 to -0.82 | rises 8/8 |
+| Low, 2 s | P2 | B, combined anchor | 0.721 to 0.737 | 0.336 | 0.215 to 0.375 | 0.016 to 0.032 | -1.73 to -0.87 | rises 8/8 |
+| Low, 2 s | P2 | A = c, fam anchor | 0.969 to 0.980 | -0.171 to 0.063 | 0.484 to 0.879 | 0.020 to 0.031 | -0.00 to 0.08 | falls at Q1, then rises 1/8, flat 7/8 |
+| Low, 2 s | P2 | A = c, combined anchor | 0.969 to 0.980 | -0.171 to 0.063 | 0.484 to 0.879 | 0.020 to 0.031 | -0.00 to 0.08 | falls at Q1, then rises 1/8, flat 7/8 |
+| Low, 2 s | P3 | a1 summed strength | 0.955 to 0.966 | -0.200 to -0.187 | 1.000 | 0.034 to 0.045 | 0.00 | flat 8/8 |
+| Low, 2 s | P3 | a2 summed strength, hippocampus for similar | 0.955 to 0.966 | -0.218 to -0.210 | 1.000 | 0.034 to 0.045 | 0.00 | flat 8/8 |
+| Low, 2 s | P3 | b recall-to-reject veto, fam anchor | 0.730 to 0.738 | 0.336 | 0.416 | 0.015 to 0.023 | -1.94 | rises 8/8 |
+| Low, 2 s | P3 | b, combined anchor | 0.727 to 0.733 | 0.336 | 0.416 | 0.020 to 0.027 | -1.94 | rises 8/8 |
+| Low, 2 s | P3 | B recall first, fam anchor | 0.730 to 0.738 | 0.336 | 0.416 | 0.015 to 0.023 | -1.94 | rises 8/8 |
+| Low, 2 s | P3 | B, combined anchor | 0.727 to 0.733 | 0.336 | 0.416 | 0.020 to 0.027 | -1.94 | rises 8/8 |
+| Low, 2 s | P3 | A = c, fam anchor | 0.968 to 0.979 | -0.241 to -0.237 | 1.000 | 0.021 to 0.032 | 0.00 | flat 8/8 |
+| Low, 2 s | P3 | A = c, combined anchor | 0.968 to 0.979 | -0.241 to -0.237 | 1.000 | 0.021 to 0.032 | 0.00 | flat 8/8 |
+| High, 200 ms | P1 | a1 summed strength | 0.851 to 0.892 | 0.095 to 0.122 | 0.174 to 0.197 | 0.033 to 0.039 | 1.28 to 1.38 | falls 8/8 |
+| High, 200 ms | P1 | a2 summed strength, hippocampus for similar | 0.851 to 0.892 | 0.188 to 0.209 | 0.174 to 0.197 | 0.033 to 0.039 | 1.28 to 1.38 | falls 8/8 |
+| High, 200 ms | P1 | b recall-to-reject veto, fam anchor | -0.002 to 0.006 | 0.336 | 0.011 to 0.013 | 0.020 to 0.024 | -0.06 to -0.04 | flat 8/8 |
+| High, 200 ms | P1 | b, combined anchor | -0.001 to 0.009 | 0.336 | 0.013 to 0.018 | 0.026 to 0.029 | -0.08 to -0.05 | rises 3/8, flat 5/8 |
+| High, 200 ms | P1 | B recall first, fam anchor | 0.729 to 0.733 | 0.336 | 0.024 to 0.027 | 0.020 to 0.024 | 0.11 to 0.13 | flat 8/8 |
+| High, 200 ms | P1 | B, combined anchor | 0.723 to 0.727 | 0.336 | 0.026 to 0.031 | 0.026 to 0.029 | 0.09 to 0.12 | falls at Q1, then rises 3/8, flat 5/8 |
+| High, 200 ms | P1 | A = c, fam anchor | 0.729 to 0.734 | 0.325 to 0.326 | 0.040 to 0.046 | 0.025 to 0.032 | 0.16 to 0.19 | falls 8/8 |
+| High, 200 ms | P1 | A = c, combined anchor | 0.729 to 0.734 | 0.325 to 0.326 | 0.040 to 0.046 | 0.025 to 0.032 | 0.16 to 0.19 | falls 8/8 |
+| High, 200 ms | P2 | a1 summed strength | 0.957 to 0.964 | 0.126 to 0.172 | 0.223 to 0.270 | 0.034 to 0.040 | 1.52 to 1.67 | falls 8/8 |
+| High, 200 ms | P2 | a2 summed strength, hippocampus for similar | 0.957 to 0.964 | 0.120 to 0.163 | 0.223 to 0.270 | 0.034 to 0.040 | 1.52 to 1.67 | falls 8/8 |
+| High, 200 ms | P2 | b recall-to-reject veto, fam anchor | 0.090 to 0.102 | 0.336 | 0.017 to 0.026 | 0.022 to 0.024 | -0.12 to -0.07 | rises 8/8 |
+| High, 200 ms | P2 | b, combined anchor | 0.105 to 0.125 | 0.336 | 0.019 to 0.032 | 0.023 to 0.029 | -0.15 to -0.08 | rises 8/8 |
+| High, 200 ms | P2 | B recall first, fam anchor | 0.729 to 0.731 | 0.336 | 0.030 to 0.039 | 0.022 to 0.024 | 0.05 to 0.09 | falls at Q1, then rises 8/8 |
+| High, 200 ms | P2 | B, combined anchor | 0.723 to 0.729 | 0.336 | 0.032 to 0.045 | 0.023 to 0.029 | 0.01 to 0.08 | falls at Q1, then rises 8/8 |
+| High, 200 ms | P2 | A = c, fam anchor | 0.760 to 0.768 | 0.309 to 0.318 | 0.054 to 0.075 | 0.027 to 0.032 | 0.15 to 0.18 | falls 5/8, flat 3/8 |
+| High, 200 ms | P2 | A = c, combined anchor | 0.760 to 0.768 | 0.309 to 0.318 | 0.054 to 0.075 | 0.027 to 0.032 | 0.15 to 0.18 | falls 5/8, flat 3/8 |
+| High, 200 ms | P3 | a1 summed strength | 0.964 to 0.971 | 0.193 to 0.228 | 0.280 to 0.356 | 0.028 to 0.035 | 1.86 to 2.10 | falls 8/8 |
+| High, 200 ms | P3 | a2 summed strength, hippocampus for similar | 0.964 to 0.971 | 0.038 to 0.105 | 0.280 to 0.356 | 0.028 to 0.035 | 1.86 to 2.10 | falls 8/8 |
+| High, 200 ms | P3 | b recall-to-reject veto, fam anchor | 0.232 to 0.279 | 0.336 | 0.021 to 0.035 | 0.021 to 0.023 | -0.16 to -0.09 | rises 8/8 |
+| High, 200 ms | P3 | b, combined anchor | 0.282 to 0.410 | 0.336 | 0.024 to 0.048 | 0.023 to 0.032 | -0.22 to -0.11 | rises 8/8 |
+| High, 200 ms | P3 | B recall first, fam anchor | 0.729 to 0.732 | 0.336 | 0.034 to 0.048 | 0.021 to 0.023 | 0.00 to 0.07 | falls at Q1, then rises 8/8 |
+| High, 200 ms | P3 | B, combined anchor | 0.721 to 0.730 | 0.336 | 0.037 to 0.060 | 0.023 to 0.032 | -0.07 to 0.06 | falls at Q1, then rises 8/8 |
+| High, 200 ms | P3 | A = c, fam anchor | 0.815 to 0.825 | 0.296 to 0.311 | 0.064 to 0.094 | 0.026 to 0.030 | 0.15 to 0.17 | falls 5/8, flat 3/8 |
+| High, 200 ms | P3 | A = c, combined anchor | 0.815 to 0.825 | 0.296 to 0.311 | 0.064 to 0.094 | 0.026 to 0.030 | 0.15 to 0.17 | falls 5/8, flat 3/8 |
+| High, 2 s | P1 | a1 summed strength | 0.881 to 0.916 | 0.100 to 0.123 | 0.176 to 0.214 | 0.030 to 0.040 | 1.32 to 1.45 | falls 8/8 |
+| High, 2 s | P1 | a2 summed strength, hippocampus for similar | 0.881 to 0.916 | 0.173 to 0.205 | 0.176 to 0.214 | 0.030 to 0.040 | 1.32 to 1.45 | falls 8/8 |
+| High, 2 s | P1 | b recall-to-reject veto, fam anchor | 0.005 to 0.024 | 0.336 | 0.009 to 0.016 | 0.016 to 0.025 | -0.07 to -0.04 | rises 1/8, flat 7/8 |
+| High, 2 s | P1 | b, combined anchor | 0.007 to 0.026 | 0.336 | 0.012 to 0.018 | 0.020 to 0.028 | -0.09 to -0.06 | rises 2/8, flat 6/8 |
+| High, 2 s | P1 | B recall first, fam anchor | 0.728 to 0.736 | 0.336 | 0.023 to 0.029 | 0.016 to 0.025 | 0.10 to 0.13 | falls at Q1, then rises 1/8, flat 7/8 |
+| High, 2 s | P1 | B, combined anchor | 0.725 to 0.733 | 0.336 | 0.025 to 0.031 | 0.020 to 0.028 | 0.08 to 0.11 | falls at Q1, then rises 2/8, flat 6/8 |
+| High, 2 s | P1 | A = c, fam anchor | 0.733 to 0.742 | 0.320 to 0.327 | 0.039 to 0.051 | 0.021 to 0.030 | 0.17 to 0.19 | falls 8/8 |
+| High, 2 s | P1 | A = c, combined anchor | 0.733 to 0.742 | 0.320 to 0.327 | 0.039 to 0.051 | 0.021 to 0.030 | 0.17 to 0.19 | falls 8/8 |
+| High, 2 s | P2 | a1 summed strength | 0.955 to 0.970 | 0.119 to 0.164 | 0.374 to 0.518 | 0.030 to 0.045 | 1.81 to 1.89 | falls 8/8 |
+| High, 2 s | P2 | a2 summed strength, hippocampus for similar | 0.955 to 0.970 | -0.062 to 0.030 | 0.374 to 0.518 | 0.030 to 0.045 | 1.81 to 1.89 | falls 8/8 |
+| High, 2 s | P2 | b recall-to-reject veto, fam anchor | 0.717 to 0.721 | 0.336 | 0.058 to 0.128 | 0.015 to 0.025 | -0.59 to -0.29 | rises 8/8 |
+| High, 2 s | P2 | b, combined anchor | 0.715 to 0.721 | 0.336 | 0.071 to 0.135 | 0.021 to 0.028 | -0.63 to -0.32 | rises 8/8 |
+| High, 2 s | P2 | B recall first, fam anchor | 0.729 to 0.738 | 0.336 | 0.070 to 0.138 | 0.015 to 0.025 | -0.47 to -0.15 | rises 4/8, falls at Q1, then rises 4/8 |
+| High, 2 s | P2 | B, combined anchor | 0.725 to 0.732 | 0.336 | 0.082 to 0.144 | 0.021 to 0.028 | -0.51 to -0.18 | rises 4/8, falls at Q1, then rises 4/8 |
+| High, 2 s | P2 | A = c, fam anchor | 0.965 to 0.975 | 0.162 to 0.263 | 0.148 to 0.319 | 0.020 to 0.030 | 0.07 to 0.16 | falls 1/8, flat 7/8 |
+| High, 2 s | P2 | A = c, combined anchor | 0.965 to 0.975 | 0.162 to 0.263 | 0.148 to 0.319 | 0.020 to 0.030 | 0.07 to 0.16 | falls 1/8, flat 7/8 |
+| High, 2 s | P3 | a1 summed strength | 0.954 to 0.972 | -0.195 to -0.088 | 0.879 to 0.989 | 0.028 to 0.046 | 0.09 to 0.73 | falls 8/8 |
+| High, 2 s | P3 | a2 summed strength, hippocampus for similar | 0.954 to 0.972 | -0.228 to -0.209 | 0.879 to 0.989 | 0.028 to 0.046 | 0.09 to 0.73 | falls 8/8 |
+| High, 2 s | P3 | b recall-to-reject veto, fam anchor | 0.729 to 0.737 | 0.336 | 0.358 to 0.416 | 0.016 to 0.024 | -1.94 to -1.68 | rises 8/8 |
+| High, 2 s | P3 | b, combined anchor | 0.725 to 0.734 | 0.336 | 0.368 to 0.416 | 0.019 to 0.028 | -1.94 to -1.71 | rises 8/8 |
+| High, 2 s | P3 | B recall first, fam anchor | 0.729 to 0.737 | 0.336 | 0.360 to 0.416 | 0.016 to 0.024 | -1.94 to -1.65 | rises 8/8 |
+| High, 2 s | P3 | B, combined anchor | 0.725 to 0.734 | 0.336 | 0.369 to 0.416 | 0.019 to 0.028 | -1.94 to -1.69 | rises 8/8 |
+| High, 2 s | P3 | A = c, fam anchor | 0.969 to 0.977 | -0.240 to -0.163 | 0.867 to 0.999 | 0.023 to 0.031 | -0.00 to 0.02 | flat 8/8 |
+| High, 2 s | P3 | A = c, combined anchor | 0.969 to 0.977 | -0.240 to -0.163 | 0.867 to 0.999 | 0.023 to 0.031 | -0.00 to 0.02 | flat 8/8 |
 
 ## p(old | lure) by similarity quintile, intact
 
@@ -241,19 +241,19 @@ Rule B at the familiarity anchor and the hippocampus-removed arm reproduce E30's
 
 ## Lesion contrast: intact minus hippocampus removed, p(old | lure), familiarity anchor 0.026
 
-Kirwan 2012 (objects): controls 0.46, patients 0.54, so removing the hippocampus raises p(old | lure) (intact minus removed negative).
+Kirwan 2012 (objects): controls 0.46, patients 0.54, so removing the hippocampus raises p(old | lure) (intact minus removed negative); on both stimulus types 0.37 and 0.38, no difference. Consistent: within 0.08.
 
 | Noise end, window | Readout | a1 | a2 | b | B | A = c |
 |---|---|---|---|---|---|---|
-| Low, 200 ms | P1 | +0.149 to +0.181 | +0.149 to +0.181 | -0.022 to -0.017 | -0.009 to -0.003 | +0.013 |
-| Low, 200 ms | P2 | +0.133 to +0.230 | +0.133 to +0.230 | -0.249 to -0.121 | -0.241 to -0.111 | +0.008 to +0.011 |
-| Low, 200 ms | P3 | -0.012 to +0.000 | -0.012 to +0.000 | -0.584 to -0.583 | -0.584 to -0.583 | +0.000 |
-| Low, 2 s | P1 | +0.147 to +0.175 | +0.147 to +0.175 | -0.031 to -0.014 | -0.018 to -0.000 | +0.013 to +0.014 |
-| Low, 2 s | P2 | -0.042 to +0.148 | -0.042 to +0.148 | -0.513 to -0.279 | -0.512 to -0.271 | +0.001 to +0.008 |
-| Low, 2 s | P3 | +0.000 | +0.000 | -0.584 | -0.584 | +0.000 |
-| High, 200 ms | P1 | +0.142 to +0.167 | +0.142 to +0.167 | -0.019 to -0.015 | -0.006 to -0.002 | +0.013 |
-| High, 200 ms | P2 | +0.172 to +0.214 | +0.172 to +0.214 | -0.036 to -0.024 | -0.023 to -0.011 | +0.013 |
-| High, 200 ms | P3 | +0.222 to +0.275 | +0.222 to +0.275 | -0.047 to -0.030 | -0.034 to -0.017 | +0.013 to +0.013 |
-| High, 2 s | P1 | +0.151 to +0.176 | +0.151 to +0.176 | -0.022 to -0.016 | -0.009 to -0.002 | +0.013 |
-| High, 2 s | P2 | +0.209 to +0.249 | +0.209 to +0.249 | -0.181 to -0.078 | -0.172 to -0.066 | +0.009 to +0.012 |
-| High, 2 s | P3 | -0.015 to +0.015 | -0.015 to +0.015 | -0.583 to -0.507 | -0.583 to -0.505 | +0.000 to +0.002 |
+| Low, 200 ms | P1 | +0.149 to +0.181 (0/8 within 0.08) | +0.149 to +0.181 (0/8 within 0.08) | -0.022 to -0.017 (8/8 within 0.08) | -0.009 to -0.003 (8/8 within 0.08) | +0.013 (8/8 within 0.08) |
+| Low, 200 ms | P2 | +0.133 to +0.230 (0/8 within 0.08) | +0.133 to +0.230 (0/8 within 0.08) | -0.249 to -0.121 (0/8 within 0.08) | -0.241 to -0.111 (0/8 within 0.08) | +0.008 to +0.011 (8/8 within 0.08) |
+| Low, 200 ms | P3 | -0.012 to +0.000 (8/8 within 0.08) | -0.012 to +0.000 (8/8 within 0.08) | -0.584 to -0.583 (0/8 within 0.08) | -0.584 to -0.583 (0/8 within 0.08) | +0.000 (8/8 within 0.08) |
+| Low, 2 s | P1 | +0.147 to +0.175 (0/8 within 0.08) | +0.147 to +0.175 (0/8 within 0.08) | -0.031 to -0.014 (8/8 within 0.08) | -0.018 to -0.000 (8/8 within 0.08) | +0.013 to +0.014 (8/8 within 0.08) |
+| Low, 2 s | P2 | -0.042 to +0.148 (5/8 within 0.08) | -0.042 to +0.148 (5/8 within 0.08) | -0.513 to -0.279 (0/8 within 0.08) | -0.512 to -0.271 (0/8 within 0.08) | +0.001 to +0.008 (8/8 within 0.08) |
+| Low, 2 s | P3 | +0.000 (8/8 within 0.08) | +0.000 (8/8 within 0.08) | -0.584 (0/8 within 0.08) | -0.584 (0/8 within 0.08) | +0.000 (8/8 within 0.08) |
+| High, 200 ms | P1 | +0.142 to +0.167 (0/8 within 0.08) | +0.142 to +0.167 (0/8 within 0.08) | -0.019 to -0.015 (8/8 within 0.08) | -0.006 to -0.002 (8/8 within 0.08) | +0.013 (8/8 within 0.08) |
+| High, 200 ms | P2 | +0.172 to +0.214 (0/8 within 0.08) | +0.172 to +0.214 (0/8 within 0.08) | -0.036 to -0.024 (8/8 within 0.08) | -0.023 to -0.011 (8/8 within 0.08) | +0.013 (8/8 within 0.08) |
+| High, 200 ms | P3 | +0.222 to +0.275 (0/8 within 0.08) | +0.222 to +0.275 (0/8 within 0.08) | -0.047 to -0.030 (8/8 within 0.08) | -0.034 to -0.017 (8/8 within 0.08) | +0.013 to +0.013 (8/8 within 0.08) |
+| High, 2 s | P1 | +0.151 to +0.176 (0/8 within 0.08) | +0.151 to +0.176 (0/8 within 0.08) | -0.022 to -0.016 (8/8 within 0.08) | -0.009 to -0.002 (8/8 within 0.08) | +0.013 (8/8 within 0.08) |
+| High, 2 s | P2 | +0.209 to +0.249 (0/8 within 0.08) | +0.209 to +0.249 (0/8 within 0.08) | -0.181 to -0.078 (1/8 within 0.08) | -0.172 to -0.066 (2/8 within 0.08) | +0.009 to +0.012 (8/8 within 0.08) |
+| High, 2 s | P3 | -0.015 to +0.015 (8/8 within 0.08) | -0.015 to +0.015 (8/8 within 0.08) | -0.583 to -0.507 (0/8 within 0.08) | -0.583 to -0.505 (0/8 within 0.08) | +0.000 to +0.002 (8/8 within 0.08) |

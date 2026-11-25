@@ -1,0 +1,56 @@
+{
+ "cond": "u0.07_T0.68",
+ "k": 68,
+ "model_share": 0.46393301176764107,
+ "logged_best_median": {
+  "repeat": 0.25,
+  "lure": 0.19117647409439087,
+  "foil": 0.04411764815449715
+ },
+ "rows": [
+  {
+   "share": 0.46393301176764107,
+   "repeat_B_median": 0.13235294818878174,
+   "repeat_own_mean": 0.1070772111415863,
+   "lure_B_median": 0.13235294818878174,
+   "lure_own_mean": 0.09788603335618973,
+   "foil_B_median": 0.13235294818878174,
+   "lures_at_repeat_level": 0.78125,
+   "foils_at_repeat_level": 0.84375
+  },
+  {
+   "share": 0.5,
+   "repeat_B_median": 0.13235294818878174,
+   "repeat_own_mean": 0.10730698704719543,
+   "lure_B_median": 0.13235294818878174,
+   "lure_own_mean": 0.09765625,
+   "foil_B_median": 0.13235294818878174,
+   "lures_at_repeat_level": 0.78125,
+   "foils_at_repeat_level": 0.84375
+  },
+  {
+   "share": 0.8,
+   "repeat_B_median": 0.13235294818878174,
+   "repeat_own_mean": 0.10661764442920685,
+   "lure_B_median": 0.13235294818878174,
+   "lure_own_mean": 0.09857536852359772,
+   "foil_B_median": 0.13235294818878174,
+   "lures_at_repeat_level": 0.78125,
+   "foils_at_repeat_level": 0.8125
+  },
+  {
+   "share": 1.0,
+   "repeat_B_median": 0.13235294818878174,
+   "repeat_own_mean": 0.10730698704719543,
+   "lure_B_median": 0.13235294818878174,
+   "lure_own_mean": 0.09788602590560913,
+   "foil_B_median": 0.13235294818878174,
+   "lures_at_repeat_level": 0.75,
+   "foils_at_repeat_level": 0.8125
+  }
+ ],
+ "patient_need": {
+  "lures_old": 0.75,
+  "hippocampal_old_share": 0.6692307692307692
+ }
+}

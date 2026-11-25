@@ -1,0 +1,563 @@
+{
+ "arm": "intact",
+ "cond": "u0.07_T0.68",
+ "pattern_cells": 67,
+ "inputs": {
+  "perforant": {
+   "repeat": {
+    "advantage_sd": 2.124016284942627,
+    "in": 51.836944580078125,
+    "out": 33.91972732543945,
+    "sd": 8.439826965332031
+   },
+   "lure": {
+    "advantage_sd": 1.5979331731796265,
+    "in": 47.32643127441406,
+    "out": 33.9088134765625,
+    "sd": 8.397869110107422
+   }
+  },
+  "mossy": {
+   "repeat": {
+    "advantage_sd": 2.7396602630615234,
+    "in": 42.002647399902344,
+    "out": 18.59728240966797,
+    "sd": 8.54382038116455
+   },
+   "lure": {
+    "advantage_sd": 1.036201000213623,
+    "in": 28.303224563598633,
+    "out": 18.964014053344727,
+    "sd": 9.070094108581543
+   }
+  }
+ },
+ "steps": {
+  "repeat": [
+   {
+    "step": 0,
+    "firing_in_pattern": 18.734375,
+    "firing_outside": 5.03125,
+    "V_advantage_sd": 2.124016284942627,
+    "R_advantage_sd": null,
+    "R_in": null,
+    "R_out": null
+   },
+   {
+    "step": 1,
+    "firing_in_pattern": 18.734375,
+    "firing_outside": 5.03125,
+    "V_advantage_sd": 2.124016284942627,
+    "R_advantage_sd": null,
+    "R_in": null,
+    "R_out": null
+   },
+   {
+    "step": 2,
+    "firing_in_pattern": 19.046875,
+    "firing_outside": 5.515625,
+    "V_advantage_sd": 2.150418281555176,
+    "R_advantage_sd": 0.9547359943389893,
+    "R_in": 32.361427307128906,
+    "R_out": 26.337791442871094
+   },
+   {
+    "step": 3,
+    "firing_in_pattern": 19.4375,
+    "firing_outside": 6.53125,
+    "V_advantage_sd": 2.1961612701416016,
+    "R_advantage_sd": 0.9603284597396851,
+    "R_in": 32.89057159423828,
+    "R_out": 26.795381546020508
+   },
+   {
+    "step": 4,
+    "firing_in_pattern": 19.9375,
+    "firing_outside": 7.9375,
+    "V_advantage_sd": 2.2554330825805664,
+    "R_advantage_sd": 0.9727394580841064,
+    "R_in": 34.80983352661133,
+    "R_out": 28.42905616760254
+   },
+   {
+    "step": 5,
+    "firing_in_pattern": 20.78125,
+    "firing_outside": 10.6875,
+    "V_advantage_sd": 2.3444671630859375,
+    "R_advantage_sd": 0.9849851131439209,
+    "R_in": 37.52226638793945,
+    "R_out": 30.748558044433594
+   },
+   {
+    "step": 6,
+    "firing_in_pattern": 21.71875,
+    "firing_outside": 14.234375,
+    "V_advantage_sd": 2.451810836791992,
+    "R_advantage_sd": 1.0025724172592163,
+    "R_in": 41.37049865722656,
+    "R_out": 34.08929443359375
+   },
+   {
+    "step": 7,
+    "firing_in_pattern": 22.671875,
+    "firing_outside": 19.84375,
+    "V_advantage_sd": 2.574082136154175,
+    "R_advantage_sd": 1.0187643766403198,
+    "R_in": 47.06439971923828,
+    "R_out": 39.08177947998047
+   },
+   {
+    "step": 8,
+    "firing_in_pattern": 24.1875,
+    "firing_outside": 27.96875,
+    "V_advantage_sd": 2.6999804973602295,
+    "R_advantage_sd": 1.0310064554214478,
+    "R_in": 53.95665740966797,
+    "R_out": 45.2650260925293
+   },
+   {
+    "step": 9,
+    "firing_in_pattern": 26.484375,
+    "firing_outside": 38.140625,
+    "V_advantage_sd": 2.820711135864258,
+    "R_advantage_sd": 1.0422790050506592,
+    "R_in": 63.345008850097656,
+    "R_out": 53.75122833251953
+   },
+   {
+    "step": 10,
+    "firing_in_pattern": 29.265625,
+    "firing_outside": 52.296875,
+    "V_advantage_sd": 2.930079460144043,
+    "R_advantage_sd": 1.0529183149337769,
+    "R_in": 75.40733337402344,
+    "R_out": 64.8197021484375
+   },
+   {
+    "step": 11,
+    "firing_in_pattern": 32.515625,
+    "firing_outside": 68.359375,
+    "V_advantage_sd": 3.024489402770996,
+    "R_advantage_sd": 1.0649257898330688,
+    "R_in": 90.94731140136719,
+    "R_out": 79.13069152832031
+   },
+   {
+    "step": 12,
+    "firing_in_pattern": 36.359375,
+    "firing_outside": 84.9375,
+    "V_advantage_sd": 3.1025476455688477,
+    "R_advantage_sd": 1.0806641578674316,
+    "R_in": 108.64468383789062,
+    "R_out": 95.4815444946289
+   },
+   {
+    "step": 13,
+    "firing_in_pattern": 39.25,
+    "firing_outside": 100.5625,
+    "V_advantage_sd": 3.1645312309265137,
+    "R_advantage_sd": 1.0965012311935425,
+    "R_in": 127.81350708007812,
+    "R_out": 113.19538879394531
+   },
+   {
+    "step": 14,
+    "firing_in_pattern": 41.890625,
+    "firing_outside": 112.765625,
+    "V_advantage_sd": 3.2118570804595947,
+    "R_advantage_sd": 1.1131696701049805,
+    "R_in": 145.48731994628906,
+    "R_out": 129.53338623046875
+   },
+   {
+    "step": 15,
+    "firing_in_pattern": 44.296875,
+    "firing_outside": 119.8125,
+    "V_advantage_sd": 3.24652099609375,
+    "R_advantage_sd": 1.127856969833374,
+    "R_in": 160.37619018554688,
+    "R_out": 143.2464141845703
+   },
+   {
+    "step": 16,
+    "firing_in_pattern": 45.8125,
+    "firing_outside": 122.25,
+    "V_advantage_sd": 3.270719051361084,
+    "R_advantage_sd": 1.1417598724365234,
+    "R_in": 170.7838134765625,
+    "R_out": 152.76034545898438
+   },
+   {
+    "step": 17,
+    "firing_in_pattern": 46.78125,
+    "firing_outside": 121.609375,
+    "V_advantage_sd": 3.286634922027588,
+    "R_advantage_sd": 1.1582064628601074,
+    "R_in": 176.68252563476562,
+    "R_out": 157.97940063476562
+   },
+   {
+    "step": 18,
+    "firing_in_pattern": 47.484375,
+    "firing_outside": 118.59375,
+    "V_advantage_sd": 3.2962112426757812,
+    "R_advantage_sd": 1.1751686334609985,
+    "R_in": 179.2263641357422,
+    "R_out": 160.02420043945312
+   },
+   {
+    "step": 19,
+    "firing_in_pattern": 47.9375,
+    "firing_outside": 115.25,
+    "V_advantage_sd": 3.3011107444763184,
+    "R_advantage_sd": 1.1927554607391357,
+    "R_in": 179.51348876953125,
+    "R_out": 159.94366455078125
+   },
+   {
+    "step": 20,
+    "firing_in_pattern": 48.3125,
+    "firing_outside": 111.5625,
+    "V_advantage_sd": 3.3026604652404785,
+    "R_advantage_sd": 1.2098971605300903,
+    "R_in": 178.7683868408203,
+    "R_out": 158.9110565185547
+   },
+   {
+    "step": 21,
+    "firing_in_pattern": 48.5625,
+    "firing_outside": 108.875,
+    "V_advantage_sd": 3.3018808364868164,
+    "R_advantage_sd": 1.2242470979690552,
+    "R_in": 177.65560913085938,
+    "R_out": 157.58399963378906
+   },
+   {
+    "step": 22,
+    "firing_in_pattern": 48.90625,
+    "firing_outside": 105.890625,
+    "V_advantage_sd": 3.2995452880859375,
+    "R_advantage_sd": 1.2385536432266235,
+    "R_in": 176.822265625,
+    "R_out": 156.5177764892578
+   },
+   {
+    "step": 23,
+    "firing_in_pattern": 49.15625,
+    "firing_outside": 104.375,
+    "V_advantage_sd": 3.2962229251861572,
+    "R_advantage_sd": 1.2521870136260986,
+    "R_in": 176.50814819335938,
+    "R_out": 155.94805908203125
+   },
+   {
+    "step": 24,
+    "firing_in_pattern": 49.4375,
+    "firing_outside": 102.640625,
+    "V_advantage_sd": 3.292292594909668,
+    "R_advantage_sd": 1.262735366821289,
+    "R_in": 176.76126098632812,
+    "R_out": 155.9640350341797
+   },
+   {
+    "step": 25,
+    "firing_in_pattern": 49.625,
+    "firing_outside": 101.484375,
+    "V_advantage_sd": 3.2880094051361084,
+    "R_advantage_sd": 1.2708733081817627,
+    "R_in": 177.26425170898438,
+    "R_out": 156.25439453125
+   },
+   {
+    "step": 26,
+    "firing_in_pattern": 49.828125,
+    "firing_outside": 100.828125,
+    "V_advantage_sd": 3.2835450172424316,
+    "R_advantage_sd": 1.2784839868545532,
+    "R_in": 178.16749572753906,
+    "R_out": 156.93234252929688
+   },
+   {
+    "step": 27,
+    "firing_in_pattern": 50.109375,
+    "firing_outside": 100.375,
+    "V_advantage_sd": 3.279006242752075,
+    "R_advantage_sd": 1.284429907798767,
+    "R_in": 179.277099609375,
+    "R_out": 157.82022094726562
+   },
+   {
+    "step": 28,
+    "firing_in_pattern": 50.203125,
+    "firing_outside": 99.4375,
+    "V_advantage_sd": 3.27445912361145,
+    "R_advantage_sd": 1.2890719175338745,
+    "R_in": 180.42359924316406,
+    "R_out": 158.76220703125
+   }
+  ],
+  "lure": [
+   {
+    "step": 0,
+    "firing_in_pattern": 15.125,
+    "firing_outside": 13.359375,
+    "V_advantage_sd": 1.597933292388916,
+    "R_advantage_sd": null,
+    "R_in": null,
+    "R_out": null
+   },
+   {
+    "step": 1,
+    "firing_in_pattern": 15.125,
+    "firing_outside": 13.359375,
+    "V_advantage_sd": 1.597933292388916,
+    "R_advantage_sd": null,
+    "R_in": null,
+    "R_out": null
+   },
+   {
+    "step": 2,
+    "firing_in_pattern": 15.421875,
+    "firing_outside": 14.6875,
+    "V_advantage_sd": 1.609736680984497,
+    "R_advantage_sd": 0.8012807965278625,
+    "R_in": 28.43088150024414,
+    "R_out": 23.922147750854492
+   },
+   {
+    "step": 3,
+    "firing_in_pattern": 16.109375,
+    "firing_outside": 16.734375,
+    "V_advantage_sd": 1.630023717880249,
+    "R_advantage_sd": 0.8048503398895264,
+    "R_in": 29.2928466796875,
+    "R_out": 24.714927673339844
+   },
+   {
+    "step": 4,
+    "firing_in_pattern": 16.875,
+    "firing_outside": 19.609375,
+    "V_advantage_sd": 1.6560392379760742,
+    "R_advantage_sd": 0.8134108781814575,
+    "R_in": 32.22111129760742,
+    "R_out": 27.356544494628906
+   },
+   {
+    "step": 5,
+    "firing_in_pattern": 17.953125,
+    "firing_outside": 24.328125,
+    "V_advantage_sd": 1.6932482719421387,
+    "R_advantage_sd": 0.8232628107070923,
+    "R_in": 35.90958023071289,
+    "R_out": 30.679706573486328
+   },
+   {
+    "step": 6,
+    "firing_in_pattern": 18.953125,
+    "firing_outside": 31.328125,
+    "V_advantage_sd": 1.7361652851104736,
+    "R_advantage_sd": 0.8286319375038147,
+    "R_in": 41.52289581298828,
+    "R_out": 35.80438995361328
+   },
+   {
+    "step": 7,
+    "firing_in_pattern": 20.59375,
+    "firing_outside": 40.84375,
+    "V_advantage_sd": 1.7821354866027832,
+    "R_advantage_sd": 0.8314737677574158,
+    "R_in": 49.175594329833984,
+    "R_out": 42.85271453857422
+   },
+   {
+    "step": 8,
+    "firing_in_pattern": 22.15625,
+    "firing_outside": 54.296875,
+    "V_advantage_sd": 1.8258395195007324,
+    "R_advantage_sd": 0.8290121555328369,
+    "R_in": 59.016937255859375,
+    "R_out": 52.05358123779297
+   },
+   {
+    "step": 9,
+    "firing_in_pattern": 23.828125,
+    "firing_outside": 71.59375,
+    "V_advantage_sd": 1.8635330200195312,
+    "R_advantage_sd": 0.8295992612838745,
+    "R_in": 72.17378234863281,
+    "R_out": 64.38243103027344
+   },
+   {
+    "step": 10,
+    "firing_in_pattern": 25.71875,
+    "firing_outside": 90.484375,
+    "V_advantage_sd": 1.8930141925811768,
+    "R_advantage_sd": 0.8274623155593872,
+    "R_in": 88.29331970214844,
+    "R_out": 79.62432861328125
+   },
+   {
+    "step": 11,
+    "firing_in_pattern": 27.390625,
+    "firing_outside": 109.0,
+    "V_advantage_sd": 1.9134702682495117,
+    "R_advantage_sd": 0.8198693990707397,
+    "R_in": 106.5069351196289,
+    "R_out": 96.95437622070312
+   },
+   {
+    "step": 12,
+    "firing_in_pattern": 29.0,
+    "firing_outside": 125.375,
+    "V_advantage_sd": 1.9252538681030273,
+    "R_advantage_sd": 0.8144009113311768,
+    "R_in": 124.7110595703125,
+    "R_out": 114.30303955078125
+   },
+   {
+    "step": 13,
+    "firing_in_pattern": 30.109375,
+    "firing_outside": 137.78125,
+    "V_advantage_sd": 1.9294447898864746,
+    "R_advantage_sd": 0.810197651386261,
+    "R_in": 140.8028564453125,
+    "R_out": 129.650634765625
+   },
+   {
+    "step": 14,
+    "firing_in_pattern": 30.8125,
+    "firing_outside": 145.46875,
+    "V_advantage_sd": 1.927438497543335,
+    "R_advantage_sd": 0.8043963313102722,
+    "R_in": 153.44046020507812,
+    "R_out": 141.74537658691406
+   },
+   {
+    "step": 15,
+    "firing_in_pattern": 31.328125,
+    "firing_outside": 147.359375,
+    "V_advantage_sd": 1.9207024574279785,
+    "R_advantage_sd": 0.800024688243866,
+    "R_in": 161.52232360839844,
+    "R_out": 149.48666381835938
+   },
+   {
+    "step": 16,
+    "firing_in_pattern": 31.578125,
+    "firing_outside": 146.734375,
+    "V_advantage_sd": 1.9106343984603882,
+    "R_advantage_sd": 0.8002437949180603,
+    "R_in": 165.46615600585938,
+    "R_out": 153.19781494140625
+   },
+   {
+    "step": 17,
+    "firing_in_pattern": 31.359375,
+    "firing_outside": 144.5625,
+    "V_advantage_sd": 1.898404836654663,
+    "R_advantage_sd": 0.8012367486953735,
+    "R_in": 166.51458740234375,
+    "R_out": 154.133056640625
+   },
+   {
+    "step": 18,
+    "firing_in_pattern": 31.21875,
+    "firing_outside": 141.359375,
+    "V_advantage_sd": 1.8849380016326904,
+    "R_advantage_sd": 0.8030356168746948,
+    "R_in": 165.945068359375,
+    "R_out": 153.51409912109375
+   },
+   {
+    "step": 19,
+    "firing_in_pattern": 31.140625,
+    "firing_outside": 138.75,
+    "V_advantage_sd": 1.8709216117858887,
+    "R_advantage_sd": 0.8054562211036682,
+    "R_in": 164.9054412841797,
+    "R_out": 152.44241333007812
+   },
+   {
+    "step": 20,
+    "firing_in_pattern": 31.0,
+    "firing_outside": 136.34375,
+    "V_advantage_sd": 1.8568181991577148,
+    "R_advantage_sd": 0.8047129511833191,
+    "R_in": 164.0174560546875,
+    "R_out": 151.56565856933594
+   },
+   {
+    "step": 21,
+    "firing_in_pattern": 30.921875,
+    "firing_outside": 134.765625,
+    "V_advantage_sd": 1.842942237854004,
+    "R_advantage_sd": 0.8040533065795898,
+    "R_in": 163.40740966796875,
+    "R_out": 150.9571990966797
+   },
+   {
+    "step": 22,
+    "firing_in_pattern": 30.875,
+    "firing_outside": 134.03125,
+    "V_advantage_sd": 1.829481840133667,
+    "R_advantage_sd": 0.8018687963485718,
+    "R_in": 163.42733764648438,
+    "R_out": 150.97621154785156
+   },
+   {
+    "step": 23,
+    "firing_in_pattern": 30.84375,
+    "firing_outside": 134.0,
+    "V_advantage_sd": 1.8165563344955444,
+    "R_advantage_sd": 0.8011400699615479,
+    "R_in": 163.93020629882812,
+    "R_out": 151.44070434570312
+   },
+   {
+    "step": 24,
+    "firing_in_pattern": 30.75,
+    "firing_outside": 134.453125,
+    "V_advantage_sd": 1.8042038679122925,
+    "R_advantage_sd": 0.7976154685020447,
+    "R_in": 164.899169921875,
+    "R_out": 152.394775390625
+   },
+   {
+    "step": 25,
+    "firing_in_pattern": 30.65625,
+    "firing_outside": 134.6875,
+    "V_advantage_sd": 1.7924424409866333,
+    "R_advantage_sd": 0.7953919172286987,
+    "R_in": 165.96893310546875,
+    "R_out": 153.4277801513672
+   },
+   {
+    "step": 26,
+    "firing_in_pattern": 30.578125,
+    "firing_outside": 134.515625,
+    "V_advantage_sd": 1.781259536743164,
+    "R_advantage_sd": 0.7916625142097473,
+    "R_in": 167.04086303710938,
+    "R_out": 154.48623657226562
+   },
+   {
+    "step": 27,
+    "firing_in_pattern": 30.5,
+    "firing_outside": 134.140625,
+    "V_advantage_sd": 1.770642876625061,
+    "R_advantage_sd": 0.7890245318412781,
+    "R_in": 168.01260375976562,
+    "R_out": 155.42974853515625
+   },
+   {
+    "step": 28,
+    "firing_in_pattern": 30.40625,
+    "firing_outside": 133.90625,
+    "V_advantage_sd": 1.7605680227279663,
+    "R_advantage_sd": 0.7860499024391174,
+    "R_in": 168.82261657714844,
+    "R_out": 156.2260284423828
+   }
+  ]
+ }
+}

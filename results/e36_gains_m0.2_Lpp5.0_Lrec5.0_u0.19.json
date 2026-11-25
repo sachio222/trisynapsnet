@@ -1,0 +1,22 @@
+{
+ "tag": "m0.2_Lpp5.0_Lrec5.0",
+ "u": "0.19",
+ "dg": {
+  "gain": 4.189673381915782e-05,
+  "cells": 600.0,
+  "reached": true,
+  "target_cells": 600,
+  "e10_gain": 3.1980491257854744e-05
+ },
+ "study": {
+  "gain": 2.40625,
+  "cells": 67.4609375,
+  "reached": true
+ },
+ "recall": {
+  "gain": 1.765625,
+  "cells": 68.59765625,
+  "reached": true
+ },
+ "seconds": 154.30262422561646
+}

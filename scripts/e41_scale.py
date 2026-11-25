@@ -36,14 +36,17 @@ def main():
     ap.add_argument("--denominator", type=int, required=True)
     ap.add_argument("--lists", type=int, default=2)
     ap.add_argument("--threads", type=int, default=3)
+    ap.add_argument("--window", type=float, default=None)
     a = ap.parse_args()
     rc.DENOMINATOR = a.denominator
+    if a.window:
+        fd.RECALL_WINDOW_MS = a.window
     inp.keep_fractions = qk.keep_recorded
     cfg, base = pr.e34.setup(a.threads)
     pr.e34.ARMS[:] = ["intact", "no_dg"]
     cd = sc.cd
     t0 = time.time()
-    out = {"denominator": a.denominator, "cond": COND, "cells": {k: cfg[k] for k in ("dg_units", "ca3_units", "ca1_units")}}
+    out = {"denominator": a.denominator, "recall_window_ms": fd.RECALL_WINDOW_MS, "cond": COND, "cells": {k: cfg[k] for k in ("dg_units", "ca3_units", "ca1_units")}}
     # DG gain, as e34_run cmd_gains
     n_dg = cfg["dg_units"]
     dg_k = fd.target_count(fd.DG_TARGET, n_dg)
@@ -103,7 +106,7 @@ def main():
             arm, r["final_cells"], [round(v, 2) for v in r["B_median"]], [round(v, 2) for v in r["above_old"]],
             [round(v, 2) for v in r["above_new"]], [round(v, 2) for v in r["own_phi"]]), flush=True)
     out["seconds"] = time.time() - t0
-    (RES / "e41_scale_d{}.json".format(a.denominator)).write_text(json.dumps(out, indent=1, default=str))
+    (RES / ("e41_scale_d{}.json".format(a.denominator) if not a.window else "e41_scale_d{}_w{:g}.json".format(a.denominator, a.window))).write_text(json.dumps(out, indent=1, default=str))
 
 
 if __name__ == "__main__":

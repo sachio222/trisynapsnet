@@ -1,0 +1,42 @@
+{
+ "u0.07_T0.59": {
+  "intact": {
+   "repeat_median": 0.5066680891923611,
+   "lure_median": 0.2693856941208873,
+   "lure_share_at_or_above_repeat_threshold": 0.04296875,
+   "repeat_threshold_p0.812": 0.4460206062416007
+  },
+  "no_dg": {
+   "repeat_median": 0.5920630192301327,
+   "lure_median": 0.434102755026061,
+   "lure_share_at_or_above_repeat_threshold": 0.1978515625,
+   "repeat_threshold_p0.812": 0.5346932698034543
+  },
+  "no_recurrent": {
+   "repeat_median": 0.5784570957175504,
+   "lure_median": 0.30017867778439544,
+   "lure_share_at_or_above_repeat_threshold": 0.02421875,
+   "repeat_threshold_p0.812": 0.5270461533807421
+  }
+ },
+ "u0.19_T0.59": {
+  "intact": {
+   "repeat_median": 0.42774649169582124,
+   "lure_median": 0.2009303598592625,
+   "lure_share_at_or_above_repeat_threshold": 0.0390625,
+   "repeat_threshold_p0.812": 0.36936786261431526
+  },
+  "no_dg": {
+   "repeat_median": 0.35773206122043333,
+   "lure_median": 0.21486781951898232,
+   "lure_share_at_or_above_repeat_threshold": 0.238671875,
+   "repeat_threshold_p0.812": 0.28188319427890346
+  },
+  "no_recurrent": {
+   "repeat_median": 0.49395473261821715,
+   "lure_median": 0.21150649373738806,
+   "lure_share_at_or_above_repeat_threshold": 0.024609375,
+   "repeat_threshold_p0.812": 0.4351274254725557
+  }
+ }
+}

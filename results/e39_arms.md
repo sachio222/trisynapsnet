@@ -106,3 +106,21 @@ Open, in order:
 1. A recorded value for hippocampal reactivation of a once-seen item (single units in people or monkeys, repeat against first viewing), to replace the 0.81.
 2. Which mechanism could give completion after one viewing at the recorded plateau share: more than one retrieval cycle per 2 s viewing (theta cycles within a viewing each give a chance of a plateau), replay between study and test, or a rule other than plateaus at recurrent synapses (pairing without a plateau potentiates CA3 to CA3 synapses in slices; Mishra and colleagues 2016).
 3. The static stand-in is not the model's dynamics; any value taken from it needs a model probe before a protocol.
+
+## 6. The readout, not CA3's strength, decides whether the dentate gyrus matters (arithmetic on E38's lists)
+
+Sources since section 5 (`docs/sources/one_shot_completion.md`): after one 2 s viewing, human CA3/DG responds to a similar lure almost as to a new picture (bias score 0.15, where 0 is like a first showing and 1 like a repeat), while CA1 and the cortex around it respond to it 0.59 to 0.83 of the way toward a repeat (Bakker and colleagues 2008; Lacy and colleagues 2011). Only 9% of CA3 place fields form on the first lap of a new track (Dong and colleagues 2021), and every recorded way of potentiating CA3 to CA3 synapses needs 15 to 300 pairings or minutes of experience. So recorded biology does not ask CA3 to complete a once-seen picture, and the weak completion in section 5 is not counted as a fault.
+
+The no-CA3 arm. The model's own intact CA1 follows the recording that entorhinal layer III input alone does not fire a CA1 pyramidal cell (Takahashi and Magee 2009), while the no-CA3 arm fires exactly the cells that input picks. The arm contradicts the model's own rule. The recordings on removing CA3 are mixed (half of CA1 fields suppressed acutely, Davoudi and Foster 2019; fields kept for weeks and recognition spared, Nakashiba and colleagues 2009, Brun and colleagues 2002 abstract), and none tested lures, so the arm is not used to judge the circuit until it is rebuilt from them.
+
+The readout. The hippocampal signal R1 is the match between the code CA1 returns and the test picture. A lure's best possible R1 is its own similarity to its source, reached when CA1 returns the source perfectly, so R1 can never make a lure look like a repeat, whatever the circuit does. Yet a person with dentate gyrus damage called lures "old" about five times as often as "similar" (Baker and colleagues 2016), and human CA1 treats lures much like repeats. A readout of how much of a stored CA3 pattern comes back (`scripts/e39_readout.py`, `results/e39_readout.json`), with the "old" level set where 0.812 of repeats reach it:
+
+| Condition, arm | Repeat's CA3 overlap with its stored pattern | Lure's with its source's | Lures reaching the repeat level |
+|---|---|---|---|
+| Overlap 0.07, intact | 0.51 | 0.27 | 0.043 |
+| Overlap 0.07, no DG | 0.59 | 0.43 | 0.198 |
+| Overlap 0.19, intact | 0.43 | 0.20 | 0.039 |
+| Overlap 0.19, no DG | 0.36 | 0.21 | 0.239 |
+| Overlap 0.07, no recurrent synapses | 0.58 | 0.30 | 0.024 |
+
+Under this readout removing the dentate gyrus makes the hippocampus call 4.6 to 6.1 times as many lures old, the direction and rough size of the patient's error, with no value changed. Under R1 it changes nothing. This is arithmetic on logged overlaps, not a decision rule run on the lists, and the threshold here comes from evaluation repeats; a protocol would set it from background lists.

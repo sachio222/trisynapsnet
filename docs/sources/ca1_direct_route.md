@@ -8,7 +8,7 @@ Other terms used below. A place cell is a pyramidal cell that fires when the ani
 
 Each input alone keeps CA1 cells firing, and neither alone gives normal CA1 output. With CA3 silenced within seconds, 49.2% of CA1 place fields in rats were suppressed and mean peak rate fell from 6.63 to 4.70 Hz; with CA3 blocked for weeks, mean CA1 pyramidal firing was unchanged. With EC3 lesioned, mean CA1 rate was unchanged (1.20 against 1.34 Hz) while place fields grew by 41% and spatial information fell by 34%. In slices, the direct input produces a somatic EPSP of 0.77 to 2.03 mV at maximal stimulation against 5.99 to 7.21 mV for the Schaffer input, and a perforant path train that depolarizes the distal dendrite as much as a Schaffer train evokes 0.1 spikes against 2.2. In people, one patient with DG damage and an intact CA1 recognized targets and foils normally and called lures "old" nearly five times as often as "similar". No study read here silenced CA3 alone, or EC3 alone, while a subject answered lure questions.
 
-Quotes are verbatim. Each entry below was read from the full text in PubMed Central or the publisher's open archive, and each quote names its section, figure or table. Every DOI was checked on Crossref (title, journal, volume, pages, year and first author match).
+Quotes are verbatim. Each entry below was read from the full text in PubMed Central or the publisher's open archive, and each quote names its section, figure or table. Every DOI was checked on Crossref (title, journal, volume, pages, year and first author match). Four entries were read in the results sections that bear on the question, not in every section: Zutshi 2022, Schlesiger 2015, Kim 2015 and Miller 2017.
 
 ## Read in full
 

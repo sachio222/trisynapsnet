@@ -44,3 +44,7 @@ Two evaluation-type lists at overlap 0.07, keep 0.68, arms intact and no DG (`re
 - The readout B and both decision rules are assumed; familiarity is drawn at patients' strength.
 - Repeats are exact copies.
 - The no-CA3 arm lets entorhinal input alone fire CA1, against the model's own rule for intact CA1 (`results/e39_arms.md` section 6); it is reported and not used to judge the circuit.
+
+## Addition, 2026-11-26 (after the protocol was committed, before any evaluation list was scored)
+
+A correction to the status table, from the value ledger (`docs/ledger.md`, row 5.3). The size of one perforant synapse onto CA3 (0.607 units, 0.34 mV) is a model's prediction (Baker and colleagues 2011, Table 4; `dgrecall.PERFORANT_EPSP_MV`), not a recording. So the perforant path in this protocol holds two measured values (synapse count, potentiation) and one predicted value (unit size), and the title's "measured values only" overstates it. Nothing in the runs or predictions changes.

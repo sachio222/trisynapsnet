@@ -70,7 +70,11 @@ def main():
     ap.add_argument("--k", type=int, nargs="+", default=[0])
     ap.add_argument("--lists", type=int, default=2)
     ap.add_argument("--threads", type=int, default=3)
+    ap.add_argument("--pp-ltp", type=float, default=None)
     a = ap.parse_args()
+    over = dict(r37.OVER)
+    if a.pp_ltp:
+        over["pp_ltp"] = a.pp_ltp
     inp.keep_fractions = qk.keep_recorded
     install(a.pp_degree)
     cfg, base = pr.e34.setup(a.threads)
@@ -82,18 +86,18 @@ def main():
     base2["dg"]["gain"] = e34g["dg"]["gain"]          # DG does not use CA3's perforant wiring
     gin = cd.sw.list_inputs([(sd, inp.ListInputs("u0.07_T0.29", "background", sd, 0).study) for sd in range(4)], cfg)
     with pr.patched(r37.V), cd.candidate(0.30) as s:
-        s.update(r37.OVER)
+        s.update(over)
         gs = cd.sw.set_gain(s, cfg, gin, base2)
         ci.STATE["phase"] = "recall"
         sr = dict(s, ach=None, ach_recall=False)
         sr.update(mossy=s["mossy"] * r37.M_RECALL, ffi=None if s["ffi"] is None else s["ffi"] * r37.M_RECALL)
         gr = cd.sw.set_gain(sr, cfg, gin, base2)
         ci.STATE["phase"] = "study"
-    out = {"pp_degree": a.pp_degree, "cond": COND, "study": gs, "recall": gr, "rows": []}
+    out = {"pp_degree": a.pp_degree, "pp_ltp": over["pp_ltp"], "cond": COND, "study": gs, "recall": gr, "rows": []}
     print("gains", json.dumps({"study": gs, "recall": gr}, default=str), "({:.0f} s)".format(time.time() - t0), flush=True)
     pairs = inp.mst_pairs()
     with pr.patched(r37.V), sc.registered(pr.e34.ARM_INDEX) as (name, s):
-        s.update(r37.OVER)
+        s.update(over)
         g = sc.gains_for(name, base)
         g["dg"]["gain"] = e34g["dg"]["gain"]
         for key in (name, ci.NAME, fd.gain_name(name)):
@@ -144,7 +148,7 @@ def main():
                     kk, arm, r["final_cells"], [round(v, 2) for v in r["B_median"]], [round(v, 2) for v in r["at_old"]],
                     [round(v, 2) for v in r["above_new"]], [round(v, 2) for v in r["own_overlap"]]), flush=True)
             out["rows"].append(row)
-            (RES / "e46_pp_n{}.json".format(a.pp_degree)).write_text(json.dumps(out, indent=1, default=str))
+            (RES / "e46_pp_n{}{}.json".format(a.pp_degree, "_L{:g}".format(a.pp_ltp) if a.pp_ltp else "")).write_text(json.dumps(out, indent=1, default=str))
     out["seconds"] = time.time() - t0
 
 

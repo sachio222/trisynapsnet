@@ -1,0 +1,263 @@
+{
+ "gain": 1.734375,
+ "inh_scale_mean": 1.1988307237625122,
+ "steps": [
+  {
+   "firing": 26.125,
+   "summed_output": 24.185131072998047,
+   "inhibition_steady": 41.946083068847656,
+   "inhibition_per_firing_cell": 1.6456105709075928,
+   "mean_rate_hz": 17.44155502319336
+  },
+  {
+   "firing": 26.125,
+   "summed_output": 24.185131072998047,
+   "inhibition_steady": 41.946083068847656,
+   "inhibition_per_firing_cell": 1.6456105709075928,
+   "mean_rate_hz": 17.44155502319336
+  },
+  {
+   "firing": 27.3359375,
+   "summed_output": 25.31020736694336,
+   "inhibition_steady": 43.897396087646484,
+   "inhibition_per_firing_cell": 1.6513866186141968,
+   "mean_rate_hz": 17.50277328491211,
+   "recurrent_mean": 27.20439338684082,
+   "recurrent_per_firing_cell": 1.0253076553344727
+  },
+  {
+   "firing": 29.40625,
+   "summed_output": 27.19110870361328,
+   "inhibition_steady": 47.15957260131836,
+   "inhibition_per_firing_cell": 1.6568955183029175,
+   "mean_rate_hz": 17.561161041259766,
+   "recurrent_mean": 27.878503799438477,
+   "recurrent_per_firing_cell": 0.9836975336074829
+  },
+  {
+   "firing": 32.1796875,
+   "summed_output": 29.8414363861084,
+   "inhibition_steady": 51.75624084472656,
+   "inhibition_per_firing_cell": 1.6679363250732422,
+   "mean_rate_hz": 17.678180694580078,
+   "recurrent_mean": 30.18619728088379,
+   "recurrent_per_firing_cell": 0.9775028228759766
+  },
+  {
+   "firing": 36.875,
+   "summed_output": 33.883304595947266,
+   "inhibition_steady": 58.766357421875,
+   "inhibition_per_firing_cell": 1.6595925092697144,
+   "mean_rate_hz": 17.589744567871094,
+   "recurrent_mean": 33.232383728027344,
+   "recurrent_per_firing_cell": 0.9456050395965576
+  },
+  {
+   "firing": 43.1171875,
+   "summed_output": 39.43244171142578,
+   "inhibition_steady": 68.39063262939453,
+   "inhibition_per_firing_cell": 1.6537015438079834,
+   "mean_rate_hz": 17.52730941772461,
+   "recurrent_mean": 37.7997932434082,
+   "recurrent_per_firing_cell": 0.9214836359024048
+  },
+  {
+   "firing": 51.9765625,
+   "summed_output": 46.925472259521484,
+   "inhibition_steady": 81.38636779785156,
+   "inhibition_per_firing_cell": 1.6373534202575684,
+   "mean_rate_hz": 17.354036331176758,
+   "recurrent_mean": 44.29316329956055,
+   "recurrent_per_firing_cell": 0.9001850485801697
+  },
+  {
+   "firing": 64.3046875,
+   "summed_output": 56.77442932128906,
+   "inhibition_steady": 98.4681396484375,
+   "inhibition_per_firing_cell": 1.5990753173828125,
+   "mean_rate_hz": 16.948333740234375,
+   "recurrent_mean": 52.5836296081543,
+   "recurrent_per_firing_cell": 0.8628483414649963
+  },
+  {
+   "firing": 80.0234375,
+   "summed_output": 69.55278015136719,
+   "inhibition_steady": 120.63060760498047,
+   "inhibition_per_firing_cell": 1.5699671506881714,
+   "mean_rate_hz": 16.639822006225586,
+   "recurrent_mean": 63.80329132080078,
+   "recurrent_per_firing_cell": 0.8368628025054932
+  },
+  {
+   "firing": 98.8828125,
+   "summed_output": 84.76936340332031,
+   "inhibition_steady": 147.0218505859375,
+   "inhibition_per_firing_cell": 1.5325911045074463,
+   "mean_rate_hz": 16.24367904663086,
+   "recurrent_mean": 77.9831314086914,
+   "recurrent_per_firing_cell": 0.8147693872451782
+  },
+  {
+   "firing": 118.6328125,
+   "summed_output": 101.22087860107422,
+   "inhibition_steady": 175.55496215820312,
+   "inhibition_per_firing_cell": 1.5118279457092285,
+   "mean_rate_hz": 16.02361297607422,
+   "recurrent_mean": 95.03514099121094,
+   "recurrent_per_firing_cell": 0.817232072353363
+  },
+  {
+   "firing": 137.8359375,
+   "summed_output": 117.29170227050781,
+   "inhibition_steady": 203.42779541015625,
+   "inhibition_per_firing_cell": 1.4984328746795654,
+   "mean_rate_hz": 15.881640434265137,
+   "recurrent_mean": 113.20117950439453,
+   "recurrent_per_firing_cell": 0.8304938077926636
+  },
+  {
+   "firing": 153.8515625,
+   "summed_output": 131.2844696044922,
+   "inhibition_steady": 227.696533203125,
+   "inhibition_per_firing_cell": 1.4960795640945435,
+   "mean_rate_hz": 15.856698989868164,
+   "recurrent_mean": 131.02923583984375,
+   "recurrent_per_firing_cell": 0.8576014637947083
+  },
+  {
+   "firing": 165.46875,
+   "summed_output": 141.8327178955078,
+   "inhibition_steady": 245.99111938476562,
+   "inhibition_per_firing_cell": 1.4985175132751465,
+   "mean_rate_hz": 15.882537841796875,
+   "recurrent_mean": 146.36666870117188,
+   "recurrent_per_firing_cell": 0.8888375759124756
+  },
+  {
+   "firing": 171.3984375,
+   "summed_output": 148.35308837890625,
+   "inhibition_steady": 257.29986572265625,
+   "inhibition_per_firing_cell": 1.5097365379333496,
+   "mean_rate_hz": 16.001447677612305,
+   "recurrent_mean": 157.9438018798828,
+   "recurrent_per_firing_cell": 0.9249393939971924
+  },
+  {
+   "firing": 173.1875,
+   "summed_output": 151.4087677001953,
+   "inhibition_steady": 262.5995788574219,
+   "inhibition_per_firing_cell": 1.5229109525680542,
+   "mean_rate_hz": 16.141080856323242,
+   "recurrent_mean": 165.08724975585938,
+   "recurrent_per_firing_cell": 0.9564105868339539
+  },
+  {
+   "firing": 172.15625,
+   "summed_output": 152.06573486328125,
+   "inhibition_steady": 263.739013671875,
+   "inhibition_per_firing_cell": 1.5374085903167725,
+   "mean_rate_hz": 16.29473876953125,
+   "recurrent_mean": 168.4207000732422,
+   "recurrent_per_firing_cell": 0.9812488555908203
+  },
+  {
+   "firing": 169.328125,
+   "summed_output": 151.4617156982422,
+   "inhibition_steady": 262.69140625,
+   "inhibition_per_firing_cell": 1.556208848953247,
+   "mean_rate_hz": 16.493999481201172,
+   "recurrent_mean": 169.20309448242188,
+   "recurrent_per_firing_cell": 1.0021063089370728
+  },
+  {
+   "firing": 166.5390625,
+   "summed_output": 150.47796630859375,
+   "inhibition_steady": 260.9852294921875,
+   "inhibition_per_firing_cell": 1.5719391107559204,
+   "mean_rate_hz": 16.660720825195312,
+   "recurrent_mean": 168.5951690673828,
+   "recurrent_per_firing_cell": 1.0153135061264038
+  },
+  {
+   "firing": 163.609375,
+   "summed_output": 149.5802001953125,
+   "inhibition_steady": 259.4281311035156,
+   "inhibition_per_firing_cell": 1.5908249616622925,
+   "mean_rate_hz": 16.860889434814453,
+   "recurrent_mean": 167.5777587890625,
+   "recurrent_per_firing_cell": 1.0275509357452393
+  },
+  {
+   "firing": 161.5625,
+   "summed_output": 149.0500946044922,
+   "inhibition_steady": 258.5087585449219,
+   "inhibition_per_firing_cell": 1.6056430339813232,
+   "mean_rate_hz": 17.0179443359375,
+   "recurrent_mean": 166.54615783691406,
+   "recurrent_per_firing_cell": 1.034511685371399
+  },
+  {
+   "firing": 159.8515625,
+   "summed_output": 149.05296325683594,
+   "inhibition_steady": 258.51373291015625,
+   "inhibition_per_firing_cell": 1.6236358880996704,
+   "mean_rate_hz": 17.208646774291992,
+   "recurrent_mean": 165.99099731445312,
+   "recurrent_per_firing_cell": 1.042678952217102
+  },
+  {
+   "firing": 159.1875,
+   "summed_output": 149.55831909179688,
+   "inhibition_steady": 259.3902282714844,
+   "inhibition_per_firing_cell": 1.6363568305969238,
+   "mean_rate_hz": 17.343473434448242,
+   "recurrent_mean": 165.94451904296875,
+   "recurrent_per_firing_cell": 1.0470558404922485
+  },
+  {
+   "firing": 158.640625,
+   "summed_output": 150.31643676757812,
+   "inhibition_steady": 260.7050476074219,
+   "inhibition_per_firing_cell": 1.6509979963302612,
+   "mean_rate_hz": 17.498653411865234,
+   "recurrent_mean": 166.4758758544922,
+   "recurrent_per_firing_cell": 1.0544449090957642
+  },
+  {
+   "firing": 158.2265625,
+   "summed_output": 151.22982788085938,
+   "inhibition_steady": 262.28924560546875,
+   "inhibition_per_firing_cell": 1.6661458015441895,
+   "mean_rate_hz": 17.659204483032227,
+   "recurrent_mean": 167.19837951660156,
+   "recurrent_per_firing_cell": 1.0622309446334839
+  },
+  {
+   "firing": 157.875,
+   "summed_output": 152.20285034179688,
+   "inhibition_steady": 263.976806640625,
+   "inhibition_per_firing_cell": 1.6809284687042236,
+   "mean_rate_hz": 17.81588363647461,
+   "recurrent_mean": 168.14231872558594,
+   "recurrent_per_firing_cell": 1.070760726928711
+  },
+  {
+   "firing": 157.5625,
+   "summed_output": 153.10107421875,
+   "inhibition_steady": 265.5346984863281,
+   "inhibition_per_firing_cell": 1.6940385103225708,
+   "mean_rate_hz": 17.954832077026367,
+   "recurrent_mean": 169.1383514404297,
+   "recurrent_per_firing_cell": 1.0790963172912598
+  },
+  {
+   "firing": 156.9765625,
+   "summed_output": 153.86981201171875,
+   "inhibition_steady": 266.8679504394531,
+   "inhibition_per_firing_cell": 1.7091883420944214,
+   "mean_rate_hz": 18.115402221679688,
+   "recurrent_mean": 170.08253479003906,
+   "recurrent_per_firing_cell": 1.0893127918243408
+  }
+ ]
+}

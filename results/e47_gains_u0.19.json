@@ -1,0 +1,25 @@
+{
+ "u": "0.19",
+ "pp_degree": 3750,
+ "m_recall": 0.2,
+ "pp_ltp": 1.567,
+ "rec_ltp": 1.78,
+ "dg": {
+  "gain": 4.189673381915782e-05,
+  "cells": 600.0,
+  "reached": true,
+  "target_cells": 600,
+  "e10_gain": 3.1980491257854744e-05
+ },
+ "study": {
+  "gain": 2.1875,
+  "cells": 67.91796875,
+  "reached": true
+ },
+ "recall": {
+  "gain": 1.953125,
+  "cells": 67.255859375,
+  "reached": true
+ },
+ "seconds": 307.5164041519165
+}

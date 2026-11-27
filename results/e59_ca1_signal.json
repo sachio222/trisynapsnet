@@ -1,0 +1,158 @@
+{
+ "u0.07_T0.68": {
+  "lists": 80,
+  "intact": {
+   "mean": {
+    "target": 0.981,
+    "lure": 0.692,
+    "foil": 0.181
+   },
+   "sd": {
+    "target": 0.008,
+    "lure": 0.189,
+    "foil": 0.02
+   },
+   "dprime": {
+    "target": 51.66,
+    "lure": 3.81
+   }
+  },
+  "ca1_partial": {
+   "mean": {
+    "target": 0.968,
+    "lure": 0.674,
+    "foil": 0.179
+   },
+   "sd": {
+    "target": 0.017,
+    "lure": 0.19,
+    "foil": 0.02
+   },
+   "dprime": {
+    "target": 41.79,
+    "lure": 3.65
+   }
+  },
+  "ratio": {
+   "target": 0.809,
+   "lure": 0.958
+  }
+ },
+ "u0.19_T0.68": {
+  "lists": 80,
+  "intact": {
+   "mean": {
+    "target": 0.941,
+    "lure": 0.64,
+    "foil": 0.358
+   },
+   "sd": {
+    "target": 0.027,
+    "lure": 0.167,
+    "foil": 0.045
+   },
+   "dprime": {
+    "target": 15.83,
+    "lure": 2.31
+   }
+  },
+  "ca1_partial": {
+   "mean": {
+    "target": 0.92,
+    "lure": 0.62,
+    "foil": 0.356
+   },
+   "sd": {
+    "target": 0.039,
+    "lure": 0.163,
+    "foil": 0.045
+   },
+   "dprime": {
+    "target": 13.44,
+    "lure": 2.21
+   }
+  },
+  "ratio": {
+   "target": 0.849,
+   "lure": 0.957
+  }
+ },
+ "u0.07_T0.59": {
+  "lists": 80,
+  "intact": {
+   "mean": {
+    "target": 0.981,
+    "lure": 0.575,
+    "foil": 0.181
+   },
+   "sd": {
+    "target": 0.008,
+    "lure": 0.186,
+    "foil": 0.02
+   },
+   "dprime": {
+    "target": 51.66,
+    "lure": 2.97
+   }
+  },
+  "ca1_partial": {
+   "mean": {
+    "target": 0.968,
+    "lure": 0.557,
+    "foil": 0.179
+   },
+   "sd": {
+    "target": 0.017,
+    "lure": 0.186,
+    "foil": 0.02
+   },
+   "dprime": {
+    "target": 41.79,
+    "lure": 2.86
+   }
+  },
+  "ratio": {
+   "target": 0.809,
+   "lure": 0.963
+  }
+ },
+ "u0.19_T0.59": {
+  "lists": 80,
+  "intact": {
+   "mean": {
+    "target": 0.941,
+    "lure": 0.546,
+    "foil": 0.358
+   },
+   "sd": {
+    "target": 0.027,
+    "lure": 0.144,
+    "foil": 0.045
+   },
+   "dprime": {
+    "target": 15.83,
+    "lure": 1.77
+   }
+  },
+  "ca1_partial": {
+   "mean": {
+    "target": 0.92,
+    "lure": 0.531,
+    "foil": 0.356
+   },
+   "sd": {
+    "target": 0.039,
+    "lure": 0.138,
+    "foil": 0.045
+   },
+   "dprime": {
+    "target": 13.44,
+    "lure": 1.7
+   }
+  },
+  "ratio": {
+   "target": 0.849,
+   "lure": 0.96
+  }
+ }
+}

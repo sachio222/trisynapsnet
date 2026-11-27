@@ -34,9 +34,9 @@ Every known fault, what kind of wrong it is, how it could be fixed and on what b
 
 | # | Fault (model against real) | Kind of wrong | Fix | Basis | Ease | Waits on | Opens |
 |---|---|---|---|---|---|---|---|
-| F1 | Repeats are exact copies; the lists hold only test items | Input design | Background input on every presentation and background memories in every list, sized to recorded entorhinal repeat reliability | Measured target, fitted size | Easy | Nothing | F3, F4, F8, F11; gives varied repeats for P2 |
-| F2 | Mossy drive at recall × 0.2, a drug-induced cut used as the normal drive; repeat completion fell from 0.57 to 0.36 when it went in | Value | Range test from × 0.2 to × 1 on paper (E66 method), then a run | Theoretical (normal recall drive unmeasured) | Easy | Nothing | F5; tells whether part of F5 is this value |
-| F3 | Lure familiarity scaled by keep gives repeats 1.00 against 1.42 | Value (rule) | The line through recorded points (E51), already scored in E52 | Measured points | Easy | Nothing | F10 in part |
+| F1 | **Half done (E67):** repeats are exact copies; the lists hold only test items | Input design | Background input on every presentation and background memories in every list, sized to recorded entorhinal repeat reliability | Measured target, fitted size | Easy | Nothing | F3, F4, F8, F11; gives varied repeats for P2 |
+| F2 | **Done (E68), not the cause:** mossy drive at recall × 0.2, a drug-induced cut used as the normal drive; repeat completion fell from 0.57 to 0.36 when it went in | Value | Range test from × 0.2 to × 1 on paper (E66 method), then a run | Theoretical (normal recall drive unmeasured) | Easy | Nothing | F5; tells whether part of F5 is this value |
+| F3 | **In place:** repeats have used the recorded 1.42 since E52; proportional and line rules for lures differ by at most 0.013 (E52). Was: lure familiarity scaled by keep gives repeats 1.00 against 1.42 | Value (rule) | The line through recorded points (E51), already scored in E52 | Measured points | Easy | Nothing | F10 in part |
 | F4 | MST bins ordered poorly by the vision network's similarity (0.20 of a full ordering) | Input value | Order pairs by a similarity people rated, or a network that tracks it | Measured if ratings exist | Medium (source search) | Nothing; runs beside the rest | F10 |
 | F5 | CA3 does not complete: binds only plateau cells (30%), random wiring louder than learning | Learning rule and scale | Recorded share of CA3 cells bound by one brief viewing; potentiation for cells without a plateau | Theoretical until the source search | Medium | F2 first (cheap, may be part of it) | F6, F7, F8, F9, F11, F12; reopens E41 to E45 |
 | F6 | Recall read from CA3, CA1 output noiseless; CA1 lesion changes nothing | Architecture (readout) | Read "recalled" from CA1's output with recorded per-cell variability | Theoretical; variability to find | Medium | F1, F5 | F13 |
@@ -87,7 +87,7 @@ The state of every module when an attempt was made. Each attempt names one of th
 | ID | Problem | Status | Next link |
 |---|---|---|---|
 | P1 | CA3 does not complete a stored pattern | Cause found (E66) | Source search: share of CA3 cells bound by one brief viewing; CA3 completion after one viewing |
-| P2 | Repeats are shown as exact copies | Parked on P1 | Varied repeats once CA3 completes |
+| P2 | Repeats are shown as exact copies | Partly fixed on paper (E67, overlap 0.07) | Background input in a run; overlap 0.19 waits on P1 |
 | P3 | Dentate gyrus lesions against patients | Whole DG matched in direction; partial loss open | After P1 and P2 |
 | P4 | CA1 lesion against patient BR | Cause found (E58, E59) | After P2: noisy CA1 output |
 | P5 | Lures called old do not fall with similarity | Open | Per-pair similarity of MST pairs |
@@ -128,6 +128,7 @@ These came back from separate chains. Read them before starting a new one.
 | E66 | Range test | S47 | panel N47 | To find what strength of recurrent input completion needs, and where it breaks | Recurrent output 0 to 4 per cell, learned part × 1 to × 4, k 68 and 34, athorny excluded, in-degree removed | **CA3 at recall:** Recurrent input never improves recall; more of it lowers recall and raises foils | Ruled out (strength alone) |  |
 | E66c | Arithmetic | S47 | panel N47 | E66 said strength was not the issue, so the question became whether a stored pattern holds itself at all | A stored pattern as the starting state, learned weights only | **CA3 recurrent weights:** Keeps 0.11 to 0.20 of itself | Cause found |  |
 | Panels | Comparison of node panels | S34 against S37 | panels N34 and N37 | The node panels made it possible to compare CA3 on the same inputs (overlap 0.07, lure keep 0.41) before and after E37's changes (mossy drive at recall × 0.2, perforant potentiation after a plateau × 3) | No run; `results/node_panels.json` | **CA3 at recall, intact:** repeats bring back 0.57 of their pattern with 69 cells firing before, 0.36 with 37 cells after; lures 0.13 before, 0.12 after. **CA3 at recall, no DG:** 2.8 cells fire before (CA3 nearly silent), 18 after | Cause found (in part): E37's recall changes cut repeat completion from 0.57 to 0.36; every attempt in states S37 to S52 inherited it. Which of the two changes did it is not separated |  |
+| E68 | Range test | S47 | panel N47 | F2 of the sweep: the panels tied the fall in repeat completion (0.57 to 0.36) to E37's recall changes, and × 0.2 is a drug-induced cut used as the normal drive | Mossy drive at recall × 0.2 to × 1, static competition | **CA3 at recall:** exact copies 0.58 to 0.67; repeat stand-ins 0.44 to 0.30; lures (0.6 to 0.7) 0.33 to 0.17; foils 0.13 to 0.10 | Ruled out as the completion fault: a stronger drive separates more and completes less. The 0.57 to 0.36 drop stays open (dynamics or perforant × 3) |  |
 
 **Do not try again:** scaling recurrent strength, inhibition gain, network size or pattern sparsity on their own (E41 to E44, E66).
 
@@ -141,7 +142,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Wrong outcome:** with repeats that keep 0.8 of their code, lures called old rise from about 0.40 to 0.55 to 0.58 (people 0.40), and repeats are never called "new" (people 0.04).
 
-**Current explanation:** the DG's support signal rises steeply only above 0.95 of the code kept (E60). The recorded DG makes repeats more reliable than its input (0.8 in, about 0.9 out); the model's makes them less (0.8 in, 0.59 out) (E62). The mechanism that would pull a close match the rest of the way is CA3 completion, which fails (P1).
+**Current explanation (revised after E67):** E60 left lures at their recorded keep while lowering repeats, but the recorded keep is a share of a repeat's similarity. With both scaled, repeats varying inside the recorded range keep people's answers at overlap 0.07 (E67). At overlap 0.19 lures are not recalled and come out "new", which is P1. Earlier: the DG's support signal rises steeply only above 0.95 of the code kept (E60). The recorded DG makes repeats more reliable than its input (0.8 in, about 0.9 out); the model's makes them less (0.8 in, 0.59 out) (E62). The mechanism that would pull a close match the rest of the way is CA3 completion, which fails (P1).
 
 | Exp | Kind | State | Measured before | Why tried | Tried | Result, by node | Verdict | Tried again |
 |---|---|---|---|---|---|---|---|---|
@@ -156,6 +157,7 @@ These came back from separate chains. Read them before starting a new one.
 | E63 | Range test | S47 | panel N47 | E62 asked for a step with a threshold; the DG's mossy cell loop was a known associative loop | A DG loop with a threshold, strength 1 to 16, threshold 0 to 0.5 | **DG:** Threshold near 0.5 works at both overlaps | Worked on paper |  |
 | Sources | Search | none | none (source search) | E63 works only if the real loop is associative with a threshold | Mossy cell loop against recordings | **Recordings:** Its potentiation does not need the granule cell to fire; inhibitory at rest; axons go to distant granule cells | Ruled out (as the mechanism) |  |
 | E64 | Range test | S47 | panel N47 | A recorded alternative at the same synapses: potentiation of active inputs with depression of silent ones | Learning at granule synapses with depression of silent inputs | **DG:** Never sharpens; strong depression destroys exact copies | Ruled out |  |
+| E67 | Arithmetic | S52, background input | panel N52 | F1 of the sweep: real presentations carry background input (design rule 1), and the recorded lure keep turned out to be a share of a repeat's similarity, so lures had been too similar whenever repeats varied | Repeats at R 0.5 to 1.0 of their code, lures at keep × R, saved items resampled by keep | **Answers (overlap 0.07, keep 0.68, R 0.8):** repeats 0.88 / 0.12 / 0.01, lures 0.47 / 0.47 / 0.07, foils 0.04 / 0.13 / 0.83 (people 0.81 / 0.12 / 0.04, 0.40 / 0.48 / 0.08, 0.03 / 0.12 / 0.82). **Answers, no DG:** lures 0.85 / 0.00 / 0.16 (BL 0.75 / 0.125 / 0.125). **Overlap 0.19:** lures "new" 0.33 | Worked at overlap 0.07; failed at 0.19 (points to F5). E60's conclusion withdrawn |  |
 
 **Do not try again:** dentate input-synapse learning in either form (E61, E64); the mossy cell loop (sources).
 

@@ -1,0 +1,192 @@
+  cand_p0.30: 8 s
+u0.19_T0.59 background 0 0 22 s
+  cand_p0.30: 9 s
+u0.19_T0.59 background 0 1 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 background 0 2 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 background 0 3 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 background 0 4 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 background 0 5 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 background 0 6 21 s
+  cand_p0.30: 17 s
+u0.19_T0.59 background 0 7 31 s
+  cand_p0.30: 8 s
+u0.19_T0.59 background 1 0 21 s
+  cand_p0.30: 9 s
+u0.19_T0.59 background 1 1 23 s
+  cand_p0.30: 11 s
+u0.19_T0.59 background 1 2 31 s
+  cand_p0.30: 9 s
+u0.19_T0.59 background 1 3 25 s
+  cand_p0.30: 9 s
+u0.19_T0.59 background 1 4 23 s
+  cand_p0.30: 9 s
+u0.19_T0.59 background 1 5 23 s
+  cand_p0.30: 9 s
+u0.19_T0.59 background 1 6 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 background 1 7 23 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 400 0 23 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 400 1 23 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 400 2 23 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 400 3 23 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 400 4 23 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 400 5 24 s
+  cand_p0.30: 18 s
+u0.19_T0.59 evaluation 400 6 38 s
+  cand_p0.30: 10 s
+u0.19_T0.59 evaluation 400 7 25 s
+  cand_p0.30: 10 s
+u0.19_T0.59 evaluation 401 0 26 s
+  cand_p0.30: 10 s
+u0.19_T0.59 evaluation 401 1 32 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 401 2 29 s
+  cand_p0.30: 10 s
+u0.19_T0.59 evaluation 401 3 25 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 401 4 25 s
+  cand_p0.30: 17 s
+u0.19_T0.59 evaluation 401 5 40 s
+  cand_p0.30: 20 s
+u0.19_T0.59 evaluation 401 6 37 s
+  cand_p0.30: 21 s
+u0.19_T0.59 evaluation 401 7 38 s
+  cand_p0.30: 25 s
+u0.19_T0.59 evaluation 402 0 45 s
+  cand_p0.30: 15 s
+u0.19_T0.59 evaluation 402 1 32 s
+  cand_p0.30: 32 s
+u0.19_T0.59 evaluation 402 2 54 s
+  cand_p0.30: 22 s
+u0.19_T0.59 evaluation 402 3 38 s
+  cand_p0.30: 11 s
+u0.19_T0.59 evaluation 402 4 26 s
+  cand_p0.30: 13 s
+u0.19_T0.59 evaluation 402 5 35 s
+  cand_p0.30: 11 s
+u0.19_T0.59 evaluation 402 6 29 s
+  cand_p0.30: 12 s
+u0.19_T0.59 evaluation 402 7 30 s
+  cand_p0.30: 10 s
+u0.19_T0.59 evaluation 403 0 26 s
+  cand_p0.30: 18 s
+u0.19_T0.59 evaluation 403 1 34 s
+  cand_p0.30: 12 s
+u0.19_T0.59 evaluation 403 2 33 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 403 3 23 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 403 4 23 s
+  cand_p0.30: 11 s
+u0.19_T0.59 evaluation 403 5 29 s
+  cand_p0.30: 11 s
+u0.19_T0.59 evaluation 403 6 29 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 403 7 24 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 404 0 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 404 1 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 404 2 21 s
+  cand_p0.30: 16 s
+u0.19_T0.59 evaluation 404 3 30 s
+  cand_p0.30: 14 s
+u0.19_T0.59 evaluation 404 4 27 s
+  cand_p0.30: 14 s
+u0.19_T0.59 evaluation 404 5 30 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 404 6 22 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 404 7 22 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 405 0 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 405 1 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 405 2 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 405 3 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 405 4 21 s
+  cand_p0.30: 10 s
+u0.19_T0.59 evaluation 405 5 28 s
+  cand_p0.30: 11 s
+u0.19_T0.59 evaluation 405 6 27 s
+  cand_p0.30: 12 s
+u0.19_T0.59 evaluation 405 7 29 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 0 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 1 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 2 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 3 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 4 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 5 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 6 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 406 7 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 0 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 1 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 2 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 3 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 4 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 5 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 6 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 407 7 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 408 0 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 408 1 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 408 2 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 408 3 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 408 4 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 408 5 21 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 408 6 21 s
+  cand_p0.30: 13 s
+u0.19_T0.59 evaluation 408 7 27 s
+  cand_p0.30: 16 s
+u0.19_T0.59 evaluation 409 0 31 s
+  cand_p0.30: 9 s
+u0.19_T0.59 evaluation 409 1 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 409 2 22 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 409 3 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 409 4 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 409 5 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 409 6 21 s
+  cand_p0.30: 8 s
+u0.19_T0.59 evaluation 409 7 21 s

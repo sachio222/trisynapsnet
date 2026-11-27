@@ -65,7 +65,13 @@ Two of the eight were predicted misses against people, and both appeared: repeat
 
 ## 7. The same test at lure keep 0.59 (E53)
 
-Protocol 1361694, predictions from saved lists in `e53_predict.json`. Result: see the section added below when the run is scored.
+Protocol 1361694, predictions from saved lists in `e53_predict.json`; results in `e53.md`. 80 unseen evaluation lists per condition. All eight written predictions held.
+
+| | People | u 0.07 intact | u 0.19 intact | u 0.07 no DG | u 0.19 no DG |
+|---|---|---|---|---|---|
+| Lures | 0.40 / 0.48 / 0.08 | 0.40 / 0.56 / 0.05 | 0.32 / 0.43 / 0.25 | 0.88 / 0.01 / 0.11 | 0.60 / 0.00 / 0.40 |
+
+Repeats and foils are the same items as in E52. One prediction was a miss against people, and it appeared: at overlap 0.19 a quarter of lures are not recalled and come out "new". The rule has now predicted unseen lists at all four conditions.
 
 ## What is established, and what is not
 

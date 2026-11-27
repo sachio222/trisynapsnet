@@ -14,7 +14,7 @@ Each attempt is one row, added before it runs and completed after:
 | Tried | The part or value, and its range |
 | Result | The number that decides it |
 | Verdict | **Worked** (fixed or matched), **Partly**, **Failed** (did not do what was predicted), **Ruled out** (cannot work, shown), **Superseded** (true then, overtaken by a later change), **Open** |
-| Retry if | The change that would make the attempt worth running again, so a ruled-out idea is reopened only for a stated reason. "No" means it is replaced for good |
+| Tried again | Left empty until the attempt is run again; then the new experiment number, date, reason and result, so every rerun is traceable to the first try |
 
 Each problem also keeps: its status, the wrong outcome with its number, the current explanation, what not to try again, and the next link.
 
@@ -53,7 +53,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Current explanation (E66):** only cells with a plateau, 30% of a pattern, receive learned input from the whole pattern (about 53 units); the rest receive about 4, no more than cells outside. The unlearned wiring's spread across cells (sd 31) is larger than all the learned input into a pattern (20), a result of the 1/500 scale (34 pattern-mates per cell; a human cell has about 430).
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E12 | Arithmetic | The model called almost no lures old; the question was whether more completion, or only a lower threshold, would give people's 40% | Completion people's false "old" answers would need | Lowering the old threshold reaches 40% of lures but calls 8.8% of foils old | Failed | Superseded by the two-question rule; only if the rule goes back to one signal with two thresholds |
 | E13 | Run (probes) | E12 said completion, not the threshold, was short; each CA3 part with a recorded range was a candidate | Ten CA3 parts, each at both ends of its recorded range | None raises completion of similar drawings to recorded CA3's | Ruled out | After CA3 binds more than plateau cells: every part was tested on a CA3 that binds 30% of a pattern (E66) |
@@ -68,7 +68,7 @@ These came back from separate chains. Read them before starting a new one.
 | E66 | Range test | To find what strength of recurrent input completion needs, and where it breaks | Recurrent output 0 to 4 per cell, learned part × 1 to × 4, k 68 and 34, athorny excluded, in-degree removed | Recurrent input never improves recall; more of it lowers recall and raises foils | Ruled out (strength alone) | After binding changes: recurrent strength may then help |
 | E66c | Arithmetic | E66 said strength was not the issue, so the question became whether a stored pattern holds itself at all | A stored pattern as the starting state, learned weights only | Keeps 0.11 to 0.20 of itself | Cause found | After any change to the plateau rule or one-viewing potentiation: it is the direct test of P1 |
 
-**Do not try again** unless the row's "Retry if" condition is met: scaling recurrent strength, inhibition gain, network size or pattern sparsity on their own (E41 to E44, E66).
+**Do not try again:** scaling recurrent strength, inhibition gain, network size or pattern sparsity on their own (E41 to E44, E66).
 
 **Next link:** the recorded share of CA3 cells bound in one brief experience (plateau probability per viewing, potentiated share per cell without a plateau), and whether CA3 completes after one 2-second viewing at all. The 0.81 target comes from a 6-minute exposure.
 
@@ -80,7 +80,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Current explanation:** the DG's support signal rises steeply only above 0.95 of the code kept (E60). The recorded DG makes repeats more reliable than its input (0.8 in, about 0.9 out); the model's makes them less (0.8 in, 0.59 out) (E62). The mechanism that would pull a close match the rest of the way is CA3 completion, which fails (P1).
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E14 | Arithmetic | E13 ruled out CA3 parts; the remaining question was whether the lure signal was weak or the repeats too uniform | Why lures are not called old | Repeats vary too little, not a weak lure signal | Cause found (early form) | No; reached again by E39 and E60 |
 | E38 | Arithmetic | E38's predictions held but the lists did not test the circuit; it asked what repeats and bins would have to be | What repeats and bins would need, against recordings | Recorded repeats vary far more than exact copies | Confirms | If recorded repeat variability changes (a single-picture entorhinal recording) |
@@ -94,7 +94,7 @@ These came back from separate chains. Read them before starting a new one.
 | Sources | Search | E63 works only if the real loop is associative with a threshold | Mossy cell loop against recordings | Its potentiation does not need the granule cell to fire; inhibitory at rest; axons go to distant granule cells | Ruled out (as the mechanism) | If new recordings show Hebbian potentiation at mossy cell synapses, or local mossy cell targets |
 | E64 | Range test | A recorded alternative at the same synapses: potentiation of active inputs with depression of silent ones | Learning at granule synapses with depression of silent inputs | Never sharpens; strong depression destroys exact copies | Ruled out | If a recorded depression rule acts only on inputs shared across stored pictures |
 
-**Do not try again** unless the row's "Retry if" condition is met: dentate input-synapse learning in either form (E61, E64); the mossy cell loop (sources).
+**Do not try again:** dentate input-synapse learning in either form (E61, E64); the mossy cell loop (sources).
 
 **Next link:** varied repeats after P1, rerunning the E52 test.
 
@@ -104,7 +104,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Wrong outcomes:** half the DG removed changes nothing (BL, about half lost: lures 75 / 12.5 / 12.5; model with half lost: as intact). BL calls foils old 17% against 4% in controls; the model without the DG gives 0% to 5%.
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E39 | Arithmetic | DG removal cost the model nothing; the readout was the first suspect | Signal R1 under DG removal | R1 cannot give BL's error by construction | Ruled out (readout) | No; that readout was replaced |
 | E40 | Run | E39 said a readout of CA3's retrieval strength would let CA3 and the DG matter | Retrieval-strength readout B | DG removal turns lures "new", not "old" | Failed | No; replaced by the two-question rule. Only if retrieval strength alone is used again |
@@ -120,7 +120,7 @@ These came back from separate chains. Read them before starting a new one.
 | Sources | Search | No source in the notes measured a graded DG loss | Graded DG loss | Lure discrimination falls with DG volume (Hanert 2019, Dillon 2017, B) | Target found | If a study counts surviving granule cells |
 | E57 | Arithmetic | The sources said loss is graded; the model needed a way for partial loss to matter | What a graded lesion needs | Three assumed changes together; one setting fits at overlap 0.19, none at 0.07 | Open | After P1: the three changes it needs may reduce to one |
 
-**Do not try again** unless the row's "Retry if" condition is met: mossy density or strength, DG sparseness, for the half lesion (E55, E56).
+**Do not try again:** mossy density or strength, DG sparseness, for the half lesion (E55, E56).
 
 **Next link:** after P1 and P2, how surviving granule cells respond to loss (no recorded value yet; Mody 1995 not readable).
 
@@ -130,7 +130,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Wrong outcome:** BR, CA1 about 57% smaller, calls 42% of repeats and 68% of lures "new"; the model with 57% of CA1 removed does not change.
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E39 | Arithmetic | Every lesion arm was scored together on saved lists | 57% of CA1 removed, saved lists | Signal for repeats 0.97 against 0.98 intact | Failed | After CA1 noise is added |
 | E58 | Arithmetic | BR's printed answers became available (Mitchnick 2024); the CA1 lesion was next on the lesion list | BR's loss of discriminability | × 0.72 (repeats), × 0.58 (lures), around √0.43 = 0.66 | Cause found: recall must be read through CA1 with per-cell noise | If a second CA1 patient is found, or BR's loss is measured as cells |
@@ -144,7 +144,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Wrong outcome:** lures old by bin 0.43 to 0.40 (model), 0.66 to 0.18 (people).
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E16 | Arithmetic | Drawings might be too unlike everyday objects; photographs could give closer lures | Photographs in an object network | Lure overlaps 0.11 to 0.94; the model would need about 0.97 | Ruled out | If human similarity ratings for the MST pairs, or another object network, become available |
 | E31 | Arithmetic | No recording gives the rule that combines recollection and familiarity, so the published rules were compared | Five published combination rules | None gives the gradient, the lesion result and a rising ROC together | Failed | If a recording measures how recollection and familiarity combine |
@@ -157,7 +157,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Status:** open. Checklist: beyond the hippocampus.
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E11 to E11c | Runs, arithmetic | People's false "old" answers to lures need a familiarity route; perirhinal cortex is where it is recorded | Perirhinal familiarity module beside the hippocampus | Results in `results/e11*.md`; not re-read for this table | Open | When the perirhinal module is rebuilt (after P1 to P5) |
 | E12 | Arithmetic | Familiarity gave too few false "old" answers; the question was how similar lures must stay at its input | Lure overlap familiarity needs | Similar drawings must stay similar; the measured layer II keeps too little | Failed | If the entorhinal stage changes |
@@ -172,7 +172,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Status:** works on unseen lists; rests on P2.
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E31 | Arithmetic | No recording gives the combination rule; compare the published ones on the same signals | Five combination rules | Lesion result favours recollection threshold with familiarity fallback | Partly | If a recording measures the combination rule |
 | E37 | Run | E36 found no rule with measured values; one fitted value was allowed and declared | One fitted value | Close to people in one input condition | Partly | No; superseded |
@@ -185,7 +185,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Status:** mostly built from recordings, with unit differences (ledger section 2).
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E12 | Run | The vision code's overlap between drawings was far above recorded entorhinal overlap | A measured entorhinal layer | Recorded overlap between drawings; almost no lures called old | Partly | No; superseded by synthetic codes (E34). Only if a vision code feeds the model again |
 | E34 | Run | To feed the hippocampus input with recorded statistics instead of a vision code | Synthetic codes with recorded statistics | Repeats old, lures similar, graded by similarity | Partly | If new entorhinal statistics are recorded |
@@ -197,7 +197,7 @@ These came back from separate chains. Read them before starting a new one.
 
 **Status:** built (E10); merged into P1 after E66.
 
-| Exp | Kind | Why tried | Tried | Result | Verdict | Retry if |
+| Exp | Kind | Why tried | Tried | Result | Verdict | Tried again |
 |---|---|---|---|---|---|---|
 | E1 to E9 | Runs | Replace the parts of an earlier hippocampal model (AHA) that have no counterpart in the brain with local, one-shot rules, then test on the MST | Local learning rules, settling, one-shot CA1, the MST on drawings | See the index | Superseded by E10 | No |
 | E10 | Runs, amendments 1 to 25 | Build CA3 from measured parts only, one amendment per part whose recorded value replaced a stand-in | Measured CA3 parts, plateau rule, spiking cells, cortical inhibition | Distinct stored patterns; candidate `cand_p0.30` | Worked (storage); plateau probability later contradicted | If a recorded one-viewing potentiation replaces ledger 7.5 to 7.7: rerun its storage checks |

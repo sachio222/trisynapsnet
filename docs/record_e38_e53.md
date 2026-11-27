@@ -87,3 +87,11 @@ Not established:
 - Familiarity is computed from patients' behaviour; perirhinal cortex, which carries it, is not in the model.
 - Lure answers do not grade with similarity; the per-pair similarity comes from a vision network that orders the pairs poorly.
 - The patient comparison is by direction: his damage is partial and includes part of CA3, the model removes the whole DG.
+
+## Addition, 2026-11-27: E54, partial dentate lesion
+
+Files: `docs/e54_protocol.md` (4bb4867), `scripts/e54_chain.py`, `e54_run.py`, `e54_score.py`, `results/e54.md`, `e54_chain.json`, `e54_scores.json`, `e54_background_*`, `e54_evaluation_*`.
+
+- Arithmetic on saved lists: the DG patient's lure answers (0.75 / 0.15 / 0.10) need the DG to choose 0.15 to 0.20 of a test item's selected CA3 cells at overlap 0.07, and 0.40 to 0.55 at overlap 0.19.
+- Run, predictions first: half the granule cells removed at random, study and test. Lures 0.41 / 0.58 / 0.01 and 0.39 / 0.54 / 0.07 (intact criteria): unchanged from the intact model, as predicted. Predictions 1 and 2 held; prediction 3 held for repeats and failed for foils under the intact model's criteria (foils new 0.56, 0.48).
+- Lesion status for the report: whole DG removed matches the patient in direction (lures move from "similar" to "old"); half DG removed does not match him. Named cause: mossy inputs too dense and too strong (ledger 4.1, 4.3).

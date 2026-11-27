@@ -1,0 +1,32 @@
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 0 dg {'alive': 15130, 'active_study': 527.96875, 'active_test': 528.296875} repeat sup 0.176 f 0.61 B 0.349 lure sup 0.072 f 0.20 B 0.255 foil sup 0.056 f -1.00 B 0.179 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 1 dg {'alive': 15130, 'active_study': 528.3125, 'active_test': 528.6666870117188} repeat sup 0.172 f 0.61 B 0.355 lure sup 0.069 f 0.18 B 0.260 foil sup 0.055 f -1.00 B 0.194 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 2 dg {'alive': 15130, 'active_study': 529.984375, 'active_test': 529.7448120117188} repeat sup 0.182 f 0.59 B 0.345 lure sup 0.079 f 0.21 B 0.261 foil sup 0.063 f -1.00 B 0.190 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 3 dg {'alive': 15130, 'active_study': 530.09375, 'active_test': 530.1823120117188} repeat sup 0.189 f 0.61 B 0.351 lure sup 0.080 f 0.20 B 0.257 foil sup 0.065 f -1.00 B 0.196 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 4 dg {'alive': 15130, 'active_study': 530.765625, 'active_test': 530.8385620117188} repeat sup 0.179 f 0.61 B 0.368 lure sup 0.076 f 0.21 B 0.263 foil sup 0.056 f -1.00 B 0.194 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 5 dg {'alive': 15130, 'active_study': 530.7578125, 'active_test': 531.0260620117188} repeat sup 0.197 f 0.62 B 0.382 lure sup 0.082 f 0.21 B 0.278 foil sup 0.064 f -1.00 B 0.204 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 6 dg {'alive': 15130, 'active_study': 528.515625, 'active_test': 528.6666870117188} repeat sup 0.179 f 0.62 B 0.341 lure sup 0.074 f 0.19 B 0.252 foil sup 0.059 f -1.00 B 0.186 17 s
+  cand_p0.30: 8 s
+u0.19_T0.68 background 0 7 dg {'alive': 15130, 'active_study': 531.3359375, 'active_test': 531.4010620117188} repeat sup 0.182 f 0.61 B 0.369 lure sup 0.069 f 0.17 B 0.264 foil sup 0.054 f -1.00 B 0.195 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 evaluation 400 0 dg {'alive': 15130, 'active_study': 528.8359375, 'active_test': 529.03125} repeat sup 0.180 f 0.60 B 0.362 lure sup 0.074 f 0.22 B 0.282 foil sup 0.060 f -1.00 B 0.186 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 evaluation 400 1 dg {'alive': 15130, 'active_study': 531.8359375, 'active_test': 531.4323120117188} repeat sup 0.183 f 0.60 B 0.348 lure sup 0.085 f 0.21 B 0.258 foil sup 0.061 f -1.00 B 0.191 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 evaluation 400 2 dg {'alive': 15130, 'active_study': 530.4296875, 'active_test': 530.6979370117188} repeat sup 0.190 f 0.61 B 0.361 lure sup 0.078 f 0.22 B 0.257 foil sup 0.058 f -1.00 B 0.205 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 evaluation 400 3 dg {'alive': 15130, 'active_study': 528.546875, 'active_test': 528.8176879882812} repeat sup 0.182 f 0.61 B 0.370 lure sup 0.076 f 0.20 B 0.273 foil sup 0.057 f -1.00 B 0.185 18 s
+  cand_p0.30: 8 s
+u0.19_T0.68 evaluation 400 4 dg {'alive': 15130, 'active_study': 530.0078125, 'active_test': 529.4895629882812} repeat sup 0.177 f 0.60 B 0.348 lure sup 0.067 f 0.19 B 0.263 foil sup 0.053 f -1.00 B 0.187 18 s
+  cand_p0.30: 7 s
+u0.19_T0.68 evaluation 400 5 dg {'alive': 15130, 'active_study': 528.71875, 'active_test': 529.4426879882812} repeat sup 0.174 f 0.59 B 0.360 lure sup 0.066 f 0.18 B 0.239 foil sup 0.056 f -1.00 B 0.177 15 s
+  cand_p0.30: 7 s
+u0.19_T0.68 evaluation 400 6 dg {'alive': 15130, 'active_study': 530.1796875, 'active_test': 530.1666870117188} repeat sup 0.191 f 0.61 B 0.354 lure sup 0.076 f 0.20 B 0.263 foil sup 0.062 f -1.00 B 0.200 15 s
+  cand_p0.30: 7 s
+u0.19_T0.68 evaluation 400 7 dg {'alive': 15130, 'active_study': 529.796875, 'active_test': 529.6823120117188} repeat sup 0.180 f 0.61 B 0.365 lure sup 0.074 f 0.20 B 0.267 foil sup 0.056 f -1.00 B 0.204 15 s

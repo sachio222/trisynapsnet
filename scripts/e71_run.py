@@ -41,6 +41,7 @@ def install_spread():
                                "Zr[j], rep_target = near(i, getattr(self, '_keeps', [r] * half)[j], E_rep[j])"), p39.__file__, "exec")
     ns = dict(vars(p39))
     exec(code, ns)
+    ns["R"] = p39.R          # the re-executed module made its own R; point it back at the one main() sets
     p39.NoisyInputs.__init__ = ns["NoisyInputs"].__init__
 
 

@@ -1,0 +1,53 @@
+{
+ "controls": {
+  "recalled": {
+   "target": 0.974,
+   "lure": 0.946,
+   "foil": 0.095
+  },
+  "criterion_above_foil_mean": 1.31,
+  "dprime": {
+   "target": 3.25,
+   "lure": 2.92
+  },
+  "old_given_recalled": {
+   "target": 0.9,
+   "lure": 0.45,
+   "foil": 0.11
+  }
+ },
+ "BR": {
+  "recalled": {
+   "target": 0.578,
+   "lure": 0.326,
+   "foil": 0.016
+  },
+  "criterion_above_foil_mean": 2.15,
+  "dprime": {
+   "target": 2.35,
+   "lure": 1.7
+  },
+  "old_given_recalled": {
+   "target": 0.86,
+   "lure": 0.76,
+   "foil": 1.0
+  }
+ },
+ "ratio_BR_to_controls": {
+  "target": 0.72,
+  "lure": 0.58
+ },
+ "sqrt_cells_left": 0.656,
+ "predicted_dprime": {
+  "target": 2.13,
+  "lure": 1.91
+ },
+ "predicted_recalled_BR_criterion": {
+  "target": 0.49,
+  "lure": 0.41
+ },
+ "predicted_recalled_control_criterion": {
+  "target": 0.79,
+  "lure": 0.73
+ }
+}

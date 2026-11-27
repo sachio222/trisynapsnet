@@ -95,3 +95,12 @@ Files: `docs/e54_protocol.md` (4bb4867), `scripts/e54_chain.py`, `e54_run.py`, `
 - Arithmetic on saved lists: the DG patient's lure answers (0.75 / 0.15 / 0.10) need the DG to choose 0.15 to 0.20 of a test item's selected CA3 cells at overlap 0.07, and 0.40 to 0.55 at overlap 0.19.
 - Run, predictions first: half the granule cells removed at random, study and test. Lures 0.41 / 0.58 / 0.01 and 0.39 / 0.54 / 0.07 (intact criteria): unchanged from the intact model, as predicted. Predictions 1 and 2 held; prediction 3 held for repeats and failed for foils under the intact model's criteria (foils new 0.56, 0.48).
 - Lesion status for the report: whole DG removed matches the patient in direction (lures move from "similar" to "old"); half DG removed does not match him. Named cause withdrawn after E55: the surviving granule cells make up the loss (530 fire per item against 600 intact), so mossy density and strength do not carry the effect; see `results/e55.md`.
+
+## Addition, 2026-11-27 (later): E55 to E58
+
+- E55 (`results/e55.md`): surviving granule cells make up a half loss; mossy density and strength do not explain E54.
+- E56 (`results/e56.md`): a less sparse DG cannot give the DG patient's answers.
+- Sources, graded (`docs/sources/dg_partial_loss.md`; grades added to `docs/sources/dg_loss_ca3.md`): the DG patient's printed answers 75 / 12.5 / 12.5; 15 patients with DG 16% smaller keep their "old" rate; the CA1 patient 25 / 7.8 / 67.8.
+- E57 (`results/e57.md`): a graded DG lesion needs three assumed changes; one candidate setting fits at overlap 0.19, none at 0.07. Left open.
+- E58 (`results/e58.md`): the CA1 lesion does not match (model: no change; patient: 42% of repeats and 68% of lures "new"). Her loss of discriminability (× 0.72, × 0.58) brackets the square root of the cells left (0.66). Named part: the recall readout, which must pass through CA1 with per-cell noise.
+- Lesion status for the report: whole DG, direction matches; half DG, not matched; CA1 57%, not matched, cause named; CA3 recurrent synapses and CA3 removed, not yet tested under the current rule.

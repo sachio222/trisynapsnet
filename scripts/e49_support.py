@@ -16,7 +16,7 @@ import e47_run as r47  # noqa: E402
 
 r37 = r47.r37
 inp, pr, qk, sc, ci, fd, torch = r37.inp, r37.pr, r37.qk, r37.sc, r37.ci, r37.fd, r37.torch
-from trisynapsnet import modules  # noqa: E402
+modules = fd.modules
 
 RES = r37.RESULTS
 CAP = {}

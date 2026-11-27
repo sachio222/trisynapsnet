@@ -1,0 +1,32 @@
+{
+ "u0.07_T0.68": {
+  "patterns": 128,
+  "k": 68,
+  "patterns_per_cell": 3.36,
+  "learned_pairs_share": 0.0177,
+  "kept_after_8_rounds_learned_only": 0.2,
+  "kept_after_8_rounds_full": 0.0,
+  "kept_after_8_rounds_full_in_degree_removed": 0.04,
+  "learned_signal_sd": 7.3,
+  "learned_input_to_M_from_own_pairs": 20.081,
+  "learned_input_to_M_total": 20.081,
+  "learned_input_outside_mean": 1.904,
+  "learned_input_outside_sd": 2.502,
+  "unpotentiated_input_outside_sd": 30.647
+ },
+ "u0.19_T0.68": {
+  "patterns": 128,
+  "k": 68,
+  "patterns_per_cell": 3.35,
+  "learned_pairs_share": 0.0174,
+  "kept_after_8_rounds_learned_only": 0.113,
+  "kept_after_8_rounds_full": 0.0,
+  "kept_after_8_rounds_full_in_degree_removed": 0.05,
+  "learned_signal_sd": 6.29,
+  "learned_input_to_M_from_own_pairs": 20.478,
+  "learned_input_to_M_total": 20.478,
+  "learned_input_outside_mean": 2.135,
+  "learned_input_outside_sd": 2.927,
+  "unpotentiated_input_outside_sd": 30.558
+ }
+}

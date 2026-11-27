@@ -1,0 +1,324 @@
+{
+ "u0.07_T0.68": [
+  {
+   "mode": "as_built",
+   "m": 1.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "as_built",
+   "m": 1.0,
+   "u": 1.0,
+   "lure": 0.334,
+   "rep": 0.443,
+   "exact": 0.582,
+   "foil": 0.129,
+   "athorny": 0.0
+  },
+  {
+   "mode": "as_built",
+   "m": 1.0,
+   "u": 2.0,
+   "lure": 0.318,
+   "rep": 0.404,
+   "exact": 0.503,
+   "foil": 0.091,
+   "athorny": 0.17
+  },
+  {
+   "mode": "as_built",
+   "m": 1.0,
+   "u": 4.0,
+   "lure": 0.0,
+   "rep": 0.0,
+   "exact": 0.0,
+   "foil": 0.0,
+   "athorny": 1.0
+  },
+  {
+   "mode": "as_built",
+   "m": 4.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "as_built",
+   "m": 4.0,
+   "u": 1.0,
+   "lure": 0.351,
+   "rep": 0.412,
+   "exact": 0.481,
+   "foil": 0.196,
+   "athorny": 0.0
+  },
+  {
+   "mode": "as_built",
+   "m": 4.0,
+   "u": 2.0,
+   "lure": 0.316,
+   "rep": 0.377,
+   "exact": 0.394,
+   "foil": 0.254,
+   "athorny": 0.0
+  },
+  {
+   "mode": "as_built",
+   "m": 4.0,
+   "u": 4.0,
+   "lure": 0.244,
+   "rep": 0.312,
+   "exact": 0.336,
+   "foil": 0.28,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 1.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 1.0,
+   "u": 1.0,
+   "lure": 0.334,
+   "rep": 0.443,
+   "exact": 0.582,
+   "foil": 0.129,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 1.0,
+   "u": 2.0,
+   "lure": 0.324,
+   "rep": 0.404,
+   "exact": 0.516,
+   "foil": 0.139,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 1.0,
+   "u": 4.0,
+   "lure": 0.248,
+   "rep": 0.35,
+   "exact": 0.418,
+   "foil": 0.135,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 4.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 4.0,
+   "u": 1.0,
+   "lure": 0.351,
+   "rep": 0.412,
+   "exact": 0.481,
+   "foil": 0.196,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 4.0,
+   "u": 2.0,
+   "lure": 0.316,
+   "rep": 0.377,
+   "exact": 0.394,
+   "foil": 0.254,
+   "athorny": 0.0
+  },
+  {
+   "mode": "thorny_only",
+   "m": 4.0,
+   "u": 4.0,
+   "lure": 0.244,
+   "rep": 0.313,
+   "exact": 0.336,
+   "foil": 0.28,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 1.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 1.0,
+   "u": 1.0,
+   "lure": 0.334,
+   "rep": 0.435,
+   "exact": 0.584,
+   "foil": 0.132,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 1.0,
+   "u": 2.0,
+   "lure": 0.321,
+   "rep": 0.403,
+   "exact": 0.516,
+   "foil": 0.141,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 1.0,
+   "u": 4.0,
+   "lure": 0.243,
+   "rep": 0.338,
+   "exact": 0.419,
+   "foil": 0.136,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 4.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 4.0,
+   "u": 1.0,
+   "lure": 0.349,
+   "rep": 0.411,
+   "exact": 0.482,
+   "foil": 0.195,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 4.0,
+   "u": 2.0,
+   "lure": 0.315,
+   "rep": 0.365,
+   "exact": 0.392,
+   "foil": 0.244,
+   "athorny": 0.0
+  },
+  {
+   "mode": "in_degree_removed",
+   "m": 4.0,
+   "u": 4.0,
+   "lure": 0.232,
+   "rep": 0.319,
+   "exact": 0.337,
+   "foil": 0.288,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 1.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 1.0,
+   "u": 1.0,
+   "lure": 0.334,
+   "rep": 0.435,
+   "exact": 0.584,
+   "foil": 0.132,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 1.0,
+   "u": 2.0,
+   "lure": 0.321,
+   "rep": 0.403,
+   "exact": 0.516,
+   "foil": 0.141,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 1.0,
+   "u": 4.0,
+   "lure": 0.243,
+   "rep": 0.338,
+   "exact": 0.419,
+   "foil": 0.136,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 4.0,
+   "u": 0.0,
+   "lure": 0.308,
+   "rep": 0.43,
+   "exact": 0.616,
+   "foil": 0.119,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 4.0,
+   "u": 1.0,
+   "lure": 0.349,
+   "rep": 0.411,
+   "exact": 0.482,
+   "foil": 0.195,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 4.0,
+   "u": 2.0,
+   "lure": 0.315,
+   "rep": 0.365,
+   "exact": 0.392,
+   "foil": 0.244,
+   "athorny": 0.0
+  },
+  {
+   "mode": "both",
+   "m": 4.0,
+   "u": 4.0,
+   "lure": 0.232,
+   "rep": 0.319,
+   "exact": 0.337,
+   "foil": 0.288,
+   "athorny": 0.0
+  }
+ ]
+}

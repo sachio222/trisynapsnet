@@ -24,6 +24,46 @@ Status words: **Open**, **Cause found** (the failing part is named, not fixed), 
 
 Rationale for experiments before E38 is taken from their result files and protocols, not from notes made at the time; where a file was not re-read for this table, the row says so.
 
+## Experimental design rules
+
+1. **Tests are cleaner than life (Jake, 2026-11-27).** Unless a source says its context was controlled, a real study never presents an item alone: other images, sounds and context arrive with it and load the memory. When the model is more accurate than people or animals, check this first. Every presentation carries varying background input on top of the item, and lists carry background memories. The size of the background is set from neural recordings (repeat-to-repeat reliability of entorhinal input, 0.18 to 0.40 run to run and 0.67 for averages; `docs/sources/repeat_reliability.md`), never tuned to the behaviour being tested, and is declared as fitted.
+
+## Fix order: a cascading sweep
+
+Every known fault, what kind of wrong it is, how it could be fixed and on what basis, how hard, and what it waits on and opens. Basis: **measured** (a recorded value exists or replaces an assumed one), **theoretical** (a known mechanism, its value not yet in hand), **hypothetical** (no known mechanism). Ease: **easy** (a setting or input change, arithmetic first, hours), **medium** (a new rule or readout, a day or two), **hard** (a new part or region with values to find).
+
+| # | Fault (model against real) | Kind of wrong | Fix | Basis | Ease | Waits on | Opens |
+|---|---|---|---|---|---|---|---|
+| F1 | Repeats are exact copies; the lists hold only test items | Input design | Background input on every presentation and background memories in every list, sized to recorded entorhinal repeat reliability | Measured target, fitted size | Easy | Nothing | F3, F4, F8, F11; gives varied repeats for P2 |
+| F2 | Mossy drive at recall × 0.2, a drug-induced cut used as the normal drive; repeat completion fell from 0.57 to 0.36 when it went in | Value | Range test from × 0.2 to × 1 on paper (E66 method), then a run | Theoretical (normal recall drive unmeasured) | Easy | Nothing | F5; tells whether part of F5 is this value |
+| F3 | Lure familiarity scaled by keep gives repeats 1.00 against 1.42 | Value (rule) | The line through recorded points (E51), already scored in E52 | Measured points | Easy | Nothing | F10 in part |
+| F4 | MST bins ordered poorly by the vision network's similarity (0.20 of a full ordering) | Input value | Order pairs by a similarity people rated, or a network that tracks it | Measured if ratings exist | Medium (source search) | Nothing; runs beside the rest | F10 |
+| F5 | CA3 does not complete: binds only plateau cells (30%), random wiring louder than learning | Learning rule and scale | Recorded share of CA3 cells bound by one brief viewing; potentiation for cells without a plateau | Theoretical until the source search | Medium | F2 first (cheap, may be part of it) | F6, F7, F8, F9, F11, F12; reopens E41 to E45 |
+| F6 | Recall read from CA3, CA1 output noiseless; CA1 lesion changes nothing | Architecture (readout) | Read "recalled" from CA1's output with recorded per-cell variability | Theoretical; variability to find | Medium | F1, F5 | F13 |
+| F7 | DG lowers repeat reliability (0.8 in, 0.59 out; recorded about 0.9 out) | Architecture (missing mechanism) | Check first whether F5 supplies it: human imaging measures CA3 and DG together | Hypothetical | Unknown | F5 | F9 |
+| F8 | Repeats never called "new" (0.00 against 0.04) | Behaviour | Expected to follow from F1 and F5 | Theoretical | Comes free | F1, F5 | |
+| F9 | High overlap, less similar lures: a quarter "new" against 0.08 | Behaviour | Expected to follow from F5 (lures not recalled) | Theoretical | Comes free | F5 | |
+| F10 | Lure answers flat across bins (0.43 to 0.40 against 0.66 to 0.18) | Behaviour | F4 plus F3 | Measured and theoretical | Follows | F3, F4 | |
+| F11 | DG patient's foils called old 17%; model without the DG 0% to 5% | Behaviour | Background load (F1) raises false alarms; then recheck | Theoretical | Comes free or narrows | F1, F5 | |
+| F12 | CA3 pattern 2% (recorded about 1% per event); burst probability 0.30 (recorded 0.05 to 0.09) | Values | Set the recorded values once competition lets them matter | Measured | Easy, after F5 | F5 | F5 checked at recorded values |
+| F13 | CA1 lesion against patient BR | Lesion | Rerun after F6 | Measured target | Follows | F6 | |
+| F14 | Half the DG removed changes nothing; surviving cells fire in place of lost ones | Lesion, DG inhibition | After F1 and F5, recheck; then the injury's loss of inhibitory and hilar cells | Hypothetical | Hard | F1, F5 | F15 |
+| F15 | Size of the whole-DG lesion effect (far above the patient's 6 to 1) | Lesion | Follows F14 | Hypothetical | Follows | F14 | |
+| F16 | Similar contexts stay apart without new neurons; recorded overlap | Missing part | Adult-born granule cells | Theoretical | Hard | F5 | |
+| F17 | CA3 inhibition one pooled current, 1.6 times excitation; recorded several times, by cell type | Architecture | Interneuron types, only if completion still fails after F5 | Theoretical | Hard | F5 | |
+| F18 | Familiarity computed from patients' answers | Missing region | Perirhinal module from `results/source_data/perirhinal.md` | Theoretical (partial values) | Hard | F1 to F10 | |
+| F19 | 9.6 mV slice mossy input; 280 mossy inputs per cell; one 56 ms window for a 2 s viewing; no rhythms, CA2 or subiculum | Values and missing parts | When a test starts to depend on them | Mixed | Hard | Later | |
+
+**The sweep, in order.**
+
+1. **No waiting, cheap: F1, F2, F3, with F4's source search alongside.** F1 is the biggest: it turns the exact-copy repeats into realistic ones by a recorded quantity, the design rule above. F2 is a range test of one mismatched value that the node panels already implicate.
+2. **The keystone: F5, CA3 completion.** One source search with a named quantity, then a change, then the regression set. It opens most of the list.
+3. **What F5 opens: F6, F7, F8, F9, F11, F12.** Several of these should fix themselves; the rest become testable.
+4. **Lesions: F13, then F14 and F15.**
+5. **New parts only where still needed: F16, F17, F18, F19.**
+
+After each step the matched items (the regression set: E52 and E53's predictions, the whole-DG direction, E47's keep ratio, E44's no-DG checks, E65's recall table) are rerun and the node panels regenerated before the next step.
+
 ## Model states
 
 The state of every module when an attempt was made. Each attempt names one of these, plus any change made for that attempt only. When the model changes, a new state is added here; old states are never edited. Reconstructed for states before S38 from protocols and result files; the protocol of each experiment holds the full settings.

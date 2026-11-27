@@ -13,15 +13,7 @@ How to read the marks:
 
 ## Debug order
 
-One item at a time, each by the backward chain on saved results first, range tests allowed, a run only to check a named link with predictions written first. After any fix, the nine matched items are rerun as a regression check before the next item.
-
-1. CA3 completion (recurrent synapses, inhibition, pattern size, plateau probability). The varied-repeat failure ends here. Started: `results/e66.md`.
-2. Repeats as varied presentations, once CA3 completes.
-3. CA1 output noise and the CA1 lesion.
-4. Partial DG lesion and the DG's repeat reliability.
-5. Lure similarity across bins (the per-pair similarity from the vision network).
-6. Familiarity from a perirhinal module in place of patients' numbers.
-7. Unit and preparation mismatches (mossy, timing) as each item reaches them.
+Replaced on 2026-11-27 by the cascading sweep in `docs/tracker.md` ("Fix order"), which rates each fault and orders them by what each fix opens.
 
 ## Summary
 

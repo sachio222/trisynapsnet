@@ -204,3 +204,25 @@ Distinct CA3 patterns after DG loss. Weeks after colchicine lesions, CA3 still g
 Compensation. No source read here measures a stronger perforant path input to CA3 after DG loss. After 6 weeks of granule cell silencing, perforant and recurrent transmission to CA3 is unchanged. After colchicine lesions, active CA3 cells fire about 2.7 times faster at sites without mossy input and the share of active place cells rises slightly in proximal CA3; Sasaki and colleagues raise this as a possible compensatory response. An abstract (Zimmer 1986) reports perforant fibres growing into CA3 after neonatal loss of granule cells, with no numbers available.
 
 Exact proportions. BL's MST rates are not printed in the paper or its supplement; only percentiles, t values and a bar chart are given. The LGI1 MST proportions (Hanert 2019) could not be read.
+
+## Addition, 2026-11-27: grades for the findings above
+
+Each finding is graded for how far the model can rest on it. A: printed value, adequate sample, peer reviewed, measures the quantity directly in a fitting preparation. B: usable with the stated caveat. C: weak or indirect. A grade of C can suggest a link; alone it does not decide a model change.
+
+| Finding | Source | Grade | Reason |
+|---|---|---|---|
+| DG and CA3 together nearly 50% smaller; CA1 8% larger | Baker 2016 | B | One patient; volume of two fields measured together, 30 years after injury; says nothing on how many cells work |
+| Lures called old nearly five times as often as similar; lure score at the 1.1 percentile | Baker 2016 | B | One patient tested twice, 64 lures per test; the ratio and percentile are printed |
+| MST proportions (targets 81%, lures similar 15%, foils 72%) | Baker 2016 | C | Read by eye from figure bars; not printed |
+| Targets and foils not different from controls | Baker 2016 | B | One patient against 20 controls; a foil score at the 17th percentile is not evidence of no change |
+| Masked new scenes called new 28% against 79% | Baker 2016 | B | One patient, printed values, a different task from the MST |
+| CA3 28% smaller with DG spared; standard recognition unimpaired | Miller 2017 | B | Group of patients, printed; no MST |
+| Spatial lure bias higher after LGI1 encephalitis | Rave 2026 | B | Group result, printed; spatial task, lesion not confined to one field |
+| MST in LGI1 patients | Hanert 2019 | C | Abstract only when these notes were written |
+| Granule cell loss 74% and CA3 activity after loss | Sasaki 2018 | A | Printed, 37 rats, histology per animal; rat, weeks after lesion |
+| About 85% loss; scene discrimination impaired only for blurred scenes | Lee and Lee 2020 | B | 8 rats; CA1 also damaged about 35% |
+| Spared DG 0.05 to 0.06; remapping and object responses along CA3 | Hu 2025 | C | Preprint; CA1 also damaged |
+| About 95% of granule cells silenced; context discrimination kept unless young cells also removed | Nakashiba 2012 | A | Printed, peer reviewed, cell-type specific; mouse, contexts not objects |
+| CA3 overlap for similar contexts after loss of new neurons | Niibori 2012 | B | Arc imaging, an indirect measure of activity; mouse |
+| Lures called similar 33% older against 59% young | Yassa 2011 | A | Printed with spread, group data, the MST itself; ageing, not a lesion |
+| Aged CA3 rate correlation 0.73 against 0.0 | Wilson 2005 | B | Printed; small cell counts (87 and 34), memory-impaired aged rats only |

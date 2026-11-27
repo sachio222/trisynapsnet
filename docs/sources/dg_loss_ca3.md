@@ -226,3 +226,5 @@ Each finding is graded for how far the model can rest on it. A: printed value, a
 | CA3 overlap for similar contexts after loss of new neurons | Niibori 2012 | B | Arc imaging, an indirect measure of activity; mouse |
 | Lures called similar 33% older against 59% young | Yassa 2011 | A | Printed with spread, group data, the MST itself; ageing, not a lesion |
 | Aged CA3 rate correlation 0.73 against 0.0 | Wilson 2005 | B | Printed; small cell counts (87 and 34), memory-impaired aged rats only |
+
+Addition, 2026-11-27 (later): patient BL's MST proportions are printed in Mitchnick and colleagues 2024, Table S1 (`docs/sources/dg_partial_loss.md`): lures old / similar / new 75 / 12.5 / 12.5%, targets 84.38 / 7.81 / 7.81%, foils 17.19 / 7.81 / 75%. Grade B (printed; one case; the table does not say which test session it holds). They replace the values read by eye from Baker 2016, Figure 1 (grade C).

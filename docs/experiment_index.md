@@ -116,5 +116,6 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E63 | 2026-11-27 | E63 range test on paper: a dentate loop with a threshold near half a stored pattern steadies repeats and leaves lures | `results/e63.md` | 8a1e7d9 |
 | E64 | 2026-11-27 | E64 and E65: two candidate mechanisms closed, and the threshold traced to CA3 | `results/e64.md` | c049acf |
 | E66 | 2026-11-27 | E66: why CA3 does not complete. Only plateau cells are bound, and the random wiring is louder than the learning | `results/e66.md` | 45bd83d |
-| E67 |  | E67 arithmetic (F1): with background input and lure similarity in its recorded units, varied repeats keep the match to people | `results/e67.md` |  |
-| E68 |  | E68 range test on paper (F2): the mossy drive at recall trades separation against completion; it is not the completion fault | `results/e68.md` |  |
+| E67 | 2026-11-27 | E67 arithmetic (F1): with background input and lure similarity in its recorded units, varied repeats keep the match to people | `results/e67.md` | 2e649cc |
+| E68 | 2026-11-27 | E68 range test on paper (F2): the mossy drive at recall trades separation against completion; it is not the completion fault | `results/e68.md` | 2e649cc |
+| E69 |  | E69 and E70 arithmetic (F4): the vision network's pair similarity is unrelated to people's; ranked by people's ratings, half of the lure gradient appears | `results/e69.md` |  |

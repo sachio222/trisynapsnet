@@ -1,0 +1,22 @@
+{
+ "sets_in_model_file": [
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "set_used": "1",
+ "pairs": 32,
+ "model_similarity_vs_younger_exp2_dissimilarity": -0.003,
+ "bin_vs_younger_exp2": 0.537,
+ "model_similarity_vs_older_exp2_dissimilarity": -0.168,
+ "bin_vs_older_exp2": 0.582,
+ "model_similarity_vs_younger_replication_dissimilarity": 0.084,
+ "bin_vs_younger_replication": 0.516,
+ "model_similarity_vs_older_replication_dissimilarity": -0.076,
+ "bin_vs_older_replication": 0.521,
+ "model_similarity_vs_bin": 0.006,
+ "model_similarity_vs_bin_all_set_pairs": -0.191
+}

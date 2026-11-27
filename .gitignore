@@ -9,3 +9,6 @@ venv/
 .idea/
 results/logs/
 /data/
+
+# MST images and rating data: no licence stated by their owners; kept local, not redistributed
+results/source_data/mst_similarity/

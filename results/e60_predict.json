@@ -1,0 +1,104 @@
+{
+ "u0.07_T0.68": {
+  "stand_in_repeats": 808,
+  "criteria": {
+   "n": 0.1562,
+   "s": 0.0526
+  },
+  "support_mean": {
+   "stand_in_repeats": 0.0573,
+   "all_lures": 0.0503,
+   "exact_repeats": 0.174
+  },
+  "share_above_s": {
+   "stand_in_repeats": 0.573,
+   "all_lures": 0.309,
+   "foils": 0.034
+  },
+  "intact": {
+   "repeat": [
+    0.871,
+    0.129,
+    0.0
+   ],
+   "lure": [
+    0.575,
+    0.407,
+    0.019
+   ],
+   "foil": [
+    0.036,
+    0.134,
+    0.83
+   ]
+  },
+  "no_dg": {
+   "repeat": [
+    0.976,
+    0.0,
+    0.024
+   ],
+   "lure": [
+    0.937,
+    0.0,
+    0.063
+   ],
+   "foil": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "u0.19_T0.68": {
+  "stand_in_repeats": 808,
+  "criteria": {
+   "n": 0.1884,
+   "s": 0.0644
+  },
+  "support_mean": {
+   "stand_in_repeats": 0.0706,
+   "all_lures": 0.0625,
+   "exact_repeats": 0.1791
+  },
+  "share_above_s": {
+   "stand_in_repeats": 0.578,
+   "all_lures": 0.351,
+   "foils": 0.06
+  },
+  "intact": {
+   "repeat": [
+    0.865,
+    0.126,
+    0.009
+   ],
+   "lure": [
+    0.549,
+    0.317,
+    0.134
+   ],
+   "foil": [
+    0.034,
+    0.11,
+    0.855
+   ]
+  },
+  "no_dg": {
+   "repeat": [
+    0.881,
+    0.0,
+    0.119
+   ],
+   "lure": [
+    0.72,
+    0.0,
+    0.28
+   ],
+   "foil": [
+    0.054,
+    0.0,
+    0.946
+   ]
+  }
+ }
+}

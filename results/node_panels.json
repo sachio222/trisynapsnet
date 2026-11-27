@@ -1,4 +1,752 @@
 {
+ "N10": {
+  "state": "S10",
+  "conditions": {
+   "": {
+    "file": "results/e10_evaluation_n128_d1_cand_p0.30.json",
+    "lists": 10,
+    "rows": [
+     {
+      "node": "Input",
+      "measurement": "Similarity to the studied picture (phi)",
+      "repeat": 1.0,
+      "lure": 0.558,
+      "foil": null,
+      "close lure": 0.81
+     },
+     {
+      "node": "DG",
+      "measurement": "Granule cells active",
+      "repeat": 570.656,
+      "lure": 571.528,
+      "foil": 572.382,
+      "close lure": 474.225
+     },
+     {
+      "node": "DG",
+      "measurement": "Similarity to the source's DG pattern (phi)",
+      "repeat": 1.0,
+      "lure": 0.212,
+      "foil": null,
+      "close lure": 0.507
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 66.078,
+      "lure": 64.021,
+      "foil": 64.062,
+      "close lure": 57.042
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.545,
+      "lure": 0.08,
+      "foil": null,
+      "close lure": 0.183
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.545,
+      "lure": 0.134,
+      "foil": 0.131,
+      "close lure": 0.2
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 47.945,
+      "lure": 47.138,
+      "foil": 47.131,
+      "close lure": 41.487
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.433,
+      "lure": 0.06,
+      "foil": null,
+      "close lure": 0.14
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.433,
+      "lure": 0.11,
+      "foil": 0.108,
+      "close lure": 0.156
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 65.843,
+      "lure": 63.988,
+      "foil": 64.026,
+      "close lure": 56.573
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.542,
+      "lure": 0.078,
+      "foil": null,
+      "close lure": 0.18
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.542,
+      "lure": 0.132,
+      "foil": 0.129,
+      "close lure": 0.196
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 65.665,
+      "lure": 64.047,
+      "foil": 64.081,
+      "close lure": 56.217
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.538,
+      "lure": 0.076,
+      "foil": null,
+      "close lure": 0.176
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.538,
+      "lure": 0.129,
+      "foil": 0.126,
+      "close lure": 0.192
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 65.592,
+      "lure": 64.221,
+      "foil": 64.228,
+      "close lure": 56.103
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.534,
+      "lure": 0.074,
+      "foil": null,
+      "close lure": 0.172
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.534,
+      "lure": 0.126,
+      "foil": 0.124,
+      "close lure": 0.188
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 2.623,
+      "lure": 2.517,
+      "foil": 2.511,
+      "close lure": 5.7
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.02,
+      "lure": 0.012,
+      "foil": null,
+      "close lure": 0.024
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.033,
+      "lure": 0.032,
+      "foil": 0.032,
+      "close lure": 0.058
+     },
+     {
+      "node": "CA1 signal R1, intact",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.93,
+      "lure": 0.582,
+      "foil": 0.573,
+      "close lure": 0.668
+     },
+     {
+      "node": "CA1 signal R1, no recurrent",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.924,
+      "lure": 0.581,
+      "foil": 0.572,
+      "close lure": 0.667
+     },
+     {
+      "node": "CA1 signal R1, no ca3",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.952,
+      "lure": 0.673,
+      "foil": 0.654,
+      "close lure": 0.783
+     },
+     {
+      "node": "CA1 signal R1, vc baseline",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 1.0,
+      "lure": 0.606,
+      "foil": 0.563,
+      "close lure": 0.812
+     },
+     {
+      "node": "CA1 signal R1, no dg",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.614,
+      "lure": 0.526,
+      "foil": 0.519,
+      "close lure": 0.582
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.75",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.93,
+      "lure": 0.582,
+      "foil": 0.573,
+      "close lure": 0.67
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.5",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.93,
+      "lure": 0.582,
+      "foil": 0.573,
+      "close lure": 0.671
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.25",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.93,
+      "lure": 0.582,
+      "foil": 0.573,
+      "close lure": 0.673
+     },
+     {
+      "node": "CA1 signal R1, ca1 partial",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.91,
+      "lure": 0.578,
+      "foil": 0.57,
+      "close lure": 0.659
+     }
+    ]
+   }
+  }
+ },
+ "N12": {
+  "state": "S11, measured entorhinal layer",
+  "conditions": {
+   "hi": {
+    "file": "results/e12_evaluation_e12_lec_picture_hi.json",
+    "lists": 10,
+    "rows": [
+     {
+      "node": "Input",
+      "measurement": "Similarity to the studied picture (phi)",
+      "repeat": 1.0,
+      "lure": 0.558,
+      "foil": null,
+      "close lure": 0.81
+     },
+     {
+      "node": "DG",
+      "measurement": "Granule cells active",
+      "repeat": 600.229,
+      "lure": 600.139,
+      "foil": 600.308,
+      "close lure": 600.148
+     },
+     {
+      "node": "DG",
+      "measurement": "Similarity to the source's DG pattern (phi)",
+      "repeat": 1.0,
+      "lure": 0.387,
+      "foil": null,
+      "close lure": 0.386
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 133.221,
+      "lure": 132.996,
+      "foil": 133.001,
+      "close lure": 132.809
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.44,
+      "lure": 0.314,
+      "foil": null,
+      "close lure": 0.315
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.449,
+      "lure": 0.398,
+      "foil": 0.398,
+      "close lure": 0.398
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 79.874,
+      "lure": 79.492,
+      "foil": 79.503,
+      "close lure": 79.309
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.578,
+      "lure": 0.325,
+      "foil": null,
+      "close lure": 0.325
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.58,
+      "lure": 0.439,
+      "foil": 0.438,
+      "close lure": 0.438
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 119.394,
+      "lure": 119.063,
+      "foil": 119.135,
+      "close lure": 118.855
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.475,
+      "lure": 0.319,
+      "foil": null,
+      "close lure": 0.32
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.482,
+      "lure": 0.41,
+      "foil": 0.41,
+      "close lure": 0.41
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 105.138,
+      "lure": 104.817,
+      "foil": 104.677,
+      "close lure": 104.445
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.515,
+      "lure": 0.323,
+      "foil": null,
+      "close lure": 0.324
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.52,
+      "lure": 0.422,
+      "foil": 0.422,
+      "close lure": 0.421
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 90.466,
+      "lure": 89.673,
+      "foil": 89.785,
+      "close lure": 89.52
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.559,
+      "lure": 0.321,
+      "foil": null,
+      "close lure": 0.321
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.561,
+      "lure": 0.429,
+      "foil": 0.428,
+      "close lure": 0.427
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 44.437,
+      "lure": 42.35,
+      "foil": 42.407,
+      "close lure": 42.203
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.301,
+      "lure": 0.067,
+      "foil": null,
+      "close lure": 0.068
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.301,
+      "lure": 0.14,
+      "foil": 0.14,
+      "close lure": 0.138
+     },
+     {
+      "node": "CA1 signal R1, intact",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.589,
+      "lure": 0.551,
+      "foil": 0.548,
+      "close lure": 0.576
+     },
+     {
+      "node": "CA1 signal R1, no recurrent",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.623,
+      "lure": 0.551,
+      "foil": 0.549,
+      "close lure": 0.576
+     },
+     {
+      "node": "CA1 signal R1, no ca3",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.881,
+      "lure": 0.642,
+      "foil": 0.627,
+      "close lure": 0.731
+     },
+     {
+      "node": "CA1 signal R1, vc baseline",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 1.0,
+      "lure": 0.606,
+      "foil": 0.563,
+      "close lure": 0.812
+     },
+     {
+      "node": "CA1 signal R1, no dg",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.821,
+      "lure": 0.559,
+      "foil": 0.555,
+      "close lure": 0.584
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.75",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.595,
+      "lure": 0.551,
+      "foil": 0.548,
+      "close lure": 0.576
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.5",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.605,
+      "lure": 0.551,
+      "foil": 0.548,
+      "close lure": 0.576
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.25",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.62,
+      "lure": 0.551,
+      "foil": 0.549,
+      "close lure": 0.576
+     },
+     {
+      "node": "CA1 signal R1, ca1 partial",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.588,
+      "lure": 0.55,
+      "foil": 0.547,
+      "close lure": 0.575
+     }
+    ]
+   },
+   "lo": {
+    "file": "results/e12_evaluation_e12_lec_picture_lo.json",
+    "lists": 10,
+    "rows": [
+     {
+      "node": "Input",
+      "measurement": "Similarity to the studied picture (phi)",
+      "repeat": 1.0,
+      "lure": 0.558,
+      "foil": null,
+      "close lure": 0.81
+     },
+     {
+      "node": "DG",
+      "measurement": "Granule cells active",
+      "repeat": 600.071,
+      "lure": 599.916,
+      "foil": 600.029,
+      "close lure": 599.921
+     },
+     {
+      "node": "DG",
+      "measurement": "Similarity to the source's DG pattern (phi)",
+      "repeat": 1.0,
+      "lure": 0.178,
+      "foil": null,
+      "close lure": 0.177
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 83.387,
+      "lure": 81.471,
+      "foil": 81.492,
+      "close lure": 81.124
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.509,
+      "lure": 0.148,
+      "foil": null,
+      "close lure": 0.149
+     },
+     {
+      "node": "CA3 at recall, intact",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.509,
+      "lure": 0.251,
+      "foil": 0.251,
+      "close lure": 0.25
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 56.326,
+      "lure": 53.967,
+      "foil": 53.942,
+      "close lure": 53.8
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.513,
+      "lure": 0.111,
+      "foil": null,
+      "close lure": 0.111
+     },
+     {
+      "node": "CA3 at recall, no recurrent",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.513,
+      "lure": 0.202,
+      "foil": 0.202,
+      "close lure": 0.2
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 78.213,
+      "lure": 76.038,
+      "foil": 76.133,
+      "close lure": 75.77
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.536,
+      "lure": 0.142,
+      "foil": null,
+      "close lure": 0.143
+     },
+     {
+      "node": "CA3 at recall, pp keep0.75",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.536,
+      "lure": 0.245,
+      "foil": 0.245,
+      "close lure": 0.244
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 73.248,
+      "lure": 71.062,
+      "foil": 71.09,
+      "close lure": 70.823
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.56,
+      "lure": 0.131,
+      "foil": null,
+      "close lure": 0.131
+     },
+     {
+      "node": "CA3 at recall, pp keep0.5",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.56,
+      "lure": 0.232,
+      "foil": 0.232,
+      "close lure": 0.23
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 69.152,
+      "lure": 67.274,
+      "foil": 67.23,
+      "close lure": 67.073
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.566,
+      "lure": 0.114,
+      "foil": null,
+      "close lure": 0.113
+     },
+     {
+      "node": "CA3 at recall, pp keep0.25",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.566,
+      "lure": 0.207,
+      "foil": 0.207,
+      "close lure": 0.204
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Cells firing at the end of the window",
+      "repeat": 23.371,
+      "lure": 20.458,
+      "foil": 20.442,
+      "close lure": 20.359
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Overlap with the source's stored pattern",
+      "repeat": 0.251,
+      "lure": 0.043,
+      "foil": null,
+      "close lure": 0.043
+     },
+     {
+      "node": "CA3 at recall, no dg",
+      "measurement": "Retrieval strength B (best overlap with any stored pattern)",
+      "repeat": 0.251,
+      "lure": 0.098,
+      "foil": 0.098,
+      "close lure": 0.097
+     },
+     {
+      "node": "CA1 signal R1, intact",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.8,
+      "lure": 0.554,
+      "foil": 0.55,
+      "close lure": 0.58
+     },
+     {
+      "node": "CA1 signal R1, no recurrent",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.852,
+      "lure": 0.555,
+      "foil": 0.551,
+      "close lure": 0.581
+     },
+     {
+      "node": "CA1 signal R1, no ca3",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.948,
+      "lure": 0.671,
+      "foil": 0.652,
+      "close lure": 0.78
+     },
+     {
+      "node": "CA1 signal R1, vc baseline",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 1.0,
+      "lure": 0.606,
+      "foil": 0.563,
+      "close lure": 0.812
+     },
+     {
+      "node": "CA1 signal R1, no dg",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.877,
+      "lure": 0.559,
+      "foil": 0.554,
+      "close lure": 0.58
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.75",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.825,
+      "lure": 0.554,
+      "foil": 0.55,
+      "close lure": 0.58
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.5",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.848,
+      "lure": 0.554,
+      "foil": 0.551,
+      "close lure": 0.58
+     },
+     {
+      "node": "CA1 signal R1, pp keep0.25",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.869,
+      "lure": 0.555,
+      "foil": 0.551,
+      "close lure": 0.581
+     },
+     {
+      "node": "CA1 signal R1, ca1 partial",
+      "measurement": "Match between the test code and CA1's returned code",
+      "repeat": 0.782,
+      "lure": 0.553,
+      "foil": 0.549,
+      "close lure": 0.578
+     }
+    ]
+   }
+  }
+ },
  "N34": {
   "state": "S34",
   "conditions": {
@@ -11,7 +759,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.343,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -23,21 +772,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.293,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.1,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.12,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -64,126 +816,144 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 69.032,
       "lure": 66.252,
-      "foil": 66.211
+      "foil": 66.211,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.568,
       "lure": 0.063,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.568,
       "lure": 0.106,
-      "foil": 0.096
+      "foil": 0.096,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.575,
       "lure": 0.046,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 51.063,
       "lure": 49.643,
-      "foil": 49.634
+      "foil": 49.634,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.461,
       "lure": 0.048,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.461,
       "lure": 0.088,
-      "foil": 0.081
+      "foil": 0.081,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.529,
       "lure": 0.04,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 2.807,
       "lure": 1.318,
-      "foil": 1.101
+      "foil": 1.101,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.038,
       "lure": 0.007,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.039,
       "lure": 0.015,
-      "foil": 0.012
+      "foil": 0.012,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.473,
       "lure": 0.165,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.987,
       "lure": 0.255,
-      "foil": 0.184
+      "foil": 0.184,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.975,
       "lure": 0.248,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.986,
       "lure": 0.248,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.337,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, vc baseline",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 1.0,
       "lure": 0.365,
-      "foil": 0.139
+      "foil": 0.139,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.842,
       "lure": 0.187,
-      "foil": 0.103
+      "foil": 0.103,
+      "close lure": null
      }
     ]
    },
@@ -196,7 +966,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.454,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -208,21 +979,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.413,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.072,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.252,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -249,126 +1023,144 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 69.032,
       "lure": 66.539,
-      "foil": 66.211
+      "foil": 66.211,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.568,
       "lure": 0.128,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.568,
       "lure": 0.162,
-      "foil": 0.096
+      "foil": 0.096,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.575,
       "lure": 0.114,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 51.063,
       "lure": 49.732,
-      "foil": 49.634
+      "foil": 49.634,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.461,
       "lure": 0.1,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.461,
       "lure": 0.131,
-      "foil": 0.081
+      "foil": 0.081,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.529,
       "lure": 0.102,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 2.807,
       "lure": 1.564,
-      "foil": 1.101
+      "foil": 1.101,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.038,
       "lure": 0.013,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.039,
       "lure": 0.019,
-      "foil": 0.012
+      "foil": 0.012,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.473,
       "lure": 0.234,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.987,
       "lure": 0.393,
-      "foil": 0.184
+      "foil": 0.184,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.975,
       "lure": 0.384,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.986,
       "lure": 0.384,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.462,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, vc baseline",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 1.0,
       "lure": 0.485,
-      "foil": 0.139
+      "foil": 0.139,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.842,
       "lure": 0.299,
-      "foil": 0.103
+      "foil": 0.103,
+      "close lure": null
      }
     ]
    },
@@ -381,7 +1173,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.428,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -393,21 +1186,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.293,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.096,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.159,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -434,126 +1230,144 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 68.311,
       "lure": 65.62,
-      "foil": 65.354
+      "foil": 65.354,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.561,
       "lure": 0.074,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.561,
       "lure": 0.118,
-      "foil": 0.104
+      "foil": 0.104,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.567,
       "lure": 0.058,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 50.346,
       "lure": 49.037,
-      "foil": 48.964
+      "foil": 48.964,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.45,
       "lure": 0.057,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.45,
       "lure": 0.096,
-      "foil": 0.087
+      "foil": 0.087,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.521,
       "lure": 0.051,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 2.301,
       "lure": 1.81,
-      "foil": 1.725
+      "foil": 1.725,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.022,
       "lure": 0.006,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.027,
       "lure": 0.021,
-      "foil": 0.02
+      "foil": 0.02,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.325,
       "lure": 0.114,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.973,
       "lure": 0.412,
-      "foil": 0.36
+      "foil": 0.36,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.955,
       "lure": 0.406,
-      "foil": 0.359
+      "foil": 0.359,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.971,
       "lure": 0.405,
-      "foil": 0.359
+      "foil": 0.359,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.484,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, vc baseline",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 1.0,
       "lure": 0.47,
-      "foil": 0.28
+      "foil": 0.28,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.665,
       "lure": 0.328,
-      "foil": 0.299
+      "foil": 0.299,
+      "close lure": null
      }
     ]
    },
@@ -566,7 +1380,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.525,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -578,21 +1393,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.413,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.173,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.288,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -619,126 +1437,144 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 68.311,
       "lure": 65.856,
-      "foil": 65.354
+      "foil": 65.354,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.561,
       "lure": 0.139,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.561,
       "lure": 0.173,
-      "foil": 0.104
+      "foil": 0.104,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.567,
       "lure": 0.126,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 50.346,
       "lure": 49.128,
-      "foil": 48.964
+      "foil": 48.964,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.45,
       "lure": 0.108,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.45,
       "lure": 0.139,
-      "foil": 0.087
+      "foil": 0.087,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.521,
       "lure": 0.113,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 2.301,
       "lure": 1.89,
-      "foil": 1.725
+      "foil": 1.725,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.022,
       "lure": 0.009,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.027,
       "lure": 0.022,
-      "foil": 0.02
+      "foil": 0.02,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.325,
       "lure": 0.154,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.973,
       "lure": 0.514,
-      "foil": 0.36
+      "foil": 0.36,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.955,
       "lure": 0.505,
-      "foil": 0.359
+      "foil": 0.359,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.971,
       "lure": 0.504,
-      "foil": 0.359
+      "foil": 0.359,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.577,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, vc baseline",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 1.0,
       "lure": 0.571,
-      "foil": 0.28
+      "foil": 0.28,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.665,
       "lure": 0.383,
-      "foil": 0.299
+      "foil": 0.299,
+      "close lure": null
      }
     ]
    }
@@ -756,7 +1592,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.341,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -768,21 +1605,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.291,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.08,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.071,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -809,119 +1649,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 36.939,
       "lure": 32.735,
-      "foil": 31.961
+      "foil": 31.961,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.361,
       "lure": 0.075,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.361,
       "lure": 0.099,
-      "foil": 0.089
+      "foil": 0.089,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.506,
       "lure": 0.101,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.56,
       "lure": 12.905,
-      "foil": 12.43
+      "foil": 12.43,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.279,
       "lure": 0.035,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.055,
-      "foil": 0.051
+      "foil": 0.051,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.573,
       "lure": 0.099,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 18.238,
       "lure": 12.49,
-      "foil": 11.428
+      "foil": 11.428,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.25,
       "lure": 0.059,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.25,
       "lure": 0.067,
-      "foil": 0.048
+      "foil": 0.048,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.584,
       "lure": 0.177,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.981,
       "lure": 0.229,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.968,
       "lure": 0.223,
-      "foil": 0.179
+      "foil": 0.179,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.979,
       "lure": 0.218,
-      "foil": 0.174
+      "foil": 0.174,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.249,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.98,
       "lure": 0.263,
-      "foil": 0.171
+      "foil": 0.171,
+      "close lure": null
      }
     ]
    },
@@ -934,7 +1791,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.453,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -946,21 +1804,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.411,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.061,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.138,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -987,119 +1848,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 36.939,
       "lure": 33.63,
-      "foil": 31.961
+      "foil": 31.961,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.361,
       "lure": 0.116,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.361,
       "lure": 0.126,
-      "foil": 0.089
+      "foil": 0.089,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.506,
       "lure": 0.163,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.56,
       "lure": 13.563,
-      "foil": 12.43
+      "foil": 12.43,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.279,
       "lure": 0.06,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.07,
-      "foil": 0.051
+      "foil": 0.051,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.573,
       "lure": 0.169,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 18.238,
       "lure": 13.693,
-      "foil": 11.428
+      "foil": 11.428,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.25,
       "lure": 0.1,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.25,
       "lure": 0.102,
-      "foil": 0.048
+      "foil": 0.048,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.584,
       "lure": 0.285,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.981,
       "lure": 0.332,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.968,
       "lure": 0.319,
-      "foil": 0.179
+      "foil": 0.179,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.979,
       "lure": 0.316,
-      "foil": 0.174
+      "foil": 0.174,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.354,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.98,
       "lure": 0.403,
-      "foil": 0.171
+      "foil": 0.171,
+      "close lure": null
      }
     ]
    },
@@ -1112,7 +1990,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.426,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -1124,21 +2003,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.291,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.179,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.116,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -1165,119 +2047,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 42.762,
       "lure": 37.836,
-      "foil": 37.487
+      "foil": 37.487,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.337,
       "lure": 0.072,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.337,
       "lure": 0.115,
-      "foil": 0.112
+      "foil": 0.112,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.428,
       "lure": 0.087,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.721,
       "lure": 15.198,
-      "foil": 14.983
+      "foil": 14.983,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.241,
       "lure": 0.034,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.241,
       "lure": 0.065,
-      "foil": 0.063
+      "foil": 0.063,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.492,
       "lure": 0.08,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 22.161,
       "lure": 19.961,
-      "foil": 19.671
+      "foil": 19.671,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.18,
       "lure": 0.055,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.181,
       "lure": 0.096,
-      "foil": 0.095
+      "foil": 0.095,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.359,
       "lure": 0.11,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.941,
       "lure": 0.375,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.92,
       "lure": 0.372,
-      "foil": 0.356
+      "foil": 0.356,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.935,
       "lure": 0.371,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.427,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.823,
       "lure": 0.371,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      }
     ]
    },
@@ -1290,7 +2189,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.523,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -1302,21 +2202,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.411,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.166,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.192,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -1343,119 +2246,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 42.762,
       "lure": 38.315,
-      "foil": 37.487
+      "foil": 37.487,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.337,
       "lure": 0.1,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.337,
       "lure": 0.125,
-      "foil": 0.112
+      "foil": 0.112,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.428,
       "lure": 0.125,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.721,
       "lure": 15.566,
-      "foil": 14.983
+      "foil": 14.983,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.241,
       "lure": 0.05,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.241,
       "lure": 0.07,
-      "foil": 0.063
+      "foil": 0.063,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.492,
       "lure": 0.123,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 22.161,
       "lure": 20.15,
-      "foil": 19.671
+      "foil": 19.671,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.18,
       "lure": 0.073,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.181,
       "lure": 0.101,
-      "foil": 0.095
+      "foil": 0.095,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.359,
       "lure": 0.148,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.941,
       "lure": 0.412,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.92,
       "lure": 0.405,
-      "foil": 0.356
+      "foil": 0.356,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.935,
       "lure": 0.406,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.499,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.823,
       "lure": 0.402,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      }
     ]
    }
@@ -1473,7 +2393,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.62,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -1485,21 +2406,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.592,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.016,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.303,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -1526,119 +2450,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 36.939,
       "lure": 35.346,
-      "foil": 31.961
+      "foil": 31.961,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.361,
       "lure": 0.195,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.361,
       "lure": 0.196,
-      "foil": 0.089
+      "foil": 0.089,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.506,
       "lure": 0.272,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.56,
       "lure": 15.583,
-      "foil": 12.43
+      "foil": 12.43,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.279,
       "lure": 0.118,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.12,
-      "foil": 0.051
+      "foil": 0.051,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.573,
       "lure": 0.301,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 18.238,
       "lure": 15.642,
-      "foil": 11.428
+      "foil": 11.428,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.25,
       "lure": 0.163,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.25,
       "lure": 0.163,
-      "foil": 0.048
+      "foil": 0.048,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.584,
       "lure": 0.423,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.981,
       "lure": 0.575,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.968,
       "lure": 0.557,
-      "foil": 0.179
+      "foil": 0.179,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.979,
       "lure": 0.565,
-      "foil": 0.174
+      "foil": 0.174,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.589,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.98,
       "lure": 0.636,
-      "foil": 0.171
+      "foil": 0.171,
+      "close lure": null
      }
     ]
    },
@@ -1651,7 +2592,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.704,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -1663,21 +2605,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.681,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.054,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.417,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -1704,119 +2649,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 36.939,
       "lure": 36.035,
-      "foil": 31.961
+      "foil": 31.961,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.361,
       "lure": 0.234,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.361,
       "lure": 0.234,
-      "foil": 0.089
+      "foil": 0.089,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.506,
       "lure": 0.326,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.56,
       "lure": 16.796,
-      "foil": 12.43
+      "foil": 12.43,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.279,
       "lure": 0.153,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.153,
-      "foil": 0.051
+      "foil": 0.051,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.573,
       "lure": 0.369,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 18.238,
       "lure": 16.435,
-      "foil": 11.428
+      "foil": 11.428,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.25,
       "lure": 0.189,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.25,
       "lure": 0.189,
-      "foil": 0.048
+      "foil": 0.048,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.584,
       "lure": 0.473,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.981,
       "lure": 0.692,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.968,
       "lure": 0.674,
-      "foil": 0.179
+      "foil": 0.179,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.979,
       "lure": 0.686,
-      "foil": 0.174
+      "foil": 0.174,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.702,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.98,
       "lure": 0.736,
-      "foil": 0.171
+      "foil": 0.171,
+      "close lure": null
      }
     ]
    },
@@ -1829,7 +2791,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.669,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -1841,21 +2804,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.592,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.107,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.358,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -1882,119 +2848,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 42.762,
       "lure": 39.529,
-      "foil": 37.487
+      "foil": 37.487,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.337,
       "lure": 0.161,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.337,
       "lure": 0.169,
-      "foil": 0.112
+      "foil": 0.112,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.428,
       "lure": 0.206,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.721,
       "lure": 16.598,
-      "foil": 14.983
+      "foil": 14.983,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.241,
       "lure": 0.091,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.241,
       "lure": 0.097,
-      "foil": 0.063
+      "foil": 0.063,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.492,
       "lure": 0.219,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 22.161,
       "lure": 20.771,
-      "foil": 19.671
+      "foil": 19.671,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.18,
       "lure": 0.106,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.181,
       "lure": 0.119,
-      "foil": 0.095
+      "foil": 0.095,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.359,
       "lure": 0.216,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.941,
       "lure": 0.546,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.92,
       "lure": 0.531,
-      "foil": 0.356
+      "foil": 0.356,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.935,
       "lure": 0.537,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.661,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.823,
       "lure": 0.5,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      }
     ]
    },
@@ -2007,7 +2990,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.742,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -2019,21 +3003,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.681,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.127,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.467,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -2060,119 +3047,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 42.762,
       "lure": 40.425,
-      "foil": 37.487
+      "foil": 37.487,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.337,
       "lure": 0.199,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.337,
       "lure": 0.203,
-      "foil": 0.112
+      "foil": 0.112,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.428,
       "lure": 0.254,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 21.721,
       "lure": 17.47,
-      "foil": 14.983
+      "foil": 14.983,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.241,
       "lure": 0.119,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.241,
       "lure": 0.122,
-      "foil": 0.063
+      "foil": 0.063,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.492,
       "lure": 0.277,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 22.161,
       "lure": 21.117,
-      "foil": 19.671
+      "foil": 19.671,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.18,
       "lure": 0.123,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.181,
       "lure": 0.131,
-      "foil": 0.095
+      "foil": 0.095,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.359,
       "lure": 0.25,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.941,
       "lure": 0.64,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.92,
       "lure": 0.62,
-      "foil": 0.356
+      "foil": 0.356,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.935,
       "lure": 0.63,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.745,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.823,
       "lure": 0.567,
-      "foil": 0.353
+      "foil": 0.353,
+      "close lure": null
      }
     ]
    }
@@ -2190,7 +3194,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.62,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -2202,21 +3207,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.592,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.016,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.303,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -2243,119 +3251,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 64.04,
       "lure": 65.326,
-      "foil": 62.353
+      "foil": 62.353,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.407,
       "lure": 0.274,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.407,
       "lure": 0.275,
-      "foil": 0.14
+      "foil": 0.14,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.413,
       "lure": 0.27,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 32.052,
       "lure": 28.624,
-      "foil": 24.502
+      "foil": 24.502,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.339,
       "lure": 0.194,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.339,
       "lure": 0.195,
-      "foil": 0.078
+      "foil": 0.078,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.523,
       "lure": 0.316,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 37.526,
       "lure": 38.978,
-      "foil": 35.89
+      "foil": 35.89,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.279,
       "lure": 0.22,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.22,
-      "foil": 0.088
+      "foil": 0.088,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.383,
       "lure": 0.291,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.967,
       "lure": 0.568,
-      "foil": 0.186
+      "foil": 0.186,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.95,
       "lure": 0.546,
-      "foil": 0.184
+      "foil": 0.184,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.98,
       "lure": 0.599,
-      "foil": 0.18
+      "foil": 0.18,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.589,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.961,
       "lure": 0.616,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      }
     ]
    },
@@ -2368,7 +3393,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.704,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -2380,21 +3406,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.681,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.152,
       "lure": 600.054,
-      "foil": 600.073
+      "foil": 600.073,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.417,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -2421,119 +3450,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 64.04,
       "lure": 65.362,
-      "foil": 62.353
+      "foil": 62.353,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.407,
       "lure": 0.306,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.407,
       "lure": 0.307,
-      "foil": 0.14
+      "foil": 0.14,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.413,
       "lure": 0.304,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 32.052,
       "lure": 29.738,
-      "foil": 24.502
+      "foil": 24.502,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.339,
       "lure": 0.232,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.339,
       "lure": 0.232,
-      "foil": 0.078
+      "foil": 0.078,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.523,
       "lure": 0.37,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 37.526,
       "lure": 38.881,
-      "foil": 35.89
+      "foil": 35.89,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.279,
       "lure": 0.235,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.235,
-      "foil": 0.088
+      "foil": 0.088,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.383,
       "lure": 0.312,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.967,
       "lure": 0.677,
-      "foil": 0.186
+      "foil": 0.186,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.95,
       "lure": 0.654,
-      "foil": 0.184
+      "foil": 0.184,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.98,
       "lure": 0.709,
-      "foil": 0.18
+      "foil": 0.18,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.988,
       "lure": 0.702,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.961,
       "lure": 0.709,
-      "foil": 0.181
+      "foil": 0.181,
+      "close lure": null
      }
     ]
    },
@@ -2546,7 +3592,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.669,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -2558,21 +3605,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.592,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.107,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.358,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -2599,119 +3649,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 69.94,
       "lure": 69.535,
-      "foil": 67.699
+      "foil": 67.699,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.38,
       "lure": 0.233,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.38,
       "lure": 0.24,
-      "foil": 0.169
+      "foil": 0.169,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.379,
       "lure": 0.225,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 33.999,
       "lure": 29.86,
-      "foil": 27.594
+      "foil": 27.594,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.319,
       "lure": 0.154,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.319,
       "lure": 0.159,
-      "foil": 0.096
+      "foil": 0.096,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.47,
       "lure": 0.24,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 48.709,
       "lure": 48.605,
-      "foil": 47.453
+      "foil": 47.453,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.261,
       "lure": 0.196,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.261,
       "lure": 0.203,
-      "foil": 0.15
+      "foil": 0.15,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.301,
       "lure": 0.222,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.896,
       "lure": 0.525,
-      "foil": 0.36
+      "foil": 0.36,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.866,
       "lure": 0.508,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.949,
       "lure": 0.562,
-      "foil": 0.357
+      "foil": 0.357,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.661,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.817,
       "lure": 0.523,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      }
     ]
    },
@@ -2724,7 +3791,8 @@
       "measurement": "Similarity to the studied picture (phi)",
       "repeat": 1.0,
       "lure": 0.742,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Input",
@@ -2736,21 +3804,24 @@
       "measurement": "Lure keep (share of the source's code kept)",
       "repeat": 1.0,
       "lure": 0.681,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Granule cells active",
       "repeat": 600.226,
       "lure": 600.127,
-      "foil": 600.17
+      "foil": 600.17,
+      "close lure": null
      },
      {
       "node": "DG",
       "measurement": "Similarity to the source's DG pattern (phi)",
       "repeat": 1.0,
       "lure": 0.467,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at study",
@@ -2777,119 +3848,136 @@
       "measurement": "Cells firing at the end of the window",
       "repeat": 69.94,
       "lure": 69.95,
-      "foil": 67.699
+      "foil": 67.699,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.38,
       "lure": 0.268,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.38,
       "lure": 0.271,
-      "foil": 0.169
+      "foil": 0.169,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, intact",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.379,
       "lure": 0.262,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Cells firing at the end of the window",
       "repeat": 33.999,
       "lure": 30.814,
-      "foil": 27.594
+      "foil": 27.594,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.319,
       "lure": 0.19,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.319,
       "lure": 0.193,
-      "foil": 0.096
+      "foil": 0.096,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no recurrent",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.47,
       "lure": 0.293,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Cells firing at the end of the window",
       "repeat": 48.709,
       "lure": 48.711,
-      "foil": 47.453
+      "foil": 47.453,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Overlap with the source's stored pattern",
       "repeat": 0.261,
       "lure": 0.215,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.261,
       "lure": 0.219,
-      "foil": 0.15
+      "foil": 0.15,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Similarity to the source's CA3 response (phi)",
       "repeat": 0.301,
       "lure": 0.245,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, intact",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.896,
       "lure": 0.604,
-      "foil": 0.36
+      "foil": 0.36,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, ca1 partial",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.866,
       "lure": 0.582,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no recurrent",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.949,
       "lure": 0.657,
-      "foil": 0.357
+      "foil": 0.357,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no ca3",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.977,
       "lure": 0.745,
-      "foil": 0.381
+      "foil": 0.381,
+      "close lure": null
      },
      {
       "node": "CA1 signal R1, no dg",
       "measurement": "Match between the test code and CA1's returned code",
       "repeat": 0.817,
       "lure": 0.588,
-      "foil": 0.358
+      "foil": 0.358,
+      "close lure": null
      }
     ]
    }
@@ -2903,32 +3991,44 @@
     "lists": 80,
     "rows": [
      {
+      "node": "Input",
+      "measurement": "Lure keep (share of the source's code kept)",
+      "repeat": 1.0,
+      "lure": 0.591,
+      "foil": null,
+      "close lure": null
+     },
+     {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.408,
       "lure": 0.276,
-      "foil": 0.14
+      "foil": 0.14,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.174,
       "lure": 0.043,
-      "foil": 0.037
+      "foil": 0.037,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.221,
-      "foil": 0.086
+      "foil": 0.086,
+      "close lure": null
      },
      {
       "node": "DG support signal, no dg",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.221,
       "lure": 0.211,
-      "foil": 0.152
+      "foil": 0.152,
+      "close lure": null
      },
      {
       "node": "Answers, intact",
@@ -2991,32 +4091,44 @@
     "lists": 80,
     "rows": [
      {
+      "node": "Input",
+      "measurement": "Lure keep (share of the source's code kept)",
+      "repeat": 1.0,
+      "lure": 0.681,
+      "foil": null,
+      "close lure": null
+     },
+     {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.408,
       "lure": 0.308,
-      "foil": 0.14
+      "foil": 0.14,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.174,
       "lure": 0.05,
-      "foil": 0.037
+      "foil": 0.037,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.279,
       "lure": 0.236,
-      "foil": 0.086
+      "foil": 0.086,
+      "close lure": null
      },
      {
       "node": "DG support signal, no dg",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.221,
       "lure": 0.215,
-      "foil": 0.152
+      "foil": 0.152,
+      "close lure": null
      },
      {
       "node": "Answers, intact",
@@ -3079,32 +4191,44 @@
     "lists": 80,
     "rows": [
      {
+      "node": "Input",
+      "measurement": "Lure keep (share of the source's code kept)",
+      "repeat": 1.0,
+      "lure": 0.591,
+      "foil": null,
+      "close lure": null
+     },
+     {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.378,
       "lure": 0.238,
-      "foil": 0.17
+      "foil": 0.17,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.179,
       "lure": 0.054,
-      "foil": 0.047
+      "foil": 0.047,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.261,
       "lure": 0.203,
-      "foil": 0.148
+      "foil": 0.148,
+      "close lure": null
      },
      {
       "node": "DG support signal, no dg",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.374,
       "lure": 0.363,
-      "foil": 0.362
+      "foil": 0.362,
+      "close lure": null
      },
      {
       "node": "Answers, intact",
@@ -3167,32 +4291,44 @@
     "lists": 80,
     "rows": [
      {
+      "node": "Input",
+      "measurement": "Lure keep (share of the source's code kept)",
+      "repeat": 1.0,
+      "lure": 0.681,
+      "foil": null,
+      "close lure": null
+     },
+     {
       "node": "CA3 at recall, intact",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.378,
       "lure": 0.269,
-      "foil": 0.17
+      "foil": 0.17,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.179,
       "lure": 0.063,
-      "foil": 0.047
+      "foil": 0.047,
+      "close lure": null
      },
      {
       "node": "CA3 at recall, no dg",
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.261,
       "lure": 0.22,
-      "foil": 0.148
+      "foil": 0.148,
+      "close lure": null
      },
      {
       "node": "DG support signal, no dg",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.374,
       "lure": 0.365,
-      "foil": 0.362
+      "foil": 0.362,
+      "close lure": null
      },
      {
       "node": "Answers, intact",
@@ -3260,6 +4396,14 @@
     "lists": 8,
     "rows": [
      {
+      "node": "Input",
+      "measurement": "Lure keep (share of the source's code kept)",
+      "repeat": 1.0,
+      "lure": 0.671,
+      "foil": null,
+      "close lure": null
+     },
+     {
       "node": "DG",
       "measurement": "Granule cells left",
       "value": 15130
@@ -3274,21 +4418,24 @@
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.402,
       "lure": 0.304,
-      "foil": 0.157
+      "foil": 0.157,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.172,
       "lure": 0.058,
-      "foil": 0.043
+      "foil": 0.043,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Share of selected cells in the source's pattern",
       "repeat": 0.608,
       "lure": 0.179,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Answers, intact criteria",
@@ -3324,6 +4471,14 @@
     "lists": 8,
     "rows": [
      {
+      "node": "Input",
+      "measurement": "Lure keep (share of the source's code kept)",
+      "repeat": 1.0,
+      "lure": 0.671,
+      "foil": null,
+      "close lure": null
+     },
+     {
       "node": "DG",
       "measurement": "Granule cells left",
       "value": 15130
@@ -3338,21 +4493,24 @@
       "measurement": "Retrieval strength B (best overlap with any stored pattern)",
       "repeat": 0.358,
       "lure": 0.263,
-      "foil": 0.192
+      "foil": 0.192,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Potentiated share of connected pairs among the selected cells",
       "repeat": 0.182,
       "lure": 0.074,
-      "foil": 0.058
+      "foil": 0.058,
+      "close lure": null
      },
      {
       "node": "DG support signal, intact",
       "measurement": "Share of selected cells in the source's pattern",
       "repeat": 0.603,
       "lure": 0.201,
-      "foil": null
+      "foil": null,
+      "close lure": null
      },
      {
       "node": "Answers, intact criteria",

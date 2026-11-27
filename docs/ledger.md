@@ -278,3 +278,11 @@ Code and documents disagree:
 - 12.2: the `foundations.py` docstring says no answer reads the list of stored patterns; readout B does.
 
 Basis not found in the repository: the 0.99 cap on lure keep (2.8), the 512 items behind CA1's baseline (2.13), the uniform spread of mossy weights (4.4), and the 20 familiarity draws (12.10).
+
+## Changes since this ledger was written (added 2026-11-27)
+
+- 5.1 Perforant synapses per CA3 cell: 3,750, the rat's count, from E47 on (`e47_run.PP_DEGREE`). No longer scaled. Measured.
+- 5.5 Potentiated over unpotentiated perforant synapse: x1.567 from E47 on (`e47_run.L_PP`), the measured value. The fitted x3 is dropped; CA3's keep ratio is 0.89 to 1.05 without it (`results/e47.md`). Measured. Fitted values: 10.
+- 12.4, 12.8, 12.9 Decision rule and criteria, from E52 on: recalled if CA3's best overlap passes n; a recalled item is old if the DG support signal passes s or familiarity passes c, otherwise similar; not recalled is new (`e52_score.py`). n, s and c are set from people's foil and repeat totals on background lists. Assumed rule, fitted criteria; predicted unseen lists in E52.
+- 12.6 Familiarity of a lure: the proportional rule gives a repeat 1.00 against the recorded 1.42 (`results/e51.md`). Contradicted at that point; a line through the recorded repeat and mean-lure strengths is scored beside it. Contradicted values: 5.
+- New row, DG support signal: share of connected recurrent pairs that are potentiated among the 68 CA3 cells a test item's mossy input selects (`e49_support.support`). Computed from the model's own synapses; how a downstream cell would read it is not modelled. Assumed readout.

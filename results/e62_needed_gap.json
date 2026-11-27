@@ -1,0 +1,52 @@
+{
+ "u0.07_T0.68": {
+  "new_picture_level": 0.0372,
+  "lures_above_at_most_0.03": {
+   "criterion_needed": 0.1063,
+   "repeat_level_now": 0.0526,
+   "factor_on_signal_above_new": 4.48,
+   "factor_on_f": 2.12
+  },
+  "lures_above_at_most_0.1": {
+   "criterion_needed": 0.0729,
+   "repeat_level_now": 0.0526,
+   "factor_on_signal_above_new": 2.31,
+   "factor_on_f": 1.52
+  },
+  "means": {
+   "lure_keep_0.6_0.7": 0.0428,
+   "repeat_stand_in": 0.0575,
+   "exact_copy": 0.1739
+  },
+  "f_from_signal": {
+   "lure_keep_0.6_0.7": 0.123,
+   "repeat_stand_in": 0.234,
+   "exact_copy": 0.608
+  }
+ },
+ "u0.19_T0.68": {
+  "new_picture_level": 0.0468,
+  "lures_above_at_most_0.03": {
+   "criterion_needed": 0.1198,
+   "repeat_level_now": 0.0644,
+   "factor_on_signal_above_new": 4.14,
+   "factor_on_f": 2.04
+  },
+  "lures_above_at_most_0.1": {
+   "criterion_needed": 0.0893,
+   "repeat_level_now": 0.0644,
+   "factor_on_signal_above_new": 2.41,
+   "factor_on_f": 1.55
+  },
+  "means": {
+   "lure_keep_0.6_0.7": 0.0548,
+   "repeat_stand_in": 0.0706,
+   "exact_copy": 0.1792
+  },
+  "f_from_signal": {
+   "lure_keep_0.6_0.7": 0.147,
+   "repeat_stand_in": 0.254,
+   "exact_copy": 0.598
+  }
+ }
+}

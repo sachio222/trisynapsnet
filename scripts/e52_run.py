@@ -21,7 +21,7 @@ RES = r37.RESULTS
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cond", required=True, choices=["u0.07_T0.68", "u0.19_T0.68"])
+    ap.add_argument("--cond", required=True, choices=list(r47.CONDS))
     ap.add_argument("--split", required=True, choices=["background", "evaluation"])
     ap.add_argument("--first-seed", type=int, required=True)
     ap.add_argument("--seeds", type=int, required=True)

@@ -1,5 +1,6 @@
 """E52 scoring (docs/e52_protocol.md): criteria from background lists, answers on evaluation lists."""
 import json
+import sys
 from pathlib import Path
 from statistics import NormalDist
 
@@ -25,7 +26,9 @@ def m(x):
 
 
 out = {}
-for cond in ("u0.07_T0.68", "u0.19_T0.68"):
+CONDS = sys.argv[2:] or ["u0.07_T0.68", "u0.19_T0.68"]
+NAME = sys.argv[1] if len(sys.argv) > 1 else "e52_scores"
+for cond in CONDS:
     bg = items(json.loads((RES / "e52_background_{}.json".format(cond)).read_text()), "intact")
     fo = sorted(x["B"] for x in bg if x["t"] == 2)
     n = fo[int(len(fo) * (1 - 0.142 / 0.962))]
@@ -60,4 +63,4 @@ for cond in ("u0.07_T0.68", "u0.19_T0.68"):
             print("  {:7s} {:12s} repeat {} lure {} foil {} | lure old by bin {} (people {})".format(
                 arm, rn, r["repeat"], r["lure"], r["foil"], r["bins_old"], BIN_OLD))
 print("people (old/similar/new):", PEOPLE)
-(RES / "e52_scores.json").write_text(json.dumps(out, indent=1))
+(RES / (NAME + ".json")).write_text(json.dumps(out, indent=1))

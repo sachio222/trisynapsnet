@@ -1,0 +1,232 @@
+{
+ "u0.07_T0.68": {
+  "active_intact": 599.7135620117188,
+  "f_criterion": 0.6256736993229599,
+  "g_needed": 1.0091511279402579,
+  "rows": [
+   {
+    "cells": "all",
+    "active": 300,
+    "active_share_of_left": 0.01,
+    "lure_dg_overlap": 0.367,
+    "lure_g": 0.176,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.092
+   },
+   {
+    "cells": "all",
+    "active": 600,
+    "active_share_of_left": 0.02,
+    "lure_dg_overlap": 0.404,
+    "lure_g": 0.18,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.092
+   },
+   {
+    "cells": "all",
+    "active": 1200,
+    "active_share_of_left": 0.04,
+    "lure_dg_overlap": 0.452,
+    "lure_g": 0.188,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.094
+   },
+   {
+    "cells": "all",
+    "active": 2400,
+    "active_share_of_left": 0.08,
+    "lure_dg_overlap": 0.513,
+    "lure_g": 0.212,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.1
+   },
+   {
+    "cells": "all",
+    "active": 4800,
+    "active_share_of_left": 0.16,
+    "lure_dg_overlap": 0.589,
+    "lure_g": 0.247,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.106
+   },
+   {
+    "cells": "all",
+    "active": 9600,
+    "active_share_of_left": 0.32,
+    "lure_dg_overlap": 0.69,
+    "lure_g": 0.281,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.126
+   },
+   {
+    "cells": "half",
+    "active": 300,
+    "active_share_of_left": 0.0198,
+    "lure_dg_overlap": 0.399,
+    "lure_g": 0.185,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.093
+   },
+   {
+    "cells": "half",
+    "active": 600,
+    "active_share_of_left": 0.0397,
+    "lure_dg_overlap": 0.45,
+    "lure_g": 0.208,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.098
+   },
+   {
+    "cells": "half",
+    "active": 1200,
+    "active_share_of_left": 0.0793,
+    "lure_dg_overlap": 0.511,
+    "lure_g": 0.228,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.108
+   },
+   {
+    "cells": "half",
+    "active": 2400,
+    "active_share_of_left": 0.1586,
+    "lure_dg_overlap": 0.588,
+    "lure_g": 0.263,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.124
+   },
+   {
+    "cells": "half",
+    "active": 4800,
+    "active_share_of_left": 0.3173,
+    "lure_dg_overlap": 0.688,
+    "lure_g": 0.321,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.169
+   },
+   {
+    "cells": "half",
+    "active": 9600,
+    "active_share_of_left": 0.6345,
+    "lure_dg_overlap": 0.835,
+    "lure_g": 0.447,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.327
+   }
+  ]
+ },
+ "u0.19_T0.68": {
+  "active_intact": 599.7916870117188,
+  "f_criterion": 0.6412763348541797,
+  "g_needed": 1.0343166691196446,
+  "rows": [
+   {
+    "cells": "all",
+    "active": 300,
+    "active_share_of_left": 0.01,
+    "lure_dg_overlap": 0.408,
+    "lure_g": 0.197,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.093
+   },
+   {
+    "cells": "all",
+    "active": 600,
+    "active_share_of_left": 0.02,
+    "lure_dg_overlap": 0.449,
+    "lure_g": 0.209,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.097
+   },
+   {
+    "cells": "all",
+    "active": 1200,
+    "active_share_of_left": 0.04,
+    "lure_dg_overlap": 0.499,
+    "lure_g": 0.232,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.102
+   },
+   {
+    "cells": "all",
+    "active": 2400,
+    "active_share_of_left": 0.08,
+    "lure_dg_overlap": 0.556,
+    "lure_g": 0.238,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.109
+   },
+   {
+    "cells": "all",
+    "active": 4800,
+    "active_share_of_left": 0.16,
+    "lure_dg_overlap": 0.627,
+    "lure_g": 0.276,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.122
+   },
+   {
+    "cells": "all",
+    "active": 9600,
+    "active_share_of_left": 0.32,
+    "lure_dg_overlap": 0.721,
+    "lure_g": 0.312,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.149
+   },
+   {
+    "cells": "half",
+    "active": 300,
+    "active_share_of_left": 0.0198,
+    "lure_dg_overlap": 0.446,
+    "lure_g": 0.213,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.097
+   },
+   {
+    "cells": "half",
+    "active": 600,
+    "active_share_of_left": 0.0397,
+    "lure_dg_overlap": 0.495,
+    "lure_g": 0.245,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.106
+   },
+   {
+    "cells": "half",
+    "active": 1200,
+    "active_share_of_left": 0.0793,
+    "lure_dg_overlap": 0.554,
+    "lure_g": 0.259,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.116
+   },
+   {
+    "cells": "half",
+    "active": 2400,
+    "active_share_of_left": 0.1586,
+    "lure_dg_overlap": 0.626,
+    "lure_g": 0.29,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.138
+   },
+   {
+    "cells": "half",
+    "active": 4800,
+    "active_share_of_left": 0.3173,
+    "lure_dg_overlap": 0.719,
+    "lure_g": 0.337,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.19
+   },
+   {
+    "cells": "half",
+    "active": 9600,
+    "active_share_of_left": 0.6345,
+    "lure_dg_overlap": 0.851,
+    "lure_g": 0.47,
+    "lures_above_criterion": 0.0,
+    "foil_best_g": 0.341
+   }
+  ]
+ }
+}

@@ -47,3 +47,18 @@ Part c:
 ## What this check is not
 
 A value of s that makes recall work is not adopted because it works. The need is compared with recorded inhibition by cell type (`docs/sources/ca3_inhibition_by_type.md`, being read). Only a recorded value changes the model.
+
+## Addition, 2026-11-28: part a measured, before part b
+
+Numbers in `results/e82_inhibition.json` ("budget"). Sanity held: 430.0 and 427.2 joined (E81 430.2, 428.0), athorny share 1.00.
+
+| Overlap | R from athorny cells, onto athorny / onto thorny | R share of excitation, joined athorny | F, thorny memory / athorny joined | j_T, j_A | s_A, median (weakest tenth of joined athorny) |
+|---|---|---|---|---|---|
+| 0.07 | 3.92 | 0.98 | 176 / 57 | 4.43, 1.0 | 3.13 (3.02) |
+| 0.19 | 3.92 | 0.98 | 184 / 55 | 4.43, 1.0 | 3.10 (2.98) |
+
+Predictions 1 to 4 held. The athorny state's recurrent ratio is 3.92, slightly above the wiring's 3.75 because the joined athorny cells have more athorny inputs. Feedforward input favours thorny memory cells (mossy input), which lowers s_A from the limit 3.92 to about 3.1.
+
+One limit of the budget: excitation is averaged over the window, while the pooled inhibition is the value at the window's end, after the athorny burst. So I is not used in s_A, and net input over rheobase at the end (about −830 and −340) is not read.
+
+Since s_A ≤ 3.3, prediction 6 applies in its first branch: at s 3.66 thorny cells win (athorny share of joined ≤ 0.2, exact-copy overlap ≥ 0.40). Prediction 8: if part c runs, s* lies between 2.65 and 3.59 (3.12 ± 15%).

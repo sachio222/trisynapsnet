@@ -114,3 +114,10 @@ A subtype-specific gene regulatory program controls differential circuit integra
 - Total inhibitory synapses per cell by type, all axons included, and the athorny share within Zheng and colleagues' 754 analysed cells. Both would come from the public connectome tables.
 - Any in vivo measure of inhibition received by each type during theta or sharp waves. In vivo firing by type exists (Hunt 2018 abstract, Cui 2026 under anaesthesia), but not inhibition.
 - Warm-slice values. Both functional ratios were recorded at 21 °C.
+
+## Addition, 2026-11-28: where deep cells' missing excitation comes from (Watson 2025, journal full text reread)
+
+- The sEPSCs are not split by source: no mossy fibre block, no comparison of large and small events. So the 0.29 ratio (0.9 against 3.2 Hz) cannot be assigned to mossy input or to recurrent input from this paper.
+- The authors' reading (Results): deep cells "receive substantially lower levels of spontaneous excitatory input or receive weaker input that falls below the level of recording noise", which they tie to deep cells' more limited dendritic branching. Their deep class includes sparsely thorny cells with some mossy input.
+- Their own connection counts (local pairs, slices): superficial to superficial 58 of 1,592 (3.6%), superficial to deep 17 of 561 (3.0%), deep to deep 9 of 400 (2.25%), deep to superficial 1 of 561 (0.18%). At their estimated deep share of 10% to 20% (15% gives 2.89% onto a deep cell against 3.09% onto a superficial cell; our arithmetic), a deep cell receives about as many recurrent connections as a superficial cell, not more. Sammons 2024 gives athorny cells 1.7 times more at a 24% share. Unitary strength is equal across types (EPSC potency, success rate, latency), and EPSP over EPSC is larger onto deep cells (input resistance 261 against 240 MΩ). Deep cells' axons branch less than superficial cells' axons.
+- Grade B: direct and adequate n, but local pairs in slices (connectivity about 1.7 times higher in the intact brain, by the authors' estimate), 21 °C, juvenile mice.

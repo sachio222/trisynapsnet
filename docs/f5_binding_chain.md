@@ -87,3 +87,23 @@ Variables: N CA3 cells; a share of cells per memory (0.02), so k = aN; p connect
 - Holds when d' ≥ D*, so r s ≥ D* σ1 / (p w √(aN)), or N ≥ (D* σ1 / (p w r s))² / a.
 
 Worked values (p w = 1, σ1 1.11, D* 4.3): r s needed is 0.58 at 3,400 cells (f 0.74), 0.34 at 10,000 (f 0.43), 0.23 at 21,500 (f 0.30). Cells needed: about 305,000 at r 1.02% and s 6 (the model's values now), 13,200 at r 4.9% and s 6, and 3,900 at r 4.9% and s 11.
+
+## Addition, 2026-11-28: constants, D* derived, and the solution
+
+**Constants.**
+- a = 0.02, the share of CA3 cells per memory (the model's target count, 68 of 3,400).
+- p = 0.5 and w = 2: the wiring stand-in (ledger 7.2, a scaling choice that keeps the binomial spread of the recorded 0.92% connectivity).
+- L = 1.78, measured (Mishra 2016); it cancels below the cap.
+- σ1 = 1.11, measured from the model's weights.
+
+**D* derived.** Under k-winners competition, the active share h of a memory evolves as h ← Q(t − d' h), with t set by (1 − a) Q(t) + a Q(t − d' h) = a. Iterated to its fixed point, a memory holds 0.9 or more of itself only for d' ≥ D* = 4.61 from the full pattern and 4.64 from a half cue. The change is sharp: d' 4.1 gives 0.03 and d' 4.4 gives 0.83. This agrees with E79 (4.1 partly held, 4.4 held) and replaces the 4.3 read from it.
+
+**Solution.** d' = √(aN) · (p w / σ1) · r s ≥ D* reduces to
+
+r · s · √N ≥ D* σ1 / (p w √a) = 36.1, with the cap r s ≤ L − 1 = 0.78.
+
+| Solved for | Expression | Values |
+|---|---|---|
+| Minimum CA3 size | N ≥ (36.1 / (r s))² | 348,000 at r 1.02%, s 6 (model now); 15,100 at r 4.9%, s 6; 4,470 at r 4.9%, s 11; 2,140 at the cap |
+| Minimum spikes per viewing | s ≥ 36.1 / (r √N) | 3,400 cells: 61, 29, 13 at r 1.02%, 2.13%, 4.9%; 10,000 cells: 35, 17, 7.4; 21,500 cells: 24, 12, 5.0 |
+| Minimum strengthening per spike at s 6 | r ≥ 36.1 / (6 √N) | 10.3% at 3,400 cells (above every recorded value); 6.0% at 10,000; 4.1% at 21,500 |

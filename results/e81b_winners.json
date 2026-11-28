@@ -1,0 +1,24 @@
+{
+ "3400": {
+  "N": 3400,
+  "athorny_share_of_cells": 0.24,
+  "athorny_share_of_joined": 0.0,
+  "cells_ever_joining": 1413,
+  "mean_pairwise_overlap_between_items": 0.114,
+  "rheobase_joined": 2.575,
+  "rheobase_all": 3.664,
+  "recurrent_indegree_joined": 2996.7,
+  "recurrent_indegree_all": 3492.3
+ },
+ "21500": {
+  "N": 21500,
+  "athorny_share_of_cells": 0.239,
+  "athorny_share_of_joined": 1.0,
+  "cells_ever_joining": 4454,
+  "mean_pairwise_overlap_between_items": 0.154,
+  "rheobase_joined": 1.72,
+  "rheobase_all": 3.658,
+  "recurrent_indegree_joined": 32146.9,
+  "recurrent_indegree_all": 22085.5
+ }
+}

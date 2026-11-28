@@ -47,3 +47,9 @@ Equation: d' = 7.44 T √(N / 3,400) (E80's 5.8 f √(N / 3,400) with f = T / 0.
 - If 2 fails: the weights are not what the equation describes; find why before reading anything else.
 
 Grade at best B: one list per level, synthetic scale-up by copied cells.
+
+## Addition, 2026-11-28, written after the u0.07 arms and before any look at which cells join
+
+At 21,500 cells every arm with recurrent input (control, T 0.23, 0.29, 0.74) gave the same fitted gain (0.5752), 430 cells joined and an overlap of exactly 0.0 with every stored memory, for repeats and foils alike; with no recurrent input the overlap was 0.477. An exact zero, not the chance level of 0.02, means the joined cells lie outside every stored memory. Only thorny cells store. A second check (`scripts/e81b_winners.py`) reruns the control arm at the fitted gain and records who joins.
+
+Predictions: at 21,500 cells, 95% or more of joined cells are athorny, and the same cells join for every item (mean pairwise overlap between items' joined sets 0.9 or more). At 3,400 cells, under 20% of joined cells are athorny.

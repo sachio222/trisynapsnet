@@ -122,4 +122,5 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E71 | 2026-11-27 | E71 result: with background input, varied repeats keep people's answers on unseen lists; every prediction held | `results/e71.md` | a6868df |
 | E72 | 2026-11-27 | E72 range test on paper (F5): at the top of the recorded range of one-viewing binding, CA3 completes an exact copy to 0.83 to 0.87; varied repeats rise less, lures barely move | `results/e72.md` | 4d60f46 |
 | E73 | 2026-11-27 | E73 result: the model's dynamics use about half of better binding at low overlap and almost none at high overlap | `results/e73.md` | 1485d88 |
-| E74 |  | E74 result: each firing CA3 cell sends about 1.6 spikes at recall, so the dynamics lose to static competition for a reason other than the random wiring | `results/e74.md` |  |
+| E74 | 2026-11-27 | E74 result: each firing CA3 cell sends about 1.6 spikes at recall, so the dynamics lose to static competition for a reason other than the random wiring | `results/e74.md` | af971bf |
+| E75 |  | E75 result: rheobase biases which CA3 cells join at recall, but no single ranking of feedforward input reproduces the dynamics | `results/e75.md` |  |

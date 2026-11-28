@@ -1,0 +1,122 @@
+{
+ "u0.07_T0.68": {
+  "cv_input_thorny": 0.243,
+  "median_input_over_median_rheobase": 28.98,
+  "dynamics_exact": 0.413,
+  "input_minus_rheobase": {
+   "agree": 0.618,
+   "exact": 0.593
+  },
+  "ratio_grid": {
+   "-50.0": {
+    "agree": 0.095,
+    "exact": 0.03
+   },
+   "-10.0": {
+    "agree": 0.109,
+    "exact": 0.038
+   },
+   "-5.0": {
+    "agree": 0.119,
+    "exact": 0.044
+   },
+   "-2.0": {
+    "agree": 0.152,
+    "exact": 0.059
+   },
+   "-1.0": {
+    "agree": 0.176,
+    "exact": 0.072
+   },
+   "-0.5": {
+    "agree": 0.194,
+    "exact": 0.084
+   },
+   "0.0": {
+    "agree": 0.238,
+    "exact": 0.112
+   },
+   "0.25": {
+    "agree": 0.272,
+    "exact": 0.132
+   },
+   "0.5": {
+    "agree": 0.326,
+    "exact": 0.172
+   },
+   "0.75": {
+    "agree": 0.412,
+    "exact": 0.236
+   },
+   "0.9": {
+    "agree": 0.489,
+    "exact": 0.295
+   }
+  },
+  "best_q": 0.9,
+  "best": {
+   "agree": 0.489,
+   "exact": 0.295
+  }
+ },
+ "u0.19_T0.68": {
+  "cv_input_thorny": 0.265,
+  "median_input_over_median_rheobase": 29.92,
+  "dynamics_exact": 0.393,
+  "input_minus_rheobase": {
+   "agree": 0.616,
+   "exact": 0.567
+  },
+  "ratio_grid": {
+   "-50.0": {
+    "agree": 0.071,
+    "exact": 0.031
+   },
+   "-10.0": {
+    "agree": 0.075,
+    "exact": 0.036
+   },
+   "-5.0": {
+    "agree": 0.085,
+    "exact": 0.045
+   },
+   "-2.0": {
+    "agree": 0.117,
+    "exact": 0.061
+   },
+   "-1.0": {
+    "agree": 0.144,
+    "exact": 0.075
+   },
+   "-0.5": {
+    "agree": 0.162,
+    "exact": 0.087
+   },
+   "0.0": {
+    "agree": 0.195,
+    "exact": 0.109
+   },
+   "0.25": {
+    "agree": 0.229,
+    "exact": 0.133
+   },
+   "0.5": {
+    "agree": 0.277,
+    "exact": 0.167
+   },
+   "0.75": {
+    "agree": 0.364,
+    "exact": 0.221
+   },
+   "0.9": {
+    "agree": 0.432,
+    "exact": 0.27
+   }
+  },
+  "best_q": 0.9,
+  "best": {
+   "agree": 0.432,
+   "exact": 0.27
+  }
+ }
+}

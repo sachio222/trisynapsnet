@@ -24,3 +24,7 @@ One background list per overlap level (seed 0, list 0), state S47, intact arm, r
 3. c is 0.6 or less, so rheobase carries more than half the ranking.
 
 Reading: if 1 and 2 hold, the dynamics select by input relative to rheobase, the static checks of E66 and E72 used a different ranking from the model's own rule, and the next link is offline: static competition under the ratio rule, then how much of the recorded rheobase spread recall can carry. If agreement stays below 0.75, membrane time, the join rule or adaptation is the next candidate.
+
+## Addition, 2026-11-27, after the run
+
+The written grid of h (−50 to 0.9 times each item's median input) put the best agreement at its top edge (0.9). The grid was extended to 0.9 to 2.0 from the saved captures, with nothing rerun (`scripts/offline/e75_grid.py`). The predictions are scored on the extended grid.

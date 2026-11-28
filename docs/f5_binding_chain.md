@@ -34,3 +34,19 @@ The share of a stored cell's synapses from its own pattern that one event potent
 ## Next link
 
 A source search with the quantity named: the recorded share of CA3 cells, or of their recurrent synapses, potentiated by a single experience in vivo (plateau or one-trial potentiation in CA3), against the needed 0.3 or more. The model's scale (34 pattern inputs against about 430) is the second part: at model size even the recorded value would have to be near 1, so a fix may need the human count of pattern inputs as well.
+
+## Addition, 2026-11-27: recorded values against the need
+
+The recorded values are already collected in `docs/sources/ca3_one_exposure_binding.md` and the ledger:
+
+- Share of a cell's eligible recurrent synapses strengthened in one event, without a plateau: 0.078 to 0.164 at 6 spikes per picture, reading Kobayashi and Poo 2004's 1.02% to 2.13% per postsynaptic spike as a share of a 78% full gain (the higher value with recurrent spikes after the mossy burst). An interpretation, grade B.
+- Share of stored cells with a plateau: 0.05 to 0.09 per experience in the result files, up to 0.30 per session (ledger 7.7, contradicted); Arc in about 0.70 of the full CA3 ensemble after one lap (Miyashita and colleagues 2009, grade B, a gene marker, not synapses).
+
+The separation the recurrent input gives a stored cell without a plateau is d' = f × 1.56 × √n / (13.8 / √34) = 0.66 f √n, with n the connected inputs from its pattern:
+
+| n (pattern inputs) | f 0.078 | f 0.164 | f 1 (plateau) |
+|---|---|---|---|
+| 34 (model) | 0.30 | 0.63 | 3.8 |
+| 430 (human count, ledger 7.2) | 1.07 | 2.24 | 13.7 |
+
+Feedforward input separates stored from other cells by about 2 sd per input (E76: perforant 92 against 65, sd 14; mossy 86 against 38, sd 24). So recall needs a recurrent d' of roughly 2 to 4 on top of it. At the human count the upper recorded f gives 2.2, at the edge of the need; at the model's count no recorded f gets above 0.63. The part that blocks binding most clearly is the model's scale: 34 pattern inputs per cell against about 430. A 68-cell pattern can supply at most 68 inputs, so reaching 430 at 2% activity needs at least about 21,500 CA3 cells even if every pair is connected, and the recorded sparse wiring needs more. The reading of f is the second part, at the edge either way.

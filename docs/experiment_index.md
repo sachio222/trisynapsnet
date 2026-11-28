@@ -130,4 +130,5 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E79 | 2026-11-27 | E79 result: a stored pattern holds only its plateau cells, and only from about 10,000 CA3 cells up | `results/e79.md` | baddf5d |
 | E80 | 2026-11-28 | E80 result: the binding equation predicts the separation and where the threshold lies; holding is softer than the derived threshold near it | `results/e80.md` | 10b8012 |
 | E81 | 2026-11-28 | E81 result: at the human input count, athorny cells take every place at recall, so no strengthening value lets a memory come back | `results/e81.md` | 26b5dc7 |
-| E82 |  | E82 result: thorny memory cells win recall at the human input count once athorny cells receive 2.26 times a thorny cell's feedback inhibition, but recorded inhibition by type does not reach that | `results/e82.md` |  |
+| E82 | 2026-11-28 | E82 result: thorny memory cells win recall at the human input count once athorny cells receive 2.26 times a thorny cell's feedback inhibition, but recorded inhibition by type does not reach that | `results/e82.md` | 4a3a9b0 |
+| E83 |  | E83 result: with the better-supported CA3 wiring, thorny memory cells win recall at the human input count under the model's own athorny inhibition | `results/e83.md` |  |

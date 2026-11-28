@@ -127,4 +127,5 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E76 | 2026-11-27 | E76 result: the recall start gives perforant input a head start, and that explains which cells join | `results/e76.md` | f7aaa2c |
 | E77 | 2026-11-27 | E77 result: recall from silence picks stored cells more precisely, but fewer cells join at the old recall gain | `results/e77.md` | 48c5d15 |
 | E78 | 2026-11-27 | E78 result: with the recall gain fitted on recall, the extra cells that join are mostly not stored cells | `results/e78.md` | 1be5e01 |
-| E79 |  | E79 result: a stored pattern holds only its plateau cells, and only from about 10,000 CA3 cells up | `results/e79.md` |  |
+| E79 | 2026-11-27 | E79 result: a stored pattern holds only its plateau cells, and only from about 10,000 CA3 cells up | `results/e79.md` | baddf5d |
+| E80 |  | E80 result: the binding equation predicts the separation and where the threshold lies; holding is softer than the derived threshold near it | `results/e80.md` |  |

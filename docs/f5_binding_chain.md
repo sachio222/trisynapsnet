@@ -130,3 +130,7 @@ Spikes needed, s ≥ 5.1 / (r √n):
 | 116 (0.54%) | 47 | 23 | 9.8 |
 
 Against recorded s of 6 to 14: with r 4.9%, binding works at every recorded n. With r 2.13%, it works only at the 2% share, with about 12 spikes. With r 1.02%, it works nowhere in the recorded range. So binding at human values depends on one recorded quantity: strengthening per spike of CA3 recurrent synapses with mossy drive in the adult, in vivo.
+
+## Addition, 2026-11-28: threshold measured (E80)
+
+E80 confirmed the separation equation at every setting (within 9%). Holding switches over d' of about 4 to 5.7 rather than sharply at the derived 4.61. Holding 0.9 or more needs d' of about 5.4. With that working threshold the condition is **r · s · √n ≥ 6.0** (5.4 × 1.11), and the spikes needed per viewing rise by a factor of 1.18 (`results/e80.md`).

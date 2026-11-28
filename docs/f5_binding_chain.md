@@ -76,3 +76,14 @@ Feedforward input separates stored from other cells by about 2 sd per input (E76
 - The per-spike reading is the weak link. Hunt's 4.9% per spike comes from juvenile rat slices at 25 °C, and reading a compound EPSP rise per spike as a share of synapses switched is untested (grade C). Whether a CA3 cell fires about 11 spikes for one viewing is not yet read; the model's 6 spikes come from human medial temporal units (ledger 7.5).
 
 So the route is consistent by arithmetic. At the model's 3,400 cells it holds only at the edge even at f 0.7. It needs about 10,000 cells or more, or f near 0.7, or both.
+
+## Addition, 2026-11-28: the binding condition as one equation
+
+Variables: N CA3 cells; a share of cells per memory (0.02), so k = aN; p connection probability and w weight of the wiring stand-in (0.5 and 2); L potentiated over unpotentiated (1.78); r strengthening per postsynaptic spike (fraction of baseline); s spikes per viewing; σ1 the spread of recurrent input per active cell (9.18 / √68 = 1.11, measured, E75 capture); D* the separation a memory needs to hold itself (about 4.3, read from E79).
+
+- Share of pattern inputs strengthened: f = min(1, r s / (L − 1)).
+- Extra input to a memory cell: k p w (L − 1) f. Spread across other cells: σ1 √k.
+- Separation: d' = √(aN) · p w (L − 1) f / σ1, which below saturation is d' = √(aN) · p w · r s / σ1 (L cancels).
+- Holds when d' ≥ D*, so r s ≥ D* σ1 / (p w √(aN)), or N ≥ (D* σ1 / (p w r s))² / a.
+
+Worked values (p w = 1, σ1 1.11, D* 4.3): r s needed is 0.58 at 3,400 cells (f 0.74), 0.34 at 10,000 (f 0.43), 0.23 at 21,500 (f 0.30). Cells needed: about 305,000 at r 1.02% and s 6 (the model's values now), 13,200 at r 4.9% and s 6, and 3,900 at r 4.9% and s 11.

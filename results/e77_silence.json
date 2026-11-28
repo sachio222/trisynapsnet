@@ -1,0 +1,26 @@
+{
+ "u0.07_T0.68": {
+  "start_calls": 2,
+  "exact_copy_overlap": 0.382,
+  "joined_repeats": 41.9,
+  "athorny_joined_repeats": 0.0,
+  "spikes_per_joined_thorny": 1.33,
+  "silence_ranking_at_observed_k": {
+   "q": 1.3,
+   "agree": 0.842,
+   "exact": 0.386
+  }
+ },
+ "u0.19_T0.68": {
+  "start_calls": 2,
+  "exact_copy_overlap": 0.36,
+  "joined_repeats": 44.5,
+  "athorny_joined_repeats": 0.0,
+  "spikes_per_joined_thorny": 1.3,
+  "silence_ranking_at_observed_k": {
+   "q": 1.4,
+   "agree": 0.807,
+   "exact": 0.396
+  }
+ }
+}

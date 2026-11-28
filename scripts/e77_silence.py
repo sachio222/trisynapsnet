@@ -32,7 +32,8 @@ def main():
     inp.keep_fractions = qk.keep_recorded
     r47.install()
     e74.install()
-    fd.Fire.start = silent_start
+    # the S47 path installs e10_ci.start as Fire.start, which calls e10_ci._start
+    ci._start = silent_start
     cfg, base = pr.e34.setup(3)
     pr.e34.ARMS[:] = ["intact"]
     w = e76.filter_weights()

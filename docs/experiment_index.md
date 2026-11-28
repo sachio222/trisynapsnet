@@ -124,4 +124,5 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E73 | 2026-11-27 | E73 result: the model's dynamics use about half of better binding at low overlap and almost none at high overlap | `results/e73.md` | 1485d88 |
 | E74 | 2026-11-27 | E74 result: each firing CA3 cell sends about 1.6 spikes at recall, so the dynamics lose to static competition for a reason other than the random wiring | `results/e74.md` | af971bf |
 | E75 | 2026-11-27 | E75 result: rheobase biases which CA3 cells join at recall, but no single ranking of feedforward input reproduces the dynamics | `results/e75.md` | eb876d7 |
-| E76 |  | E76 result: the recall start gives perforant input a head start, and that explains which cells join | `results/e76.md` |  |
+| E76 | 2026-11-27 | E76 result: the recall start gives perforant input a head start, and that explains which cells join | `results/e76.md` | f7aaa2c |
+| E77 |  | E77 result: recall from silence picks stored cells more precisely, but fewer cells join at the old recall gain | `results/e77.md` |  |

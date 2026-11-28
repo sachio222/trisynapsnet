@@ -22,6 +22,7 @@ torch, fd, pr, sc, ci, inp, qk, r47, r37, e78 = e81.torch, e81.fd, e81.pr, e81.s
 CAP, KEEP, DYN = e81.CAP, e81.KEEP, e81.DYN
 N = 21500
 OUT = r37.RESULTS / "e82_inhibition.json"
+OUT83 = r37.RESULTS / "e83_watson.json"
 S_MODEL = fd.ATHORNY_INHIBITION
 ENDS = (fd.ATHORNY_INHIBITION_RANGE["apool_half"], fd.ATHORNY_INHIBITION_RANGE["apool_double"])
 E81_M = {"u0.07_T0.68": 0.5752, "u0.19_T0.68": 0.5381}
@@ -229,6 +230,30 @@ def main():
                 OUT.write_text(json.dumps(res, indent=1))
                 lo, hi = (mid, hi) if r["athorny_share_of_joined"] >= 0.5 else (lo, mid)
             row["s_star"] = round(0.5 * (lo + hi), 3)
+        elif mode == "watson":
+            # E83 (docs/e83_protocol.md): wiring drawn from Watson 2025 rates
+            c["rates"] = fd.WATSON_RATES
+            out83 = json.loads(OUT83.read_text()) if OUT83.is_file() else {}
+            row83 = out83.setdefault(cond, {})
+            todo = [(S_MODEL, "control"), (S_MODEL, "0.29")]
+            if cond == "u0.07_T0.68":
+                todo += [(0.91, "control"), (0.52, "control")]
+            if "e84" in sys.argv[1:]:
+                # E84 (docs/e84_protocol.md): recorded strengthening ends, Watson wiring, s 1.83
+                OUT84 = r37.RESULTS / "e84_watson_ends.json"
+                out83, row83 = (json.loads(OUT84.read_text()) if OUT84.is_file() else {}), None
+                row83 = out83.setdefault(cond, {})
+                todo = [(S_MODEL, "0.74"), (S_MODEL, "0.23")]
+                OUT83_here = OUT84
+            else:
+                OUT83_here = OUT83
+            for s, arm in todo:
+                r = arm_run(c, arm, s)
+                r["rates"] = "watson"
+                row83["{}_s{:.2f}".format(arm, s)] = r
+                print(cond, json.dumps({k: v for k, v in r.items() if k != "bisection"}), flush=True)
+                OUT83_here.write_text(json.dumps(out83, indent=1))
+            continue
         OUT.write_text(json.dumps(res, indent=1))
 
 

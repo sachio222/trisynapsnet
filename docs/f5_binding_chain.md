@@ -134,3 +134,17 @@ Against recorded s of 6 to 14: with r 4.9%, binding works at every recorded n. W
 ## Addition, 2026-11-28: threshold measured (E80)
 
 E80 confirmed the separation equation at every setting (within 9%). Holding switches over d' of about 4 to 5.7 rather than sharply at the derived 4.61. Holding 0.9 or more needs d' of about 5.4. With that working threshold the condition is **r · s · √n ≥ 6.0** (5.4 × 1.11), and the spikes needed per viewing rise by a factor of 1.18 (`results/e80.md`).
+
+## Addition, 2026-11-28: the recordings give a step, not a rate per spike
+
+`docs/sources/ca3_recurrent_ltp_per_spike.md` finds no adult, warm value per counted spike. The recordings show a threshold, then a ceiling reached within one brief burst protocol. Single spikes alone give nothing. One theta-burst epoch saturates adult LTP (Yang 2013). The same spike count gives 127% or 173% in Hunt 2013. About 29% of unitary connections could not be potentiated (Debanne 1999). So r · s is replaced by the total strengthening per viewing, T: 0 below the threshold, Tmax above it.
+
+**Condition:** T · √n ≥ 6.0, so T ≥ 0.29 at n 430, 0.41 at n 215, 0.56 at n 116.
+
+| Recorded Tmax | Value | Grade | Meets n 430 / 215 / 116 |
+|---|---|---|---|
+| Adult rat slices, 30 °C, theta burst (Yang 2013) | 0.23 to 0.29 | B | at the edge / no / no |
+| Adult rat in vivo, two 1 s trains at 100 Hz (Ballesteros 2012) | 0.74 ± 0.54, n 4 | C | yes / yes / yes |
+| Juvenile rat slices, 33 °C, 300 pairings (Mishra 2016) | 1.02 | B | yes, above the cap of 0.78 |
+
+At recorded adult values, one viewing binds a memory only at the edge: at the human count with 2% of cells per memory, and with the slice ceiling. The sparser per-event shares recorded (0.5% to 1%) fall short unless the in vivo value holds. Still open: whether a natural viewing of 5 to 15 spikes crosses the threshold. In awake adult rats, a weak tetanus gives lasting LTP only during novelty (Hagena 2011), and the task's pictures are novel.

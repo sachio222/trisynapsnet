@@ -191,3 +191,7 @@ The model's 1.83 lies between the two. So once in place, the memory state holds.
 2. Recurrent drive: the athorny-to-athorny rate over the athorny-to-thorny rate is at most 1.83 (A→A at most 0.073 with A→T 0.04). Both recorded datasets lie far above (3.75 and 12.6), so this way out is outside the recordings.
 
 So the next value to find is recorded inhibition onto athorny against thorny CA3 cells, per unit of CA3 output, and whether athorny cells recruit their own feedback inhibition.
+
+## Addition, 2026-11-28: the need measured (E82)
+
+In the dynamics the switch lies at s* = 2.26, between the two-state bounds s_M (1.07 to 1.38) and s_A (3.1, measured with feedforward input). Recall from silence is a race at onset: from 2.26 up, inhibition stops athorny cells before their own bursts build the recurrent input that holds an athorny state (0.98 of their excitation), and thorny memory cells, with three times the feedforward input, cross first. Recorded inhibition onto athorny over thorny cells is 0.52 and 0.91 in functional measurements (grade B) and 1.83 to 2.08 in synapse counts (grade C), so the need lies outside the functional recordings (`results/e82.md`, `docs/sources/ca3_inhibition_by_type.md`). The next quantity is athorny cells' excitation: recorded spontaneous excitation onto deep cells is 0.29 of that onto superficial cells (Watson 2025), while the model's connection rates give athorny cells 1.70 times the recurrent input of thorny cells.

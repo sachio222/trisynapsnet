@@ -1,0 +1,80 @@
+{
+ "u0.07_T0.68_model": {
+  "mean_W": {},
+  "best_overlap": {
+   "repeat": 0.412,
+   "lure": 0.296,
+   "foil": 0.138
+  },
+  "paired_overlap": {
+   "repeat": 0.412,
+   "lure": 0.295,
+   "foil": NaN
+  },
+  "final_cells": {
+   "repeat": 61.906,
+   "lure": 62.516,
+   "foil": 59.703
+  }
+ },
+ "u0.07_T0.68_top_edge": {
+  "mean_W": {
+   "mean_W_before": 1.0407360792160034,
+   "mean_W_after": 1.056252121925354
+  },
+  "best_overlap": {
+   "repeat": 0.494,
+   "lure": 0.319,
+   "foil": 0.148
+  },
+  "paired_overlap": {
+   "repeat": 0.494,
+   "lure": 0.318,
+   "foil": NaN
+  },
+  "final_cells": {
+   "repeat": 70.672,
+   "lure": 69.125,
+   "foil": 66.609
+  }
+ },
+ "u0.19_T0.68_model": {
+  "mean_W": {},
+  "best_overlap": {
+   "repeat": 0.375,
+   "lure": 0.264,
+   "foil": 0.17
+  },
+  "paired_overlap": {
+   "repeat": 0.375,
+   "lure": 0.261,
+   "foil": NaN
+  },
+  "final_cells": {
+   "repeat": 69.594,
+   "lure": 69.453,
+   "foil": 67.906
+  }
+ },
+ "u0.19_T0.68_top_edge": {
+  "mean_W": {
+   "mean_W_before": 1.0404796600341797,
+   "mean_W_after": 1.0556561946868896
+  },
+  "best_overlap": {
+   "repeat": 0.387,
+   "lure": 0.262,
+   "foil": 0.172
+  },
+  "paired_overlap": {
+   "repeat": 0.387,
+   "lure": 0.259,
+   "foil": NaN
+  },
+  "final_cells": {
+   "repeat": 77.609,
+   "lure": 77.078,
+   "foil": 76.203
+  }
+ }
+}

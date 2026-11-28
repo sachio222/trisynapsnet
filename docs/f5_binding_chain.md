@@ -195,3 +195,16 @@ So the next value to find is recorded inhibition onto athorny against thorny CA3
 ## Addition, 2026-11-28: the need measured (E82)
 
 In the dynamics the switch lies at s* = 2.26, between the two-state bounds s_M (1.07 to 1.38) and s_A (3.1, measured with feedforward input). Recall from silence is a race at onset: from 2.26 up, inhibition stops athorny cells before their own bursts build the recurrent input that holds an athorny state (0.98 of their excitation), and thorny memory cells, with three times the feedforward input, cross first. Recorded inhibition onto athorny over thorny cells is 0.52 and 0.91 in functional measurements (grade B) and 1.83 to 2.08 in synapse counts (grade C), so the need lies outside the functional recordings (`results/e82.md`, `docs/sources/ca3_inhibition_by_type.md`). The next quantity is athorny cells' excitation: recorded spontaneous excitation onto deep cells is 0.29 of that onto superficial cells (Watson 2025), while the model's connection rates give athorny cells 1.70 times the recurrent input of thorny cells.
+
+## Addition, 2026-11-28: the need under the other recorded wiring (Watson 2025)
+
+The model's recurrent rates by type come from Sammons 2024 (A→A 15%, T→A 11%, T→T 8%, A→T 4%). Watson 2025 measured, in local pairs, A→A 2.25%, T→A 3.0%, T→T 3.6%, A→T 0.18% (`foundations.WATSON_RATES`, already a declared range, `rates_watson`). As expected input per active presynaptic cell over T→T:
+
+| | e_AA | e_TA | e_TT | e_AT | In-degree onto athorny / thorny (24% athorny) | Athorny share of an athorny cell's recurrent input |
+|---|---|---|---|---|---|---|
+| Sammons | 1.875 | 1.375 | 1 | 0.50 | 1.70 | 0.30 |
+| Watson | 0.618 | 0.832 | 1 | 0.049 | 1.01 | 0.19 |
+
+The race at onset (E82) is won by athorny cells when their own loop, e_AA per unit of athorny output, outgrows the inhibition that output brings onto them, s per unit. So the need scales with e_AA: s* ≈ 2.26 × 0.618 / 1.875 = **0.74** under Watson rates. The memory state holds if s ≥ e_TA / (1 + T) = 0.83 (T 0) or 0.64 (T 0.29) in the recurrent limit, with feedforward input lowering it further. The s_A limit, e_AA / e_AT = 12.6, is larger, but E82 showed s_A is not what recall from silence needs.
+
+Against recorded inhibition (0.52 and 0.91 functional, 1.83 to 2.08 counts), 0.74 lies inside the range, and the model's 1.83 is above it. So under Watson's wiring thorny memory cells should win at the model's own inhibition. Assumption: the fitted recall gain changes little between wirings (E82: 0.47 to 0.54 across s). Checked in E83.

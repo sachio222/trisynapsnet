@@ -50,3 +50,29 @@ The separation the recurrent input gives a stored cell without a plateau is d' =
 | 430 (human count, ledger 7.2) | 1.07 | 2.24 | 13.7 |
 
 Feedforward input separates stored from other cells by about 2 sd per input (E76: perforant 92 against 65, sd 14; mossy 86 against 38, sd 24). So recall needs a recurrent d' of roughly 2 to 4 on top of it. At the human count the upper recorded f gives 2.2, at the edge of the need; at the model's count no recorded f gets above 0.63. The part that blocks binding most clearly is the model's scale: 34 pattern inputs per cell against about 430. A 68-cell pattern can supply at most 68 inputs, so reaching 430 at 2% activity needs at least about 21,500 CA3 cells even if every pair is connected, and the recorded sparse wiring needs more. The reading of f is the second part, at the edge either way.
+
+## Addition, 2026-11-28: does mossy-driven strengthening on every stored cell make sense, by arithmetic?
+
+**Holding rule read from E79.** A core of active stored cells holds itself when each core cell's input from the active core stands about 4.3 sd or more above other cells. Core d' is the active share times the full-pattern d'. The cases:
+
+| E79 case | Core d' | Result |
+|---|---|---|
+| 10,000 cells, P 0.30 | 0.3 × 9.9 = 3.0 | lost (0.07 to 0.11) |
+| 3,400 cells, P 0.70 | 0.7 × 5.8 = 4.1 | partly held (0.28 to 0.31) |
+| 21,500 cells, P 0.30 | 0.3 × 14.6 = 4.4 | held (0.31 to 0.35) |
+| 10,000 cells, P 0.70 | 0.7 × 9.9 = 6.9 | held (0.71 to 0.73) |
+
+**With a share f of pattern inputs strengthened on every stored cell** (no plateau split), the whole pattern is the core, and d' = 5.8 f √(N/3,400):
+
+| CA3 cells | f 0.38 (Hunt 2013 read at 6 spikes) | f 0.7 (about 11 spikes) |
+|---|---|---|
+| 3,400 | 2.2: lost | 4.1: at the edge, partly held |
+| 10,000 | 3.8: at the edge | 6.9: held |
+| 21,500 | 5.5: held | 10.2: held |
+
+**Consistency checks.**
+- Interference stays small: at f 0.7, one list of 128 patterns strengthens 1 − exp(−128 × 0.02² × 0.7) = 3.5% of connected pairs.
+- The share needed agrees with two other readings: more than 70% of CA3 must be plasticity-competent for new learning (Rajji 2006, grade C as a share), and Arc marks about 0.70 of the ensemble after one lap (grade B, a marker).
+- The per-spike reading is the weak link. Hunt's 4.9% per spike comes from juvenile rat slices at 25 °C, and reading a compound EPSP rise per spike as a share of synapses switched is untested (grade C). Whether a CA3 cell fires about 11 spikes for one viewing is not yet read; the model's 6 spikes come from human medial temporal units (ledger 7.5).
+
+So the route is consistent by arithmetic. At the model's 3,400 cells it holds only at the edge even at f 0.7. It needs about 10,000 cells or more, or f near 0.7, or both.

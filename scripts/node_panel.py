@@ -23,6 +23,7 @@ FAMILIES = [  # panel id, model state, files, what the run was
     ("N47", "S47", "e47_evaluation", "E47 evaluation lists"),
     ("N52", "S52", "e52_evaluation", "E52 and E53 evaluation lists (unseen, 80 per condition)"),
     ("N54", "S52, half of DG removed", "e54_evaluation", "E54 evaluation lists (8 per condition)"),
+    ("N71", "S52, background input", "e71_evaluation", "E71 evaluation lists with background input (80 per condition)"),
 ]
 T = {0: "repeat", 1: "lure", 2: "foil", 3: "close lure"}
 
@@ -106,13 +107,18 @@ def panel(lists):
 
 
 def answers(pid, cond):
-    files = {"N52": ["e52_scores.json", "e53_scores.json"], "N54": ["e54_scores.json"]}.get(pid, [])
+    files = {"N52": ["e52_scores.json", "e53_scores.json"], "N54": ["e54_scores.json"], "N71": ["e71_scores.json"]}.get(pid, [])
     out = []
     for f in files:
         d = json.loads((RES / f).read_text())
         if cond not in d:
             continue
         c = d[cond]
+        if pid == "N71":
+            for arm in ("intact", "no_dg"):
+                for nm in ("repeat", "lure", "foil"):
+                    out.append({"node": "Answers, " + arm.replace("_", " "), "measurement": nm + " old / similar / new", "value": c[arm][nm]})
+            continue
         if pid == "N54":
             for nm in ("repeat", "lure", "foil"):
                 out.append({"node": "Answers, intact criteria", "measurement": nm + " old / similar / new", "value": c["intact_criteria"][nm]})

@@ -1,0 +1,190 @@
+  cand_p0.30: 24 s
+u0.07_T0.68 R 0.8 background 0 1 B repeat 0.325 lure 0.244 foil 0.130 50 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 background 0 2 B repeat 0.334 lure 0.259 foil 0.134 31 s
+  cand_p0.30: 13 s
+u0.07_T0.68 R 0.8 background 0 3 B repeat 0.358 lure 0.256 foil 0.136 32 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 background 0 4 B repeat 0.344 lure 0.255 foil 0.140 29 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 background 0 5 B repeat 0.340 lure 0.261 foil 0.133 28 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 background 0 6 B repeat 0.329 lure 0.261 foil 0.145 29 s
+  cand_p0.30: 14 s
+u0.07_T0.68 R 0.8 background 0 7 B repeat 0.352 lure 0.254 foil 0.149 30 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 background 1 0 B repeat 0.337 lure 0.246 foil 0.132 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 background 1 1 B repeat 0.352 lure 0.254 foil 0.144 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 background 1 2 B repeat 0.342 lure 0.256 foil 0.132 26 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 background 1 3 B repeat 0.338 lure 0.260 foil 0.134 26 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 background 1 4 B repeat 0.345 lure 0.259 foil 0.144 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 background 1 5 B repeat 0.352 lure 0.269 foil 0.143 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 background 1 6 B repeat 0.343 lure 0.253 foil 0.139 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 background 1 7 B repeat 0.341 lure 0.243 foil 0.128 26 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 500 0 B repeat 0.345 lure 0.252 foil 0.142 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 500 1 B repeat 0.358 lure 0.264 foil 0.132 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 500 2 B repeat 0.347 lure 0.263 foil 0.145 26 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 500 3 B repeat 0.323 lure 0.247 foil 0.140 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 500 4 B repeat 0.342 lure 0.254 foil 0.144 28 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 500 5 B repeat 0.324 lure 0.265 foil 0.133 29 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 500 6 B repeat 0.345 lure 0.262 foil 0.140 26 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 500 7 B repeat 0.331 lure 0.261 foil 0.134 28 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 0 B repeat 0.325 lure 0.246 foil 0.136 26 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 1 B repeat 0.333 lure 0.257 foil 0.134 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 2 B repeat 0.341 lure 0.252 foil 0.145 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 3 B repeat 0.338 lure 0.258 foil 0.137 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 4 B repeat 0.337 lure 0.262 foil 0.135 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 5 B repeat 0.340 lure 0.270 foil 0.134 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 6 B repeat 0.334 lure 0.253 foil 0.143 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 501 7 B repeat 0.335 lure 0.271 foil 0.133 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 502 0 B repeat 0.320 lure 0.262 foil 0.131 27 s
+  cand_p0.30: 9 s
+u0.07_T0.68 R 0.8 evaluation 502 1 B repeat 0.334 lure 0.253 foil 0.138 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 502 2 B repeat 0.351 lure 0.265 foil 0.145 26 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 502 3 B repeat 0.343 lure 0.270 foil 0.136 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 502 4 B repeat 0.338 lure 0.260 foil 0.148 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 502 5 B repeat 0.333 lure 0.262 foil 0.140 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 502 6 B repeat 0.356 lure 0.272 foil 0.146 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 502 7 B repeat 0.342 lure 0.258 foil 0.142 26 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 503 0 B repeat 0.342 lure 0.254 foil 0.143 27 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 503 1 B repeat 0.337 lure 0.248 foil 0.134 28 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 503 2 B repeat 0.326 lure 0.262 foil 0.133 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 503 3 B repeat 0.358 lure 0.268 foil 0.141 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 503 4 B repeat 0.347 lure 0.253 foil 0.143 27 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 503 5 B repeat 0.342 lure 0.262 foil 0.137 28 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 503 6 B repeat 0.350 lure 0.249 foil 0.141 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 503 7 B repeat 0.336 lure 0.268 foil 0.137 28 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 504 0 B repeat 0.335 lure 0.247 foil 0.133 31 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 504 1 B repeat 0.349 lure 0.257 foil 0.132 29 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 504 2 B repeat 0.344 lure 0.256 foil 0.145 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 504 3 B repeat 0.341 lure 0.261 foil 0.138 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 504 4 B repeat 0.330 lure 0.252 foil 0.141 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 504 5 B repeat 0.348 lure 0.237 foil 0.135 28 s
+  cand_p0.30: 13 s
+u0.07_T0.68 R 0.8 evaluation 504 6 B repeat 0.334 lure 0.261 foil 0.154 30 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 504 7 B repeat 0.330 lure 0.259 foil 0.141 28 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 505 0 B repeat 0.361 lure 0.257 foil 0.140 28 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 505 1 B repeat 0.345 lure 0.263 foil 0.142 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 505 2 B repeat 0.354 lure 0.257 foil 0.144 26 s
+  cand_p0.30: 9 s
+u0.07_T0.68 R 0.8 evaluation 505 3 B repeat 0.355 lure 0.248 foil 0.137 28 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 505 4 B repeat 0.339 lure 0.255 foil 0.135 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 505 5 B repeat 0.330 lure 0.262 foil 0.137 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 505 6 B repeat 0.347 lure 0.255 foil 0.135 30 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 505 7 B repeat 0.326 lure 0.255 foil 0.140 31 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 506 0 B repeat 0.353 lure 0.260 foil 0.136 29 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 506 1 B repeat 0.327 lure 0.279 foil 0.148 29 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 506 2 B repeat 0.337 lure 0.257 foil 0.132 26 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 506 3 B repeat 0.354 lure 0.270 foil 0.158 25 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 506 4 B repeat 0.344 lure 0.263 foil 0.134 26 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 506 5 B repeat 0.336 lure 0.270 foil 0.144 26 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 506 6 B repeat 0.333 lure 0.258 foil 0.132 25 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 506 7 B repeat 0.348 lure 0.264 foil 0.131 27 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 507 0 B repeat 0.344 lure 0.248 foil 0.138 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 507 1 B repeat 0.347 lure 0.259 foil 0.145 30 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 507 2 B repeat 0.335 lure 0.252 foil 0.139 27 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 507 3 B repeat 0.350 lure 0.265 foil 0.136 28 s
+  cand_p0.30: 13 s
+u0.07_T0.68 R 0.8 evaluation 507 4 B repeat 0.340 lure 0.245 foil 0.138 30 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 507 5 B repeat 0.349 lure 0.265 foil 0.141 28 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 507 6 B repeat 0.349 lure 0.260 foil 0.131 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 507 7 B repeat 0.356 lure 0.247 foil 0.142 25 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 508 0 B repeat 0.345 lure 0.250 foil 0.150 26 s
+  cand_p0.30: 15 s
+u0.07_T0.68 R 0.8 evaluation 508 1 B repeat 0.349 lure 0.247 foil 0.141 32 s
+  cand_p0.30: 12 s
+u0.07_T0.68 R 0.8 evaluation 508 2 B repeat 0.332 lure 0.246 foil 0.138 31 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 508 3 B repeat 0.339 lure 0.253 foil 0.136 28 s
+  cand_p0.30: 11 s
+u0.07_T0.68 R 0.8 evaluation 508 4 B repeat 0.338 lure 0.262 foil 0.149 29 s
+  cand_p0.30: 438 s
+u0.07_T0.68 R 0.8 evaluation 508 5 B repeat 0.350 lure 0.251 foil 0.137 1056 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 508 6 B repeat 0.350 lure 0.273 foil 0.134 27 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 508 7 B repeat 0.347 lure 0.266 foil 0.148 26 s
+  cand_p0.30: 10 s
+u0.07_T0.68 R 0.8 evaluation 509 0 B repeat 0.325 lure 0.263 foil 0.137 26 s
+  cand_p0.30: 31 s
+u0.07_T0.68 R 0.8 evaluation 509 1 B repeat 0.336 lure 0.254 foil 0.134 54 s
+  cand_p0.30: 73 s
+u0.07_T0.68 R 0.8 evaluation 509 2 B repeat 0.346 lure 0.262 foil 0.134 122 s
+  cand_p0.30: 116 s
+u0.07_T0.68 R 0.8 evaluation 509 3 B repeat 0.344 lure 0.242 foil 0.143 219 s
+  cand_p0.30: 110 s
+u0.07_T0.68 R 0.8 evaluation 509 4 B repeat 0.343 lure 0.260 foil 0.137 239 s
+  cand_p0.30: 72 s
+u0.07_T0.68 R 0.8 evaluation 509 5 B repeat 0.339 lure 0.271 foil 0.142 123 s
+  cand_p0.30: 9 s
+u0.07_T0.68 R 0.8 evaluation 509 6 B repeat 0.330 lure 0.259 foil 0.139 23 s
+  cand_p0.30: 9 s
+u0.07_T0.68 R 0.8 evaluation 509 7 B repeat 0.337 lure 0.260 foil 0.131 23 s

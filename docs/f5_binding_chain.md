@@ -107,3 +107,26 @@ r · s · √N ≥ D* σ1 / (p w √a) = 36.1, with the cap r s ≤ L − 1 = 0.
 | Minimum CA3 size | N ≥ (36.1 / (r s))² | 348,000 at r 1.02%, s 6 (model now); 15,100 at r 4.9%, s 6; 4,470 at r 4.9%, s 11; 2,140 at the cap |
 | Minimum spikes per viewing | s ≥ 36.1 / (r √N) | 3,400 cells: 61, 29, 13 at r 1.02%, 2.13%, 4.9%; 10,000 cells: 35, 17, 7.4; 21,500 cells: 24, 12, 5.0 |
 | Minimum strengthening per spike at s 6 | r ≥ 36.1 / (6 √N) | 10.3% at 3,400 cells (above every recorded value); 6.0% at 10,000; 4.1% at 21,500 |
+
+## Addition, 2026-11-28: the condition in recorded units, solved at human values
+
+Written per unitary synapse, the model's size drops out. Let n be the number of unitary recurrent synapses a CA3 cell receives from the other cells of its own memory (n = a N c, with c the connection probability). Then
+
+d' = √n · r s / σu ≥ D*, so **r · s · √n ≥ D* σu = 4.6 × 1.11 = 5.1**, with r s ≤ L − 1 = 0.78, which also gives n ≥ 43.
+
+σu = 1.11 is the spread per unitary input relative to a binomial count, measured from the model's weights with one list of interference. The model at 3,400 cells has n = 68 (34 connected cells at weight 2).
+
+Recorded values:
+- **n:** about 430 at human count with 2% of cells per memory (313 to 515; ledger 1.2 and 7.2). The 2% share is contradicted: per event, recordings give 0.54% (human medial temporal units per picture) to 1.0% (per ripple), so n is about 116 to 215.
+- **r:** 1.02% and 2.13% per spike (Kobayashi and Poo 2004), 4.9% (Hunt 2013); grade B as LTP values, C as per-spike shares.
+- **s:** a picture is viewed for about 2 s (ledger 9.3). In-field CA3 rates of 5.1 to 7.1 Hz (Mizuseki 2012, in `docs/sources/ca3_binding_share.md`) give about 10 to 14 spikes if the cell fires throughout; the model uses 6 (human medial temporal units).
+
+Spikes needed, s ≥ 5.1 / (r √n):
+
+| n (share per memory) | r 1.02% | r 2.13% | r 4.9% |
+|---|---|---|---|
+| 430 (2%) | 24 | 12 | 5.0 |
+| 215 (1%) | 34 | 16 | 7.1 |
+| 116 (0.54%) | 47 | 23 | 9.8 |
+
+Against recorded s of 6 to 14: with r 4.9%, binding works at every recorded n. With r 2.13%, it works only at the 2% share, with about 12 spikes. With r 1.02%, it works nowhere in the recorded range. So binding at human values depends on one recorded quantity: strengthening per spike of CA3 recurrent synapses with mossy drive in the adult, in vivo.

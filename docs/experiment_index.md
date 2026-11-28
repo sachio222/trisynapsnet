@@ -121,4 +121,5 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E69 | 2026-11-27 | E69 and E70 arithmetic (F4): the vision network's pair similarity is unrelated to people's; ranked by people's ratings, half of the lure gradient appears | `results/e69.md` | c75e90c |
 | E71 | 2026-11-27 | E71 result: with background input, varied repeats keep people's answers on unseen lists; every prediction held | `results/e71.md` | a6868df |
 | E72 | 2026-11-27 | E72 range test on paper (F5): at the top of the recorded range of one-viewing binding, CA3 completes an exact copy to 0.83 to 0.87; varied repeats rise less, lures barely move | `results/e72.md` | 4d60f46 |
-| E73 |  | E73 result: the model's dynamics use about half of better binding at low overlap and almost none at high overlap | `results/e73.md` |  |
+| E73 | 2026-11-27 | E73 result: the model's dynamics use about half of better binding at low overlap and almost none at high overlap | `results/e73.md` | 1485d88 |
+| E74 |  | E74 result: each firing CA3 cell sends about 1.6 spikes at recall, so the dynamics lose to static competition for a reason other than the random wiring | `results/e74.md` |  |

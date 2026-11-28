@@ -148,3 +148,46 @@ E80 confirmed the separation equation at every setting (within 9%). Holding swit
 | Juvenile rat slices, 33 °C, 300 pairings (Mishra 2016) | 1.02 | B | yes, above the cap of 0.78 |
 
 At recorded adult values, one viewing binds a memory only at the edge: at the human count with 2% of cells per memory, and with the slice ceiling. The sparser per-event shares recorded (0.5% to 1%) fall short unless the in vivo value holds. Still open: whether a natural viewing of 5 to 15 spikes crosses the threshold. In awake adult rats, a weak tetanus gives lasting LTP only during novelty (Hagena 2011), and the task's pictures are novel.
+
+## Addition, 2026-11-28: what athorny cells need, relative to thorny cells, for a thorny memory to win at recall (F17)
+
+E81 found that at 21,500 cells athorny cells take every place at recall under one pooled inhibition. This link solves the factor s by which an athorny cell's share of the pooled feedback inhibition must exceed a thorny cell's (the model's `ATHORNY_INHIBITION`, 1.83, from Zheng perisomatic synapse counts; declared ends 0.92 and 3.66) for the thorny memory cells to take the places instead.
+
+**Terms.** Each cell's net input is E − s I, with E its excitation, I the pooled feedback inhibition (gain times all cells' output; the gain is fitted so 2% of cells join) and s = 1 for thorny cells. A cell joins if its net input stays above j θ long enough for one spike, θ its rheobase, j its type's multiple (an athorny cell bursts at onset, so j_A is near 1; a thorny cell needs a sustained rate, so j_T is larger). E = F + R: F feedforward (perforant for both types; mossy only onto thorny cells), R recurrent.
+
+**Recurrent input by type, from the wiring.** Expected input per active presynaptic cell, as a share of the thorny-to-thorny rate (Sammons 2024; `type_scales`):
+
+| Onto \ from | athorny | thorny |
+|---|---|---|
+| athorny | e_AA = 0.15 / 0.08 = 1.875 | e_TA = 0.11 / 0.08 = 1.375 |
+| thorny | e_AT = 0.04 / 0.08 = 0.50 | e_TT = 1.00, times (1 + T) between cells of one memory |
+
+Check against E81: connected weight per cell is 1.495 N onto an athorny cell and 0.88 N onto a thorny one, so 32,140 and 18,920 at 21,500 cells and a mean of 22,090. E81 measured 32,147 for the joined cells (all athorny) and 22,086 for all cells.
+
+**Two states compete under one I.** Let R_M be the summed output of the thorny memory cells when they are the active set, and R_A that of an athorny set when it is.
+
+- Memory state: a memory cell has F_m + (1 + T) R_M − I; an athorny cell F_a + 1.375 R_M − s I.
+- Athorny state: a member has F_a + 1.875 R_A − s I; a thorny memory cell F_m + 0.50 R_A − I.
+
+The memory state holds against athorny cells if
+
+s ≥ s_M = (F_a + 1.375 R_M − j_A θ_a) / (F_m + (1 + T) R_M − j_T θ_m).
+
+Recall from silence reaches the memory state only if the athorny state cannot hold, that is if, at the inhibition that keeps the athorny members at their join level, the thorny memory cells are above theirs:
+
+s ≥ s_A = (F_a + 1.875 R_A − j_A θ_a) / (F_m + 0.50 R_A − j_T θ_m).
+
+**Limits where recurrent input dominates.** E81's recurrent input per cell is 6.3 times larger at 21,500 cells than at 3,400. Where R ≫ F and j θ:
+
+- s_A → e_AA / e_AT = 0.15 / 0.04 = **3.75**;
+- s_M → 1.375 / (1 + T) = 1.38 at T 0, 1.07 at T 0.29, 0.79 at T 0.74.
+
+The model's 1.83 lies between the two. So once in place, the memory state holds. But the athorny state also holds, and recall from silence reaches it first: athorny rheobase is 0.40 of thorny, and athorny cells burst at onset (143 Hz) while thorny cells do not. The network is bistable, and from silence athorny cells win. This matches E81: an athorny takeover at every T, with different athorny cells for each item.
+
+**What the limit says.** The need is set by the recorded ratio of athorny-to-athorny over athorny-to-thorny connection rates, 3.75 (Sammons 2024; the depth-sorted rates of Watson 2025 give 9/400 against 1/561, which is 12.6). It does not depend on T, on outputs or on rheobase in the limit. The declared double, 3.66, sits just below 3.75. Feedforward input moves the need: mossy input onto thorny cells only (F_m > F_a) lowers s_A, and a larger join level for thorny cells (j_T θ_m > j_A θ_a) raises it. Neither F nor j by type at 21,500 cells is in a saved file, so the first step of E82 measures them at E81's fitted state.
+
+**Two ways out, stated as quantities.**
+1. Inhibition: athorny cells receive at least about 3.75 times the feedback inhibition of a thorny cell per unit of CA3 output. Recorded so far: 1.83 from perisomatic synapse counts only (Zheng 2026); dendritic inhibition, unitary IPSC size by type, and which interneurons athorny cells recruit are unread.
+2. Recurrent drive: the athorny-to-athorny rate over the athorny-to-thorny rate is at most 1.83 (A→A at most 0.073 with A→T 0.04). Both recorded datasets lie far above (3.75 and 12.6), so this way out is outside the recordings.
+
+So the next value to find is recorded inhibition onto athorny against thorny CA3 cells, per unit of CA3 output, and whether athorny cells recruit their own feedback inhibition.

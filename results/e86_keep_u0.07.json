@@ -1,0 +1,236 @@
+{
+ "u0.07_T0.68": {
+  "0.74_mossy0.2": {
+   "N": 21500,
+   "arm": "0.74",
+   "s": 1.828,
+   "d_measured": 8.82,
+   "m": 0.4629,
+   "bisection": [
+    [
+     0.0,
+     21500.0
+    ],
+    [
+     0.5,
+     104.9
+    ],
+    [
+     0.25,
+     16369.2
+    ],
+    [
+     0.375,
+     13298.3
+    ],
+    [
+     0.4375,
+     1366.5
+    ],
+    [
+     0.4688,
+     331.4
+    ],
+    [
+     0.4531,
+     653.6
+    ],
+    [
+     0.4609,
+     460.6
+    ],
+    [
+     0.4648,
+     390.1
+    ],
+    [
+     0.4629,
+     423.6
+    ]
+   ],
+   "joined_all": 423.6,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.563,
+   "stored_share_of_joined": 0.457,
+   "foil_best_overlap": 0.089,
+   "phi_repeat": 0.4973,
+   "phi_lure": 0.2248,
+   "phi_foil": 0.0289,
+   "ca3_keep": 0.4182,
+   "keep_ratio": 0.614,
+   "lures": 64,
+   "seconds": 697.8,
+   "rates": "watson",
+   "mossy_recall": 0.2
+  },
+  "control_mossy0.2": {
+   "N": 21500,
+   "arm": "control",
+   "s": 1.828,
+   "d_measured": 4.6,
+   "m": 0.4453,
+   "bisection": [
+    [
+     0.0,
+     21500.0
+    ],
+    [
+     0.5,
+     48.1
+    ],
+    [
+     0.25,
+     16369.9
+    ],
+    [
+     0.375,
+     11376.4
+    ],
+    [
+     0.4375,
+     641.9
+    ],
+    [
+     0.4688,
+     144.8
+    ],
+    [
+     0.4531,
+     293.8
+    ],
+    [
+     0.4453,
+     431.1
+    ]
+   ],
+   "joined_all": 431.1,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.482,
+   "stored_share_of_joined": 0.41,
+   "foil_best_overlap": 0.09,
+   "phi_repeat": 0.4325,
+   "phi_lure": 0.2007,
+   "phi_foil": 0.0245,
+   "ca3_keep": 0.4319,
+   "keep_ratio": 0.634,
+   "lures": 64,
+   "seconds": 563.7,
+   "rates": "watson",
+   "mossy_recall": 0.2
+  },
+  "0.74_mossy1.0": {
+   "N": 21500,
+   "arm": "0.74",
+   "s": 1.828,
+   "d_measured": 8.82,
+   "m": 0.7539,
+   "bisection": [
+    [
+     0.0,
+     21500.0
+    ],
+    [
+     0.5,
+     11809.8
+    ],
+    [
+     0.75,
+     438.3
+    ],
+    [
+     0.875,
+     255.5
+    ],
+    [
+     0.8125,
+     327.5
+    ],
+    [
+     0.7812,
+     376.8
+    ],
+    [
+     0.7656,
+     405.5
+    ],
+    [
+     0.7578,
+     421.7
+    ],
+    [
+     0.7539,
+     430.3
+    ]
+   ],
+   "joined_all": 430.3,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.877,
+   "stored_share_of_joined": 0.724,
+   "foil_best_overlap": 0.108,
+   "phi_repeat": 0.7957,
+   "phi_lure": 0.2328,
+   "phi_foil": 0.0208,
+   "ca3_keep": 0.2735,
+   "keep_ratio": 0.401,
+   "lures": 64,
+   "seconds": 274.1,
+   "rates": "watson",
+   "mossy_recall": 1.0
+  },
+  "control_mossy1.0": {
+   "N": 21500,
+   "arm": "control",
+   "s": 1.828,
+   "d_measured": 4.6,
+   "m": 0.7109,
+   "bisection": [
+    [
+     0.0,
+     21500.0
+    ],
+    [
+     0.5,
+     7429.5
+    ],
+    [
+     0.75,
+     346.9
+    ],
+    [
+     0.625,
+     771.4
+    ],
+    [
+     0.6875,
+     487.6
+    ],
+    [
+     0.7188,
+     406.9
+    ],
+    [
+     0.7031,
+     443.7
+    ],
+    [
+     0.7109,
+     424.9
+    ]
+   ],
+   "joined_all": 424.9,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.669,
+   "stored_share_of_joined": 0.614,
+   "foil_best_overlap": 0.098,
+   "phi_repeat": 0.6339,
+   "phi_lure": 0.1814,
+   "phi_foil": 0.0161,
+   "ca3_keep": 0.2676,
+   "keep_ratio": 0.393,
+   "lures": 64,
+   "seconds": 276.9,
+   "rates": "watson",
+   "mossy_recall": 1.0
+  }
+ }
+}

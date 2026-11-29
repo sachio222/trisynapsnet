@@ -134,3 +134,4 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E83 | 2026-11-28 | E83 result: with the better-supported CA3 wiring, thorny memory cells win recall at the human input count under the model's own athorny inhibition | `results/e83.md` | dc7d4d9 |
 | E84 | 2026-11-28 | E84 result: at the human input count, with the better-supported wiring and the upper recorded strengthening, recall still reaches only 0.44 to 0.56 of a stored memory | `results/e84.md` | 99f9efd |
 | E85 | 2026-11-28 | E85 result: with the dentate input at full strength at recall, CA3 at the human input count recalls 0.85 to 0.88 of a stored memory at the in vivo strengthening value, against 0.81 recorded | `results/e85.md` | f79435b |
+| E86 |  | E86 result: at the human input count CA3 keeps too little lure similarity at either dentate strength; full dentate input lifts repeats and leaves lures where they were | `results/e86.md` |  |

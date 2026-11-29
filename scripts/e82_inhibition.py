@@ -255,7 +255,7 @@ def main():
             mossy = 1.0
             if "e85" in sys.argv[1:]:
                 # E85 (docs/e85_protocol.md): mossy drive at recall x 1 (x 5 on the x 0.2 in use)
-                OUT85 = r37.RESULTS / "e85_dentate_recall.json"
+                OUT85 = r37.RESULTS / "e85_dentate_recall_{}.json".format(cond.split("_")[0])
                 out83 = json.loads(OUT85.read_text()) if OUT85.is_file() else {}
                 row83 = out83.setdefault(cond, {})
                 todo, OUT83_here, mossy = [(S_MODEL, "0.74"), (S_MODEL, "control")], OUT85, 5.0

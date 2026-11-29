@@ -20,7 +20,7 @@ Correction to the chain, noted here: adaptation is off at study because the chol
 
 ## The check
 
-E84's harness (`scripts/e82_inhibition.py watson e85 [level]`): Watson wiring, s 1.83, both levels, gain fitted so 2% join. On the copied recall calls the mossy excitation (burst and single) and its feedforward inhibition are multiplied by 5, so the mossy drive at recall is × 1, as at study before the cholinergic factor. Arms: T 0.74 (E84's best) and the model rule (control). Four arms, two processes (one per level), about 40 minutes.
+E84's harness (`scripts/e82_inhibition.py watson e85 [level]`, one results file per level): Watson wiring, s 1.83, both levels, gain fitted so 2% join. On the copied recall calls the mossy excitation (burst and single) and its feedforward inhibition are multiplied by 5, so the mossy drive at recall is × 1, as at study before the cholinergic factor. Arms: T 0.74 (E84's best) and the model rule (control). Four arms, two processes (one per level), about 40 minutes.
 
 ## Predictions
 

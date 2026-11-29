@@ -58,7 +58,7 @@ def capture(cond):
     factor = (Wrec[nz] / Wcap[nz]).mean().item()
     ty, src = torch.tensor(out["types"]), torch.tensor(out["paired"])
     return dict(n0=n0, S0=S0, stored0=stored0, thorny0=thorny0, factor=factor, rates=rates, ltp=ltp,
-                rep=(ty == 0) & (src >= 0), foil=ty == 2, src=src)
+                rep=(ty == 0) & (src >= 0), foil=ty == 2, src=src, lure=(ty == 1) & (src >= 0))
 
 
 def build(c, arm):
@@ -190,7 +190,32 @@ def set_mossy(calls, f):
                 kw[k] = kw[k] * f
 
 
-def arm_run(c, arm, s, mossy=1.0):
+E47_INPUT_KEEP = {"u0.07_T0.68": 0.6815, "u0.19_T0.68": 0.6813}
+
+
+def keep_ratio(c, J, stored, cond):
+    """E86: CA3 lure keep over the input keep, as scripts/e37_score.py: (lure phi
+    with source - foil phi with reference) / (repeat phi - foil phi), phi the
+    pair score of joined cells against a stored pattern; foils' reference is
+    stored pattern k mod n, as scripts/e34_run.py."""
+    from trisynapsnet.model import entorhinal as ec
+    src, n = c["src"], stored.shape[0]
+
+    def phi(rows, pats):
+        return sum(ec.pair_score(J[k], stored[p]) for k, p in zip(rows, pats)) / max(1, len(rows))
+    rep_i = torch.nonzero(c["rep"]).flatten().tolist()
+    lure_i = torch.nonzero(c["lure"]).flatten().tolist()
+    foil_i = torch.nonzero(c["foil"]).flatten().tolist()
+    p_rep = phi(rep_i, [int(src[k]) for k in rep_i])
+    p_lure = phi(lure_i, [int(src[k]) for k in lure_i])
+    p_foil = phi(foil_i, [k % n for k in foil_i])
+    keep = (p_lure - p_foil) / (p_rep - p_foil)
+    return {"phi_repeat": round(p_rep, 4), "phi_lure": round(p_lure, 4), "phi_foil": round(p_foil, 4),
+            "ca3_keep": round(keep, 4), "keep_ratio": round(keep / E47_INPUT_KEEP[cond], 3),
+            "lures": len(lure_i)}
+
+
+def arm_run(c, arm, s, mossy=1.0, cond=None):
     idx, thorny, _, stored, W = build(c, arm)
     d = round(e81.separation(W, stored, thorny), 2)
     calls = e81.scaled_calls(idx, c["n0"], W, c["factor"])
@@ -202,6 +227,8 @@ def arm_run(c, arm, s, mossy=1.0):
     J = e81.window(calls, m)
     r = {"N": N, "arm": arm, "s": round(s, 3), "d_measured": d, "m": round(m, 4), "bisection": trace}
     r.update(scores(c, J, stored, thorny))
+    if cond is not None:
+        r.update(keep_ratio(c, J, stored, cond))
     r["seconds"] = round(time.time() - t0, 1)
     del W, calls
     return r
@@ -253,6 +280,19 @@ def main():
             if cond == "u0.07_T0.68":
                 todo += [(0.91, "control"), (0.52, "control")]
             mossy = 1.0
+            if "e86" in sys.argv[1:]:
+                # E86 (docs/e86_protocol.md): lure keep ratio, mossy at recall x 0.2 and x 1
+                OUT86 = r37.RESULTS / "e86_keep_{}.json".format(cond.split("_")[0])
+                out86 = json.loads(OUT86.read_text()) if OUT86.is_file() else {}
+                row86 = out86.setdefault(cond, {})
+                for f in (1.0, 5.0):
+                    for arm in ("0.74", "control"):
+                        r = arm_run(c, arm, S_MODEL, f, cond)
+                        r["rates"], r["mossy_recall"] = "watson", round(0.2 * f, 2)
+                        row86["{}_mossy{:.1f}".format(arm, 0.2 * f)] = r
+                        print(cond, json.dumps({k: v for k, v in r.items() if k != "bisection"}), flush=True)
+                        OUT86.write_text(json.dumps(out86, indent=1))
+                continue
             if "e85" in sys.argv[1:]:
                 # E85 (docs/e85_protocol.md): mossy drive at recall x 1 (x 5 on the x 0.2 in use)
                 OUT85 = r37.RESULTS / "e85_dentate_recall_{}.json".format(cond.split("_")[0])

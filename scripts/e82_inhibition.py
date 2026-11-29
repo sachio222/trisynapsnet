@@ -215,7 +215,35 @@ def keep_ratio(c, J, stored, cond):
             "lures": len(lure_i)}
 
 
-def arm_run(c, arm, s, mossy=1.0, cond=None):
+def ff_ranking(calls, J):
+    """E87: per item, the cells with the highest feedforward input over
+    rheobase (perforant + mossy averaged over the window with its
+    facilitation + single mossy - feedforward inhibition times its share of
+    the window; no recurrent input), as many as joined in the dynamics."""
+    rows = []
+    for ext, _, fire, n, kw in calls:
+        F = ext.clone()
+        mossy = kw.get("mossy")
+        if mossy is not None:
+            F = F + sum(fd.facilitated(mossy, kw.get("facilitation"), kw.get("step0", 0) + k) for k in range(n)) / n
+        if kw.get("mossy_single") is not None:
+            F = F + kw["mossy_single"]
+        if kw.get("ffi") is not None:
+            lo, hi = kw.get("ffi_from", 1), kw.get("ffi_until") or n
+            F = F - kw["ffi"] * max(0, min(n, hi) - max(0, lo)) / n
+        theta = fire.cells.theta
+        theta = theta.float() if torch.is_tensor(theta) else torch.full_like(F, float(theta))
+        rows.append(F / theta.expand_as(F))
+    R = torch.cat(rows)
+    out = torch.zeros_like(J)
+    for i in range(R.shape[0]):
+        k = int(J[i].sum().item())
+        if k:
+            out[i, R[i].topk(k).indices] = 1.0
+    return out
+
+
+def arm_run(c, arm, s, mossy=1.0, cond=None, ff=False):
     idx, thorny, _, stored, W = build(c, arm)
     d = round(e81.separation(W, stored, thorny), 2)
     calls = e81.scaled_calls(idx, c["n0"], W, c["factor"])
@@ -229,6 +257,9 @@ def arm_run(c, arm, s, mossy=1.0, cond=None):
     r.update(scores(c, J, stored, thorny))
     if cond is not None:
         r.update(keep_ratio(c, J, stored, cond))
+    if ff:
+        Jf = ff_ranking(calls, J)
+        r["feedforward_ranking"] = dict(scores(c, Jf, stored, thorny), **keep_ratio(c, Jf, stored, cond))
     r["seconds"] = round(time.time() - t0, 1)
     del W, calls
     return r
@@ -280,6 +311,18 @@ def main():
             if cond == "u0.07_T0.68":
                 todo += [(0.91, "control"), (0.52, "control")]
             mossy = 1.0
+            if "e87" in sys.argv[1:]:
+                # E87 (docs/e87_protocol.md): where a lure's recall is lost, mossy x 1
+                OUT87 = r37.RESULTS / "e87_lure_{}.json".format(cond.split("_")[0])
+                out87 = json.loads(OUT87.read_text()) if OUT87.is_file() else {}
+                row87 = out87.setdefault(cond, {})
+                for arm in ("0.74", "control", "none"):
+                    r = arm_run(c, arm, S_MODEL, 5.0, cond, ff=(arm != "none"))
+                    r["rates"], r["mossy_recall"] = "watson", 1.0
+                    row87[arm] = r
+                    print(cond, json.dumps({k: v for k, v in r.items() if k != "bisection"}), flush=True)
+                    OUT87.write_text(json.dumps(out87, indent=1))
+                continue
             if "e86" in sys.argv[1:]:
                 # E86 (docs/e86_protocol.md): lure keep ratio, mossy at recall x 0.2 and x 1
                 OUT86 = r37.RESULTS / "e86_keep_{}.json".format(cond.split("_")[0])

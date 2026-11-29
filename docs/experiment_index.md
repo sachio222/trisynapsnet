@@ -132,4 +132,4 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E81 | 2026-11-28 | E81 result: at the human input count, athorny cells take every place at recall, so no strengthening value lets a memory come back | `results/e81.md` | 26b5dc7 |
 | E82 | 2026-11-28 | E82 result: thorny memory cells win recall at the human input count once athorny cells receive 2.26 times a thorny cell's feedback inhibition, but recorded inhibition by type does not reach that | `results/e82.md` | 4a3a9b0 |
 | E83 | 2026-11-28 | E83 result: with the better-supported CA3 wiring, thorny memory cells win recall at the human input count under the model's own athorny inhibition | `results/e83.md` | dc7d4d9 |
-| E84 |  | E84 result: at the human input count, with the better-supported wiring and the upper recorded strengthening, recall still reaches only 0.44 to 0.56 of a stored memory | `results/e84.md` |  |
+| E84 | 2026-11-28 | E84 result: at the human input count, with the better-supported wiring and the upper recorded strengthening, recall still reaches only 0.44 to 0.56 of a stored memory | `results/e84.md` | 99f9efd |

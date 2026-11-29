@@ -181,11 +181,22 @@ def budget(c, cond):
     return res
 
 
-def arm_run(c, arm, s):
+def set_mossy(calls, f):
+    """E85: multiply the recall calls' mossy excitation (burst and single) and
+    its feedforward inhibition by f."""
+    for _, _, _, _, kw in calls:
+        for k in ("mossy", "mossy_single", "ffi"):
+            if kw.get(k) is not None:
+                kw[k] = kw[k] * f
+
+
+def arm_run(c, arm, s, mossy=1.0):
     idx, thorny, _, stored, W = build(c, arm)
     d = round(e81.separation(W, stored, thorny), 2)
     calls = e81.scaled_calls(idx, c["n0"], W, c["factor"])
     set_s(calls, thorny, s)
+    if mossy != 1.0:
+        set_mossy(calls, mossy)
     t0 = time.time()
     m, trace = e81.fit(calls, stored.sum(1).mean().item())
     J = e81.window(calls, m)
@@ -204,6 +215,9 @@ def main():
     torch.set_num_threads(8)
     res = json.loads(OUT.read_text()) if OUT.is_file() else {}
     conds = ["u0.07_T0.68"] if mode == "bisect" else ["u0.07_T0.68", "u0.19_T0.68"]
+    level = [a for a in sys.argv[2:] if a.startswith("u0.")]
+    if level:
+        conds = [k for k in conds if k.startswith(level[0])]
     for cond in conds:
         c = capture(cond)
         row = res.setdefault(cond, {})
@@ -238,7 +252,14 @@ def main():
             todo = [(S_MODEL, "control"), (S_MODEL, "0.29")]
             if cond == "u0.07_T0.68":
                 todo += [(0.91, "control"), (0.52, "control")]
-            if "e84" in sys.argv[1:]:
+            mossy = 1.0
+            if "e85" in sys.argv[1:]:
+                # E85 (docs/e85_protocol.md): mossy drive at recall x 1 (x 5 on the x 0.2 in use)
+                OUT85 = r37.RESULTS / "e85_dentate_recall.json"
+                out83 = json.loads(OUT85.read_text()) if OUT85.is_file() else {}
+                row83 = out83.setdefault(cond, {})
+                todo, OUT83_here, mossy = [(S_MODEL, "0.74"), (S_MODEL, "control")], OUT85, 5.0
+            elif "e84" in sys.argv[1:]:
                 # E84 (docs/e84_protocol.md): recorded strengthening ends, Watson wiring, s 1.83
                 OUT84 = r37.RESULTS / "e84_watson_ends.json"
                 out83, row83 = (json.loads(OUT84.read_text()) if OUT84.is_file() else {}), None
@@ -248,8 +269,9 @@ def main():
             else:
                 OUT83_here = OUT83
             for s, arm in todo:
-                r = arm_run(c, arm, s)
+                r = arm_run(c, arm, s, mossy)
                 r["rates"] = "watson"
+                r["mossy_recall"] = round(0.2 * mossy, 2)
                 row83["{}_s{:.2f}".format(arm, s)] = r
                 print(cond, json.dumps({k: v for k, v in r.items() if k != "bisection"}), flush=True)
                 OUT83_here.write_text(json.dumps(out83, indent=1))

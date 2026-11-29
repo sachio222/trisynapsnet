@@ -29,8 +29,18 @@ E81_M = {"u0.07_T0.68": 0.5752, "u0.19_T0.68": 0.5381}
 E81_J = {"u0.07_T0.68": 430.2, "u0.19_T0.68": 428.0}
 
 
+REPEAT_R = {"value": None}
+
+
 def capture(cond):
-    """Run E81's list for one level and return everything an arm needs."""
+    """Run E81's list for one level and return everything an arm needs. With
+    REPEAT_R set (E88), test repeats and lures vary as E71's: repeats keep R x
+    (1 + 0.197 z) of the studied code, lures T x R."""
+    if REPEAT_R["value"] is not None:
+        import e71_run as e71
+        e71.p39.R["value"] = REPEAT_R["value"]
+        e71.install_spread()
+        e71.inp.ListInputs = e71.Background
     CAP.clear()
     KEEP.clear()
     e78.CALLS["start"] = 0
@@ -274,6 +284,8 @@ def main():
     res = json.loads(OUT.read_text()) if OUT.is_file() else {}
     conds = ["u0.07_T0.68"] if mode == "bisect" else ["u0.07_T0.68", "u0.19_T0.68"]
     level = [a for a in sys.argv[2:] if a.startswith("u0.")]
+    if "e88" in sys.argv[1:]:
+        REPEAT_R["value"] = float([a for a in sys.argv[2:] if a.startswith("R")][0][1:])
     if level:
         conds = [k for k in conds if k.startswith(level[0])]
     for cond in conds:
@@ -311,6 +323,19 @@ def main():
             if cond == "u0.07_T0.68":
                 todo += [(0.91, "control"), (0.52, "control")]
             mossy = 1.0
+            if "e88" in sys.argv[1:]:
+                # E88 (docs/e88_protocol.md): repeats as variable as recorded, mossy x 1
+                R = REPEAT_R["value"]
+                OUT88 = r37.RESULTS / "e88_repeat_R{}_{}.json".format(R, cond.split("_")[0])
+                out88 = json.loads(OUT88.read_text()) if OUT88.is_file() else {}
+                row88 = out88.setdefault(cond, {})
+                for arm in ("0.74", "control"):
+                    r = arm_run(c, arm, S_MODEL, 5.0, cond)
+                    r["rates"], r["mossy_recall"], r["repeat_R"] = "watson", 1.0, R
+                    row88[arm] = r
+                    print(cond, json.dumps({k: v for k, v in r.items() if k != "bisection"}), flush=True)
+                    OUT88.write_text(json.dumps(out88, indent=1))
+                continue
             if "e87" in sys.argv[1:]:
                 # E87 (docs/e87_protocol.md): where a lure's recall is lost, mossy x 1
                 OUT87 = r37.RESULTS / "e87_lure_{}.json".format(cond.split("_")[0])

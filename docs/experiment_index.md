@@ -135,3 +135,4 @@ Every result write-up in `results/`, in order, with the date and commit that add
 | E84 | 2026-11-28 | E84 result: at the human input count, with the better-supported wiring and the upper recorded strengthening, recall still reaches only 0.44 to 0.56 of a stored memory | `results/e84.md` | 99f9efd |
 | E85 | 2026-11-28 | E85 result: with the dentate input at full strength at recall, CA3 at the human input count recalls 0.85 to 0.88 of a stored memory at the in vivo strengthening value, against 0.81 recorded | `results/e85.md` | f79435b |
 | E86 | 2026-11-28 | E86 result: at the human input count CA3 keeps too little lure similarity at either dentate strength; full dentate input lifts repeats and leaves lures where they were | `results/e86.md` | 2fcca13 |
+| E87 |  | E87 result: a lure's recall in CA3 is lost in its inputs, not in the recurrent loop | `results/e87.md` |  |

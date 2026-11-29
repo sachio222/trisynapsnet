@@ -216,3 +216,14 @@ With n = 430 stored and k = 430 joined of N = 21,500, a stored share q of joined
 ## Addition, 2026-11-28: the threshold spread in vivo (after E85)
 
 The one direct in vivo rheobase spread, anaesthetised rat CA3 (Kowalski and colleagues 2016, n 36), gives log-sd 0.83 (0.73 to 0.93 over rounding), wider than the slice 0.73 the model uses, not narrower (`docs/sources/ca3_excitability_in_vivo.md`, grade B). So a narrower threshold spread is not the way to the recorded recall; the signal is, and E85 found it in the dentate drive at recall. Recorded in-field over out-of-field depolarization in CA1 is 4.4 times across cells and 9 times within one cell (Epsztein 2011; Bittner 2015); no CA3 value. Acetylcholine high at study and low at recall is not measured; a conditioned cue at recall raises hippocampal acetylcholine as much as novelty (Acquas 1996), which argues against the encoding state switching off at recall.
+
+## Addition, 2026-11-28: what the dentate gyrus would need to keep recorded lure similarity
+
+The model's DG (`recognition.StreamDG`, `foundations.dg_inhibition`): every granule cell takes a fixed zero-mean random weight from 75% of entorhinal units, and about 2% of cells fire under saturating feedback inhibition (`DG_TARGET`, Ramirez-Amaya 2013). For binary entorhinal codes at share p = 0.0621, a lure keeping κ of its source shares q = κ(1 − p) + p of the source's active units, and a zero-mean random projection gives granule drives that correlate q across cells: 0.70 at κ 0.68, 0.62 at κ 0.59. Thresholding two Gaussian drives correlated q at share f (Monte Carlo, 4 million cells) gives DG keep and keep ratio:
+
+| DG share f | 0.02 | 0.04 | 0.10 | 0.30 |
+|---|---|---|---|---|
+| keep ratio, κ 0.68 | 0.44 | 0.51 | 0.60 | 0.71 |
+| keep ratio, κ 0.59 | 0.39 | 0.46 | 0.57 | 0.69 |
+
+The model measures 0.61 and 0.50 (E47), at or above this, so its DG separates as a random sparse layer must. At 2% active, a DG keep ratio of 0.72 needs drive correlation 0.85, 0.9 needs 0.92 and 1.0 needs 0.94, against 0.70 from the entorhinal code. A DG that keeps what recorded hippocampal units keep therefore cannot be a random projection of the model's entorhinal code at 2%: either the code reaching DG keeps more of a lure than the model's (E25: the model's entorhinal layer II keeps less than recorded IT), or DG's active cells are set by more than the current input (cell excitability, input structure), or the recorded population is not the sparse granule code. Source read open (`docs/sources/dg_ca3_lure_similarity.md`).

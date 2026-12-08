@@ -1,0 +1,248 @@
+{
+ "u0.19_T0.68": {
+  "burst_only_control": {
+   "N": 21500,
+   "arm": "control",
+   "variant": "burst_only",
+   "s": 1.828,
+   "d_measured": 3.82,
+   "m": 0.7219,
+   "bisection": [
+    [
+     0.6,
+     1014.3
+    ],
+    [
+     1.2,
+     78.1
+    ],
+    [
+     0.9,
+     204.0
+    ],
+    [
+     0.75,
+     375.5
+    ],
+    [
+     0.675,
+     565.4
+    ],
+    [
+     0.7125,
+     453.3
+    ],
+    [
+     0.7312,
+     410.8
+    ],
+    [
+     0.7219,
+     431.4
+    ]
+   ],
+   "joined_all": 431.4,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.589,
+   "stored_share_of_joined": 0.572,
+   "foil_best_overlap": 0.235,
+   "phi_repeat": 0.5719,
+   "phi_lure": 0.3428,
+   "phi_foil": 0.0761,
+   "ca3_keep": 0.538,
+   "keep_ratio": 0.79,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 16.3,
+   "dg_spec": "dg_8x5_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.754
+  },
+  "burst_only_0.74": {
+   "N": 21500,
+   "arm": "0.74",
+   "variant": "burst_only",
+   "s": 1.828,
+   "d_measured": 5.61,
+   "m": 0.7969,
+   "bisection": [
+    [
+     0.6,
+     2036.0
+    ],
+    [
+     1.2,
+     93.5
+    ],
+    [
+     0.9,
+     271.9
+    ],
+    [
+     0.75,
+     561.7
+    ],
+    [
+     0.825,
+     377.2
+    ],
+    [
+     0.7875,
+     454.8
+    ],
+    [
+     0.8062,
+     412.9
+    ],
+    [
+     0.7969,
+     432.9
+    ]
+   ],
+   "joined_all": 432.9,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.708,
+   "stored_share_of_joined": 0.653,
+   "foil_best_overlap": 0.252,
+   "phi_repeat": 0.6737,
+   "phi_lure": 0.3864,
+   "phi_foil": 0.0827,
+   "ca3_keep": 0.5139,
+   "keep_ratio": 0.754,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 14.4,
+   "dg_spec": "dg_8x5_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.72
+  },
+  "burst_win150_control": {
+   "N": 21500,
+   "arm": "control",
+   "variant": "burst_win150",
+   "s": 1.828,
+   "d_measured": 3.82,
+   "m": 0.9125,
+   "bisection": [
+    [
+     0.8,
+     649.7
+    ],
+    [
+     1.6,
+     153.9
+    ],
+    [
+     1.2,
+     238.2
+    ],
+    [
+     1.0,
+     341.5
+    ],
+    [
+     0.9,
+     445.3
+    ],
+    [
+     0.95,
+     385.5
+    ],
+    [
+     0.925,
+     413.4
+    ],
+    [
+     0.9125,
+     428.3
+    ]
+   ],
+   "joined_all": 428.3,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.566,
+   "stored_share_of_joined": 0.599,
+   "foil_best_overlap": 0.281,
+   "phi_repeat": 0.5742,
+   "phi_lure": 0.3667,
+   "phi_foil": 0.0893,
+   "ca3_keep": 0.5721,
+   "keep_ratio": 0.84,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 40.2,
+   "dg_spec": "dg_8x5_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.801
+  },
+  "burst_win150_0.74": {
+   "N": 21500,
+   "arm": "0.74",
+   "variant": "burst_win150",
+   "s": 1.828,
+   "d_measured": 5.61,
+   "m": 1.025,
+   "bisection": [
+    [
+     0.8,
+     1143.9
+    ],
+    [
+     1.6,
+     175.6
+    ],
+    [
+     1.2,
+     300.7
+    ],
+    [
+     1.0,
+     459.2
+    ],
+    [
+     1.1,
+     364.4
+    ],
+    [
+     1.05,
+     406.1
+    ],
+    [
+     1.025,
+     430.7
+    ]
+   ],
+   "joined_all": 430.7,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.888,
+   "stored_share_of_joined": 0.897,
+   "foil_best_overlap": 0.303,
+   "phi_repeat": 0.8904,
+   "phi_lure": 0.501,
+   "phi_foil": 0.0962,
+   "ca3_keep": 0.5097,
+   "keep_ratio": 0.748,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 33.3,
+   "dg_spec": "dg_8x5_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.714
+  }
+ }
+}

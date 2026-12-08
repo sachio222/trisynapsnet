@@ -1,0 +1,37 @@
+# E95 protocol: Offline sleep dynamics in full-scale (21,500-cell) biophysical CA3 — NREM sharp-wave ripple replay, athorny cell ignition, and REM cholinergic recombination
+
+Written 2026-12-07, before any E95 run. Uses the locked, zero-behaviour-fitted 21,500-cell TrisynapsNet CA3 circuit (128 stored memories encoded via `dg_4x10_s1.0_D2048` + live 65% lamellar bursts under awake cholinergic encoding, `u = 0.07, R = 0.80`) to test what offline network dynamics emerge when external sensory input is withdrawn under recorded Non-REM (NREM) slow-wave sleep and REM sleep neuromodulatory states.
+
+## 1. Scientific questions
+
+1. **The athorny cell mystery (double dissociation):** Across all awake cue-driven recall experiments (E91–E94), athorny pyramidal cells (24% of CA3, `5,160 / 21,500` cells) had `0.000` active share, while 100% of stored memories resided in thorny pyramidal cells. Under NREM slow-wave sleep (low ACh, zero sensory cues, sub-thorny spontaneous background drive around `0.30–0.65 × θ_thorny`, where `θ_athorny = 0.40 × θ_thorny`), do athorny cells spontaneously ignite sharp-wave ripple (SWR) events that recruit and replay stored thorny memories?
+2. **Watson (2025) vs. Sammons (2024) subtype wiring showdown:** `WATSON_RATES` (`AA=2.25%, TA=3.03%, TT=3.64%, AT=0.18%`) has 22× weaker `A → T` coupling than `SAMMONS_RATES` (`AA=15%, TA=11%, TT=8%, AT=4%`). Does athorny-triggered thorny SWR replay occur under both measured wiring regimes, or only under `SAMMONS_RATES`?
+3. **Self-termination & sequential memory hopping:** Does thorny spike-frequency adaptation (`β_thorny = 1.07`, `τ_w = 84.93 ms`) combined with athorny burst re-arming (`REARM_MS = 500 ms`) automatically terminate individual SWR replays inside the recorded `40–120 ms` duration window and pace sequential transitions across distinct stored memories (rather than locking permanently onto one attractor)?
+4. **NREM replay vs. REM dreaming (cholinergic recombination):** Under REM sleep neuromodulation (high ACh: recurrent excitation suppressed `× 0.424`, athorny bursts suppressed `× 0.5` or `× 0.0`, thorny onset bursts active `99.75 Hz`, adaptation off; Marrosu et al. 1995; Hasselmo 1999) driven by slow drifting internal cortical activity in `D = 2,048` EC assembly space (zero external reality check), does CA3 shift from crisp single-memory replays (high top-1 overlap `O1`, low top-2/top-1 hybrid ratio `O2/O1`) to multi-memory hybrid recombinations ("dream chimeras", elevated `O2/O1` and simultaneous co-active memories)?
+
+## 2. Exact experimental design (M5 Pro MPS `fp32`, `N = 21,500`, 128 stored memories)
+
+1. **Memory storage (locked, zero retuning):** Encode 128 items (`u0.07_T0.68`, background `s0 l0`) identically to E94 (`stored ≈ 433` thorny cells/item, `0.0%` athorny). Build both `control` (stochastic per-event LTP `p = 0.30, f = 0.0785`, `× 1.78`) and `0.74` (`+74%` co-active pairs) recurrent matrices under BOTH `WATSON_RATES` and `SAMMONS_RATES` (scaling baseline `S` so expected thorny-to-thorny input matches Guzman 2016 as in `foundations.recurrent_scale`).
+2. **Part A — NREM slow-wave sleep sweep & athorny ablation (`B = 8` parallel 6.0 s bouts = 48 s simulated sleep per condition, `dt = 2 ms`, 3,000 steps):**
+   - Neuromodulation: `ACH_OFF` (full recurrent excitation `× 1.0`, full athorny 143 Hz bursts with `rearm = 500 ms`, thorny adaptation ON, zero external mossy/perforant sensory cues).
+   - Spontaneous synaptic noise: Ornstein-Uhlenbeck per-cell background current `ext(t)` (`τ_noise = 16 ms`) with mean `mu_bg ∈ {0.35, 0.45, 0.55, 0.65} × θ_T_median` and SD `sigma_bg = 0.25 × θ_T_median`, tested at locked awake inhibition gain `g_mult = 1.0` and lowered sleep inhibition `g_mult = 0.50` (and `0.75`).
+   - **Athorny ablation control:** Exact same noise realization `ext(t)` with athorny cells silenced (`athorny_output = 0`) vs. intact CA3.
+   - **Wiring & plasticity grid:** `{WATSON_RATES, SAMMONS_RATES} × {control, 0.74} × {intact, no_athorny}`.
+3. **Part B — REM sleep / dreaming probe (`B = 8` parallel 6.0 s bouts = 48 s simulated REM per condition):**
+   - Neuromodulation: High-ACh REM state (`rec × 0.424`, adaptation OFF, thorny onset burst `99.75 Hz`, athorny burst `× 0.5` and `× 0.0` ablation).
+   - Internal cortical drive: Slow Ornstein-Uhlenbeck random walk in the `D = 2,048` EC assembly space (`τ_drift = 200 ms`), mapped through the exact locked study firing-rate quantiles and direct perforant path (and tested with + without unlearned Dale-compliant DG feedforward drive) at calibrated sleep gain so active CA3 firing stays near physiological ~2% (`~430` cells).
+   - **Matched control:** Compare against NREM SWR events (Part A) and against REM with zero recurrents (`W = 0`) to measure whether CA3 recurrent dynamics actively sculpt hybrid dream recombinations beyond raw cortical drift.
+
+## 3. Quantitative metrics logged (every 4 ms)
+
+- **Athorny & thorny population activity:** active cell counts (`r > 0`) and mean firing rates.
+- **SWR event detection:** Contiguous epochs where thorny active count ≥ `150` cells (and peak ≥ `250` cells), separated by ≥ `40 ms` quiet troughs. For each SWR: duration (ms), peak thorny count, peak athorny count, **athorny-to-thorny peak lead time (ms)** (positive = athorny leads thorny!), best-matching memory ID `m1`, peak overlap `O1`, second-best overlap `O2`, hybrid ratio `H = O2 / max(O1, 1e-6)`, and simultaneous memories with `O_i ≥ 0.15`.
+- **Replay sequence metrics:** SWR rate (Hz), mean SWR duration (ms), fraction of SWRs that are faithful memory replays (`O1 ≥ 0.35`), number of **unique memories replayed** across 48 s of sleep (out of 128), and repeat-back-to-back rate (tests whether adaptation forces sequential hopping to *new* memories).
+
+## 4. Predictions (written before any run)
+
+1. **P1 (Athorny-led initiation in NREM):** At sub-thorny background drive (`0.35–0.55 × θ_T`), athorny cells ignite first and lead thorny population peaks by **`+10 to +60 ms`** (matching Hunt et al. 2018 / Linaro et al. 2022).
+2. **P2 (Sammons vs. Watson wiring split):** `SAMMONS_RATES` (`A → T = 4.0%`) will reliably convert athorny bursts into thorny SWR memory replays (`O1 ≥ 0.40`) across a wide sub-thorny drive window, whereas `WATSON_RATES` (`A → T = 0.18%`) will show markedly weaker athorny-to-thorny ignition (either requiring higher background drive or producing isolated athorny bursts without thorny recruitment).
+3. **P3 (Athorny ablation double dissociation):** Silencing athorny cells in the sub-thorny NREM regime cuts thorny SWR replay rate by **`≥ 70%`** (even though silencing athorny cells had `0.00%` effect on awake cue-driven recall in E91–E94).
+4. **P4 (Adaptation-driven duration & sequential hopping):** Self-terminated SWR durations fall in **`30–140 ms`** (Buzsáki 2015: `40–120 ms`) with event rates `0.5–4.0 Hz`, and adaptation drives sequential hopping across **`≥ 10` unique memories** per 48 s (back-to-back identical memory repeat rate `< 0.30`).
+5. **P5 (NREM fidelity vs. REM hybrid dreaming):** NREM SWR events show high single-memory fidelity (median `O1 ≥ 0.45`, low hybrid ratio `O2/O1 ≤ 0.35`), whereas REM sleep shifts significantly toward **multi-memory hybrid recombinations** (lower `O1`, higher `O2/O1 ≥ 0.45`, and higher co-active memory count), showing a clean cholinergic dissociation between faithful NREM replay and associative REM synthesis.

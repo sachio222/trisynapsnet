@@ -1,0 +1,260 @@
+{
+ "u0.19_T0.68": {
+  "burst_only_control": {
+   "N": 21500,
+   "arm": "control",
+   "variant": "burst_only",
+   "s": 1.828,
+   "d_measured": 3.79,
+   "m": 0.7266,
+   "bisection": [
+    [
+     0.6,
+     1055.7
+    ],
+    [
+     1.2,
+     78.9
+    ],
+    [
+     0.9,
+     209.2
+    ],
+    [
+     0.75,
+     385.8
+    ],
+    [
+     0.675,
+     582.3
+    ],
+    [
+     0.7125,
+     466.8
+    ],
+    [
+     0.7312,
+     423.0
+    ],
+    [
+     0.7219,
+     444.5
+    ],
+    [
+     0.7266,
+     433.7
+    ]
+   ],
+   "joined_all": 433.7,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.628,
+   "stored_share_of_joined": 0.614,
+   "foil_best_overlap": 0.229,
+   "phi_repeat": 0.6134,
+   "phi_lure": 0.3785,
+   "phi_foil": 0.0635,
+   "ca3_keep": 0.5727,
+   "keep_ratio": 0.841,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 15.1,
+   "dg_spec": "dg_4x10_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.802
+  },
+  "burst_only_0.74": {
+   "N": 21500,
+   "arm": "0.74",
+   "variant": "burst_only",
+   "s": 1.828,
+   "d_measured": 5.44,
+   "m": 0.8016,
+   "bisection": [
+    [
+     0.6,
+     2135.3
+    ],
+    [
+     1.2,
+     96.5
+    ],
+    [
+     0.9,
+     282.7
+    ],
+    [
+     0.75,
+     581.3
+    ],
+    [
+     0.825,
+     390.2
+    ],
+    [
+     0.7875,
+     470.6
+    ],
+    [
+     0.8062,
+     427.5
+    ],
+    [
+     0.7969,
+     448.7
+    ],
+    [
+     0.8016,
+     437.6
+    ]
+   ],
+   "joined_all": 437.6,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.76,
+   "stored_share_of_joined": 0.697,
+   "foil_best_overlap": 0.24,
+   "phi_repeat": 0.7225,
+   "phi_lure": 0.4241,
+   "phi_foil": 0.0715,
+   "ca3_keep": 0.5416,
+   "keep_ratio": 0.795,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 13.7,
+   "dg_spec": "dg_4x10_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.759
+  },
+  "burst_win150_control": {
+   "N": 21500,
+   "arm": "control",
+   "variant": "burst_win150",
+   "s": 1.828,
+   "d_measured": 3.79,
+   "m": 0.9188,
+   "bisection": [
+    [
+     0.8,
+     680.6
+    ],
+    [
+     1.6,
+     156.3
+    ],
+    [
+     1.2,
+     242.8
+    ],
+    [
+     1.0,
+     350.2
+    ],
+    [
+     0.9,
+     460.4
+    ],
+    [
+     0.95,
+     396.7
+    ],
+    [
+     0.925,
+     425.9
+    ],
+    [
+     0.9125,
+     442.7
+    ],
+    [
+     0.9188,
+     434.2
+    ]
+   ],
+   "joined_all": 434.2,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.589,
+   "stored_share_of_joined": 0.629,
+   "foil_best_overlap": 0.286,
+   "phi_repeat": 0.6013,
+   "phi_lure": 0.3972,
+   "phi_foil": 0.0851,
+   "ca3_keep": 0.6046,
+   "keep_ratio": 0.887,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 40.3,
+   "dg_spec": "dg_4x10_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.847
+  },
+  "burst_win150_0.74": {
+   "N": 21500,
+   "arm": "0.74",
+   "variant": "burst_win150",
+   "s": 1.828,
+   "d_measured": 5.44,
+   "m": 1.025,
+   "bisection": [
+    [
+     0.8,
+     1199.1
+    ],
+    [
+     1.6,
+     179.2
+    ],
+    [
+     1.2,
+     310.2
+    ],
+    [
+     1.0,
+     470.0
+    ],
+    [
+     1.1,
+     375.0
+    ],
+    [
+     1.05,
+     417.3
+    ],
+    [
+     1.025,
+     441.5
+    ]
+   ],
+   "joined_all": 441.5,
+   "athorny_share_of_joined": 0.0,
+   "exact_copy_overlap": 0.931,
+   "stored_share_of_joined": 0.932,
+   "foil_best_overlap": 0.303,
+   "phi_repeat": 0.9302,
+   "phi_lure": 0.5383,
+   "phi_foil": 0.0893,
+   "ca3_keep": 0.534,
+   "keep_ratio": 0.784,
+   "lures": 64,
+   "rates": "watson",
+   "mossy_recall": 1.0,
+   "repeat_R": 0.8,
+   "backend": "mps_fp32",
+   "seconds": 32.2,
+   "dg_spec": "dg_4x10_s1.0_D2048",
+   "ec_phi_rep": 0.7976,
+   "ec_keep_actual": 0.7139,
+   "keep_ratio_actual": 0.748
+  }
+ }
+}

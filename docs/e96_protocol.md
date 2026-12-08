@@ -45,3 +45,10 @@ For each scale `N ∈ {3400, 21500}`:
 2. **P2 (True finite-size effect at `u = 0.19`):** Comparing TRUE `N = 21,500` directly against live-burst `N = 3,400` at `u = 0.19, R = 0.80`, true `N = 21,500` improves criterion-free `AUC(lure vs. foil)` by **at least `+0.03`** and cuts CA3 lure "new" rate (`B <= n`) by **at least `0.05`** relative to live-burst `N = 3,400`. (If live-burst `N = 3,400` already matches or beats true `N = 21,500`, then P2 fails cleanly and `u = 0.19` is scale-invariant once live bursting is fixed.)
 3. **P3 (CA3-determined MST metrics at `u = 0.07`, TRUE `N = 21,500` `control`):** CA3 lure "new" stays `≤ 0.15` (vs. people's `0.083`), `AUC(lure vs. foil) ≥ 0.92`, and repeat CA3-support hit rate stays `≥ 0.50`, while `≥ 75%` of lures continue to be routed to the familiarity formula (expected structural property of the two-step rule).
 4. **P4 (Honest expectation on similarity bins & acute lamellar lesions):** Because input pair ordering is unchanged and lamellar silencing is acute (fixed intact recall gain), we predict honestly that (a) lure "old" bins 1–5 will remain shallow (`bin 1 − bin 5 ≤ 0.15`, vs. people's `0.48`), and (b) acute 20%–50% lamellar silencing will lower `LDI` and keep foils `≥ 0.85` "new" **without** lifting lure "old" to patient BL's `0.75`.
+
+---
+
+## Amendment note (2026-12-07, added post-Part A without altering pre-registered Sections 1–4)
+
+1. **Unsaved 1-list diagnostic in Section 1:** The `AUC_lure = 0.935 vs. 0.909` numbers mentioned in Section 1 came from an unsaved 1-list inline diagnostic (`~64` lures, where single-list AUC varies by `±0.02–0.03` by chance, and `0.909` was a 1-list number not comparable to E94's 40-list `0.836`). Those diagnostic numbers are **not** saved evidence and must **not** be cited anywhere; only the saved 40-list Part B JSONs are used for evaluation.
+2. **P1 nominal vs. actual keep ratio ambiguity:** Section 4 P1 stated `keep ratio ≥ 0.72` without specifying nominal vs. actual EC input keep ratio. Both nominal and actual values are reported side-by-side in `results/e96.md`, alongside E92's 6.3× copied keep ratios.

@@ -36,7 +36,8 @@ N_FULL = e99.N_FULL
 N_LAM = e99.N_LAM
 
 OUT_CD = RES / "e106_partCD_confound_traces_dg_N21500.json"
-OUT_AWIN = RES / "e106_partA_and_windows_N21500.json"
+OUT_A = RES / "e106_partA_threshold_N21500.json"
+OUT_BWIN = RES / "e106_partB_windows_N21500.json"
 OUT_L64 = RES / "e106_partB_load64_N21500.json"
 OUT_L256 = RES / "e106_partB_load256_N21500.json"
 
@@ -304,7 +305,7 @@ def run_part_D(out, pairs):
                     rc.StreamDG(inp.N_UNITS, 30000, 600, seed=s), "global"
                 )),
                 ("DaleRandom40", lambda: (
-                    e104.DaleRandom40DG(inp.N_UNITS, 30000, 600, seed=s, k_in=40, log_sd=1.0, per_cell_norm=True), "global"
+                    e104.DaleRandom40DG(inp.N_UNITS, 30000, deg=40, log_sd=1.0, seed=s), "global"
                 )),
                 ("Dale4x10_global", lambda: (
                     e92.DaleConvergentDG(inp.N_UNITS, 30000, 600, seed=s, d_ec=2048, n_cols=4, syn_per_col=10, log_sd=1.0, per_cell_norm=True), "global"
@@ -321,7 +322,7 @@ def run_part_D(out, pairs):
                 dr_s = dg.drive(li.study)
                 dr_t = dg.drive(li.test)
                 if inh_mode == "global":
-                    g = e104.calibrate_global_dg_gain_wide(dr_s, target=600.0) if name == "StreamDG_600" else e103.calibrate_global_dg_gain(dr_s, target=600.0)
+                    g = e104.calibrate_global_dg_gain_log(dr_s, target=600.0) if name == "StreamDG_600" else e103.calibrate_global_dg_gain(dr_s, target=600.0)
                     dg_s = fd.dg_inhibition(dr_s, g)
                     dg_t = fd.dg_inhibition(dr_t, g)
                 else:
@@ -605,6 +606,46 @@ def run_part_C(out, s_set, pairs, dev):
             print(f"  [C] Finished {u_tag} seed {s} in {time.time() - t_seed:.1f}s", flush=True)
 
 
+def calibrate_two_pool_fast(run_fn, thorny, tgt_t=e99.TGT_TH, tgt_a=e99.TGT_ATH,
+                            g_t0=1.5, g_a0=1.2, warm=False):
+    """Exact same convergence targets as e99.calibrate_two_pool_alternating (|nt-364|<=8, |na-66|<=4),
+    with a tighter initial bracket when warm-started from an adjacent potentiation level."""
+    t_f = thorny.float()[None, :]
+    a_f = (~thorny).float()[None, :]
+    g_t, g_a = float(g_t0), float(g_a0)
+    best = (1e9, g_t, g_a)
+    if warm:
+        J0 = run_fn(g_t, g_a)
+        nt0 = (J0 * t_f).sum(1).mean().item()
+        na0 = (J0 * a_f).sum(1).mean().item()
+        if abs(nt0 - tgt_t) <= 8.0 and abs(na0 - tgt_a) <= 4.0:
+            return round(g_t, 6), round(g_a, 6)
+        if nt0 >= 100 and na0 >= 10:
+            best = (abs(nt0 - tgt_t) / tgt_t + abs(na0 - tgt_a) / tgt_a, g_t, g_a)
+    for rnd in range(6):
+        span = (1.25 if warm else 1.5) if rnd == 0 else 1.2
+        steps = 8 if (warm and rnd == 0) else (10 if rnd < 2 else 8)
+        g_t = e99.bisect_1d(
+            lambda gt: (run_fn(gt, g_a) * t_f).sum(1).mean().item(),
+            tgt_t, g_t / span, g_t * span, steps=steps, tol=4.0,
+        )
+        g_a = e99.bisect_1d(
+            lambda ga: (run_fn(g_t, ga) * a_f).sum(1).mean().item(),
+            tgt_a, g_a / span, g_a * span, steps=steps, tol=2.0,
+        )
+        J = run_fn(g_t, g_a)
+        nt = (J * t_f).sum(1).mean().item()
+        na = (J * a_f).sum(1).mean().item()
+        if nt >= 100 and na >= 10:
+            err = abs(nt - tgt_t) / tgt_t + abs(na - tgt_a) / tgt_a
+            if err < best[0]:
+                best = (err, g_t, g_a)
+        if abs(nt - tgt_t) <= 8.0 and abs(na - tgt_a) <= 4.0:
+            break
+    _, gt_b, ga_b = best if best[0] < 1e8 else (0.0, g_t, g_a)
+    return round(gt_b, 6), round(ga_b, 6)
+
+
 # ---------------------------------------------------------------------------
 # PARTS A & B: Two-layer CA3 potentiation x R x u sweep (+ windows & loads)
 # ---------------------------------------------------------------------------
@@ -711,6 +752,8 @@ def run_threshold_sweep(out_path, load, windows, s_set, pairs, dev, tag):
                 del dg, mossy
 
                 # Sweep all 6 plasticity arms reusing S, stored_bg, stored_ev, pp_t, mossy!
+                prev_gt, prev_ga = 1.5, 1.2
+                have_warm = False
                 for arm in ARMS:
                     need_wins = [
                         w for w in windows
@@ -718,6 +761,11 @@ def run_threshold_sweep(out_path, load, windows, s_set, pairs, dev, tag):
                             or f"{u_tag}_{r_tag}_{arm}_w{w}_eval_s{s}" not in runs)
                     ]
                     if not need_wins:
+                        # Seed warm-start from existing run if present
+                        ref = runs.get(f"{u_tag}_{r_tag}_{arm}_w{windows[0]}_bg_s{s}")
+                        if ref and "recall_gains" in ref:
+                            prev_gt, prev_ga = ref["recall_gains"]
+                            have_warm = True
                         continue
 
                     gen_bg = torch.Generator().manual_seed(rc.derive("e106A bg", s, cond, r_tag, load, arm))
@@ -736,7 +784,11 @@ def run_threshold_sweep(out_path, load, windows, s_set, pairs, dev, tag):
                                 mossy=exc_t_bg, facilitation=fd.FACILITATION,
                                 ffi=ffi_t_bg, ffi_from=ffi_from, mossy_single=sgl_t_bg, count_from=cf,
                             ).float()
-                        gt_r, ga_r = e99.calibrate_two_pool_alternating(run_rec_bg, thorny, e99.TGT_TH, e99.TGT_ATH, 1.5, 1.2)
+                        gt_r, ga_r = calibrate_two_pool_fast(
+                            run_rec_bg, thorny, e99.TGT_TH, e99.TGT_ATH, prev_gt, prev_ga, warm=have_warm
+                        )
+                        prev_gt, prev_ga = gt_r, ga_r
+                        have_warm = True
                         win_gains[win] = (gt_r, ga_r)
                         J_bg = run_rec_bg(gt_r, ga_r)
                         m_bg = e103.thorny_and_full_metrics(li_bg, J_bg, stored_bg, thorny, cond)
@@ -774,10 +826,10 @@ def run_threshold_sweep(out_path, load, windows, s_set, pairs, dev, tag):
                             "study_gains": [gt_st, ga_st], "recall_gains": [gt_r, ga_r],
                         })
                         runs[f"{u_tag}_{r_tag}_{arm}_w{win}_eval_s{s}"] = m_ev
-                        if win == 150:
-                            m_bg = runs[f"{u_tag}_{r_tag}_{arm}_w150_bg_s{s}"]
+                        if win == windows[0] or win in (100, 200):
+                            m_bg = runs[f"{u_tag}_{r_tag}_{arm}_w{win}_bg_s{s}"]
                             print(
-                                f"  [{tag}] {u_tag} {r_tag} {arm:7s} s{s} | "
+                                f"  [{tag}] {u_tag} {r_tag} {arm:7s} w{win:3d} s{s} | "
                                 f"rep={m_bg['exact_copy_overlap']:.3f} (ev {m_ev['exact_copy_overlap']:.3f}) | "
                                 f"repT={m_ev['exact_overlap_T']:.3f} | phi={m_ev['phi_repeat']:.3f}/{m_ev['phi_lure']:.3f}/{m_ev['phi_foil']:.3f} | "
                                 f"keepT={m_ev['keep_ratio_act_T']:.3f}",
@@ -797,7 +849,7 @@ def run_threshold_sweep(out_path, load, windows, s_set, pairs, dev, tag):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--part", required=True, choices=["CD", "AB_win", "B_load64", "B_load256"])
+    ap.add_argument("--part", required=True, choices=["CD", "A", "B_win", "B_load64", "B_load256"])
     ap.add_argument("--threads", type=int, default=6)
     args = ap.parse_args()
 
@@ -813,9 +865,12 @@ def main():
         run_part_C(out, s_set, pairs, dev)
         save_json(OUT_CD, out)
         print("E106 Part CD complete!", flush=True)
-    elif args.part == "AB_win":
-        run_threshold_sweep(OUT_AWIN, load=128, windows=[150, 100, 200], s_set=s_set, pairs=pairs, dev=dev, tag="A_win")
-        print("E106 Part AB_win complete!", flush=True)
+    elif args.part == "A":
+        run_threshold_sweep(OUT_A, load=128, windows=[150], s_set=s_set, pairs=pairs, dev=dev, tag="A_L128")
+        print("E106 Part A complete!", flush=True)
+    elif args.part == "B_win":
+        run_threshold_sweep(OUT_BWIN, load=128, windows=[100, 200], s_set=s_set, pairs=pairs, dev=dev, tag="B_win")
+        print("E106 Part B_win complete!", flush=True)
     elif args.part == "B_load64":
         run_threshold_sweep(OUT_L64, load=64, windows=[150], s_set=s_set, pairs=pairs, dev=dev, tag="B_L64")
         print("E106 Part B_load64 complete!", flush=True)

@@ -779,7 +779,7 @@ def run_part3(s_set, pairs, dev):
         u_tag = cond.split("_")[0]
         for s in SEEDS:
             li_bg = e106.make_inputs(cond, "background", s, 0, pairs, R_val=0.80, load=128)
-            mossy = fd.modules.MossyFibres(30000, N_FULL, in_degree=280, seed=s)
+            mossy = rc.MossyFibres(30000, N_FULL, in_degree=280, seed=s)
             pp_idx = e96.wire_perforant_idx(N_FULL, inp.N_UNITS, s, in_degree=e96.PP_DEGREE)
             act_s_bg, act_t_bg = (li_bg.study > 0), (li_bg.test > 0)
             f_st = fd.ach_at(s_set, "study")

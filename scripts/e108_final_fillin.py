@@ -84,14 +84,16 @@ def build_weights_e108(spec, S, stored, gen, ltp=e96.REC_LTP):
 
 def plateau_split_metrics(li, J, stored, pmask, thorny):
     """Compute repeat recall separately on plateau vs. non-plateau stored cells."""
-    rep_idx = [i for i, k in enumerate(li.kinds) if k == "repeat"]
+    ty = li.lst["types"]
+    src_arr = li.lst["paired"]
+    rep_idx = torch.nonzero((ty == 0) & (src_arr >= 0)).flatten().tolist()
     j_bin = (J > 0)
     s_bin = (stored > 0)
     th = thorny.bool()
 
     rp_all, rnp_all, rp_T, rnp_T = [], [], [], []
     for ti in rep_idx:
-        src = li.source[ti]
+        src = int(src_arr[ti])
         s_m = s_bin[src]
         p_m = pmask[src] & s_m
         np_m = (~pmask[src]) & s_m

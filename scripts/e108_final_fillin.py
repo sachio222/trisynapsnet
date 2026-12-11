@@ -13,21 +13,12 @@ from pathlib import Path
 import torch
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import foundations as fd
-import inputs as inp
-import mps_accel
-import recognition as rc
-import e81_human_scale as e81
-import e92_dale_dg as e92
-import e93_mst_lesion as e93
-import e96_true_human_scale as e96
-import e99_watson_segregated as e99
-import e103_adversarial_checks as e103
-import e106_threshold_and_confound as e106
-import e107_onset_spread_dg as e107
+import e107_onset_spread_dg as e107  # noqa: E402
+e99, e103, e106 = e107.e99, e107.e103, e107.e106
+fd, inp, rc, mps_accel = e107.fd, e107.inp, e107.rc, e107.mps_accel
+e96, e93, e92, e81 = e107.e96, e107.e93, e107.e92, e107.e81
 
 RES_DIR = ROOT / "results"
 OUT_P1 = RES_DIR / "e108_part1_fillin_N21500.json"

@@ -483,7 +483,7 @@ def main():
     dev = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     print(f"E108 running on device={dev}, threads={args.threads}, part={args.part}", flush=True)
 
-    s_set = e96.get_settings()
+    s_set = e96.get_base_setting()
     pairs = inp.mst_pairs()
 
     if args.part in ("2", "all"):

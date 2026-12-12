@@ -15,7 +15,7 @@ from matplotlib.patches import Patch, Rectangle
 import numpy as np
 
 RES_DIR = Path(__file__).resolve().parents[2] / "results"
-OUT_DIR = Path(__file__).resolve().parents[2] / "figures" / "paper"s[2] / "figures" / "paper"
+OUT_DIR = Path(__file__).resolve().parents[2] / "figures" / "paper"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 NAVY = "#0B2545"

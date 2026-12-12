@@ -122,7 +122,7 @@ def main():
                    arrowprops=dict(arrowstyle="<->", color=TERRA, lw=0.75))
     ax_a2.text(48.5, 6, "Dendritic voltage plateau", fontsize=5.8, fontweight="bold",
                color=TERRA, ha="center", va="bottom")
-    ax_a2.text(48.5, -47, "One-shot LTP (CA1: Bittner 2017)\nModel assumes +78% (8% of active CA3)", fontsize=4.75,
+    ax_a2.text(48.5, -47, "One-shot LTP (CA1: Bittner 2017)\nModel assumes +78% (23–30% place cells)", fontsize=4.65,
                color=INK, ha="center", va="center",
                bbox=dict(facecolor="#FFFFFF", alpha=0.82, edgecolor="none", pad=1.2), zorder=4)
 
@@ -156,7 +156,7 @@ def main():
 
     clean_ax(ax_b)
     ax_b.set_xticks(x)
-    ax_b.set_xticklabels(["p = 0.30\n(3.8× natural)", "p = 0.80\n(10× natural)"])
+    ax_b.set_xticklabels(["p = 0.30\n(top of 23–30%)", "p = 0.80\n(2.7–3.5× range)"])
     ax_b.set_ylim(0, 1.34)
     ax_b.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax_b.set_ylabel("Fraction recalled (5-seed mean)", labelpad=2.5)

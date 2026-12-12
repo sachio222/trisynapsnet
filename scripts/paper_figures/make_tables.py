@@ -609,6 +609,123 @@ Condition & Split & Rule (gains shared from $p=.30$) & Active (rep) & Repeat rec
 \end{table}
 """)
 
+    # B.12: Scoring-Rule Sensitivity of the Rat Repeat-Overlap Benchmark (0.81)
+    def _s_min(rec, n_cells=21500.0):
+        p1 = rec["stored_mean"] / n_cells
+        p2 = rec["joined_all"] / n_cells
+        p12 = rec["exact_copy_overlap"] * p1
+        return (p12 - p1 * p2) / (min(p1, p2) - p1 * p2)
+
+    def _interp_cross(xs, ys, target=0.81):
+        if ys[0] >= target:
+            return xs[0]
+        for i in range(len(xs) - 1):
+            if ys[i] <= target <= ys[i + 1]:
+                frac = (target - ys[i]) / (ys[i + 1] - ys[i])
+                return xs[i] + frac * (xs[i + 1] - xs[i])
+        return xs[-1]
+
+    e107_r = e107_p2
+    e108_r = e108_p1
+    ps_grid = [0.30, 0.50, 0.70, 0.80, 0.90, 1.00]
+    ts_grid = [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.50, 0.74]
+
+    lines.append(r"\subsection*{B.12 Scoring-Rule Sensitivity of the Rat Repeat-Overlap Benchmark (0.81)}")
+    lines.append(
+        r"\noindent\textit{Source files:} \path{results/e107_part2_share_vs_strength_N21500.json}, "
+        r"\path{results/e108_part1_fillin_N21500.json}, and \path{results/e109_frozen_gain_N21500.json} "
+        r"($n = 5$ networks, held-out lists). Compares the pre-registered primary score (uncorrected stored-cell recall "
+        r"$|J_{\text{repeat}} \cap S_m|/|S_m|$), per-trial chance-corrected overlap ($\phi_{\text{repeat}}$), and the "
+        r"closest match to the rat score: smaller-ensemble chance-corrected overlap "
+        r"$S_{\min} = (p_{12} - p_1 p_2)/(\min(p_1, p_2) - p_1 p_2)$ computed per network from that run's means "
+        r"($p_1 = \overline{|S_m|}/N$, $p_2 = \overline{|J|}/N$, $p_{12} = \text{recall}\cdot p_1$, $N = 21{,}500$), "
+        r"then averaged across networks. Thresholds $p^*$ (subset $+78\%$ plateaus) and $T^*$ (uniform LTP) find where "
+        r"mean score crosses $0.81$ by linear interpolation.\par\vspace{0.3em}"
+    )
+    lines.append(r"""\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition / Rule & $p^*$ raw recall & $p^*$ via $\phi_{\text{repeat}}$ [seed min, max] & $p^*$ via $S_{\min}$ & $T^*$ raw recall & $T^*$ via $\phi_{\text{repeat}}$ [seed min, max] & $T^*$ via $S_{\min}$ \\
+\midrule""")
+
+    for u, rel, clbl in [
+        ("0.07", "0.80", r"Little overlap ($u=0.07$), $80\%$ cues"),
+        ("0.07", "0.67", r"Little overlap ($u=0.07$), $67\%$ cues"),
+        ("0.19", "0.80", r"Heavy overlap ($u=0.19$), $80\%$ cues"),
+        ("0.19", "0.67", r"Heavy overlap ($u=0.19$), $67\%$ cues"),
+    ]:
+        p_raw, p_phi, p_smin = [], [], []
+        for p in ps_grid:
+            src = e108_r if p == 0.80 else e107_r
+            rs = [src[f"u{u}_R{rel}_p{p:.2f}_eval_s{s}"] for s in range(5)]
+            p_raw.append(statistics.mean(r["exact_copy_overlap"] for r in rs))
+            p_phi.append(statistics.mean(r["phi_repeat"] for r in rs))
+            p_smin.append(statistics.mean(_s_min(r) for r in rs))
+        t_raw, t_phi, t_smin = [], [], []
+        for t in ts_grid:
+            src = e108_r if t in (0.25, 0.30) else e107_r
+            rs = [src[f"u{u}_R{rel}_u{t:.2f}_eval_s{s}"] for s in range(5)]
+            t_raw.append(statistics.mean(r["exact_copy_overlap"] for r in rs))
+            t_phi.append(statistics.mean(r["phi_repeat"] for r in rs))
+            t_smin.append(statistics.mean(_s_min(r) for r in rs))
+
+        p_seed_phi = [
+            _interp_cross(
+                ps_grid,
+                [(e108_r if p == 0.80 else e107_r)[f"u{u}_R{rel}_p{p:.2f}_eval_s{s}"]["phi_repeat"] for p in ps_grid],
+            )
+            for s in range(5)
+        ]
+        t_seed_phi = [
+            _interp_cross(
+                ts_grid,
+                [(e108_r if t in (0.25, 0.30) else e107_r)[f"u{u}_R{rel}_u{t:.2f}_eval_s{s}"]["phi_repeat"] for t in ts_grid],
+            )
+            for s in range(5)
+        ]
+
+        pr_x = _interp_cross(ps_grid, p_raw) * 100.0
+        pp_x = _interp_cross(ps_grid, p_phi) * 100.0
+        ps_x = _interp_cross(ps_grid, p_smin) * 100.0
+        tr_x = _interp_cross(ts_grid, t_raw) * 100.0
+        tp_x = _interp_cross(ts_grid, t_phi) * 100.0
+        ts_x = _interp_cross(ts_grid, t_smin) * 100.0
+        lines.append(
+            f"{clbl} & ${pr_x:.1f}\\%$ & ${pp_x:.1f}\\%$ [${min(p_seed_phi)*100:.1f}\\%$, ${max(p_seed_phi)*100:.1f}\\%$] & "
+            f"${ps_x:.1f}\\%$ & $+{tr_x:.1f}\\%$ & $+{tp_x:.1f}\\%$ [$+{min(t_seed_phi)*100:.1f}\\%$, $+{max(t_seed_phi)*100:.1f}\\%$] & "
+            f"$+{ts_x:.1f}\\%$ \\\\"
+        )
+
+    lines.append(r"""\midrule
+\multicolumn{7}{@{}l}{\textit{Shared-gain control (Experiment 8; gains fitted at $p = 0.30$ held fixed across rules, held-out list):}} \\
+Condition / Rule & Active cells & Raw recall & $\phi_{\text{repeat}}$ & Per-network $S_{\min}$ & Stored cells & \\
+\midrule""")
+    for ck, clbl in [
+        ("u0.07_R0.80", r"$u=0.07$, $80\%$ cues: $p=0.30$ / $p=0.80$ / $+25\%$"),
+        ("u0.19_R0.67", r"$u=0.19$, $67\%$ cues: $p=0.30$ / $p=0.80$ / $+25\%$"),
+    ]:
+        acts, raws, phis, smins = [], [], [], []
+        for sp in ("p0.30", "p0.80", "u0.25"):
+            rs = [e109[f"{ck}_{sp}_eval_s{s}"] for s in range(5)]
+            acts.append(f"{statistics.mean(r['joined_all'] for r in rs):.1f}")
+            raws.append(f"{statistics.mean(r['exact_copy_overlap'] for r in rs):.3f}")
+            phis.append(f"{statistics.mean(r['phi_repeat'] for r in rs):.3f}")
+            smins.append(f"{statistics.mean(_s_min(r) for r in rs):.3f}")
+        stored_m = statistics.mean(e109[f"{ck}_p0.30_eval_s{s}"]["stored_mean"] for s in range(5))
+        lines.append(
+            f"{clbl} & {' / '.join(acts)} & {' / '.join(raws)} & {' / '.join(phis)} & {' / '.join(smins)} & {stored_m:.1f} & \\\\"
+        )
+    lines.append(r"""\bottomrule
+\end{tabular}%
+}
+\label{tab:scoring_sensitivity}
+\end{table}
+""")
+
     (OUT_DIR / "tables_appendix.tex").write_text("\n".join(lines))
     print("Wrote tables_appendix.tex")
 

@@ -69,7 +69,7 @@ def make_fig2():
     p7 = load_json("e107_part2_share_vs_strength_N21500.json")["runs"]
     p8 = load_json("e108_part1_fillin_N21500.json")["runs"]
     merged = dict(p7)
-    merged.update({k: v for k, v in p8.items() if "_u0.25_" in k or "_u0.30_" in k or "_p0.80_" in k})
+    merged.update({k: v for k, v in p8.items() if any(t in k for t in ("_p0.30_", "_u0.25_", "_u0.30_", "_p0.80_"))})
 
     fig, axes = plt.subplots(2, 2, figsize=(7.1, 6.2), gridspec_kw={"hspace": 0.44, "wspace": 0.28})
 

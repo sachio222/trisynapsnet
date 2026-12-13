@@ -62,7 +62,7 @@ def build_body_tables():
     cd = load_json("e106_partCD_confound_traces_dg_N21500.json")
 
     merged = dict(p7)
-    merged.update({k: v for k, v in p8_1.items() if "_u0.25_" in k or "_u0.30_" in k or "_p0.80_" in k})
+    merged.update({k: v for k, v in p8_1.items() if any(t in k for t in ("_p0.30_", "_u0.25_", "_u0.30_", "_p0.80_"))})
 
     lines = []
 
@@ -216,13 +216,33 @@ def build_appendix_tables():
     e109 = load_json("e109_frozen_gain_N21500.json")["runs"]
 
     merged = dict(e107_p2)
-    merged.update({k: v for k, v in e108_p1.items() if "_u0.25_" in k or "_u0.30_" in k or "_p0.80_" in k})
+    merged.update({k: v for k, v in e108_p1.items() if any(t in k for t in ("_p0.30_", "_u0.25_", "_u0.30_", "_p0.80_"))})
 
     lines = []
 
     # B.1: Complete Merged Smooth-Onset Share-vs.-Strength Sweep (E107 Part 2 + E108 Part 1)
+    b1_max_rep, b1_max_pres = 0.0, 0.0
+    for u in ("u0.07", "u0.19"):
+        for rk in ("R0.80", "R0.67"):
+            for sp in ("p0.30", "p0.50", "p0.70", "p0.80", "p0.90", "p1.00",
+                       "u0.05", "u0.10", "u0.15", "u0.20", "u0.25", "u0.30", "u0.35", "u0.50", "u0.74"):
+                er = statistics.mean(merged[f"{u}_{rk}_{sp}_eval_s{s}"]["exact_copy_overlap"] for s in range(5))
+                br = statistics.mean(merged[f"{u}_{rk}_{sp}_bg_s{s}"]["exact_copy_overlap"] for s in range(5))
+                ek = statistics.mean(merged[f"{u}_{rk}_{sp}_eval_s{s}"]["keep_ratio_act"] for s in range(5))
+                bk = statistics.mean(merged[f"{u}_{rk}_{sp}_bg_s{s}"]["keep_ratio_act"] for s in range(5))
+                b1_max_rep = max(b1_max_rep, abs(er - br))
+                b1_max_pres = max(b1_max_pres, abs(ek - bk))
+    b1_rep_bound = math.ceil(b1_max_rep * 1000.0) / 1000.0
+    b1_pres_bound = math.ceil(b1_max_pres * 1000.0) / 1000.0
     lines.append(r"\subsection*{B.1 Smooth-Onset Ensemble-Share vs. Uniform-Strength Sweep and Plateau Cell Split (Load 128, 150 ms)}")
-    lines.append(r"\noindent\textit{Source files:} \path{results/e107_part2_share_vs_strength_N21500.json} and \path{results/e108_part1_fillin_N21500.json} ($n = 5$ networks, smooth $20\text{ ms}$ onset ramp, held-out evaluation list with frozen gains; calibration-list values agree within $\le 0.017$ across all $60$ settings).")
+    lines.append(
+        rf"\noindent\textit{{Source files:}} \path{{results/e107_part2_share_vs_strength_N21500.json}} and "
+        rf"\path{{results/e108_part1_fillin_N21500.json}} ($n = 5$ networks, smooth $20\text{{ ms}}$ onset ramp, "
+        rf"held-out evaluation list with frozen gains; $p = 0.30, 0.80$ and $+25\%, +30\%$ rows come from "
+        rf"\path{{e108_part1_fillin_N21500.json}} so cell-split and ensemble columns share one run; "
+        rf"calibration-list repeat recall agrees within $\le {b1_rep_bound:.3f}$ and lure preservation within "
+        rf"$\le {b1_pres_bound:.3f}$ across all $60$ settings)."
+    )
     lines.append(r"""{\fontsize{6.3pt}{7.4pt}\selectfont
 \setlength{\tabcolsep}{1.8pt}
 \begin{longtable}{@{}llccccccc@{}}
@@ -314,8 +334,24 @@ Wiring (smooth 20 ms) & $r_{\text{inh}}$ & Study ath. \% [min, max] & Recall ath
 
     # B.3-B.7: Step-onset robustness sweeps (E106 Load 128/64/256, Windows 100/200 ms)
     def sweep_table(title, label, fname, runs, win):
+        max_rep_d, max_pres_d = 0.0, 0.0
+        for u in ("u0.07", "u0.19"):
+            for rk in ("R0.67", "R0.80", "R0.90", "R1.00"):
+                for a in ("control", "0.20", "0.35", "0.50", "0.74", "1.00"):
+                    er = statistics.mean(runs[f"{u}_{rk}_{a}_w{win}_eval_s{s}"]["exact_copy_overlap"] for s in range(5))
+                    br = statistics.mean(runs[f"{u}_{rk}_{a}_w{win}_bg_s{s}"]["exact_copy_overlap"] for s in range(5))
+                    ek = statistics.mean(runs[f"{u}_{rk}_{a}_w{win}_eval_s{s}"]["keep_ratio_act"] for s in range(5))
+                    bk = statistics.mean(runs[f"{u}_{rk}_{a}_w{win}_bg_s{s}"]["keep_ratio_act"] for s in range(5))
+                    max_rep_d = max(max_rep_d, abs(er - br))
+                    max_pres_d = max(max_pres_d, abs(ek - bk))
+        rep_b = math.ceil(max_rep_d * 1000.0) / 1000.0
+        pres_b = math.ceil(max_pres_d * 1000.0) / 1000.0
         lines.append(f"\\subsection*{{{title}}}")
-        lines.append(f"\\noindent\\textit{{Source file:}} \\path{{{fname}}} ($n = 5$ networks, step-onset robustness check, held-out evaluation list with frozen gains; calibration-list values differ by $\\le 0.025$ across all conditions).")
+        lines.append(
+            f"\\noindent\\textit{{Source file:}} \\path{{{fname}}} ($n = 5$ networks, step-onset sensitivity check, "
+            f"held-out evaluation list with frozen gains; calibration-list repeat recall agrees within "
+            f"$\\le {rep_b:.3f}$ and lure preservation within $\\le {pres_b:.3f}$ across all $48$ conditions)."
+        )
         lines.append(r"""{\scriptsize
 \setlength{\tabcolsep}{3.0pt}
 \begin{longtable}{@{}llcccccc@{}}
@@ -386,29 +422,29 @@ Wiring / setting (step onset) & $r_{\text{inh}}$ & Study ath. \% [min, max] & Re
     for lbl, rv, src, k in sg_rows:
         rs = [src[f"{k}_s{s}"] for s in range(5)]
         ast = [r["athorny_share_study"] * 100.0 for r in rs]
-        arec = statistics.mean(r["athorny_share"] * 100.0 for r in rs)
-        rep = statistics.mean(r["exact_copy_overlap"] for r in rs)
-        pr = statistics.mean(r["phi_repeat"] for r in rs)
-        pl = statistics.mean(r["phi_lure"] for r in rs)
-        pf = statistics.mean(r["phi_foil"] for r in rs)
+        arec = statistics.median(r["athorny_share"] * 100.0 for r in rs)
+        rep = statistics.median(r["exact_copy_overlap"] for r in rs)
+        pr = statistics.median(r["phi_repeat"] for r in rs)
+        pl = statistics.median(r["phi_lure"] for r in rs)
+        pf = statistics.median(r["phi_foil"] for r in rs)
         ks = [r["keep_ratio_act"] for r in rs]
-        fo = statistics.mean(r["foil_best_overlap"] for r in rs)
-        lines.append(f"{lbl} & {rv} & {statistics.mean(ast):.1f} [{min(ast):.1f}, {max(ast):.1f}] & {arec:.1f} & {rep:.3f} & {pr:.3f}/{pl:.3f}/{pf:.3f} & {statistics.median(ks):.3f} {fmt_rng(ks)} & {fo:.3f} \\\\")
+        fo = statistics.median(r["foil_best_overlap"] for r in rs)
+        lines.append(f"{lbl} & {rv} & {statistics.median(ast):.1f} [{min(ast):.1f}, {max(ast):.1f}] & {arec:.1f} & {rep:.3f} & {pr:.3f}/{pl:.3f}/{pf:.3f} & {statistics.median(ks):.3f} {fmt_rng(ks)} & {fo:.3f} \\\\")
     lines.append(r"\midrule")
     r_ind = [e103["part4_xpool_sensitivity"][f"independent_w0_s{s}"] for s in range(5)]
     r_mm = [e103["part4_xpool_sensitivity"][f"morse_mora_asymm_s{s}"] for s in range(5)]
     lines.append(
-        f"Two-pool independent ($w=0$) & cal. & 15.4 (target) & {statistics.mean(r['athorny_share']*100 for r in r_ind):.1f} & "
-        f"{statistics.mean(r['exact_copy_overlap'] for r in r_ind):.3f} & "
-        f"{statistics.mean(r['phi_repeat'] for r in r_ind):.3f}/{statistics.mean(r['phi_lure'] for r in r_ind):.3f}/{statistics.mean(r['phi_foil'] for r in r_ind):.3f} & "
+        f"Two-pool independent ($w=0$) & cal. & 15.4 (target) & {statistics.median(r['athorny_share']*100 for r in r_ind):.1f} & "
+        f"{statistics.median(r['exact_copy_overlap'] for r in r_ind):.3f} & "
+        f"{statistics.median(r['phi_repeat'] for r in r_ind):.3f}/{statistics.median(r['phi_lure'] for r in r_ind):.3f}/{statistics.median(r['phi_foil'] for r in r_ind):.3f} & "
         f"{statistics.median([r['keep_ratio_act'] for r in r_ind]):.3f} {fmt_rng([r['keep_ratio_act'] for r in r_ind])} & "
-        f"{statistics.mean(r['foil_best_overlap'] for r in r_ind):.3f} \\\\"
+        f"{statistics.median(r['foil_best_overlap'] for r in r_ind):.3f} \\\\"
     )
     lines.append(
         f"Two-pool Morse-Mora ($1.92\\times$) & cal. & 100.0 (0 T stored) & "
-        f"{statistics.mean(r['athorny_share']*100 for r in r_mm):.1f} & "
-        f"{statistics.mean(r['exact_copy_overlap'] for r in r_mm):.3f} & NaN (study collapse) & NaN (5/5) & "
-        f"{statistics.mean(r['foil_best_overlap'] for r in r_mm):.3f} \\\\"
+        f"{statistics.median(r['athorny_share']*100 for r in r_mm):.1f} & "
+        f"{statistics.median(r['exact_copy_overlap'] for r in r_mm):.3f} & NaN (study collapse) & NaN (5/5) & "
+        f"{statistics.median(r['foil_best_overlap'] for r in r_mm):.3f} \\\\"
     )
     lines.append(r"""\bottomrule
 \end{tabular}%
@@ -494,9 +530,54 @@ Onset & $u$/Plast. & Configuration & Split & T rep & $\phi_{r,T}/\phi_{l,T}/\phi
 }
 """)
 
-    # B.10: Complete DG Attribution Ladder (E107 Part 3 + E102-E106)
+    # B.10: Complete DG Attribution Ladder (Direct DG Overlaps + Downstream CA3)
     lines.append(r"\subsection*{B.10 Complete Dentate Gyrus Attribution Ladder (Direct DG Overlaps and Downstream CA3)}")
-    lines.append(r"\noindent\textit{Source files:} \path{results/e107_part3_signed40_dg_N21500.json} (smooth onset, 5-step ladder), \path{results/e106_partCD_confound_traces_dg_N21500.json} (Part D), \path{results/e105_control_arm_and_ablation_N21500.json} (Part 2A), \path{results/e104_controls_N21500.json} (Parts 2--3), \path{results/e103_adversarial_checks_N21500.json} (Part 1), and \path{results/e102_paper1_5seed_N21500.json} (Part A) ($n = 5$ networks, $R = 0.80$).\par\vspace{0.3em}")
+    lines.append(r"\noindent\textit{Source files:} \path{results/e107_part3_signed40_dg_N21500.json} (smooth onset, 5-step ladder), \path{results/e106_partCD_confound_traces_dg_N21500.json} (Part D direct DG overlaps including lamellar comparison), \path{results/e105_control_arm_and_ablation_N21500.json} (Part 2A), \path{results/e104_controls_N21500.json} (Parts 2--3), \path{results/e103_adversarial_checks_N21500.json} (Part 1), and \path{results/e102_paper1_5seed_N21500.json} (Part A) ($n = 5$ networks, $R = 0.80$).\par\vspace{0.3em}")
+    lines.append(r"""\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+Source & $u$ & Direct DG wiring step & Active GCs (study/test) & DG $\phi_r/\phi_l/\phi_f$ & DG lure pres. ($K_{\text{DG}}/K_{\text{EC}}$) [min, max] \\
+\midrule""")
+    dg_e107 = e107_p3["dg_overlaps"]
+    dg_e106 = cd["partD_dg_overlaps"]
+    for u in ["u0.07", "u0.19"]:
+        for slbl, dkey in [
+            ("Dense signed ($\\sim$15k Xavier)", "StreamDG_600"),
+            ("Sparse 40 signed (Gaussian)", "SignedRandom40_gauss"),
+            ("Sparse 40 signed ($\\pm$log-normal)", "SignedRandom40_lognorm"),
+            ("Sparse 40 positive ($+$log-normal)", "DaleRandom40"),
+            ("Co-tuned $4\\times 10$ positive (global)", "Dale4x10_global"),
+        ]:
+            rs = [dg_e107[f"{u}_{dkey}_s{s}"] for s in range(5)]
+            lines.append(
+                f"Exp.~6 & {u[1:]} & {slbl} & {statistics.mean(r['gc_study_active'] for r in rs):.1f}/{statistics.mean(r['gc_test_active'] for r in rs):.1f} & "
+                f"{statistics.mean(r['phi_rep_DG'] for r in rs):.3f}/{statistics.mean(r['phi_lure_DG'] for r in rs):.3f}/{statistics.mean(r['phi_foil_DG'] for r in rs):.3f} & "
+                f"{fmt_msd_rng([r['dg_keep'] for r in rs])} \\\\"
+            )
+    lines.append(r"\midrule")
+    for u in ["u0.07", "u0.19"]:
+        for slbl, dkey in [
+            ("Dense signed ($\\sim$15k Xavier)", "StreamDG_600"),
+            ("Sparse 40 positive ($+$log-normal)", "DaleRandom40"),
+            ("Co-tuned $4\\times 10$ positive (global)", "Dale4x10_global"),
+            ("Co-tuned $4\\times 10$ positive (lamellar)", "Dale4x10_lamellar"),
+        ]:
+            rs = [dg_e106[f"{u}_{dkey}_s{s}"] for s in range(5)]
+            lines.append(
+                f"Exp.~5D & {u[1:]} & {slbl} & {statistics.mean(r['gc_study_active'] for r in rs):.1f}/{statistics.mean(r['gc_test_active'] for r in rs):.1f} & "
+                f"{statistics.mean(r['phi_rep_DG'] for r in rs):.3f}/{statistics.mean(r['phi_lure_DG'] for r in rs):.3f}/{statistics.mean(r['phi_foil_DG'] for r in rs):.3f} & "
+                f"{fmt_msd_rng([r['dg_keep'] for r in rs])} \\\\"
+            )
+    lines.append(r"""\bottomrule
+\end{tabular}%
+}
+\label{tab:app_dg_direct}
+\end{table}
+""")
     lines.append(r"""{\fontsize{5.8pt}{7.0pt}\selectfont
 \setlength{\tabcolsep}{1.5pt}
 \begin{longtable}{@{}llllcccc@{}}
@@ -650,7 +731,7 @@ Condition / Rule & $p^*$ raw recall & $p^*$ via $\phi_{\text{repeat}}$ [seed min
     ]:
         p_raw, p_phi, p_smin = [], [], []
         for p in ps_grid:
-            src = e108_r if p == 0.80 else e107_r
+            src = e108_r if p in (0.30, 0.80) else e107_r
             rs = [src[f"u{u}_R{rel}_p{p:.2f}_eval_s{s}"] for s in range(5)]
             p_raw.append(statistics.mean(r["exact_copy_overlap"] for r in rs))
             p_phi.append(statistics.mean(r["phi_repeat"] for r in rs))
@@ -666,7 +747,7 @@ Condition / Rule & $p^*$ raw recall & $p^*$ via $\phi_{\text{repeat}}$ [seed min
         p_seed_phi = [
             _interp_cross(
                 ps_grid,
-                [(e108_r if p == 0.80 else e107_r)[f"u{u}_R{rel}_p{p:.2f}_eval_s{s}"]["phi_repeat"] for p in ps_grid],
+                [(e108_r if p in (0.30, 0.80) else e107_r)[f"u{u}_R{rel}_p{p:.2f}_eval_s{s}"]["phi_repeat"] for p in ps_grid],
             )
             for s in range(5)
         ]

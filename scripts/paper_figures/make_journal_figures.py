@@ -418,7 +418,7 @@ def make_figure2():
     p6win = load_json("e106_partB_windows_N21500.json")["runs"]
 
     merged = dict(p7)
-    merged.update({k: v for k, v in p8.items() if "_u0.25_" in k or "_u0.30_" in k or "_p0.80_" in k})
+    merged.update({k: v for k, v in p8.items() if any(t in k for t in ("_p0.30_", "_u0.25_", "_u0.30_", "_p0.80_"))})
 
     specs = [
         "p0.30", "p0.50", "p0.70", "p0.80", "p0.90", "p1.00",

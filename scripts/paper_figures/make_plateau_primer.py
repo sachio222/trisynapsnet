@@ -160,7 +160,7 @@ def main():
     ax_b.set_ylim(0, 1.34)
     ax_b.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax_b.set_ylabel("Fraction recalled (5-seed mean)", labelpad=2.5)
-    ax_b.set_title("Competitive inhibition starves rest", loc="left", pad=7, fontsize=7.5)
+    ax_b.set_title("Competitive inhibition suppresses rest", loc="left", pad=7, fontsize=7.5)
     ax_b.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.50, 1.02),
                 ncol=2, handlelength=0.9, columnspacing=0.65, labelspacing=0.20, fontsize=5.2)
 

@@ -83,8 +83,8 @@ def make_fig2():
 
     # Panels A & B: Smooth-onset dense grid plotted on equal mean synaptic strengthening
     for idx, (u, title) in enumerate([
-        ("u0.07", r"A  Low overlap ($u = 0.07$, smooth 20 ms onset)"),
-        ("u0.19", r"B  High overlap ($u = 0.19$, smooth 20 ms onset)"),
+        ("u0.07", r"A  Uniform LTP beats plateaus at low overlap ($u = 0.07$)"),
+        ("u0.19", r"B  Uniform LTP beats plateaus at high overlap ($u = 0.19$)"),
     ]):
         ax = axes[0, idx]
         ax.axvspan(6.0, 13.0, color=MINT, alpha=0.85, zorder=0)
@@ -92,7 +92,7 @@ def make_fig2():
         ax.axhline(0.81, color=SLATE, ls="--", lw=0.85, zorder=1)
         ax.text(2.5, 0.817, "0.81 (6-min Arc)", ha="left", va="bottom", fontsize=6.1, color=SLATE)
         if idx == 0:
-            ax.text(9.5, 0.975, "Graded\nK&P", ha="center", va="top", fontsize=5.8, color=TEAL)
+            ax.text(9.5, 0.975, "1-spike\nLTP", ha="center", va="top", fontsize=5.8, color=TEAL)
             ax.text(26.0, 0.975, "Slice\nLTP", ha="center", va="top", fontsize=5.8, color="#A86416")
 
         for r_key, r_ls, r_lbl in [("R0.80", "-", "R=0.80"), ("R0.67", "--", "R=0.67")]:
@@ -109,9 +109,9 @@ def make_fig2():
                     markeredgecolor="white", markeredgewidth=0.35, label=f"Subset +78% ({r_lbl})", zorder=4)
 
             if r_key == "R0.80":
-                for pi, pl, dx, dy in [(0, "p=.3", 1.5, -0.048), (3, "p=.8", 2.0, -0.042)]:
+                for pi, pl, dx, dy in [(0, "p=.30", -1.5, 0.022), (3, "p=.80", 2.2, -0.042)]:
                     ax.annotate(pl, xy=(p_dw[pi], pmat.mean(0)[pi]), xytext=(p_dw[pi] + dx, pmat.mean(0)[pi] + dy),
-                                fontsize=6.0, color=TERRA)
+                                fontsize=5.9, color=TERRA)
 
         ax.set_xlim(1, 82)
         ax.set_ylim(0.49, 0.99)
@@ -134,6 +134,10 @@ def make_fig2():
         ("u0.19", "R0.80", BLUE, "--", r"Unif. $u=.19, R=.80$"),
         ("u0.07", "R0.67", TEAL, ":", r"Unif. $u=.07, R=.67$"),
     ]:
+        for sp in u_specs:
+            r_s = [merged[f"{u}_{rk}_{sp}_eval_s{s}"]["exact_copy_overlap"] for s in range(5)]
+            k_s = [merged[f"{u}_{rk}_{sp}_eval_s{s}"]["keep_ratio_act"] for s in range(5)]
+            ax.scatter(r_s, k_s, color=col, s=6, alpha=0.20, edgecolors="none", zorder=2)
         reps = [np.mean([merged[f"{u}_{rk}_{sp}_eval_s{s}"]["exact_copy_overlap"] for s in range(5)]) for sp in u_specs]
         keeps = [np.mean([merged[f"{u}_{rk}_{sp}_eval_s{s}"]["keep_ratio_act"] for s in range(5)]) for sp in u_specs]
         ax.plot(reps, keeps, color=col, ls=ls, lw=1.45, marker="o", ms=3.5,
@@ -148,6 +152,10 @@ def make_fig2():
         ("u0.07", TERRA, "-", r"Plat. $u=.07, R=.80$"),
         ("u0.19", GOLD, "--", r"Plat. $u=.19, R=.80$"),
     ]:
+        for sp in p_specs:
+            r_s = [merged[f"{u}_R0.80_{sp}_eval_s{s}"]["exact_copy_overlap"] for s in range(5)]
+            k_s = [merged[f"{u}_R0.80_{sp}_eval_s{s}"]["keep_ratio_act"] for s in range(5)]
+            ax.scatter(r_s, k_s, color=col, s=6, alpha=0.20, edgecolors="none", zorder=2)
         reps = [np.mean([merged[f"{u}_R0.80_{sp}_eval_s{s}"]["exact_copy_overlap"] for s in range(5)]) for sp in p_specs]
         keeps = [np.mean([merged[f"{u}_R0.80_{sp}_eval_s{s}"]["keep_ratio_act"] for s in range(5)]) for sp in p_specs]
         ax.plot(reps, keeps, color=col, ls=ls, lw=1.45, marker="D", ms=3.4,
@@ -226,10 +234,10 @@ def make_fig3():
     ax.text(4.35, 19.5, "15.4% in vivo (Hunt 2018)", ha="right", va="bottom", fontsize=6.2, color=SLATE)
 
     r_list = [
-        ("0.52", "0.52\nMM mean"),
-        ("0.82", "0.82\nMM med"),
-        ("0.91", "0.91\nWat freq"),
-        ("1.00", "1.00\nunmeas."),
+        ("0.52", "0.52\nMorse mean"),
+        ("0.82", "0.82\nMorse med."),
+        ("0.91", "0.91\nWatson rate"),
+        ("1.00", "1.00\nEqual gain"),
         ("1.83", "1.83\nZheng EM"),
     ]
     x_r = np.arange(len(r_list))
@@ -260,8 +268,8 @@ def make_fig3():
     ax = axes[1]
     p1 = e107_p1["runs"]
     conds = [
-        ("single364_pp056_inh183", "Shared\n(sA=1.83)"),
-        ("single364_pp056_inh100", "Shared\n(sA=1.00)"),
+        ("single364_pp056_inh183", "Shared\n" + r"($s_A=1.83$)"),
+        ("single364_pp056_inh100", "Shared\n" + r"($s_A=1.00$)"),
         ("twolay_watson_pp056", "Segregated\n(Watson)"),
         ("ablate364_pp056", "Athorny\nsilenced"),
     ]
@@ -342,7 +350,7 @@ def make_fig4():
 
     ax = axes[1]
     ax.axhspan(0.72, 1.23, color=LIGHT, zorder=0)
-    ax.text(4.3, 1.18, "Monkey HC\nrange", ha="right", va="top", fontsize=5.8, color=SLATE)
+    ax.text(4.3, 1.19, "Primate\n72–123%", ha="right", va="top", fontsize=5.8, color=SLATE)
     for u, arm, col, ls, mk, lbl in [
         ("u0.07", "0.74", NAVY, "-", "o", r"$u=0.07$ (+74%)"),
         ("u0.19", "0.74", TERRA, "-", "s", r"$u=0.19$ (+74%)"),
@@ -365,6 +373,7 @@ def make_fig4():
 
     ax = axes[2]
     ax.axhline(0.81, color=SLATE, ls="--", lw=0.8, zorder=1)
+    ax.text(2.00, 0.785, "0.81 rat target", ha="center", va="top", fontsize=5.7, color=SLATE)
     for u, arm, col, ls, mk, lbl in [
         ("u0.07", "0.74", NAVY, "-", "o", r"$u=0.07$ (+74%)"),
         ("u0.19", "0.74", TERRA, "-", "s", r"$u=0.19$ (+74%)"),

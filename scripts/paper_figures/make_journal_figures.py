@@ -156,8 +156,8 @@ def make_figure1():
 
     im_ref = None
     for ci, (tag, mat, n_plat, title) in enumerate([
-        ("p030", mat30, n_plat30, "Repeat ($p = 0.30$)"),
-        ("p080", mat80, n_plat80, "Repeat ($p = 0.80$, refit)"),
+        ("p030", mat30, n_plat30, "30% plateaus: mild drop"),
+        ("p080", mat80, n_plat80, "80% plateaus: sharp drop"),
     ]):
         # Row 0: Raster
         ax_r = fig.add_subplot(gs_a[0, ci])
@@ -171,7 +171,7 @@ def make_figure1():
         ax_r.axhline(n_stored, color="#FFFFFF", lw=0.75)
         ax_r.axvline(20, color="#FFFFFF", lw=0.55, ls="--", alpha=0.75)
         ax_r.axvline(94, color="#FFFFFF", lw=0.55, ls="--", alpha=0.75)
-        ax_r.set_title(title, loc="left", pad=3.5, fontsize=7.5)
+        ax_r.set_title(title, loc="left", pad=3.5, fontsize=7.0)
         ax_r.set_xticks([0, 50, 100, 150])
         ax_r.set_xticklabels([])
         ax_r.set_yticks([0, 200, 400])
@@ -224,7 +224,7 @@ def make_figure1():
         ax_f.set_yticks([0.0, 0.5, 1.0])
         ax_f.set_xlabel("Time (ms)", labelpad=2)
         if ci == 0:
-            ax_f.set_ylabel("Active frac.", labelpad=3)
+            ax_f.set_ylabel("Active ($r > 0$)", labelpad=3)
             ax_f.legend(loc="lower right", handlelength=1.05, labelspacing=0.14,
                         borderpad=0.1, borderaxespad=0.25, fontsize=5.7)
         else:
@@ -256,12 +256,12 @@ def make_figure1():
     ax_b.axhline(0.5, color="#AAAAAA", lw=0.6, ls=":", zorder=1)
 
     ecdf_specs = [
-        (f"p0.80 non-plat. (n={int((~pm80).sum())})", d["p080_r_mean_stored"][0, ~pm80], TERRA, "-", 1.45),
-        (f"p0.30 non-plat. (n={int((~pm30).sum())})", d["p030_r_mean_stored"][0, ~pm30], OCHRE, "-", 1.25),
-        (f"+25% uniform (n={n_stored})", d["u025_r_mean_stored"][0], SLATE, "--", 1.20),
-        (f"+50% uniform (n={n_stored})", d["u050_r_mean_stored"][0], INDIGO, "-.", 1.25),
-        (f"p0.30 plateau (n={int(pm30.sum())})", d["p030_r_mean_stored"][0, pm30], TEAL, "-", 1.30),
-        (f"p0.80 plateau (n={int(pm80.sum())})", d["p080_r_mean_stored"][0, pm80], NAVY, "--", 1.25),
+        (f"$p = 0.80$ non-plat. ($n={int((~pm80).sum())}$)", d["p080_r_mean_stored"][0, ~pm80], TERRA, "-", 1.45),
+        (f"$p = 0.30$ non-plat. ($n={int((~pm30).sum())}$)", d["p030_r_mean_stored"][0, ~pm30], OCHRE, "-", 1.25),
+        (f"+25% uniform ($n={n_stored}$)", d["u025_r_mean_stored"][0], SLATE, "--", 1.20),
+        (f"+50% uniform ($n={n_stored}$)", d["u050_r_mean_stored"][0], INDIGO, "-.", 1.25),
+        (f"$p = 0.30$ plateau ($n={int(pm30.sum())}$)", d["p030_r_mean_stored"][0, pm30], TEAL, "-", 1.30),
+        (f"$p = 0.80$ plateau ($n={int(pm80.sum())}$)", d["p080_r_mean_stored"][0, pm80], NAVY, "--", 1.25),
     ]
 
     handles, labels = [], []
@@ -297,7 +297,7 @@ def make_figure1():
     ax_b.set_xlabel("Mean firing rate, 94–150 ms (Hz)", labelpad=2.5)
     ax_b.set_ylabel("Empirical CDF (stored cells)", labelpad=3)
 
-    ax_b_leg.set_title("Readout rate distributions (Repeat)", loc="left", pad=3.5, fontsize=7.5)
+    ax_b_leg.set_title("Subset plateaus silence 31–61% of partners", loc="left", pad=3.5, fontsize=7.4)
     ax_b_leg.legend(
         handles, labels, loc="center left", bbox_to_anchor=(-0.03, 0.42),
         ncol=2, handlelength=1.35, columnspacing=0.9, labelspacing=0.22,
@@ -316,7 +316,7 @@ def make_figure1():
 
     _, ord_st_u, ord_ns_u = sort_uniform_raster(d["u050_r_t"][0], n_stored)
 
-    trial_names = ["Repeat", "Lure", "Foil"]
+    trial_names = ["Repeat: both rules rebuild", "Lure: +25% overlap stalls", "Foil: near-zero overlap"]
     im_c = None
     for ti, tname in enumerate(trial_names):
         ax_u25 = fig.add_subplot(gs_c[0, ti])
@@ -471,7 +471,7 @@ def make_figure2():
         for ci in range(len(corners)):
             v = rep_mat[ri, ci]
             txt_col = "#111111" if v >= 0.78 else "#FFFFFF"
-            ax_a.text(ci, ri, f"{v:.2f}", ha="center", va="center", fontsize=6.0, color=txt_col)
+            ax_a.text(ci, ri, f"{v:.3f}", ha="center", va="center", fontsize=5.55, color=txt_col)
             if v >= 0.81 - 1e-9:
                 ax_a.add_patch(Rectangle((ci - 0.48, ri - 0.47), 0.96, 0.94,
                                          fill=False, edgecolor="#FFFFFF", lw=1.25, zorder=4))
@@ -480,18 +480,18 @@ def make_figure2():
     ax_a.set_xticklabels([c[2] for c in corners], fontsize=6.2)
     ax_a.set_yticks(range(len(specs)))
     ax_a.set_yticklabels(row_labels, fontsize=6.15)
-    ax_a.set_title(r"Held-out repeat recall ($\geq 0.81$ outlined)", loc="left", pad=4.5, fontsize=7.4)
+    ax_a.set_title(r"Repeat recall clears 0.81 at high LTP ($\geq\!0.81$ outlined)", loc="left", pad=4.5, fontsize=7.2)
 
     # Highlight 23-29% adult slice LTP rows via crisp terracotta y-tick label tint + thin left bar
-    for idx_slice in [0, 10, 11]:
+    for idx_slice in [0, 10]:
         ax_a.get_yticklabels()[idx_slice].set_color(TERRA)
         ax_a.get_yticklabels()[idx_slice].set_fontweight("bold")
 
     ax_a.plot([-0.55, -0.55], [-0.42, 0.42], color=TERRA, lw=1.8, clip_on=False)
-    ax_a.plot([-0.55, -0.55], [9.58, 11.42], color=TERRA, lw=1.8, clip_on=False)
+    ax_a.plot([-0.55, -0.55], [9.58, 10.42], color=TERRA, lw=1.8, clip_on=False)
     ax_a.text(
-        -0.55, 16.05, "Red rows: 23–29% slice LTP band",
-        color=TERRA, fontsize=5.8, ha="left", va="top", clip_on=False,
+        -0.55, 16.05, "Red rows: 23–29% slice LTP band (p = 0.30, +25%)",
+        color=TERRA, fontsize=5.7, ha="left", va="top", clip_on=False,
     )
 
     cax_a = fig.add_subplot(gs_a[0, 1])
@@ -515,7 +515,7 @@ def make_figure2():
             v = pres_mat[ri, ci]
             r_v = rep_mat[ri, ci]
             txt_col = "#111111" if v >= 0.86 else "#FFFFFF"
-            ax_b.text(ci, ri, f"{v:.2f}", ha="center", va="center", fontsize=6.0, color=txt_col)
+            ax_b.text(ci, ri, f"{v:.3f}", ha="center", va="center", fontsize=5.55, color=txt_col)
             if (r_v >= 0.81 - 1e-9) and (0.72 - 1e-9 <= v <= 1.23 + 1e-9):
                 ax_b.add_patch(Rectangle((ci - 0.48, ri - 0.47), 0.96, 0.94,
                                          fill=False, edgecolor="#FFFFFF", lw=1.35, zorder=4))
@@ -525,12 +525,12 @@ def make_figure2():
     ax_b.set_yticks(range(len(specs)))
     ax_b.set_yticklabels([])  # Shared identical rows with Panel A!
     ax_b.tick_params(axis="y", length=0)
-    ax_b.set_title(r"Lure preservation $K_{\mathrm{CA3}}/K_{\mathrm{EC}}$ (joint pass outlined)",
-                   loc="left", pad=4.5, fontsize=7.4)
+    ax_b.set_title(r"Joint pass needs $\geq\!+50\%$ mean LTP ($K_{\mathrm{CA3}}/K_{\mathrm{EC}}$)",
+                   loc="left", pad=4.5, fontsize=7.2)
 
     # Matching terracotta left ticks marking the 23-29% slice LTP rows
     ax_b.plot([-0.56, -0.56], [-0.42, 0.42], color=TERRA, lw=1.8, clip_on=False)
-    ax_b.plot([-0.56, -0.56], [9.58, 11.42], color=TERRA, lw=1.8, clip_on=False)
+    ax_b.plot([-0.56, -0.56], [9.58, 10.42], color=TERRA, lw=1.8, clip_on=False)
     ax_b.text(
         -0.56, 16.05, r"Outlined: recall $\geq 0.81$ and $K_{\mathrm{CA3}}/K_{\mathrm{EC}} \in [0.72, 1.23]$",
         color=SLATE, fontsize=5.8, ha="left", va="top", clip_on=False,
@@ -577,7 +577,7 @@ def make_figure2():
         for ci in range(len(arms)):
             v = c_mat[ri, ci]
             txt_col = "#111111" if v >= 0.78 else "#FFFFFF"
-            ax_c.text(ci, ri, f"{v:.2f}", ha="center", va="center", fontsize=5.8, color=txt_col)
+            ax_c.text(ci, ri, f"{v:.3f}", ha="center", va="center", fontsize=5.15, color=txt_col)
             if v >= 0.81 - 1e-9:
                 ax_c.add_patch(Rectangle((ci - 0.48, ri - 0.47), 0.96, 0.94,
                                          fill=False, edgecolor="#FFFFFF", lw=1.15, zorder=4))
@@ -586,7 +586,11 @@ def make_figure2():
     ax_c.set_xticklabels(arm_labels, fontsize=6.0, rotation=24, ha="right")
     ax_c.set_yticks(range(len(cond_rows)))
     ax_c.set_yticklabels([r[0] for r in cond_rows], fontsize=6.05)
-    ax_c.set_title("Load and window robustness (step onset, u = 0.07)", loc="left", pad=4.5, fontsize=7.3)
+    ax_c.set_title("30% plateaus stay <0.69 across loads & windows", loc="left", pad=4.5, fontsize=7.1)
+    ax_c.text(
+        -0.50, 11.45, r"Outlined: recall $\geq 0.81$ (step onset, $u = 0.07$)",
+        color=SLATE, fontsize=5.7, ha="left", va="top", clip_on=False,
+    )
 
     cax_c = fig.add_subplot(gs_c[0, 1])
     cb_c = fig.colorbar(im_c, cax=cax_c)
@@ -634,7 +638,7 @@ def make_figure2():
     ax_d1.set_ylim(0.10, 0.62)
     ax_d1.set_yticks([0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
     ax_d1.set_ylabel("Non-plateau cell recall", labelpad=2.5)
-    ax_d1.set_title("Paired 5-seed dropout", loc="left", pad=4.5, fontsize=7.3)
+    ax_d1.set_title("Dropout holds at fixed gains", loc="left", pad=4.5, fontsize=7.2)
     ax_d1.legend(loc="upper right", handlelength=1.15, labelspacing=0.18, fontsize=5.9)
 
     ax_d2 = fig.add_subplot(gs_d[0, 1])
@@ -661,7 +665,7 @@ def make_figure2():
     ax_d2.set_yticks([0, 25, 50, 75, 100])
     ax_d2.spines["left"].set_bounds(0, 100)
     ax_d2.set_ylabel("Share of dropout (%)", labelpad=2)
-    ax_d2.set_title("Attribution", loc="left", pad=4.5, fontsize=7.3)
+    ax_d2.set_title("68–84% dynamic PV", loc="left", pad=4.5, fontsize=7.2)
     ax_d2.legend(loc="upper center", bbox_to_anchor=(0.52, 0.995), ncol=2,
                  handlelength=0.8, handletextpad=0.3, columnspacing=0.55, fontsize=5.4)
 

@@ -157,7 +157,7 @@ Plasticity & Circuit configuration & $\phi_{\text{rep},T}/\phi_{\text{lure},T}/\
     ca3 = p3["ca3_runs"]
     lines.append(r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Five-step dentate gyrus wiring decomposition separating in-degree, weight distribution, synaptic sign, and assembly convergence.} Fixed $2{,}048$-assembly cortical input ($R = 0.80$), $600$ active granule cells, $n = 5$ independent networks, and smooth $20\text{ ms}$ downstream CA3 ($430$ cells, single pool). Direct dentate overlaps ($\phi_{\text{rep,DG}}/\phi_{\text{lure,DG}}/\phi_{\text{foil,DG}}$) and preservation ($K_{\text{DG}}/K_{\text{EC}}$) appear beside downstream CA3 repeat recall and preservation under both $+74\%$ uniform potentiation and $p = 0.30$ plateau plasticity.}
+\caption{\textbf{Five-architecture dentate gyrus wiring decomposition separating in-degree, weight distribution, synaptic sign, and assembly convergence.} Fixed $2{,}048$-assembly cortical input ($R = 0.80$), $600$ active granule cells, $n = 5$ independent networks, and smooth $20\text{ ms}$ downstream CA3 ($430$ cells, single pool). Direct dentate overlaps ($\phi_{\text{rep,DG}}/\phi_{\text{lure,DG}}/\phi_{\text{foil,DG}}$) and preservation ($K_{\text{DG}}/K_{\text{EC}}$) appear beside downstream CA3 repeat recall and preservation under both $+74\%$ uniform potentiation and $p = 0.30$ plateau plasticity.}
 \label{tab:dg_ladder}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -236,12 +236,12 @@ def build_appendix_tables():
     b1_pres_bound = math.ceil(b1_max_pres * 1000.0) / 1000.0
     lines.append(r"\subsection*{B.1 Smooth-Onset Ensemble-Share vs. Uniform-Strength Sweep and Plateau Cell Split (Load 128, 150 ms)}")
     lines.append(
-        rf"\noindent\textit{{Source files:}} \path{{results/e107_part2_share_vs_strength_N21500.json}} and "
+        rf"{{\raggedright\noindent\textit{{Source files:}} \path{{results/e107_part2_share_vs_strength_N21500.json}} and "
         rf"\path{{results/e108_part1_fillin_N21500.json}} ($n = 5$ networks, smooth $20\text{{ ms}}$ onset ramp, "
         rf"held-out evaluation list with frozen gains; $p = 0.30, 0.80$ and $+25\%, +30\%$ rows come from "
         rf"\path{{e108_part1_fillin_N21500.json}} so cell-split and ensemble columns share one run; "
         rf"calibration-list repeat recall agrees within $\le {b1_rep_bound:.3f}$ and lure preservation within "
-        rf"$\le {b1_pres_bound:.3f}$ across all $60$ settings)."
+        rf"$\le {b1_pres_bound:.3f}$ across all $60$ settings).\par}}"
     )
     lines.append(r"""{\fontsize{6.3pt}{7.4pt}\selectfont
 \setlength{\tabcolsep}{1.8pt}
@@ -300,7 +300,7 @@ Condition & Plasticity ($\overline{\Delta w/w}$) & Repeat recall [min, max] & T 
 
     # B.2: Smooth-Onset Single-Gain r_inh Sweep (E108 Part 2)
     lines.append(r"\subsection*{B.2 Smooth-Onset Single-Gain Inhibition-Ratio Sweep (Load 128, 150 ms)}")
-    lines.append(r"\noindent\textit{Source file:} \path{results/e108_part2_smooth_rinh_N21500.json} ($n = 5$ networks, smooth $20\text{ ms}$ onset, $u = 0.07, R = 0.80, +74\%$, held-out evaluation list with frozen gains).\par\vspace{0.3em}")
+    lines.append(r"{\raggedright\noindent\textit{Source file:} \path{results/e108_part2_smooth_rinh_N21500.json} ($n = 5$ networks, smooth $20\text{ ms}$ onset, $u = 0.07, R = 0.80, +74\%$, held-out evaluation list with frozen gains).\par}\vspace{0.3em}")
     lines.append(r"""\begin{table}[H]
 \centering
 \scriptsize
@@ -348,9 +348,9 @@ Wiring (smooth 20 ms) & $r_{\text{inh}}$ & Study ath. \% [min, max] & Recall ath
         pres_b = math.ceil(max_pres_d * 1000.0) / 1000.0
         lines.append(f"\\subsection*{{{title}}}")
         lines.append(
-            f"\\noindent\\textit{{Source file:}} \\path{{{fname}}} ($n = 5$ networks, step-onset sensitivity check, "
+            f"{{\\raggedright\\noindent\\textit{{Source file:}} \\path{{{fname}}} ($n = 5$ networks, step-onset sensitivity check, "
             f"held-out evaluation list with frozen gains; calibration-list repeat recall agrees within "
-            f"$\\le {rep_b:.3f}$ and lure preservation within $\\le {pres_b:.3f}$ across all $48$ conditions)."
+            f"$\\le {rep_b:.3f}$ and lure preservation within $\\le {pres_b:.3f}$ across all $48$ conditions).\\par}}"
         )
         lines.append(r"""{\scriptsize
 \setlength{\tabcolsep}{3.0pt}
@@ -385,7 +385,7 @@ Condition & Plasticity & Repeat recall [min, max] & Thorny rep & $\phi_r/\phi_l/
 }}
 """)
 
-    sweep_table("B.3 Step-Onset Robustness Sweep Across Four Reliability Levels (Load 128, 150 ms)", "tab:app_partA",
+    sweep_table("B.3 Step-Onset Sensitivity Sweep Across Four Reliability Levels (Load 128, 150 ms)", "tab:app_partA",
                 "results/e106_partA_threshold_N21500.json", pa, 150)
     sweep_table("B.4 Step-Onset Low-Load Sensitivity Sweep (Load 64, 150 ms)", "tab:app_load64",
                 "results/e106_partB_load64_N21500.json", b64, 150)
@@ -398,7 +398,7 @@ Condition & Plasticity & Repeat recall [min, max] & Thorny rep & $\phi_r/\phi_l/
 
     # B.8: Step-Onset Single-Gain r_inh & Cross-Pool Sensitivity (E102 Part B + E103 Parts 3-4)
     lines.append(r"\subsection*{B.8 Step-Onset Single-Gain Sweep and Cross-Pool Sensitivity}")
-    lines.append(r"\noindent\textit{Source files:} \path{results/e102_paper1_5seed_N21500.json} (Part B) and \path{results/e103_adversarial_checks_N21500.json} (Parts 3--4). Medians and $[{\min}, {\max}]$ ranges are reported because step-onset Sammons at $r_{\text{inh}}=0.52$ shows a denominator blow-up and Watson at $r_{\text{inh}}=1.83$ is bimodal across seeds.\par\vspace{0.3em}")
+    lines.append(r"{\raggedright\noindent\textit{Source files:} \path{results/e102_paper1_5seed_N21500.json} (Experiment 1 inhibition-ratio runs) and \path{results/e103_adversarial_checks_N21500.json} (Experiment 2 inhibition-ratio and cross-pool runs). Medians and $[{\min}, {\max}]$ ranges are reported because step-onset Sammons at $r_{\text{inh}}=0.52$ shows a denominator blow-up and Watson at $r_{\text{inh}}=1.83$ is bimodal across seeds.\par}\vspace{0.3em}")
     lines.append(r"""\begin{table}[H]
 \centering
 \scriptsize
@@ -455,7 +455,7 @@ Wiring / setting (step onset) & $r_{\text{inh}}$ & Study ath. \% [min, max] & Re
 
     # B.9: Smooth vs. Step-Onset Inhibition & Sparsity Controls (E104, E105, E106 Part C, E107 Part 1)
     lines.append(r"\subsection*{B.9 Smooth-Onset and Step-Onset Inhibition Controls (Calibration and Held-Out Lists)}")
-    lines.append(r"\noindent\textit{Source files:} \path{results/e107_part1_smooth_onset_N21500.json}, \path{results/e106_partCD_confound_traces_dg_N21500.json}, \path{results/e105_control_arm_and_ablation_N21500.json}, and \path{results/e104_controls_N21500.json} ($R = 0.80$, $n = 5$ networks).\par\vspace{0.3em}")
+    lines.append(r"{\raggedright\noindent\textit{Source files:} \path{results/e107_part1_smooth_onset_N21500.json}, \path{results/e106_partCD_confound_traces_dg_N21500.json}, \path{results/e105_control_arm_and_ablation_N21500.json}, and \path{results/e104_controls_N21500.json} ($R = 0.80$, $n = 5$ networks).\par}\vspace{0.3em}")
     lines.append(r"""{\fontsize{6.5pt}{7.6pt}\selectfont
 \setlength{\tabcolsep}{1.7pt}
 \begin{longtable}{@{}llllcccc@{}}
@@ -532,7 +532,7 @@ Onset & $u$/Plast. & Configuration & Split & T rep & $\phi_{r,T}/\phi_{l,T}/\phi
 
     # B.10: Complete DG Attribution Ladder (Direct DG Overlaps + Downstream CA3)
     lines.append(r"\subsection*{B.10 Complete Dentate Gyrus Attribution Ladder (Direct DG Overlaps and Downstream CA3)}")
-    lines.append(r"\noindent\textit{Source files:} \path{results/e107_part3_signed40_dg_N21500.json} (smooth onset, 5-step ladder), \path{results/e106_partCD_confound_traces_dg_N21500.json} (Part D direct DG overlaps including lamellar comparison), \path{results/e105_control_arm_and_ablation_N21500.json} (Part 2A), \path{results/e104_controls_N21500.json} (Parts 2--3), \path{results/e103_adversarial_checks_N21500.json} (Part 1), and \path{results/e102_paper1_5seed_N21500.json} (Part A) ($n = 5$ networks, $R = 0.80$).\par\vspace{0.3em}")
+    lines.append(r"{\raggedright\noindent\textit{Source files:} \path{results/e107_part3_signed40_dg_N21500.json} (Experiment 6 smooth-onset five-architecture ladder), \path{results/e106_partCD_confound_traces_dg_N21500.json} (Experiment 5 direct DG overlaps including lamellar comparison), \path{results/e105_control_arm_and_ablation_N21500.json} (Experiment 4 plateau DG controls), \path{results/e104_controls_N21500.json} (Experiment 3 sparse 40-input and 600-cell controls), \path{results/e103_adversarial_checks_N21500.json} (Experiment 2 global co-tuned controls), and \path{results/e102_paper1_5seed_N21500.json} (Experiment 1 baseline DG runs) ($n = 5$ networks, $R = 0.80$).\par}\vspace{0.3em}")
     lines.append(r"""\begin{table}[H]
 \centering
 \scriptsize
@@ -568,7 +568,7 @@ Source & $u$ & Direct DG wiring step & Active GCs (study/test) & DG $\phi_r/\phi
         ]:
             rs = [dg_e106[f"{u}_{dkey}_s{s}"] for s in range(5)]
             lines.append(
-                f"Exp.~5D & {u[1:]} & {slbl} & {statistics.mean(r['gc_study_active'] for r in rs):.1f}/{statistics.mean(r['gc_test_active'] for r in rs):.1f} & "
+                f"Exp.~5 & {u[1:]} & {slbl} & {statistics.mean(r['gc_study_active'] for r in rs):.1f}/{statistics.mean(r['gc_test_active'] for r in rs):.1f} & "
                 f"{statistics.mean(r['phi_rep_DG'] for r in rs):.3f}/{statistics.mean(r['phi_lure_DG'] for r in rs):.3f}/{statistics.mean(r['phi_foil_DG'] for r in rs):.3f} & "
                 f"{fmt_msd_rng([r['dg_keep'] for r in rs])} \\\\"
             )
@@ -611,8 +611,8 @@ Onset & $u$/Plast. & DG / input step & GCs & Repeat recall [min, max] & $\phi_r/
     p2a = e105["part2a_control_dg_ladder"]
     for u in ["u0.07", "u0.19"]:
         dg_all = [
-            ("$+74\\%$", "Dense signed (unstructured EC)", "~600", [e102["partA_dg_5seed"][f"{u}_StreamDG_s{s}"] for s in range(5)]),
-            ("$+74\\%$", "Dense signed (470 GCs, col. EC)", "~470", [e103["part1_dg_attribution"][f"{u}_StreamDG_col_s{s}"] for s in range(5)]),
+            ("$+74\\%$", "Dense signed (unstructured EC)", "$\\sim$600", [e102["partA_dg_5seed"][f"{u}_StreamDG_s{s}"] for s in range(5)]),
+            ("$+74\\%$", "Dense signed (470 GCs, col. EC)", "$\\sim$470", [e103["part1_dg_attribution"][f"{u}_StreamDG_col_s{s}"] for s in range(5)]),
             ("$+74\\%$", "Dense signed (600 GCs, col. EC)", "599", [e104["part3_streamdg_600"][f"{u}_StreamDG600_s{s}"] for s in range(5)]),
             ("$+74\\%$", "Sparse 40 positive (600 GCs)", "595", [e104["part2_dale_random40"][f"{u}_DaleRandom40_s{s}"] for s in range(5)]),
             ("$+74\\%$", "Co-tuned $4\\times 10$ global (600 GCs)", "599", [e103["part1_dg_attribution"][f"{u}_DaleGlobal_col_s{s}"] for s in range(5)]),
@@ -636,7 +636,7 @@ Onset & $u$/Plast. & DG / input step & GCs & Repeat recall [min, max] & $\phi_r/
 
     # B.11: Smooth-Onset Gains Shared Across Plasticity Rules (E109)
     lines.append(r"\subsection*{B.11 Smooth-Onset Gains Shared Across Plasticity Rules (No Per-Rule Refit; Load 128, 150 ms)}")
-    lines.append(r"\noindent\textit{Source file:} \path{results/e109_frozen_gain_N21500.json} ($n = 5$ networks, smooth $20\text{ ms}$ onset, two-layer Watson circuit; recall gains fitted once under $p = 0.30$ on the calibration list and shared unchanged across $p = 0.30$, $p = 0.80$, and uniform $+25\%$ with no per-rule refit on both calibration and held-out lists).\par\vspace{0.3em}")
+    lines.append(r"{\raggedright\noindent\textit{Source file:} \path{results/e109_frozen_gain_N21500.json} ($n = 5$ networks, smooth $20\text{ ms}$ onset, two-layer Watson circuit; recall gains fitted once under $p = 0.30$ on the calibration list and shared unchanged across $p = 0.30$, $p = 0.80$, and uniform $+25\%$ with no per-rule refit on both calibration and held-out lists).\par}\vspace{0.3em}")
     lines.append(r"""\begin{table}[H]
 \centering
 \scriptsize
@@ -703,7 +703,7 @@ Condition & Split & Rule (gains shared from $p=.30$) & Active (rep) & Repeat rec
 
     lines.append(r"\subsection*{B.12 Scoring-Rule Sensitivity of the Rat Repeat-Overlap Benchmark (0.81)}")
     lines.append(
-        r"\noindent\textit{Source files:} \path{results/e107_part2_share_vs_strength_N21500.json}, "
+        r"{\raggedright\noindent\textit{Source files:} \path{results/e107_part2_share_vs_strength_N21500.json}, "
         r"\path{results/e108_part1_fillin_N21500.json}, and \path{results/e109_frozen_gain_N21500.json} "
         r"($n = 5$ networks, held-out lists). Compares the pre-registered primary score (uncorrected stored-cell recall "
         r"$|J_{\text{repeat}} \cap S_m|/|S_m|$), per-trial chance-corrected overlap ($\phi_{\text{repeat}}$), and the "
@@ -711,7 +711,7 @@ Condition & Split & Rule (gains shared from $p=.30$) & Active (rep) & Repeat rec
         r"$S_{\min} = (p_{12} - p_1 p_2)/(\min(p_1, p_2) - p_1 p_2)$ computed per network from that run's means "
         r"($p_1 = \overline{|S_m|}/N$, $p_2 = \overline{|J|}/N$, $p_{12} = \text{recall}\cdot p_1$, $N = 21{,}500$), "
         r"then averaged across networks. Thresholds $p^*$ (subset $+78\%$ plateaus) and $T^*$ (uniform LTP) find where "
-        r"mean score crosses $0.81$ by linear interpolation.\par\vspace{0.3em}"
+        r"mean score crosses $0.81$ by linear interpolation.\par}\vspace{0.3em}"
     )
     lines.append(r"""\begin{table}[H]
 \centering

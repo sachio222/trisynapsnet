@@ -130,12 +130,12 @@ def make_figure1():
     pm30 = d["pmask_p030_stored"].astype(bool)
     pm80 = d["pmask_p080_stored"].astype(bool)
 
-    fig = plt.figure(figsize=(7.2, 7.1))
+    fig = plt.figure(figsize=(7.2, 6.4))
     outer = GridSpec(
         2, 2, figure=fig,
-        left=0.075, right=0.965, top=0.945, bottom=0.065,
-        hspace=0.34, wspace=0.30,
-        height_ratios=[1.05, 1.0],
+        left=0.075, right=0.965, top=0.945, bottom=0.075,
+        hspace=0.35, wspace=0.30,
+        height_ratios=[1.08, 1.0],
         width_ratios=[1.12, 1.0],
     )
 
@@ -305,13 +305,13 @@ def make_figure1():
     )
 
     # -------------------------------------------------------------------------
-    # PANEL C (Bottom-Left): +25% vs +50% uniform across Repeat | Lure | Foil + phi(t)
+    # PANEL C (Bottom full-width): +25% vs +50% uniform across Repeat | Lure | Foil + phi(t)
     # -------------------------------------------------------------------------
     gs_c = GridSpecFromSubplotSpec(
-        3, 4, subplot_spec=outer[1, 0],
+        3, 4, subplot_spec=outer[1, :],
         height_ratios=[1.22, 1.22, 1.26],
-        width_ratios=[1.0, 1.0, 1.0, 0.08],
-        hspace=0.14, wspace=0.27,
+        width_ratios=[1.0, 1.0, 1.0, 0.045],
+        hspace=0.14, wspace=0.18,
     )
 
     _, ord_st_u, ord_ns_u = sort_uniform_raster(d["u050_r_t"][0], n_stored)
@@ -389,89 +389,10 @@ def make_figure1():
     cb_c.ax.tick_params(labelsize=5.8, length=2.0, width=0.5, pad=1.5)
     cb_c.outline.set_linewidth(0.5)
 
-    # -------------------------------------------------------------------------
-    # PANEL D (Bottom-Right): Step onset (0 ms) vs Smooth ramp (20 ms), +74% Lure
-    # -------------------------------------------------------------------------
-    gs_d = GridSpecFromSubplotSpec(
-        3, 2, subplot_spec=outer[1, 1],
-        height_ratios=[2.0, 1.0, 1.0],
-        hspace=0.13, wspace=0.19,
-    )
-
-    n_st_step = int(d["n_stored_step"])
-    mat_step, _, _ = sort_uniform_raster(d["u074step_r_t"][1], n_st_step)
-    mat_smooth, _, _ = sort_uniform_raster(d["u074_r_t"][1], n_stored)
-
-    for ci, (tag, mat, n_st_sep, title) in enumerate([
-        ("u074step", mat_step, n_st_step, "Step onset (Lure)"),
-        ("u074", mat_smooth, n_stored, "Smooth 20 ms (Lure)"),
-    ]):
-        ax_r = fig.add_subplot(gs_d[0, ci])
-        ax_r.imshow(
-            mat, aspect="auto", interpolation="nearest", cmap="viridis",
-            vmin=VMIN, vmax=VMAX, extent=[0, 150, mat.shape[0], 0],
-        )
-        style_img_ax(ax_r)
-        ax_r.axhline(n_st_sep, color="#FFFFFF", lw=0.7)
-        ax_r.axvline(20, color="#FFFFFF", lw=0.55, ls="--", alpha=0.75)
-        ax_r.axvline(94, color="#FFFFFF", lw=0.55, ls="--", alpha=0.75)
-        ax_r.set_title(title, loc="left", pad=3.5, fontsize=7.4)
-        ax_r.set_xticks([0, 50, 100, 150])
-        ax_r.set_xticklabels([])
-        ax_r.set_yticks([0, 200, 400])
-        if ci == 0:
-            ax_r.set_ylabel("Neuron index", labelpad=2.5)
-        else:
-            ax_r.set_yticklabels([])
-
-        ax_n = fig.add_subplot(gs_d[1, ci])
-        style_line_ax(ax_n)
-        ax_n.axvspan(94, 150, color=WIN_SHADE, zorder=0)
-        ax_n.axvline(20, color="#BBBBBB", lw=0.5, ls="--", zorder=1)
-        ax_n.axvline(94, color="#BBBBBB", lw=0.5, ls="--", zorder=1)
-        ax_n.plot(t, d[f"{tag}_active_T"][1] / 1000.0, color=NAVY, lw=1.15, label="Thorny", zorder=3)
-        ax_n.plot(t, d[f"{tag}_active_A"][1] / 1000.0, color=TEAL, lw=1.0, ls="--", label="Athorny", zorder=3)
-        ax_n.set_xlim(0, 150)
-        ax_n.set_ylim(-0.15, 4.45)
-        ax_n.set_xticks([0, 50, 100, 150])
-        ax_n.set_xticklabels([])
-        ax_n.set_yticks([0, 2, 4])
-        if ci == 0:
-            ax_n.set_ylabel(r"$N_{\mathrm{active}}$ ($\times 10^3$)", labelpad=2.5)
-            pk_t = int(round(float(d["u074step_active_T"][1].max())))
-            ax_n.annotate(f"{pk_t:,}", xy=(1.5, pk_t / 1000.0), xytext=(24, 3.60),
-                          fontsize=5.8, color=NAVY,
-                          arrowprops=dict(arrowstyle="-", color=NAVY, lw=0.55))
-        else:
-            ax_n.set_yticklabels([])
-            ax_n.legend(loc="upper right", handlelength=1.1, labelspacing=0.12,
-                        borderpad=0.05, borderaxespad=0.2, fontsize=5.8)
-
-        ax_i = fig.add_subplot(gs_d[2, ci])
-        style_line_ax(ax_i)
-        ax_i.axvspan(94, 150, color=WIN_SHADE, zorder=0)
-        ax_i.axvline(20, color="#BBBBBB", lw=0.5, ls="--", zorder=1)
-        ax_i.axvline(94, color="#BBBBBB", lw=0.5, ls="--", zorder=1)
-        ax_i.plot(t, d[f"{tag}_inh_T"][1] / 1000.0, color=TERRA, lw=1.15, zorder=3)
-        ax_i.set_xlim(0, 150)
-        ax_i.set_ylim(0, 2.55)
-        ax_i.set_xticks([0, 50, 100, 150])
-        ax_i.set_yticks([0, 1, 2])
-        ax_i.set_xlabel("Time (ms)", labelpad=2)
-        if ci == 0:
-            ax_i.set_ylabel(r"$I_{\mathrm{PV,T}}$ ($\times 10^3$)", labelpad=2.5)
-            pk_i = float(d["u074step_inh_T"][1, 1]) / 1000.0
-            ax_i.annotate(f"{pk_i:.2f}", xy=(2.5, pk_i), xytext=(26, 2.05),
-                          fontsize=5.7, color=TERRA,
-                          arrowprops=dict(arrowstyle="-", color=TERRA, lw=0.55))
-        else:
-            ax_i.set_yticklabels([])
-
     # Swiss-aligned figure-level panel letters (10 pt bold uppercase)
     fig.text(0.016, 0.968, "A", fontsize=10.0, fontweight="bold", color="#000000", va="top")
     fig.text(0.525, 0.968, "B", fontsize=10.0, fontweight="bold", color="#000000", va="top")
-    fig.text(0.016, 0.462, "C", fontsize=10.0, fontweight="bold", color="#000000", va="top")
-    fig.text(0.525, 0.462, "D", fontsize=10.0, fontweight="bold", color="#000000", va="top")
+    fig.text(0.016, 0.468, "C", fontsize=10.0, fontweight="bold", color="#000000", va="top")
 
     fig.savefig(OUT_DIR / "fig_plos_raw_dynamics.pdf", dpi=300)
     fig.savefig(OUT_DIR / "fig_plos_raw_dynamics.png", dpi=300)

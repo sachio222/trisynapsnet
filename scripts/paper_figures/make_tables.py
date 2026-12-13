@@ -113,49 +113,39 @@ Condition & $p=0.30$ & $p=0.80$ & $+25\%$ & $+30\%$ & $+50\%$ & $T^*$ / $p^*$ & 
 \end{table}
 """)
 
-    # --- TABLE 3: Step vs. Smooth 20 ms onset across shared/segregated/silenced circuits ---
-    pc = cd["partC_pp_confound"]
-    tr6 = cd["partC_traces_074"]
+    # --- TABLE 3: Smooth 20 ms onset across shared/segregated/silenced circuits ---
     r1 = p1["runs"]
-    tr7 = p1["traces"]
     lines.append(r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Instantaneous step onset versus smooth $20\text{ ms}$ cue onset across shared, segregated, and athorny-silenced circuits.} Held-out evaluation list ($u = 0.07$, $R = 0.80$, frozen gains, $n = 5$ networks, $0.56\times$ athorny perforant scaling). Thorny overlaps ($\phi_{\text{rep},T}/\phi_{\text{lure},T}/\phi_{\text{foil},T}$) appear beside thorny lure preservation ($K_{\text{CA3},T}/K_{\text{EC}}$) and lure-trial trace peaks ($t = 0\text{ ms}$ total active cells, $0$--$150\text{ ms}$ peak total active cells, and peak thorny inhibition).}
+\caption{\textbf{Smooth-onset thorny recall and lure-similarity preservation across shared, segregated, and athorny-silenced circuits.} Held-out evaluation list (little background overlap, $80\%$ repeat-cue reliability, frozen gains, $n = 5$ networks, $0.56\times$ athorny perforant scaling). Thorny overlaps ($\phi_{\text{rep},T}/\phi_{\text{lure},T}/\phi_{\text{foil},T}$) appear beside thorny repeat recall and thorny lure preservation ($K_{\text{CA3},T}/K_{\text{EC}}$).}
 \label{tab:matched_pp}
 \scriptsize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{3.0pt}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}llccccc@{}}
+\begin{tabular}{@{}llccc@{}}
 \toprule
-Onset / Plasticity & Circuit configuration & $\phi_{\text{rep},T}/\phi_{\text{lure},T}/\phi_{\text{foil},T}$ & Thorny pres. (mean $\pm$ SD) & $t=0$ active & Peak total & Peak inh$_T$ \\
+Plasticity & Circuit configuration & $\phi_{\text{rep},T}/\phi_{\text{lure},T}/\phi_{\text{foil},T}$ & Thorny repeat recall & Thorny pres. (mean $\pm$ SD) \\
 \midrule""")
     t3_specs = [
-        ("Step, $+74\\%$", "Shared 364 ($s_A=1.83$)", pc, tr6, "single364_pp056_inh183", "0.74", True),
-        ("Step, $+74\\%$", "Shared 364 ($s_A=1.00$)", pc, tr6, "single364_pp056_inh100", "0.74", True),
-        ("Step, $+74\\%$", "Segregated Watson", pc, tr6, "twolay_watson_pp056", "0.74", True),
-        ("Step, $+74\\%$", "Athorny silenced", pc, tr6, "ablate364_pp056", "0.74", True),
-        ("Smooth 20 ms, $+74\\%$", "Shared 364 ($s_A=1.83$)", r1, tr7, "single364_pp056_inh183", "0.74", False),
-        ("Smooth 20 ms, $+74\\%$", "Shared 364 ($s_A=1.00$)", r1, tr7, "single364_pp056_inh100", "0.74", False),
-        ("Smooth 20 ms, $+74\\%$", "Segregated Watson", r1, tr7, "twolay_watson_pp056", "0.74", False),
-        ("Smooth 20 ms, $+74\\%$", "Athorny silenced", r1, tr7, "ablate364_pp056", "0.74", False),
-        ("Smooth 20 ms, $p=.30$", "Shared 364 ($s_A=1.83$)", r1, tr7, "single364_pp056_inh183", "control", False),
-        ("Smooth 20 ms, $p=.30$", "Shared 364 ($s_A=1.00$)", r1, tr7, "single364_pp056_inh100", "control", False),
-        ("Smooth 20 ms, $p=.30$", "Segregated Watson", r1, tr7, "twolay_watson_pp056", "control", False),
-        ("Smooth 20 ms, $p=.30$", "Athorny silenced", r1, tr7, "ablate364_pp056", "control", False),
+        ("$+74\\%$ uniform", "Shared 364 ($s_A=1.83$)", "single364_pp056_inh183", "0.74"),
+        ("$+74\\%$ uniform", "Shared 364 ($s_A=1.00$)", "single364_pp056_inh100", "0.74"),
+        ("$+74\\%$ uniform", "Segregated Watson", "twolay_watson_pp056", "0.74"),
+        ("$+74\\%$ uniform", "Athorny silenced", "ablate364_pp056", "0.74"),
+        ("$30\\%$ plateaus", "Shared 364 ($s_A=1.83$)", "single364_pp056_inh183", "control"),
+        ("$30\\%$ plateaus", "Shared 364 ($s_A=1.00$)", "single364_pp056_inh100", "control"),
+        ("$30\\%$ plateaus", "Segregated Watson", "twolay_watson_pp056", "control"),
+        ("$30\\%$ plateaus", "Athorny silenced", "ablate364_pp056", "control"),
     ]
-    for idx_r, (on_lbl, c_lbl, rsrc, tsrc, k, arm, is_step) in enumerate(t3_specs):
-        if idx_r in (4, 8):
+    for idx_r, (pl_lbl, c_lbl, k, arm) in enumerate(t3_specs):
+        if idx_r == 4:
             lines.append(r"\midrule")
-        rs = [rsrc[f"u0.07_{k}_{arm}_eval_s{s}"] for s in range(5)]
+        rs = [r1[f"u0.07_{k}_{arm}_eval_s{s}"] for s in range(5)]
         pr = statistics.mean(r["phi_repeat_T"] for r in rs)
         pl = statistics.mean(r["phi_lure_T"] for r in rs)
         pf = statistics.mean(r["phi_foil_T"] for r in rs)
+        rt = fmt_msd([r["exact_overlap_T"] for r in rs])
         kp = fmt_msd([r["keep_ratio_act_T"] for r in rs])
-        trs = [tsrc[f"u0.07_{k}_s{s}"]["lure"] for s in range(5)] if is_step else [tsrc[f"u0.07_{k}_{arm}_s{s}"]["lure"] for s in range(5)]
-        t0 = statistics.mean(t["active_T"][0] + t["active_A"][0] for t in trs)
-        pkTot = statistics.mean(max(a + b for a, b in zip(t["active_T"], t["active_A"])) for t in trs)
-        pkI = statistics.mean(max(t["inh_T"]) for t in trs)
-        lines.append(f"{on_lbl} & {c_lbl} & {pr:.3f}/{pl:.3f}/{pf:.3f} & {kp} & {t0:,.1f} & {pkTot:,.0f} & {pkI:,.0f} \\\\")
+        lines.append(f"{pl_lbl} & {c_lbl} & {pr:.3f}/{pl:.3f}/{pf:.3f} & {rt} & {kp} \\\\")
     lines.append(r"""\bottomrule
 \end{tabular}%
 }

@@ -210,18 +210,17 @@ def make_fig2():
 
 
 # =============================================================================
-# FIGURE 3: Smooth-onset r_inh sweep (E108 Part 2), step vs. smooth onset control,
-#           and saved 0-40 ms active-cell and inhibition traces
+# FIGURE 3: Smooth-onset r_inh sweep (E108 Part 2) and smooth-onset shared vs.
+#           segregated vs. athorny-silenced thorny preservation (E107 Part 1)
 # =============================================================================
 def make_fig3():
     p8_2 = load_json("e108_part2_smooth_rinh_N21500.json")["runs"]
-    cd = load_json("e106_partCD_confound_traces_dg_N21500.json")
     e107_p1 = load_json("e107_part1_smooth_onset_N21500.json")
 
-    fig, axes = plt.subplots(2, 2, figsize=(7.1, 6.0), gridspec_kw={"hspace": 0.44, "wspace": 0.28})
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.05), gridspec_kw={"wspace": 0.30})
 
     # Panel A: Smooth-onset single-gain study athorny share across recorded r_inh (E108 Part 2)
-    ax = axes[0, 0]
+    ax = axes[0]
     ax.axhspan(12.0, 18.0, color=LIGHT, zorder=0)
     ax.axhline(15.4, color=SLATE, ls="--", lw=0.85, zorder=1)
     ax.text(4.35, 19.5, "15.4% in vivo (Hunt 2018)", ha="right", va="bottom", fontsize=6.2, color=SLATE)
@@ -240,26 +239,25 @@ def make_fig3():
         ax.plot(x_r, wat_mat[s], color=NAVY, lw=0.7, alpha=0.28, zorder=2)
         ax.scatter(x_r + (s - 2) * 0.03, wat_mat[s], color=NAVY, s=13, alpha=0.55, edgecolors="none", zorder=3)
     ax.plot(x_r, wat_mat.mean(0), color=NAVY, lw=1.65, marker="o", ms=4.8,
-            markeredgecolor="white", markeredgewidth=0.5, label="Watson wiring (smooth)", zorder=4)
+            markeredgecolor="white", markeredgewidth=0.5, label="Watson wiring", zorder=4)
 
     sam_mat = np.array([[p8_2[f"sammons_r{rk}_eval_s{s}"]["athorny_share_study"] * 100.0 for rk, _ in r_list[:4]] for s in range(5)])
     for s in range(5):
         ax.plot(x_r[:4], sam_mat[s], color=TERRA, lw=0.7, alpha=0.28, zorder=2)
         ax.scatter(x_r[:4] + (s - 2) * 0.03, sam_mat[s], color=TERRA, s=13, alpha=0.55, edgecolors="none", zorder=3)
     ax.plot(x_r[:4], sam_mat.mean(0), color=TERRA, lw=1.65, ls="--", marker="s", ms=4.5,
-            markeredgecolor="white", markeredgewidth=0.5, label="Sammons wiring (smooth)", zorder=4)
+            markeredgecolor="white", markeredgewidth=0.5, label="Sammons wiring", zorder=4)
 
     ax.set_xticks(x_r)
     ax.set_xticklabels([lbl for _, lbl in r_list], fontsize=6.9)
     ax.set_xlim(-0.35, 4.45)
     ax.set_ylim(-2, 95)
     ax.set_ylabel("Study athorny share (%)")
-    ax.set_title(r"A  Smooth-onset share spans 4.7–55.5% across $r_{\mathrm{inh}}$", loc="left", pad=6)
+    ax.set_title(r"A  Athorny share spans 4.7–55.5% across $r_{\mathrm{inh}}$", loc="left", pad=6)
     ax.legend(frameon=False, loc="upper right", handlelength=1.5, fontsize=6.3)
 
-    # Panel B: Step onset vs. Smooth 20 ms onset held-out thorny preservation
-    ax = axes[0, 1]
-    pc = cd["partC_pp_confound"]
+    # Panel B: Smooth-onset held-out thorny preservation across shared, segregated, and silenced circuits
+    ax = axes[1]
     p1 = e107_p1["runs"]
     conds = [
         ("single364_pp056_inh183", "Shared\n(sA=1.83)"),
@@ -269,14 +267,15 @@ def make_fig3():
     ]
     x_c = np.arange(len(conds))
 
-    step_74 = np.array([[pc[f"u0.07_{k}_0.74_eval_s{s}"]["keep_ratio_act_T"] for k, _ in conds] for s in range(5)])
     sm_74 = np.array([[p1[f"u0.07_{k}_0.74_eval_s{s}"]["keep_ratio_act_T"] for k, _ in conds] for s in range(5)])
     sm_ct = np.array([[p1[f"u0.07_{k}_control_eval_s{s}"]["keep_ratio_act_T"] for k, _ in conds] for s in range(5)])
 
+    ax.axhspan(0.72, 1.15, color=MINT, alpha=0.35, zorder=0)
+    ax.axhline(0.72, color=TEAL, ls=":", lw=0.85, zorder=1)
+
     for mat, col, ls, mk, lbl in [
-        (step_74, TERRA, "--", "s", "Step onset (+74%)"),
-        (sm_74, NAVY, "-", "o", "Smooth 20 ms (+74%)"),
-        (sm_ct, TEAL, "-", "^", "Smooth 20 ms (p=.30)"),
+        (sm_74, NAVY, "-", "o", "+74% uniform LTP"),
+        (sm_ct, TEAL, "-", "^", "30% subset plateaus"),
     ]:
         for s in range(5):
             ax.plot(x_c, mat[s], color=col, ls=ls, lw=0.65, alpha=0.25, zorder=2)
@@ -284,64 +283,13 @@ def make_fig3():
         ax.plot(x_c, mat.mean(0), color=col, ls=ls, lw=1.65, marker=mk, ms=4.8,
                 markeredgecolor="white", markeredgewidth=0.5, label=lbl, zorder=4)
 
-    ax.annotate("Step-onset\nartifact (+0.16)", xy=(0.15, 0.87), xytext=(1.15, 0.80),
-                fontsize=6.2, color=TERRA, arrowprops=dict(arrowstyle="->", color=TERRA, lw=0.8))
     ax.set_xticks(x_c)
     ax.set_xticklabels([lbl for _, lbl in conds], fontsize=6.9)
     ax.set_xlim(-0.35, 3.40)
-    ax.set_ylim(0.51, 1.12)
+    ax.set_ylim(0.55, 1.13)
     ax.set_ylabel(r"Held-out thorny preservation ($K_{\mathrm{CA3},T}/K_{\mathrm{EC}}$)")
-    ax.set_title(r"B  Smooth onset dissolves shared-pool gap ($u=0.07$)", loc="left", pad=6)
+    ax.set_title("B  Segregated pools add no lift to thorny recall", loc="left", pad=6)
     ax.legend(frameon=False, loc="lower left", handlelength=1.4, labelspacing=0.20, fontsize=6.3)
-
-    # Panel C: Saved 0-40 ms active-cell traces (Step vs. Smooth 20 ms)
-    ax = axes[1, 0]
-    tr6 = cd["partC_traces_074"]
-    tr7 = e107_p1["traces"]
-    t_ms = np.array(tr7["u0.07_single364_pp056_inh183_0.74_s0"]["t_ms"])[:21]
-
-    step_tot = np.array([np.array(tr6[f"u0.07_single364_pp056_inh183_s{s}"]["lure"]["active_T"][:21]) +
-                         np.array(tr6[f"u0.07_single364_pp056_inh183_s{s}"]["lure"]["active_A"][:21]) for s in range(5)])
-    step_a = np.array([tr6[f"u0.07_single364_pp056_inh183_s{s}"]["lure"]["active_A"][:21] for s in range(5)])
-    sm_tot = np.array([np.array(tr7[f"u0.07_single364_pp056_inh183_0.74_s{s}"]["lure"]["active_T"][:21]) +
-                       np.array(tr7[f"u0.07_single364_pp056_inh183_0.74_s{s}"]["lure"]["active_A"][:21]) for s in range(5)])
-    sm_a = np.array([tr7[f"u0.07_single364_pp056_inh183_0.74_s{s}"]["lure"]["active_A"][:21] for s in range(5)])
-
-    ax.plot(t_ms, step_tot.mean(0), color=TERRA, lw=1.6, ls="--", label="Step: total (T+A)")
-    ax.plot(t_ms, step_a.mean(0), color=GOLD, lw=1.4, ls=":", label="Step: athorny (A)")
-    ax.plot(t_ms, sm_tot.mean(0), color=NAVY, lw=1.7, ls="-", label="Smooth 20 ms: total")
-    ax.fill_between(t_ms, sm_tot.mean(0) - sm_tot.std(0), sm_tot.mean(0) + sm_tot.std(0), color=NAVY, alpha=0.14)
-    ax.plot(t_ms, sm_a.mean(0), color=TEAL, lw=1.4, ls="-", label="Smooth 20 ms: athorny")
-    ax.annotate("4,974 cells\nat t=0 (23%)", xy=(0.5, 4940), xytext=(8.5, 4350),
-                fontsize=6.2, color=TERRA, arrowprops=dict(arrowstyle="->", color=TERRA, lw=0.8))
-
-    ax.set_xlim(-0.8, 40.5)
-    ax.set_ylim(-150, 5400)
-    ax.set_xlabel("Recall time (ms)")
-    ax.set_ylabel("Active cells (lure trials)")
-    ax.set_title("C  Step flash (t=0) vs. smaller ramp transient", loc="left", pad=6)
-    ax.legend(frameon=False, loc="upper right", handlelength=1.4, labelspacing=0.20, fontsize=6.1)
-
-    # Panel D: Saved 0-40 ms thorny feedback inhibition inh_T
-    ax = axes[1, 1]
-    step_iT = np.array([tr6[f"u0.07_single364_pp056_inh183_s{s}"]["lure"]["inh_T"][:21] for s in range(5)])
-    sm_iT_s = np.array([tr7[f"u0.07_single364_pp056_inh183_0.74_s{s}"]["lure"]["inh_T"][:21] for s in range(5)])
-    sm_iT_w = np.array([tr7[f"u0.07_twolay_watson_pp056_0.74_s{s}"]["lure"]["inh_T"][:21] for s in range(5)])
-    sm_iT_a = np.array([tr7[f"u0.07_ablate364_pp056_0.74_s{s}"]["lure"]["inh_T"][:21] for s in range(5)])
-
-    ax.plot(t_ms, step_iT.mean(0), color=TERRA, lw=1.6, ls="--", label="Step: shared pool")
-    ax.plot(t_ms, sm_iT_s.mean(0), color=NAVY, lw=1.6, ls="-", label="Smooth: shared pool")
-    ax.plot(t_ms, sm_iT_w.mean(0), color=BLUE, lw=1.4, ls="-.", label="Smooth: Watson seg.")
-    ax.plot(t_ms, sm_iT_a.mean(0), color=TEAL, lw=1.4, ls=":", label="Smooth: athorny off")
-    ax.annotate("inh=0 at t=0,\n4,207 at t=2 ms", xy=(2.0, 4180), xytext=(11.5, 3550),
-                fontsize=6.2, color=TERRA, arrowprops=dict(arrowstyle="->", color=TERRA, lw=0.8))
-
-    ax.set_xlim(-0.8, 40.5)
-    ax.set_ylim(-120, 4650)
-    ax.set_xlabel("Recall time (ms)")
-    ax.set_ylabel(r"Thorny feedback inhibition ($\mathrm{inh}_T$)")
-    ax.set_title("D  Ramp prevents the 4,207-unit t=2 ms surge", loc="left", pad=6)
-    ax.legend(frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.56), handlelength=1.4, labelspacing=0.22, fontsize=6.1)
 
     save_fig(fig, "fig3_athorny_and_traces")
 

@@ -109,7 +109,7 @@ def make_fig2():
                     markeredgecolor="white", markeredgewidth=0.35, label=f"Subset +78% ({r_lbl})", zorder=4)
 
             if r_key == "R0.80":
-                for pi, pl, dx, dy in [(0, "p=.30", -1.5, 0.022), (3, "p=.80", 2.2, -0.042)]:
+                for pi, pl, dx, dy in [(0, "p=.30", -1.8, 0.036), (3, "p=.80", 2.2, -0.045)]:
                     ax.annotate(pl, xy=(p_dw[pi], pmat.mean(0)[pi]), xytext=(p_dw[pi] + dx, pmat.mean(0)[pi] + dy),
                                 fontsize=5.9, color=TERRA)
 
@@ -143,7 +143,7 @@ def make_fig2():
         ax.plot(reps, keeps, color=col, ls=ls, lw=1.45, marker="o", ms=3.5,
                 markeredgecolor="white", markeredgewidth=0.35, label=lbl, zorder=4)
         if u == "u0.07" and rk == "R0.80":
-            for si, sl, dx, dy in [(4, "+25%", 0.015, -0.055), (7, "+50%", -0.048, 0.025), (8, "+74%", -0.032, -0.020)]:
+            for si, sl, dx, dy in [(4, "+25%", 0.032, -0.048), (7, "+50%", -0.048, 0.025), (8, "+74%", -0.032, -0.020)]:
                 ax.annotate(sl, xy=(reps[si], keeps[si]), xytext=(reps[si] + dx, keeps[si] + dy),
                             fontsize=5.8, color=NAVY, ha="center")
 

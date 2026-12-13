@@ -206,12 +206,21 @@ def main():
         ax_c.scatter([xc[i] + dx_c], [pv.mean()], color=TEAL, marker="s", s=24,
                      edgecolor="#FFFFFF", linewidth=0.5, zorder=5,
                      label="Lure pres. (≥0.72)" if i == 0 else None)
-        ax_c.text(xc[i] - dx_c - 0.02, rv.mean() + 0.045, f"{rv.mean():.2f}",
-                  ha="center", va="bottom", fontsize=5.3, color=NAVY)
-        va_p = "top" if (i == 1) else "bottom"
-        dy_p = -0.055 if (i == 1) else 0.045
-        ax_c.text(xc[i] + dx_c + 0.02, pv.mean() + dy_p, f"{pv.mean():.2f}",
-                  ha="center", va=va_p, fontsize=5.3, color=TEAL)
+        if i == 0:
+            ax_c.text(xc[i] - dx_c - 0.02, rv.min() - 0.022, f"{rv.mean():.2f}",
+                      ha="center", va="top", fontsize=5.3, color=NAVY)
+            ax_c.text(xc[i] + dx_c + 0.09, pv.mean() + 0.012, f"{pv.mean():.2f}",
+                      ha="left", va="center", fontsize=5.3, color=TEAL)
+        elif i == 1:
+            ax_c.text(xc[i] - dx_c - 0.02, rv.max() + 0.024, f"{rv.mean():.2f}",
+                      ha="center", va="bottom", fontsize=5.3, color=NAVY)
+            ax_c.text(xc[i] + dx_c + 0.02, pv.min() - 0.024, f"{pv.mean():.2f}",
+                      ha="center", va="top", fontsize=5.3, color=TEAL)
+        else:
+            ax_c.text(xc[i] - dx_c - 0.02, rv.max() + 0.024, f"{rv.mean():.2f}",
+                      ha="center", va="bottom", fontsize=5.3, color=NAVY)
+            ax_c.text(xc[i] + dx_c + 0.02, pv.max() + 0.024, f"{pv.mean():.2f}",
+                      ha="center", va="bottom", fontsize=5.3, color=TEAL)
 
     # Mark the single passing regime cleanly
     ax_c.annotate("Meets both", xy=(2.0, 1.01), xytext=(1.60, 1.17),

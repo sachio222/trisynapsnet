@@ -92,7 +92,7 @@ def make_fig2():
         ax.axhline(0.81, color=SLATE, ls="--", lw=0.85, zorder=1)
         ax.text(2.5, 0.817, "0.81 (6-min Arc)", ha="left", va="bottom", fontsize=6.1, color=SLATE)
         if idx == 0:
-            ax.text(9.5, 0.975, "1-spike\nLTP", ha="center", va="top", fontsize=5.8, color=TEAL)
+            ax.text(9.5, 0.975, "Few-spike\n(~6 spikes)", ha="center", va="top", fontsize=5.2, color=TEAL)
             ax.text(26.0, 0.975, "Slice\nLTP", ha="center", va="top", fontsize=5.8, color="#A86416")
 
         for r_key, r_ls, r_lbl in [("R0.80", "-", "R=0.80"), ("R0.67", "--", "R=0.67")]:
@@ -345,7 +345,7 @@ def make_fig4():
     ax.set_xlim(-0.35, 4.35)
     ax.set_ylim(0.10, 0.93)
     ax.set_ylabel(r"Direct DG overlap ($\phi_{\mathrm{DG}}$)")
-    ax.set_title("A  Degree 40 doubles DG overlap", loc="left", pad=6)
+    ax.set_title("A  Degree 40 doubles DG lure overlap", loc="left", pad=6, fontsize=7.2)
     ax.legend(frameon=False, loc="lower right", handlelength=1.25, labelspacing=0.16, fontsize=5.9)
 
     ax = axes[1]
@@ -368,7 +368,7 @@ def make_fig4():
     ax.set_xlim(-0.35, 4.35)
     ax.set_ylim(0.38, 1.24)
     ax.set_ylabel(r"CA3 lure preservation ($K_{\mathrm{CA3}}/K_{\mathrm{EC}}$)")
-    ax.set_title("B  CA3 preservation tracks degree", loc="left", pad=6)
+    ax.set_title("B  CA3 preservation tracks degree", loc="left", pad=6, fontsize=7.2)
     ax.legend(frameon=False, loc="lower right", handlelength=1.2, labelspacing=0.16, fontsize=5.8)
 
     ax = axes[2]
@@ -391,7 +391,7 @@ def make_fig4():
     ax.set_xlim(-0.35, 4.35)
     ax.set_ylim(0.24, 1.05)
     ax.set_ylabel("CA3 repeat recall")
-    ax.set_title("C  4x10 grouping lifts repeat recall", loc="left", pad=6)
+    ax.set_title("C  4x10 grouping lifts repeat recall", loc="left", pad=6, fontsize=7.2)
     ax.legend(frameon=False, loc="lower right", handlelength=1.2, labelspacing=0.16, fontsize=5.8)
 
     save_fig(fig, "fig4_dg_decomposition")

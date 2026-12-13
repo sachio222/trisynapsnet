@@ -75,7 +75,7 @@ def build_body_tables():
 
     lines.append(r"""\begin{table}[htbp]
 \centering
-\caption{\textbf{Smooth-onset held-out repeat recall, lure preservation, and cell-level dropout across subset plateau and uniform potentiation.} Two-layer Watson circuit (load $128$, $150\text{ ms}$ window, smooth $20\text{ ms}$ onset, frozen gains, $n = 5$ networks). Each setting reports repeat recall / lure preservation ($K_{\text{CA3}}/K_{\text{EC}}$). Tight-bracketed $0.81$ repeat thresholds ($T^*$ uniform, $p^*$ subset plateau) appear beside the minimum uniform setting meeting \textit{both} repeat $\ge 0.81$ and lure preservation $\ge 0.72$, plus direct recall of plateau versus non-plateau stored cells at $p = 0.80$.}
+\caption{\textbf{Smooth-onset held-out repeat recall, lure preservation, and cell-level dropout across subset plateau and uniform potentiation.} Two-layer Watson circuit (load $128$, $150\text{ ms}$ window, smooth $20\text{ ms}$ onset, frozen gains, $n = 5$ networks). Each setting reports repeat recall / lure preservation ($K_{\text{CA3}}/K_{\text{EC}}$). Tight-bracketed $0.81$ repeat thresholds ($T^*$ uniform, $p^*$ subset plateau) appear beside the minimum tested uniform and subset-plateau settings meeting \textit{both} repeat $\ge 0.81$ and lure preservation $\ge 0.72$ (stored $150$--$500\text{ ms}$ primate spike-count floor, $0.724$--$1.231$; under the $200$--$500\text{ ms}$ analysis window, $0.746$--$1.085$, the $u = 0.19, R = 0.80$ uniform entry$^*$ shifts from $+50\%$ at $0.728$ to $+74\%$ at $0.797$, while $u = 0.07, R = 0.80$ still passes at $+50\%$ with $0.824$ and adult slice LTP at $0.559$--$0.654$ fails both), plus direct recall of plateau versus non-plateau stored cells at $p = 0.80$.}
 \label{tab:potentiation_threshold}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -88,7 +88,7 @@ Condition & $p=0.30$ & $p=0.80$ & $+25\%$ & $+30\%$ & $+50\%$ & $T^*$ / $p^*$ & 
     joint_lbls = {
         "u0.07_R0.80": "$+50\\%$ / $p=.80$",
         "u0.07_R0.67": "$+74\\%$ / $p=.80$",
-        "u0.19_R0.80": "$+50\\%$ / $p=.90$",
+        "u0.19_R0.80": "$+50\\%^*$ / $p=.90$",
         "u0.19_R0.67": "None tested",
     }
     for u, ulbl in [("u0.07", "$u=0.07$"), ("u0.19", "$u=0.19$")]:

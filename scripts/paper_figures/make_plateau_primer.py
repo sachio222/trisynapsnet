@@ -90,41 +90,40 @@ def main():
 
     # Top: Normal spike (sharp 1-2 ms needle)
     ax_a1 = fig.add_subplot(gs_a[0, 0])
-    v_spike = -70.0 + 88.0 * np.exp(-0.5 * ((t - 22.0) / 0.85) ** 2) - 5.0 * np.exp(-0.5 * ((t - 25.0) / 2.2) ** 2)
+    v_spike = -70.0 + 88.0 * np.exp(-0.5 * ((t - 16.5) / 0.85) ** 2) - 5.0 * np.exp(-0.5 * ((t - 19.5) / 2.2) ** 2)
     ax_a1.plot(t, v_spike, color=NAVY, lw=1.25)
     clean_ax(ax_a1)
     ax_a1.set_xlim(0, 120)
-    ax_a1.set_ylim(-80, 32)
+    ax_a1.set_ylim(-80, 35)
     ax_a1.set_yticks([-70, 0])
     ax_a1.set_xticklabels([])
     ax_a1.set_ylabel("mV", labelpad=2)
     ax_a1.set_title("Plateaus drive stronger LTP than spikes", loc="left", pad=7, fontsize=7.3)
-    ax_a1.text(29, 12, "Normal spike (1–2 ms)", fontsize=6.1, fontweight="bold", color=NAVY, va="center")
-    ax_a1.text(29, -24, "Modest plasticity (+1–2%/spike;\n7.85% of active pairs in model)", fontsize=5.6, color=SLATE, va="center")
+    ax_a1.text(24, 12, "Normal spike (1–2 ms)", fontsize=6.1, fontweight="bold", color=NAVY, va="center")
+    ax_a1.text(24, -24, "Modest plasticity (+1–2%/spike;\n7.85% of active pairs in model)", fontsize=5.5, color=SLATE, va="center")
 
-    # Bottom: Dendritic plateau potential (flat 30-100 ms high depolarization)
+    # Bottom: Dendritic plateau potential (flat ~74 ms high depolarization)
     ax_a2 = fig.add_subplot(gs_a[1, 0])
-    # Smooth rise at 20 ms, flat top from 22 to 76 ms (~54 ms plateau), decay back to -70 mV
-    rise = 1.0 / (1.0 + np.exp(-(t - 20.0) / 1.1))
-    fall = 1.0 / (1.0 + np.exp((t - 76.0) / 2.2))
-    init_spk = 35.0 * np.exp(-0.5 * ((t - 21.5) / 1.0) ** 2)
+    # Smooth rise at 15 ms, flat top from 18 to 86 ms (~74 ms plateau), decay back to -70 mV
+    rise = 1.0 / (1.0 + np.exp(-(t - 15.0) / 1.0))
+    fall = 1.0 / (1.0 + np.exp((t - 89.0) / 2.0))
+    init_spk = 35.0 * np.exp(-0.5 * ((t - 16.5) / 0.95) ** 2)
     v_plat = -70.0 + 50.0 * (rise * fall) + init_spk
-    ax_a2.axvspan(21, 76, color=PEACH, alpha=0.85, zorder=0)
+    ax_a2.axvspan(15, 89, color=PEACH, alpha=0.85, zorder=0)
     ax_a2.plot(t, v_plat, color=TERRA, lw=1.35, zorder=3)
     clean_ax(ax_a2)
     ax_a2.set_xlim(0, 120)
-    ax_a2.set_ylim(-80, 32)
+    ax_a2.set_ylim(-80, 35)
     ax_a2.set_xticks([0, 40, 80, 120])
     ax_a2.set_yticks([-70, -20])
     ax_a2.set_xlabel("Time (ms)", labelpad=2.5)
     ax_a2.set_ylabel("mV", labelpad=2)
-    ax_a2.annotate("", xy=(21, -8), xytext=(76, -8),
+    ax_a2.annotate("", xy=(21.5, -8), xytext=(88.0, -8),
                    arrowprops=dict(arrowstyle="<->", color=TERRA, lw=0.75))
-    ax_a2.text(48.5, 6, "Dendritic voltage plateau", fontsize=5.8, fontweight="bold",
+    ax_a2.text(55.0, 5.0, "Dendritic voltage plateau", fontsize=5.7, fontweight="bold",
                color=TERRA, ha="center", va="bottom")
-    ax_a2.text(48.5, -47, "One-shot LTP (CA1: Bittner 2017)\nModel assumes +78% (23–30% place cells)", fontsize=4.65,
-               color=INK, ha="center", va="center",
-               bbox=dict(facecolor="#FFFFFF", alpha=0.82, edgecolor="none", pad=1.2), zorder=4)
+    ax_a2.text(52.0, -47.0, "One-shot LTP (CA1: Bittner 2017)\nAssumed +78% (23–30% place cells)", fontsize=4.6,
+               color=INK, ha="center", va="center", zorder=4)
 
     # =========================================================================
     # PANEL B: Competitive CA3 Reality (Paired n=5 networks, E108 + E109, u=0.07 R=0.80)
